@@ -434,12 +434,19 @@ export function Examination() {
 export function MissalView() {
   const pack = useTreasury();
   const [todayLabel, setTodayLabel] = useState<string | null>(null);
+  const [isSunday, setIsSunday] = useState(true);
   const [readingKey, setReadingKey] = useState<string>("advent-4-sunday");
   useEffect(() => {
     getLiturgicalDay(new Date())
       .then((day) => {
         if (!day) return;
         setTodayLabel(`${day.nameEn} · ${day.seasonNameEn}`);
+        setIsSunday(new Date().getDay() === 0);
+        const now = new Date();
+        if (now.getMonth() === 11 && now.getDate() === 21) {
+          setReadingKey("advent-dec-21");
+          return;
+        }
         const season = day.season.toLowerCase();
         if (season.includes("advent")) {
           setReadingKey(`advent-${Math.min(4, Math.max(1, day.weekOfSeason))}-sunday`);
@@ -476,6 +483,9 @@ export function MissalView() {
           {todayLabel ?? "Today"} — lectionary reference index. Texts resolve
           against your chosen public-domain Bible translation in the Bible
           reader.
+          {!isSunday && readingKey.endsWith("-sunday")
+            ? ` ${reading?.labelEn ?? "Sunday"} readings shown — the weekday table for today is not yet indexed.`
+            : ""}
         </p>
         <label className="flex min-h-[44px] flex-wrap items-center gap-2 text-sm text-ink">
           <span className="text-muted">Index entry</span>

@@ -44,10 +44,13 @@ function range(book: string, from: number, to: number): string[] {
 }
 
 function chunk(items: string[], days: number): string[][] {
-  const per = Math.ceil(items.length / days);
+  // Even distribution across exactly `days` days (counts match titles).
   return Array.from({ length: days }, (_, d) =>
-    items.slice(d * per, (d + 1) * per),
-  ).filter((d) => d.length);
+    items.slice(
+      Math.floor((d * items.length) / days),
+      Math.floor(((d + 1) * items.length) / days),
+    ),
+  );
 }
 
 export const READING_PLANS: ReadingPlan[] = [
@@ -79,13 +82,7 @@ export const READING_PLANS: ReadingPlan[] = [
     days: 90,
     description: "Matthew to Revelation at a steady daily pace.",
     schedule: chunk(
-      [
-        ...range("MAT", 1, 28), ...range("MRK", 1, 16), ...range("LUK", 1, 24),
-        ...range("JHN", 1, 21), ...range("ACT", 1, 28), ...range("ROM", 1, 16),
-        ...range("1CO", 1, 16), ...range("2CO", 1, 13), ...range("GAL", 1, 6),
-        ...range("EPH", 1, 6), ...range("PHP", 1, 4), ...range("COL", 1, 4),
-        ...range("HEB", 1, 13), ...range("JAS", 1, 5), ...range("REV", 1, 22),
-      ],
+      [...range("MAT", 1, 28), ...range("MRK", 1, 16), ...range("LUK", 1, 24), ...range("JHN", 1, 21), ...range("ACT", 1, 28), ...range("ROM", 1, 16), ...range("1CO", 1, 16), ...range("2CO", 1, 13), ...range("GAL", 1, 6), ...range("EPH", 1, 6), ...range("PHP", 1, 4), ...range("COL", 1, 4), ...range("1TH", 1, 5), ...range("2TH", 1, 3), ...range("1TI", 1, 6), ...range("2TI", 1, 4), ...range("TIT", 1, 3), ...range("PHM", 1, 1), ...range("HEB", 1, 13), ...range("JAS", 1, 5), ...range("1PE", 1, 5), ...range("2PE", 1, 3), ...range("1JN", 1, 5), ...range("2JN", 1, 1), ...range("3JN", 1, 1), ...range("JUD", 1, 1), ...range("REV", 1, 22)],
       90,
     ),
   },
@@ -96,17 +93,7 @@ export const READING_PLANS: ReadingPlan[] = [
     description:
       "The whole Catholic canon, Genesis to Revelation, across one year.",
     schedule: chunk(
-      [
-        ...range("GEN", 1, 50), ...range("EXO", 1, 40), ...range("LEV", 1, 27),
-        ...range("NUM", 1, 36), ...range("DEU", 1, 34), ...range("JOS", 1, 24),
-        ...range("JDG", 1, 21), ...range("RUT", 1, 4), ...range("1SA", 1, 31),
-        ...range("2SA", 1, 24), ...range("1KI", 1, 22), ...range("2KI", 1, 25),
-        ...range("PSA", 1, 150), ...range("PRO", 1, 31), ...range("ISA", 1, 66),
-        ...range("JER", 1, 52), ...range("EZK", 1, 48), ...range("DAN", 1, 14),
-        ...range("MAT", 1, 28), ...range("MRK", 1, 16), ...range("LUK", 1, 24),
-        ...range("JHN", 1, 21), ...range("ACT", 1, 28), ...range("ROM", 1, 16),
-        ...range("REV", 1, 22),
-      ],
+      [...range("GEN", 1, 50), ...range("EXO", 1, 40), ...range("LEV", 1, 27), ...range("NUM", 1, 36), ...range("DEU", 1, 34), ...range("JOS", 1, 24), ...range("JDG", 1, 21), ...range("RUT", 1, 4), ...range("1SA", 1, 31), ...range("2SA", 1, 24), ...range("1KI", 1, 22), ...range("2KI", 1, 25), ...range("1CH", 1, 29), ...range("2CH", 1, 36), ...range("EZR", 1, 10), ...range("NEH", 1, 13), ...range("TOB", 1, 14), ...range("JDT", 1, 16), ...range("EST", 1, 16), ...range("1MA", 1, 16), ...range("2MA", 1, 15), ...range("JOB", 1, 42), ...range("PSA", 1, 150), ...range("PRO", 1, 31), ...range("ECC", 1, 12), ...range("SNG", 1, 8), ...range("WIS", 1, 19), ...range("SIR", 1, 51), ...range("ISA", 1, 66), ...range("JER", 1, 52), ...range("LAM", 1, 5), ...range("BAR", 1, 6), ...range("EZK", 1, 48), ...range("DAN", 1, 14), ...range("HOS", 1, 14), ...range("JOL", 1, 3), ...range("AMO", 1, 9), ...range("OBA", 1, 1), ...range("JON", 1, 4), ...range("MIC", 1, 7), ...range("NAM", 1, 3), ...range("HAB", 1, 3), ...range("ZEP", 1, 3), ...range("HAG", 1, 2), ...range("ZEC", 1, 14), ...range("MAL", 1, 4), ...range("MAT", 1, 28), ...range("MRK", 1, 16), ...range("LUK", 1, 24), ...range("JHN", 1, 21), ...range("ACT", 1, 28), ...range("ROM", 1, 16), ...range("1CO", 1, 16), ...range("2CO", 1, 13), ...range("GAL", 1, 6), ...range("EPH", 1, 6), ...range("PHP", 1, 4), ...range("COL", 1, 4), ...range("1TH", 1, 5), ...range("2TH", 1, 3), ...range("1TI", 1, 6), ...range("2TI", 1, 4), ...range("TIT", 1, 3), ...range("PHM", 1, 1), ...range("HEB", 1, 13), ...range("JAS", 1, 5), ...range("1PE", 1, 5), ...range("2PE", 1, 3), ...range("1JN", 1, 5), ...range("2JN", 1, 1), ...range("3JN", 1, 1), ...range("JUD", 1, 1), ...range("REV", 1, 22)],
       365,
     ),
   },

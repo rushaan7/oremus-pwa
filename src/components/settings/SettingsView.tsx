@@ -449,7 +449,7 @@ export function SettingsView() {
           <SettingToggleRow
             id="hapticsEnabled"
             label="Tactile Bead Haptics"
-            description="Subtle Vibration API pulse on Hail Mary beads and double-pulse on decade transitions."
+            description="Subtle pulse on Hail Mary beads, double-pulse on decade transitions. Uses a light system tap on iOS (Safari does not support custom vibration patterns). Keep System Haptics turned on in iPhone Settings."
             checked={settings.hapticsEnabled}
             onToggle={settings.toggleBooleanPreference}
           />

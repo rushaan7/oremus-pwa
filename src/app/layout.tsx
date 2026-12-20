@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import {
   Atkinson_Hyperlegible,
-  EB_Garamond,
+  Crimson_Pro,
   Inter,
 } from "next/font/google";
 import type { ReactNode } from "react";
@@ -12,8 +12,13 @@ import { CommandPalette } from "@/components/search/CommandPalette";
 import { InstallPrompt, ServiceWorkerUpdateToast } from "@/components/pwa/PwaPrompts";
 import "./globals.css";
 
-const ebGaramond = EB_Garamond({
+// Prayer serif: Crimson Pro. EB Garamond was replaced because iOS
+// Safari/CoreText ignores font-language-override and often "locl" 0,
+// rendering Latin lowercase u as v under lang="la" on real iPhones.
+// Crimson Pro performs no u->v substitution; lang="la" stays intact.
+const ebGaramond = Crimson_Pro({
   subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-eb-garamond",
   display: "swap",
@@ -39,8 +44,10 @@ const atkinson = Atkinson_Hyperlegible({
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
     : "http://localhost:3000");
 
 export const metadata: Metadata = {
@@ -127,6 +134,10 @@ export default function RootLayout({
         <CommandPalette />
         <InstallPrompt />
         <ServiceWorkerUpdateToast />
+      <span aria-hidden="true" className="sr-only">
+          <input type="checkbox" id="oremus-haptic-switch" tabIndex={-1} {...({ switch: "" } as Record<string, string>)} />
+          <label htmlFor="oremus-haptic-switch" />
+        </span>
       </body>
     </html>
   );

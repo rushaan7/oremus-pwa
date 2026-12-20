@@ -36,6 +36,12 @@ function cleanLine(raw: string): string {
     .replace(/\{:[^}]*:\}/g, "")
     .replace(/\((?:rubrica|sed|atque|deinde)[^)]*\)/gi, "")
     .replace(/^\s*v\.\s+/i, "")
+    .replace(/&[A-Za-z_][A-Za-z0-9_]*/g, "")
+    .replace(/\bwait\d+\b/g, "")
+    .replace(/!!/g, "")
+    .replace(/!(\d?\s?[A-Z][a-z]{1,}\s\d)/g, "$1")
+    .replace(/†††/g, "†")
+    .replace(/(V\/.|R\/.|Ant\.)(?=[^\s])/g, "$1 ")
     .replace(/\s+/g, " ")
     .trim();
 }

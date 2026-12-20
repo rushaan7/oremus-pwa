@@ -142,3 +142,25 @@ describe(".oremus.json backup validator", () => {
     expect(JSON.stringify(valid)).not.toContain("privacy_pin");
   });
 });
+
+describe("pack leak guard + reading plans", () => {
+  it("no leaked markup in generated packs", async () => {
+    const { readFileSync, readdirSync, statSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const walk = (d: string): string[] =>
+      readdirSync(d).flatMap((e) => {
+        const p = join(d, e);
+        return statSync(p).isDirectory() ? walk(p) : p.endsWith(".json") ? [p] : [];
+      });
+    const bad = /&[A-Za-z_]{2,}|\bwait\d+\b|!!|\{:[^}]+:\}|†††|[VR]\/\.[^\s"]/;
+    for (const f of walk("public/data")) {
+      expect(bad.test(readFileSync(f, "utf8")), f).toBe(false);
+    }
+  });
+  it("reading plan day counts match titles", async () => {
+    const { READING_PLANS } = await import("@/lib/bible/study");
+    for (const plan of READING_PLANS) {
+      expect(plan.schedule.length, plan.id).toBe(plan.days);
+    }
+  });
+});

@@ -67,7 +67,7 @@ export const APP_CONFIG = {
       airy: { label: "Airy", value: 2.0 },
     },
     fonts: {
-      serif: { label: "Classical Serif", family: "EB Garamond" },
+      serif: { label: "Classical Serif", family: "Crimson Pro" },
       sans: { label: "Humanist Sans", family: "Inter" },
       accessible: { label: "Hyperlegible", family: "Atkinson Hyperlegible" },
     },

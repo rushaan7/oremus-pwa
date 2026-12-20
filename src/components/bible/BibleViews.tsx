@@ -152,7 +152,7 @@ export function BibleHome() {
         <div className="grid gap-3 lg:grid-cols-2">
           {BIBLE_VERSIONS.map((v) => (
             <PaperCard
-              key={v.code}
+              key={v.code === "VulgClementine" ? "VULG" : v.code}
               padding="md"
               className={cn(
                 "space-y-2",

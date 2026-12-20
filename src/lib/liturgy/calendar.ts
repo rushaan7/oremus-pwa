@@ -121,9 +121,14 @@ async function buildYear(
     const ordinals = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth"];
     const isWeekday = principal.rank === "WEEKDAY";
     const seasonEn = principal.seasonNames[0] ?? "";
-    const displayNameEn = isWeekday
-      ? `${weekdayNames[principal.calendar.dayOfWeek]} of the ${ordinals[principal.calendar.weekOfSeason] ?? principal.calendar.weekOfSeason} Week of ${seasonEn}`
-      : principal.name;
+    const [, monthStr, dayStr] = date.split("-");
+    const inChristmasOctave =
+      monthStr === "12" && Number(dayStr) >= 26 && Number(dayStr) <= 31;
+    const displayNameEn = inChristmasOctave && isWeekday
+      ? `${weekdayNames[principal.calendar.dayOfWeek]} within the Octave of the Nativity`
+      : isWeekday
+        ? `${weekdayNames[principal.calendar.dayOfWeek]} of the ${ordinals[principal.calendar.weekOfSeason] ?? principal.calendar.weekOfSeason} Week of ${seasonEn}`
+        : principal.name;
     out.set(date, {
       date,
       id: principal.id,

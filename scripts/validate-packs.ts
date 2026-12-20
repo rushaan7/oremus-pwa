@@ -1,0 +1,28 @@
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const PATTERNS: [string, RegExp][] = [
+  ["divinum-ref", /&[A-Za-z_]{2,}/],
+  ["wait-directive", /\bwait\d+\b/],
+  ["double-bang", /!!/],
+  ["do-markup", /\{:[^}]+:\}/],
+  ["bang-citation", /![0-9]?\s?[A-Z][a-z]{1,}\s\d+/],
+  ["triple-dagger", /†††/],
+  ["versicle-nospace", /[VR]\/\.[^\s"]/],
+];
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((e) => {
+    const p = join(dir, e);
+    return statSync(p).isDirectory() ? walk(p) : p.endsWith(".json") ? [p] : [];
+  });
+}
+let failures = 0;
+for (const file of walk("public/data")) {
+  const text = readFileSync(file, "utf8");
+  for (const [name, re] of PATTERNS) {
+    const m = text.match(re);
+    if (m) { console.error(`LEAK ${name} in ${file}: ${m[0]}`); failures++; }
+  }
+}
+if (failures) { console.error(`validate-packs: ${failures} leak(s)`); process.exit(1); }
+console.log("validate-packs: all packs clean");
