@@ -1,0 +1,300 @@
+{
+  "packId": "seven-sorrows",
+  "version": 1,
+  "sourceLicense": "Public Domain · Traditional Servite Chaplet of the Seven Sorrows",
+  "title": {
+    "en": "Chaplet of the Seven Sorrows",
+    "la": "Corona Septem Dolorum Beatae Mariae Virginis",
+    "laAccented": "Coróna Septem Dolórum Beátæ Maríæ Vírginis"
+  },
+  "subtitle": {
+    "en": "Seven meditations upon the sorrows of Our Lady (1 Our Father, 7 Hail Marys each)",
+    "la": "Septem meditationes de doloribus Beatae Virginis Mariae",
+    "laAccented": "Septem meditatiónes de dolóribus Beátæ Vírginis Maríæ"
+  },
+  "liturgicalColor": "violet",
+  "openingSequence": [
+    {
+      "id": "ss-sign",
+      "prayerId": "sign-of-cross",
+      "roleTitle": {
+        "en": "Sign of the Cross",
+        "la": "Signum Crucis",
+        "laAccented": "Signum Crucis"
+      },
+      "repeat": 1,
+      "beadKind": "cross"
+    },
+    {
+      "id": "ss-contrition",
+      "prayerId": "act-of-contrition",
+      "roleTitle": {
+        "en": "Act of Contrition",
+        "la": "Actus Contritionis",
+        "laAccented": "Actus Contritiónis"
+      },
+      "repeat": 1,
+      "beadKind": "large"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ss-1",
+      "number": 1,
+      "title": {
+        "en": "First Sorrow · The Prophecy of Simeon",
+        "la": "Primus Dolor · Prophetia Simeonis",
+        "laAccented": "Primus Dolor · Prophetía Simeónis"
+      },
+      "citation": "Luke 2:34–35",
+      "meditation": {
+        "en": "Holy Simeon foretells that a sword of sorrow shall pierce Mary's own soul, uniting her suffering with the redemption wrought by her Son.",
+        "la": "Simeon praenuntiat ipsius Mariae animam pertransiturum esse gladium doloris.",
+        "laAccented": "Símeon prænúnciat ipsíus Maríæ ánimam pertransitúrum esse gládium dolóris."
+      },
+      "leadPrayerId": "our-father",
+      "leadRoleTitle": {
+        "en": "Our Father",
+        "la": "Pater Noster",
+        "laAccented": "Pater Noster"
+      },
+      "beadPrayerId": "hail-mary",
+      "beadRoleTitle": {
+        "en": "Hail Mary",
+        "la": "Ave Maria",
+        "laAccented": "Ave María"
+      },
+      "beadCount": 7
+    },
+    {
+      "id": "ss-2",
+      "number": 2,
+      "title": {
+        "en": "Second Sorrow · The Flight into Egypt",
+        "la": "Secundus Dolor · Fuga in Aegyptum",
+        "laAccented": "Secúndus Dolor · Fuga in Ægýptum"
+      },
+      "citation": "Matthew 2:13–14",
+      "meditation": {
+        "en": "Mary and Joseph rise by night and flee through the desert into Egypt to shelter the infant Jesus from Herod's wrath.",
+        "la": "Maria et Ioseph nocte surgentes cum puero Iesu in Aegyptum fugiunt.",
+        "laAccented": "María et Ioseph nocte surgéntes cum púero Iesu in Ægýptum fúgiunt."
+      },
+      "leadPrayerId": "our-father",
+      "leadRoleTitle": {
+        "en": "Our Father",
+        "la": "Pater Noster",
+        "laAccented": "Pater Noster"
+      },
+      "beadPrayerId": "hail-mary",
+      "beadRoleTitle": {
+        "en": "Hail Mary",
+        "la": "Ave Maria",
+        "laAccented": "Ave María"
+      },
+      "beadCount": 7
+    },
+    {
+      "id": "ss-3",
+      "number": 3,
+      "title": {
+        "en": "Third Sorrow · The Loss of Jesus in the Temple",
+        "la": "Tertius Dolor · Amissio Pueri Iesu",
+        "laAccented": "Tértius Dolor · Amíssio Púeri Iesu"
+      },
+      "citation": "Luke 2:43–45",
+      "meditation": {
+        "en": "For three days Mary and Joseph seek their Son with anxious hearts until they find Him in the Temple about His Father's business.",
+        "la": "Per triduum Maria et Ioseph puerum Iesum dolentes quaerunt donec eum in templo inveniunt.",
+        "laAccented": "Per tríduum María et Ioseph púerum Iesum doléntes quǽrunt donec eum in templo invéniunt."
+      },
+      "leadPrayerId": "our-father",
+      "leadRoleTitle": {
+        "en": "Our Father",
+        "la": "Pater Noster",
+        "laAccented": "Pater Noster"
+      },
+      "beadPrayerId": "hail-mary",
+      "beadRoleTitle": {
+        "en": "Hail Mary",
+        "la": "Ave Maria",
+        "laAccented": "Ave María"
+      },
+      "beadCount": 7
+    },
+    {
+      "id": "ss-4",
+      "number": 4,
+      "title": {
+        "en": "Fourth Sorrow · Mary Meets Jesus on the Way to Calvary",
+        "la": "Quartus Dolor · Occursus in Via Crucis",
+        "laAccented": "Quartus Dolor · Occúrsus in Via Crucis"
+      },
+      "citation": "Luke 23:27",
+      "meditation": {
+        "en": "Along the way of the Cross, Mary meets her bruised and burdened Son, sharing silently in His redemptive sacrifice.",
+        "la": "In via dolorosa Maria Filio suo crucem baiulanti occurrit, passionem eius corde participans.",
+        "laAccented": "In via dolorósa María Fílio suo crucem baiulánti occúrrit, passiónem eius corde partícipans."
+      },
+      "leadPrayerId": "our-father",
+      "leadRoleTitle": {
+        "en": "Our Father",
+        "la": "Pater Noster",
+        "laAccented": "Pater Noster"
+      },
+      "beadPrayerId": "hail-mary",
+      "beadRoleTitle": {
+        "en": "Hail Mary",
+        "la": "Ave Maria",
+        "laAccented": "Ave María"
+      },
+      "beadCount": 7
+    },
+    {
+      "id": "ss-5",
+      "number": 5,
+      "title": {
+        "en": "Fifth Sorrow · The Crucifixion and Death of Jesus",
+        "la": "Quintus Dolor · Maria Stans Iuxta Crucem",
+        "laAccented": "Quintus Dolor · María Stans Iuxta Crucem"
+      },
+      "citation": "John 19:25–27",
+      "meditation": {
+        "en": "Standing steadfast beneath the Cross, Mary witnesses her Son's agony and receives the beloved disciple as her own child.",
+        "la": "Stabat Mater dolorosa iuxta crucem lacrimosa, dum pendebat Filius.",
+        "laAccented": "Stabat Mater dolorósa iuxta crucem lacrimósa, dum pendébat Fílius."
+      },
+      "leadPrayerId": "our-father",
+      "leadRoleTitle": {
+        "en": "Our Father",
+        "la": "Pater Noster",
+        "laAccented": "Pater Noster"
+      },
+      "beadPrayerId": "hail-mary",
+      "beadRoleTitle": {
+        "en": "Hail Mary",
+        "la": "Ave Maria",
+        "laAccented": "Ave María"
+      },
+      "beadCount": 7
+    },
+    {
+      "id": "ss-6",
+      "number": 6,
+      "title": {
+        "en": "Sixth Sorrow · Jesus Is Taken Down from the Cross",
+        "la": "Sextus Dolor · Depositio de Cruce",
+        "laAccented": "Sextus Dolor · Deposítio de Cruce"
+      },
+      "citation": "John 19:34; Mark 15:46",
+      "meditation": {
+        "en": "The pierced side of Christ pours forth blood and water, and His lifeless body is lowered into His Mother's arms.",
+        "la": "Corpus Iesu de cruce depositum in sinu Matris dolorosae excipitur.",
+        "laAccented": "Corpus Iesu de cruce depósitum in sinu Matris dolorósæ excípitur."
+      },
+      "leadPrayerId": "our-father",
+      "leadRoleTitle": {
+        "en": "Our Father",
+        "la": "Pater Noster",
+        "laAccented": "Pater Noster"
+      },
+      "beadPrayerId": "hail-mary",
+      "beadRoleTitle": {
+        "en": "Hail Mary",
+        "la": "Ave Maria",
+        "laAccented": "Ave María"
+      },
+      "beadCount": 7
+    },
+    {
+      "id": "ss-7",
+      "number": 7,
+      "title": {
+        "en": "Seventh Sorrow · The Burial of Jesus",
+        "la": "Septimus Dolor · Sepultura Domini",
+        "laAccented": "Séptimus Dolor · Sepultúra Dómini"
+      },
+      "citation": "John 19:41–42",
+      "meditation": {
+        "en": "After Jesus is laid in the new sepulchre, Mary keeps vigil in faith and quiet sorrow, awaiting the dawn of the Resurrection.",
+        "la": "Iesu in monumento novo posito, Maria in fide et silentio Resurrectionem exspectat.",
+        "laAccented": "Iesu in monuménto novo pósito, María in fide et siléntio Resurrectiónem exspéctat."
+      },
+      "leadPrayerId": "our-father",
+      "leadRoleTitle": {
+        "en": "Our Father",
+        "la": "Pater Noster",
+        "laAccented": "Pater Noster"
+      },
+      "beadPrayerId": "hail-mary",
+      "beadRoleTitle": {
+        "en": "Hail Mary",
+        "la": "Ave Maria",
+        "laAccented": "Ave María"
+      },
+      "beadCount": 7
+    }
+  ],
+  "closingSequence": [
+    {
+      "id": "ss-tears-1",
+      "prayerId": "hail-mary",
+      "roleTitle": {
+        "en": "First Hail Mary · Tears of Our Lady",
+        "la": "Ave Maria I · Lacrimae Mariae",
+        "laAccented": "Ave María I · Lácrimæ Maríæ"
+      },
+      "subtitle": {
+        "en": "In honor of the tears shed by Our Lady of Sorrows",
+        "la": "In honorem lacrimarum Beatae Mariae Virginis",
+        "laAccented": "In honórem lacrimárum Beátæ Maríæ Vírginis"
+      },
+      "repeat": 1,
+      "beadKind": "small"
+    },
+    {
+      "id": "ss-tears-2",
+      "prayerId": "hail-mary",
+      "roleTitle": {
+        "en": "Second Hail Mary · Tears of Our Lady",
+        "la": "Ave Maria II · Lacrimae Mariae",
+        "laAccented": "Ave María II · Lácrimæ Maríæ"
+      },
+      "repeat": 1,
+      "beadKind": "small"
+    },
+    {
+      "id": "ss-tears-3",
+      "prayerId": "hail-mary",
+      "roleTitle": {
+        "en": "Third Hail Mary · Tears of Our Lady",
+        "la": "Ave Maria III · Lacrimae Mariae",
+        "laAccented": "Ave María III · Lácrimæ Maríæ"
+      },
+      "repeat": 1,
+      "beadKind": "small"
+    },
+    {
+      "id": "ss-versicle",
+      "prayerId": "seven-sorrows-versicle",
+      "roleTitle": {
+        "en": "Versicle & Response",
+        "la": "Versiculus et Responsum",
+        "laAccented": "Versículus et Respónsum"
+      },
+      "repeat": 1,
+      "beadKind": "closing"
+    },
+    {
+      "id": "ss-collect",
+      "prayerId": "seven-sorrows-collect",
+      "roleTitle": {
+        "en": "Concluding Collect",
+        "la": "Oratio",
+        "laAccented": "Orátio"
+      },
+      "repeat": 1,
+      "beadKind": "closing"
+    }
+  ]
+}

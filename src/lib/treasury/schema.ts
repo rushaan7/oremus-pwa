@@ -1,0 +1,50 @@
+import { z } from "zod";
+import { BilingualLinesSchema } from "@/lib/liturgy/office-schema";
+
+export const TreasurySectionSchema = z.object({
+  titleEn: z.string(),
+  titleLa: z.string().optional(),
+  rubricEn: z.string().optional(),
+  rubricLa: z.string().optional(),
+  lines: BilingualLinesSchema,
+  psalmRef: z.string().optional(),
+});
+
+export const TreasuryItemSchema = z.object({
+  slug: z.string().min(1),
+  category: z.enum([
+    "essential",
+    "litany",
+    "eucharistic",
+    "confession",
+    "stations",
+    "rite",
+    "missal",
+  ]),
+  titleEn: z.string().min(1),
+  titleLa: z.string().min(1),
+  descriptionEn: z.string().optional(),
+  tags: z.array(z.string()),
+  sections: z.array(TreasurySectionSchema).min(1),
+});
+
+export const ReadingIndexEntrySchema = z.object({
+  key: z.string(),
+  labelEn: z.string(),
+  firstReading: z.string(),
+  psalm: z.string(),
+  secondReading: z.string().optional(),
+  gospel: z.string(),
+});
+
+export const TreasuryPackSchema = z.object({
+  packId: z.string(),
+  version: z.number().int().positive(),
+  sourceLicense: z.string(),
+  items: z.array(TreasuryItemSchema),
+  readingsIndex: z.array(ReadingIndexEntrySchema),
+});
+
+export type TreasuryItem = z.infer<typeof TreasuryItemSchema>;
+export type TreasuryPack = z.infer<typeof TreasuryPackSchema>;
+export type ReadingIndexEntry = z.infer<typeof ReadingIndexEntrySchema>;

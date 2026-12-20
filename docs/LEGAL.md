@@ -1,0 +1,88 @@
+# Oremus — Legal, Licensing & Corpus Compliance Matrix
+
+This document codifies the mandatory source-compliance and anti-hallucination rules from `SPEC.md` (Section 3 & Section 6). Every liturgical text, prayer, canticle, reading, and Bible corpus bundled in or imported into **Oremus** must conform to these rules.
+
+---
+
+## 1. Strictly Prohibited Copyrighted Corpora
+
+Oremus must **NEVER** scrape, hardcode, bundle, or fabricate copyrighted liturgical or biblical texts. Specifically prohibited from bundled source code and starter packs:
+
+| Work / Translation | Rights / Status | Policy in Oremus |
+|---|---|---|
+| **ICEL English Liturgical Texts** (modern *Liturgy of the Hours*, *Roman Missal* 1973/2011, post-1970 Rites) | Copyrighted (ICEL / USCCB / Bishops' Conferences) | **Prohibited** in bundled packs; users may supply local files via BYO Licensed Pack importer (Phase 3+). |
+| **Revised Grail Psalms** / **Abbey Psalms and Canticles** | Copyrighted (Conception Abbey / USCCB) | **Prohibited**. Use Douay-Rheims, WEB Catholic, or Clementine Vulgate psalms. |
+| **NABRE** (New American Bible Revised Edition) | Copyrighted (CCD) | **Prohibited**. |
+| **RSV-2CE** (Revised Standard Version, Second Catholic Edition) | Copyrighted (Ignatius Press / NCC) | **Prohibited**. |
+| **NRSV** / **NRSV-CE** | Copyrighted (NCC) | **Prohibited**. |
+| **NIV** (New International Version) | Copyrighted (Biblica) | **Prohibited**. |
+| **ESV** / **ESV-CE** | Copyrighted (Crossway) | **Prohibited**. |
+| **Nova Vulgata** (1979/1986 Vatican Latin edition) | Copyrighted (Libreria Editrice Vaticana) | **Prohibited**. Use the public-domain **Clementine Vulgate (1592)** / optional Hetzenauer 1914 edition. |
+
+---
+
+## 2. Approved Liturgical & Calendar Engines
+
+| Component | Source / License | Usage in Oremus |
+|---|---|---|
+| **Primary Calendar Engine** | [`romcal`](https://github.com/romcal/romcal) + `@romcal/calendar.general-roman` (**MIT License**) | Offline in-browser computation of feasts, solemnities, memorials, seasons, liturgical colors, Holy Days, and Psalter Weeks I–IV (Phase 3). |
+| **Optional Remote Cross-Check** | `LiturgicalCalendarAPI` (`https://litcal.johnromanodorazio.com/api/v5/calendar`) | Optional REST adapter with Stale-While-Revalidate caching for national/diocesan validation. |
+| **Traditional Roman Breviary & Missal** | [`DivinumOfficium/divinum-officium`](https://github.com/DivinumOfficium/divinum-officium) (**MIT License**) | Source structure (`web/www/horas/`, `web/www/missa/`) parsed by `scripts/ingest-divinum-officium.ts` into strongly-typed JSON packs for Latin & public-domain English. |
+| **Post-Vatican II Calendar + Public-Domain Mode** | `romcal` + Public-Domain Texts | Pairs `romcal` dates/ranks/Psalter weeks with **Douay-Rheims**, **WEB Catholic**, **Clementine Vulgate**, public-domain **ICET (1975) / ELLC (1988)** ordinary texts (*Nunc Dimittis*, *Sanctus/Benedictus*, *Sursum Corda*), and public-domain hymns/collects. |
+| **Bring-Your-Own (BYO) Licensed Pack** | User-owned local JSON pack | Client-side Zod-validated importer storing user-supplied licensed packs strictly in local IndexedDB (`oremus-db`) without redistribution. |
+
+---
+
+## 3. Approved Open-Source / Public-Domain Bible Catalog
+
+Ingestion tooling (`scripts/ingest-bibles.ts`, Phase 5) pulls exclusively from open, verifiable sources:
+- **`scrollmapper/bible_databases`** (MIT repo/tooling, including `cross_references` and `bible_databases_deuterocanonical`)
+- **`bible.helloao.org`** (AO Lab Free Use Bible API — zero API keys, permanent offline caching permitted; each translation filtered strictly by its per-translation license metadata)
+- **`wldeh/bible-api`** (optional CDN JSON fallback; never bulk-hammer rate-limited APIs like `bible-api.com`)
+
+| Code | Translation | Language | Canon | License / Status | Required UI Note |
+|---|---|---|---|---|---|
+| `DRC` | **Douay-Rheims Bible, Challoner Revision** | English | 73-book Catholic | Public Domain | Recommended default paired with Ecclesiastical Latin. |
+| `VulgClementine` | **Clementine Vulgate (1592)** *(optional Hetzenauer 1914)* | Ecclesiastical Latin | 73-book Catholic | Public Domain | Traditional Latin text; Vulgate Psalm numbering. |
+| `CPDV` | **Catholic Public Domain Version** | Modern English (from Vulgate) | 73-book Catholic | Public Domain | **Required neutral scholarly note:** lacks formal ecclesiastical imprimatur per Canon 825. |
+| `WEBC` | **World English Bible — Catholic Edition** | Modern English | 73-book Catholic | Public Domain | **Required note:** standard `WEB` is 66 books; `WEBC` includes Deuterocanonical books. |
+| `BSB` | **Berean Standard Bible** | Modern English | 66-book | Public Domain (CC0) | 66-book Protestant canon. |
+| `ASV` | **American Standard Version (1901)** | Formal English | 66-book | Public Domain | 66-book canon. |
+| `KJVA` | **King James Version + Apocrypha** | Classic English | 66 + Apocrypha | Public Domain | 66 books + Apocrypha section. |
+| `YLT` | **Young's Literal Translation** | Literal English | 66-book | Public Domain | 66-book canon. |
+| `OEB` | **Open English Bible** | Contemporary English | 66-book | Public Domain (CC0) | 66-book canon. |
+
+---
+
+## 4. Verification & Transparency Requirements
+
+1. **No Fabricated or Garbled Latin:** Any Latin or English prayer included in starter packs must match verified public-domain wording verbatim (e.g., *Pater Noster*, *Ave Maria*, *Gloria Patri*, *Salve Regina*, *Sub Tuum Praesidium*, *Angelus*, *Regina Caeli*, *Magnificat*, *Benedictus*, *Nunc Dimittis*).
+2. **Visible License Attribution:** Every Settings screen and reading footer displays the active corpus & translation license badge:  
+   *Public Domain · Traditional Roman Rite / Douay-Rheims & Clementine Vulgate* (or the active pack's verified source/license).
+3. **Standalone Offline Integrity:** No API keys, no hidden network telemetry, and no copyrighted data bundled inside the Git repository. Full downloaded corpora remain gitignored and live strictly in local IndexedDB (`oremus-db`).
+
+---
+
+## 5. Starter Pack Audit Notes (Phase 2, verified 21 Dec 2026)
+
+- **`rosary.json` Scripture entries:** 220 entries (20 decade verses + 200 per-bead entries). The 20 decade verses and a subset of per-bead entries carry full text in Douay-Rheims (Challoner, public domain) English with Clementine Vulgate Latin — archaic *thee/thou* register throughout, no modern copyrighted phrasing found on audit. Remaining per-bead entries carry citation + `bibleRef` only, to be resolved dynamically from the user's chosen public-domain Bible pack in Phase 5, rather than bundling unverified verse text.
+- **`core-prayers.json` Litany of Loreto:** This is the **current** form, not the pre-2020 list. It includes the later invocations *Mater Ecclesiae*, *Regina familiae*, and the 2020 additions *Mater misericordiae*, *Mater spei*, and *Solacium migrantium*, in their official positions. Individual invocations are short traditional titles; the underlying litany is a 16th-century public-domain devotion.
+
+## Bible Translations (Phase 5/6)
+
+| Code | Translation | Canon | License | Source |
+|---|---|---|---|---|
+| DRC | Douay-Rheims (Challoner) | 73-book Catholic | Public Domain | bible.helloao.org `eng_dra` (eBible) |
+| VulgClementine | Clementine Vulgate (1592) | 73-book Catholic | Public Domain | bible.helloao.org `lat_clv` |
+| WEBC | World English Bible (Catholic) | 73-book Catholic | Public Domain | bible.helloao.org `eng_webc` |
+| WEB | World English Bible | 66-book | Public Domain | bible.helloao.org `eng_web` |
+| KJVA | King James with Apocrypha | 66 + Apocrypha | Public Domain | bible.helloao.org `eng_kjv` |
+| ASV | American Standard Version (1901) | 66-book | Public Domain | bible.helloao.org `eng_asv` |
+| BSB | Berean Standard Bible | 66-book | Public Domain (CC0) | bible.helloao.org `BSB` |
+| CPDV | Catholic Public Domain Version | 73-book Catholic | Public Domain | scrollmapper/bible_databases (import-only; see Canon 825 note in app) |
+| YLT | Young's Literal Translation | 66-book | Public Domain | scrollmapper/bible_databases (import-only) |
+| OEB | Open English Bible | 66 + Apocrypha | CC0 | scrollmapper/bible_databases (import-only) |
+
+No copyrighted translations (NABRE, RSV-2CE, NRSV, NIV, ESV, Nova Vulgata)
+are bundled, fetched or offered. Starter subset (Gospels + Psalms, DRC &
+Vulgate) ships offline; full packs download book-by-book into IndexedDB.

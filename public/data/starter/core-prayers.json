@@ -1,0 +1,1018 @@
+{
+  "packId": "core-prayers",
+  "version": 1,
+  "sourceLicense": "Public Domain · Traditional Roman devotional forms (pre-1929 English renderings; Ecclesiastical Latin)",
+  "prayers": {
+    "sign-of-cross": {
+      "id": "sign-of-cross",
+      "title": {
+        "en": "Sign of the Cross",
+        "la": "Signum Crucis",
+        "laAccented": "Signum Crucis"
+      },
+      "lines": [
+        {
+          "en": "In the name of the Father, and of the Son, and of the Holy Ghost. Amen.",
+          "la": "In nomine Patris, et Filii, et Spiritus Sancti. Amen.",
+          "laAccented": "In nómine Patris, et Fílii, et Spíritus Sancti. Amen."
+        }
+      ]
+    },
+    "apostles-creed": {
+      "id": "apostles-creed",
+      "title": {
+        "en": "The Apostles' Creed",
+        "la": "Symbolum Apostolorum",
+        "laAccented": "Sýmbolum Apostolórum"
+      },
+      "lines": [
+        {
+          "en": "I believe in God, the Father almighty, Creator of heaven and earth; and in Jesus Christ, His only Son, our Lord, Who was conceived by the Holy Ghost, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; the third day He rose again from the dead; He ascended into heaven, sitteth at the right hand of God, the Father almighty; from thence He shall come to judge the living and the dead.",
+          "la": "Credo in Deum Patrem omnipotentem, Creatorem caeli et terrae; et in Iesum Christum, Filium eius unicum, Dominum nostrum, qui conceptus est de Spiritu Sancto, natus ex Maria Virgine, passus sub Pontio Pilato, crucifixus, mortuus, et sepultus. Descendit ad inferos; tertia die resurrexit a mortuis; ascendit ad caelos, sedet ad dexteram Dei Patris omnipotentis; inde venturus est iudicare vivos et mortuos."
+        },
+        {
+          "en": "I believe in the Holy Ghost, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.",
+          "la": "Credo in Spiritum Sanctum, sanctam Ecclesiam catholicam, sanctorum communionem, remissionem peccatorum, carnis resurrectionem, vitam aeternam. Amen."
+        }
+      ]
+    },
+    "our-father": {
+      "id": "our-father",
+      "title": {
+        "en": "Our Father",
+        "la": "Pater Noster",
+        "laAccented": "Pater Noster"
+      },
+      "lines": [
+        {
+          "en": "Our Father, Who art in heaven, hallowed be Thy name;",
+          "la": "Pater noster, qui es in caelis, sanctificetur nomen tuum.",
+          "laAccented": "Pater noster, qui es in cælis, sanctificétur nomen tuum.",
+          "chantPause": true
+        },
+        {
+          "en": "Thy kingdom come; Thy will be done on earth as it is in heaven.",
+          "la": "Adveniat regnum tuum. Fiat voluntas tua, sicut in caelo et in terra.",
+          "laAccented": "Advéniat regnum tuum. Fiat volúntas tua, sicut in cælo et in terra."
+        },
+        {
+          "en": "Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us;",
+          "la": "Panem nostrum quotidianum da nobis hodie, et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris.",
+          "laAccented": "Panem nostrum quotidiánum da nobis hódie, et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris.",
+          "chantPause": true
+        },
+        {
+          "en": "And lead us not into temptation, but deliver us from evil. Amen.",
+          "la": "Et ne nos inducas in tentationem, sed libera nos a malo. Amen.",
+          "laAccented": "Et ne nos indúcas in tentatiónem, sed líbera nos a malo. Amen."
+        }
+      ]
+    },
+    "hail-mary": {
+      "id": "hail-mary",
+      "title": {
+        "en": "Hail Mary",
+        "la": "Ave Maria",
+        "laAccented": "Ave María"
+      },
+      "lines": [
+        {
+          "en": "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus.",
+          "la": "Ave Maria, gratia plena, Dominus tecum; benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus.",
+          "laAccented": "Ave María, grátia plena, Dóminus tecum; benedícta tu in muliéribus, et benedíctus fructus ventris tui, Iesus.",
+          "chantPause": true
+        },
+        {
+          "en": "Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+          "la": "Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.",
+          "laAccented": "Sancta María, Mater Dei, ora pro nobis peccatóribus, nunc et in hora mortis nostræ. Amen."
+        }
+      ]
+    },
+    "glory-be": {
+      "id": "glory-be",
+      "title": {
+        "en": "Glory Be",
+        "la": "Gloria Patri",
+        "laAccented": "Glória Patri"
+      },
+      "lines": [
+        {
+          "en": "Glory be to the Father, and to the Son, and to the Holy Ghost.",
+          "la": "Gloria Patri, et Filio, et Spiritui Sancto.",
+          "laAccented": "Glória Patri, et Fílio, et Spíritui Sancto.",
+          "marker": "V/."
+        },
+        {
+          "en": "As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+          "la": "Sicut erat in principio, et nunc, et semper, et in saecula saeculorum. Amen.",
+          "laAccented": "Sicut erat in princípio, et nunc, et semper, et in sǽcula sæculórum. Amen.",
+          "marker": "R/."
+        }
+      ]
+    },
+    "fatima-prayer": {
+      "id": "fatima-prayer",
+      "title": {
+        "en": "O My Jesus",
+        "la": "O Mi Iesu",
+        "laAccented": "O Mi Iesu"
+      },
+      "lines": [
+        {
+          "en": "O my Jesus, forgive us our sins, save us from the fires of hell, lead all souls to heaven, especially those most in need of Thy mercy.",
+          "la": "O mi Iesu, dimitte nobis debita nostra, libera nos ab igne inferni, perduc in caelum omnes animas, praesertim eas quae misericordiae tuae maxime indigent.",
+          "laAccented": "O mi Iesu, dimítte nobis débita nostra, líbera nos ab igne inférni, pérdúc in cælum omnes ánimas, præsertim eas quæ misericórdiæ tuæ máxime índigent."
+        }
+      ]
+    },
+    "hail-holy-queen": {
+      "id": "hail-holy-queen",
+      "title": {
+        "en": "Hail, Holy Queen",
+        "la": "Salve Regina",
+        "laAccented": "Salve Regína"
+      },
+      "lines": [
+        {
+          "en": "Hail, holy Queen, Mother of mercy, our life, our sweetness, and our hope. To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears.",
+          "la": "Salve, Regina, Mater misericordiae, vita, dulcedo, et spes nostra, salve. Ad te clamamus, exsules filii Hevae; ad te suspiramus, gementes et flentes in hac lacrimarum valle."
+        },
+        {
+          "en": "Turn then, most gracious advocate, thine eyes of mercy toward us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.",
+          "la": "Eia ergo, advocata nostra, illos tuos misericordes oculos ad nos converte; et Iesum, benedictum fructum ventris tui, nobis post hoc exsilium ostende. O clemens, O pia, O dulcis Virgo Maria."
+        },
+        {
+          "en": "Pray for us, O holy Mother of God.",
+          "la": "Ora pro nobis, sancta Dei Genetrix.",
+          "marker": "V/."
+        },
+        {
+          "en": "That we may be made worthy of the promises of Christ.",
+          "la": "Ut digni efficiamur promissionibus Christi.",
+          "marker": "R/."
+        }
+      ]
+    },
+    "rosary-collect": {
+      "id": "rosary-collect",
+      "title": {
+        "en": "Concluding Rosary Collect",
+        "la": "Oratio",
+        "laAccented": "Orátio"
+      },
+      "lines": [
+        {
+          "en": "O God, whose only-begotten Son, by His life, death, and resurrection, has purchased for us the rewards of eternal life, grant, we beseech Thee, that meditating upon these mysteries of the most holy Rosary of the blessed Virgin Mary, we may both imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen.",
+          "la": "Deus, cuius Unigenitus per vitam, mortem et resurrectionem suam nobis salutis aeternae praemia comparavit; concede, quaesumus, ut haec mysteria sanctissimo beatae Mariae Virginis Rosario recolentes, et imitemur quod continent, et quod promittunt assequamur. Per eundem Christum Dominum nostrum. Amen."
+        }
+      ]
+    },
+    "sub-tuum-praesidium": {
+      "id": "sub-tuum-praesidium",
+      "title": {
+        "en": "Sub Tuum Praesidium",
+        "la": "Sub Tuum Praesidium",
+        "laAccented": "Sub Tuum Præsidium"
+      },
+      "lines": [
+        {
+          "en": "We fly to thy patronage, O holy Mother of God; despise not our petitions in our necessities, but deliver us always from all dangers, O glorious and blessed Virgin.",
+          "la": "Sub tuum praesidium confugimus, sancta Dei Genetrix; nostras deprecationes ne despicias in necessitatibus, sed a periculis cunctis libera nos semper, Virgo gloriosa et benedicta.",
+          "laAccented": "Sub tuum præsídium confúgimus, sancta Dei Génétrix; nostras deprecatiónes ne despícias in necessitátibus, sed a perículis cunctis líbera nos semper, Virgo gloriósa et benedícta."
+        }
+      ]
+    },
+    "st-michael": {
+      "id": "st-michael",
+      "title": {
+        "en": "Prayer to St. Michael",
+        "la": "Oratio ad Sanctum Michaelem",
+        "laAccented": "Orátio ad Sanctum Míchaelem"
+      },
+      "lines": [
+        {
+          "en": "St. Michael the Archangel, defend us in battle; be our protection against the wickedness and snares of the devil. May God rebuke him, we humbly pray; and do thou, O Prince of the heavenly host, by the power of God, cast into hell Satan and all the evil spirits who prowl about the world seeking the ruin of souls. Amen.",
+          "la": "Sancte Michael Archangele, defende nos in proelio; contra nequitiam et insidias diaboli esto praesidium. Imperet illi Deus, supplices deprecamur; tuque, Princeps militiae caelestis, Satanam aliosque spiritus malignos, qui ad perditionem animarum pervagantur in mundo, divina virtute in infernum detrude. Amen."
+        }
+      ]
+    },
+    "eternal-father": {
+      "id": "eternal-father",
+      "title": {
+        "en": "Eternal Father",
+        "la": "Pater Aeterne",
+        "laAccented": "Pater Ætérne"
+      },
+      "lines": [
+        {
+          "en": "Eternal Father, I offer Thee the Body and Blood, Soul and Divinity of Thy dearly beloved Son, our Lord Jesus Christ, in atonement for our sins and those of the whole world.",
+          "la": "Pater aeterne, offero tibi Corpus et Sanguinem, animam et divinitatem dilectissimi Filii tui, Domini nostri Iesu Christi, in propitiationem pro peccatis nostris et totius mundi."
+        }
+      ]
+    },
+    "sorrowful-passion": {
+      "id": "sorrowful-passion",
+      "title": {
+        "en": "For the Sake of His Sorrowful Passion",
+        "la": "Pro Dolorosa Eius Passione",
+        "laAccented": "Pro Dolorósa Eius Passióne"
+      },
+      "lines": [
+        {
+          "en": "For the sake of His sorrowful Passion, have mercy on us and on the whole world.",
+          "la": "Pro dolorosa eius Passione, miserere nobis et totius mundi.",
+          "laAccented": "Pro dolorósa eius Passióne, miserére nobis et totíus mundi."
+        }
+      ]
+    },
+    "holy-god-trisagion": {
+      "id": "holy-god-trisagion",
+      "title": {
+        "en": "Holy God",
+        "la": "Sanctus Deus",
+        "laAccented": "Sanctus Deus"
+      },
+      "lines": [
+        {
+          "en": "Holy God, Holy Mighty One, Holy Immortal One, have mercy on us and on the whole world.",
+          "la": "Sanctus Deus, Sanctus Fortis, Sanctus Immortalis, miserere nobis et totius mundi.",
+          "laAccented": "Sanctus Deus, Sanctus Fortis, Sanctus Immortális, miserére nobis et totíus mundi."
+        }
+      ]
+    },
+    "divine-mercy-closing": {
+      "id": "divine-mercy-closing",
+      "title": {
+        "en": "Concluding Prayer",
+        "la": "Oratio Conclusiva",
+        "laAccented": "Orátio Conclusíva"
+      },
+      "lines": [
+        {
+          "en": "O Blood and Water, which gushed forth from the Heart of Jesus as a fountain of mercy for us, I trust in Thee.",
+          "la": "O Sanguis et Aqua, qui ex Corde Iesu tamquam fons misericordiae pro nobis manasti, in te confido.",
+          "laAccented": "O Sanguis et Aqua, qui ex Corde Iesu tamquam fons misericórdiæ pro nobis manásti, in te confído."
+        }
+      ]
+    },
+    "act-of-contrition": {
+      "id": "act-of-contrition",
+      "title": {
+        "en": "Act of Contrition",
+        "la": "Actus Contritionis",
+        "laAccented": "Actus Contritiónis"
+      },
+      "lines": [
+        {
+          "en": "O my God, I am heartily sorry for having offended Thee, and I detest all my sins because I dread the loss of heaven and the pains of hell; but most of all because they offend Thee, my God, who art all good and deserving of all my love. I firmly resolve, with the help of Thy grace, to confess my sins, to do penance, and to amend my life. Amen.",
+          "la": "Deus meus, ex toto corde meo paenitet me omnium peccatorum meorum, eaque detestor, quia peccando, non solum poenas a te iuste statutas promeritus sum, sed praesertim quia offendi te, summum bonum, ac dignum qui super omnia diligaris. Ideo firmiter propono, adiuvante gratia tua, de cetero me non peccaturum peccandique occasiones proximas fugiturum. Amen."
+        }
+      ]
+    },
+    "seven-sorrows-versicle": {
+      "id": "seven-sorrows-versicle",
+      "title": {
+        "en": "Versicle and Response",
+        "la": "Versiculus et Responsum",
+        "laAccented": "Versículus et Respónsum"
+      },
+      "lines": [
+        {
+          "en": "Pray for us, O most sorrowful Virgin.",
+          "la": "Ora pro nobis, Virgo dolorosissima.",
+          "marker": "V/."
+        },
+        {
+          "en": "That we may be made worthy of the promises of Christ.",
+          "la": "Ut digni efficiamur promissionibus Christi.",
+          "marker": "R/."
+        }
+      ]
+    },
+    "seven-sorrows-collect": {
+      "id": "seven-sorrows-collect",
+      "title": {
+        "en": "Concluding Collect",
+        "la": "Oratio",
+        "laAccented": "Orátio"
+      },
+      "lines": [
+        {
+          "en": "May the blessed Virgin Mary, Thy Mother, whose most holy soul was pierced by a sword of sorrow in the hour of Thy Passion, intercede for us, we beseech Thee, Lord Jesus Christ, now and at the hour of our death, with Thy mercy; through Thee, Jesus Christ, Saviour of the world, who livest and reignest with the Father and the Holy Ghost, world without end. Amen.",
+          "la": "Interveniat pro nobis, quaesumus, Domine Iesu Christe, nunc et in hora mortis nostrae apud tuam clementiam beata Virgo Maria, Mater tua, cuius sacratissimam animam in hora tuae passionis doloris gladius pertransivit. Per te, Iesu Christe, Salvator mundi, qui cum Patre et Spiritu Sancto vivis et regnas in saecula saeculorum. Amen."
+        }
+      ]
+    }
+  },
+  "litanies": {
+    "litany-of-loreto": {
+      "id": "litany-of-loreto",
+      "title": {
+        "en": "Litany of Loreto",
+        "la": "Litaniae Lauretanae",
+        "laAccented": "Litániæ Lauretánæ"
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "Invocation of the Most Holy Trinity",
+            "la": "Invocatio Sanctissimae Trinitatis"
+          },
+          "petitions": [
+            {
+              "call": {
+                "en": "Lord, have mercy on us.",
+                "la": "Kyrie, eleison."
+              },
+              "response": {
+                "en": "Lord, have mercy on us.",
+                "la": "Kyrie, eleison."
+              }
+            },
+            {
+              "call": {
+                "en": "Christ, have mercy on us.",
+                "la": "Christe, eleison."
+              },
+              "response": {
+                "en": "Christ, have mercy on us.",
+                "la": "Christe, eleison."
+              }
+            },
+            {
+              "call": {
+                "en": "Lord, have mercy on us.",
+                "la": "Kyrie, eleison."
+              },
+              "response": {
+                "en": "Lord, have mercy on us.",
+                "la": "Kyrie, eleison."
+              }
+            },
+            {
+              "call": {
+                "en": "Christ, hear us.",
+                "la": "Christe, audi nos."
+              },
+              "response": {
+                "en": "Christ, graciously hear us.",
+                "la": "Christe, exaudi nos."
+              }
+            },
+            {
+              "call": {
+                "en": "God the Father of heaven,",
+                "la": "Pater de caelis, Deus,"
+              },
+              "response": {
+                "en": "Have mercy on us.",
+                "la": "Miserere nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "God the Son, Redeemer of the world,",
+                "la": "Fili, Redemptor mundi, Deus,"
+              },
+              "response": {
+                "en": "Have mercy on us.",
+                "la": "Miserere nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "God the Holy Ghost,",
+                "la": "Spiritus Sancte, Deus,"
+              },
+              "response": {
+                "en": "Have mercy on us.",
+                "la": "Miserere nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Holy Trinity, one God,",
+                "la": "Sancta Trinitas, unus Deus,"
+              },
+              "response": {
+                "en": "Have mercy on us.",
+                "la": "Miserere nobis."
+              }
+            }
+          ]
+        },
+        {
+          "heading": {
+            "en": "Titles of Our Lady",
+            "la": "Tituli Beatae Mariae Virginis"
+          },
+          "petitions": [
+            {
+              "call": {
+                "en": "Holy Mary,",
+                "la": "Sancta Maria,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Holy Mother of God,",
+                "la": "Sancta Dei Genetrix,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Holy Virgin of virgins,",
+                "la": "Sancta Virgo virginum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother of Christ,",
+                "la": "Mater Christi,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother of the Church,",
+                "la": "Mater Ecclesiae,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother of mercy,",
+                "la": "Mater misericordiae,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother of divine grace,",
+                "la": "Mater divinae gratiae,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother of hope,",
+                "la": "Mater spei,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother most pure,",
+                "la": "Mater purissima,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother most chaste,",
+                "la": "Mater castissima,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother inviolate,",
+                "la": "Mater inviolata,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother undefiled,",
+                "la": "Mater intemerata,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother most amiable,",
+                "la": "Mater amabilis,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother most admirable,",
+                "la": "Mater admirabilis,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother of good counsel,",
+                "la": "Mater boni consilii,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother of our Creator,",
+                "la": "Mater Creatoris,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mother of our Saviour,",
+                "la": "Mater Salvatoris,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Virgin most prudent,",
+                "la": "Virgo prudentissima,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Virgin most venerable,",
+                "la": "Virgo veneranda,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Virgin most renowned,",
+                "la": "Virgo praedicanda,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Virgin most powerful,",
+                "la": "Virgo potens,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Virgin most merciful,",
+                "la": "Virgo clemens,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Virgin most faithful,",
+                "la": "Virgo fidelis,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mirror of justice,",
+                "la": "Speculum iustitiae,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Seat of wisdom,",
+                "la": "Sedes sapientiae,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Cause of our joy,",
+                "la": "Causa nostrae laetitiae,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Spiritual vessel,",
+                "la": "Vas spirituale,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Vessel of honour,",
+                "la": "Vas honorabile,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Singular vessel of devotion,",
+                "la": "Vas insigne devotionis,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Mystical rose,",
+                "la": "Rosa mystica,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Tower of David,",
+                "la": "Turris Davidica,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Tower of ivory,",
+                "la": "Turris eburnea,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "House of gold,",
+                "la": "Domus aurea,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Ark of the covenant,",
+                "la": "Foederis arca,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Gate of heaven,",
+                "la": "Ianua caeli,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Morning star,",
+                "la": "Stella matutina,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Health of the sick,",
+                "la": "Salus infirmorum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Refuge of sinners,",
+                "la": "Refugium peccatorum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Solace of migrants,",
+                "la": "Solacium migrantium,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Comforter of the afflicted,",
+                "la": "Consolatrix afflictorum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Help of Christians,",
+                "la": "Auxilium Christianorum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen of angels,",
+                "la": "Regina Angelorum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen of patriarchs,",
+                "la": "Regina Patriarcharum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen of prophets,",
+                "la": "Regina Prophetarum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen of apostles,",
+                "la": "Regina Apostolorum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen of martyrs,",
+                "la": "Regina Martyrum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen of confessors,",
+                "la": "Regina Confessorum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen of virgins,",
+                "la": "Regina Virginum,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen of all saints,",
+                "la": "Regina Sanctorum omnium,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen conceived without original sin,",
+                "la": "Regina sine labe originali concepta,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen assumed into heaven,",
+                "la": "Regina in caelum assumpta,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen of the most holy Rosary,",
+                "la": "Regina sacratissimi Rosarii,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen of families,",
+                "la": "Regina familiae,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            },
+            {
+              "call": {
+                "en": "Queen of peace,",
+                "la": "Regina Pacis,"
+              },
+              "response": {
+                "en": "Pray for us.",
+                "la": "Ora pro nobis."
+              }
+            }
+          ]
+        },
+        {
+          "heading": {
+            "en": "Lamb of God",
+            "la": "Agnus Dei"
+          },
+          "petitions": [
+            {
+              "call": {
+                "en": "Lamb of God, who takest away the sins of the world,",
+                "la": "Agnus Dei, qui tollis peccata mundi,"
+              },
+              "response": {
+                "en": "Spare us, O Lord.",
+                "la": "Parce nobis, Domine."
+              }
+            },
+            {
+              "call": {
+                "en": "Lamb of God, who takest away the sins of the world,",
+                "la": "Agnus Dei, qui tollis peccata mundi,"
+              },
+              "response": {
+                "en": "Graciously hear us, O Lord.",
+                "la": "Exaudi nos, Domine."
+              }
+            },
+            {
+              "call": {
+                "en": "Lamb of God, who takest away the sins of the world,",
+                "la": "Agnus Dei, qui tollis peccata mundi,"
+              },
+              "response": {
+                "en": "Have mercy on us.",
+                "la": "Miserere nobis."
+              }
+            }
+          ]
+        }
+      ],
+      "concludingVersicle": {
+        "en": "Pray for us, O holy Mother of God.",
+        "la": "Ora pro nobis, sancta Dei Genetrix.",
+        "marker": "V/."
+      },
+      "concludingResponse": {
+        "en": "That we may be made worthy of the promises of Christ.",
+        "la": "Ut digni efficiamur promissionibus Christi.",
+        "marker": "R/."
+      },
+      "concludingCollect": {
+        "id": "litany-collect",
+        "title": {
+          "en": "Collect",
+          "la": "Oratio",
+          "laAccented": "Orátio"
+        },
+        "lines": [
+          {
+            "en": "Grant, we beseech Thee, O Lord God, that we Thy servants may rejoice in continual health of mind and body; and by the glorious intercession of the blessed Mary, ever Virgin, be delivered from present sorrow and enjoy eternal gladness, through Christ our Lord. Amen.",
+            "la": "Concede nos famulos tuos, quaesumus, Domine Deus, perpetua mentis et corporis sanitate gaudere; et gloriosa beatae Mariae semper Virginis intercessione, a praesenti liberari tristitia, et aeterna perfrui laetitia. Per Christum Dominum nostrum. Amen."
+          }
+        ]
+      }
+    }
+  }
+}

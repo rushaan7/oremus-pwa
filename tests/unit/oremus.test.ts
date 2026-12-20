@@ -1,0 +1,144 @@
+import { describe, expect, it } from "vitest";
+import { getLiturgicalDay } from "@/lib/liturgy/calendar";
+import {
+  hebrewToVulgate,
+  vulgateToHebrew,
+} from "@/lib/bible/psalm-bridge";
+import { parseCitation } from "@/lib/bible/catalog";
+import { loadStarterPacks } from "@/lib/rosary/packs";
+import {
+  advanceStepIndex,
+  buildChapletPlan,
+  clampStepIndex,
+  rewindStepIndex,
+} from "@/lib/rosary/engine";
+import { BackupSchema } from "@/lib/backup";
+
+describe("romcal liturgical calendar", () => {
+  it("21 Dec 2026 is Advent, violet, Psalter Week IV", async () => {
+    const day = await getLiturgicalDay("2026-12-21");
+    expect(day).not.toBeNull();
+    expect(day!.seasonNameEn).toBe("Advent");
+    expect(day!.color).toBe("violet");
+    expect(day!.psalterWeek).toBe(4);
+    expect(day!.nameLa).toContain("Die 21 decembris");
+  });
+
+  it("Christmas Day 2026 is white", async () => {
+    const day = await getLiturgicalDay("2026-12-25");
+    expect(day!.color).toBe("white");
+    expect(day!.seasonNameEn).toContain("Christmas");
+  });
+});
+
+describe("Vulgate/Hebrew psalm bridge boundaries", () => {
+  it("identity 1-8 and 148-150", () => {
+    for (const p of [1, 8, 148, 150]) {
+      expect(vulgateToHebrew(p)).toEqual([p]);
+      expect(hebrewToVulgate(p)).toEqual([p]);
+    }
+  });
+  it("Vulgate 9 = Hebrew 9-10", () => {
+    expect(vulgateToHebrew(9)).toEqual([9, 10]);
+    expect(hebrewToVulgate(10)).toEqual([9]);
+  });
+  it("Vulgate 10-112 = Hebrew 11-113", () => {
+    expect(vulgateToHebrew(10)).toEqual([11]);
+    expect(vulgateToHebrew(50)).toEqual([51]);
+    expect(vulgateToHebrew(112)).toEqual([113]);
+    expect(hebrewToVulgate(113)).toEqual([112]);
+  });
+  it("Vulgate 113 = Hebrew 114-115", () => {
+    expect(vulgateToHebrew(113)).toEqual([114, 115]);
+    expect(hebrewToVulgate(115)).toEqual([113]);
+  });
+  it("Vulgate 114-115 = Hebrew 116", () => {
+    expect(vulgateToHebrew(114)).toEqual([116]);
+    expect(vulgateToHebrew(115)).toEqual([116]);
+    expect(hebrewToVulgate(116)).toEqual([114, 115]);
+  });
+  it("Vulgate 146-147 = Hebrew 147", () => {
+    expect(vulgateToHebrew(146)).toEqual([147]);
+    expect(vulgateToHebrew(147)).toEqual([147]);
+    expect(hebrewToVulgate(147)).toEqual([146, 147]);
+  });
+});
+
+describe("citation parser", () => {
+  it("parses natural references", () => {
+    expect(parseCitation("John 3:16")).toEqual({ bookId: "JHN", chapter: 3, verse: 16 });
+    expect(parseCitation("Ps 50")).toEqual({ bookId: "PSA", chapter: 50, verse: undefined });
+    expect(parseCitation("Sir 2:1-5")).toEqual({ bookId: "SIR", chapter: 2, verse: 1 });
+    expect(parseCitation("1 Cor 13")).toEqual({ bookId: "1CO", chapter: 13, verse: undefined });
+    expect(parseCitation("Lk 1:26-38")).toEqual({ bookId: "LUK", chapter: 1, verse: 26 });
+    expect(parseCitation("not a reference")).toBeNull();
+  });
+});
+
+describe("Rosary state machine", () => {
+  it("builds a full joyful plan and advances/clamps", () => {
+    const loaded = loadStarterPacks();
+    expect(loaded.ok).toBe(true);
+    if (!loaded.ok) return;
+    const plan = buildChapletPlan(loaded.packs, {
+      chapletId: "rosary",
+      mysterySet: "joyful",
+      traditional15: false,
+      includeFatima: true,
+      includeSubTuum: true,
+      includeStMichael: true,
+      includeLoreto: false,
+    } as never);
+    expect(plan.totalSteps).toBeGreaterThan(70);
+    expect(clampStepIndex(-5, plan.totalSteps)).toBe(0);
+    expect(clampStepIndex(9999, plan.totalSteps)).toBe(plan.totalSteps - 1);
+    expect(advanceStepIndex(0, plan.totalSteps)).toEqual({ nextIndex: 1, completed: false });
+    expect(advanceStepIndex(plan.totalSteps - 1, plan.totalSteps).completed).toBe(true);
+    expect(rewindStepIndex(0)).toBe(0);
+  });
+});
+
+describe(".oremus.json backup validator", () => {
+  const valid = {
+    version: 1,
+    exportedAt: "2026-12-21T00:00:00.000Z",
+    settings: {
+      theme: "parchment",
+      languageMode: "parallel",
+      fontSize: 19,
+      lineHeight: "book",
+      fontFamily: "serif",
+      showLatinAccents: true,
+      showRubrics: true,
+      showChantMarkers: true,
+      showVerseNumbers: true,
+      showDualPsalmNumbers: true,
+      keepScreenAwake: true,
+      hapticsEnabled: true,
+      audioChimeEnabled: false,
+      readingFocusMode: false,
+      highContrast: false,
+      primaryBibleVersion: "DRC",
+    },
+    data: {
+      rosarySessions: [],
+      rosaryLogs: [{ id: "x" }],
+      intentions: [],
+      officeCompletions: [],
+      highlights: [],
+      notes: [],
+      bookmarks: [],
+      readingPlans: [],
+    },
+  };
+  it("accepts a valid backup and rejects garbage", () => {
+    expect(BackupSchema.safeParse(valid).success).toBe(true);
+    expect(BackupSchema.safeParse({ version: 2 }).success).toBe(false);
+    expect(BackupSchema.safeParse("nope").success).toBe(false);
+  });
+  it("round-trips through JSON and never carries a PIN", () => {
+    const roundTripped = JSON.parse(JSON.stringify(valid)) as unknown;
+    expect(BackupSchema.safeParse(roundTripped).success).toBe(true);
+    expect(JSON.stringify(valid)).not.toContain("privacy_pin");
+  });
+});

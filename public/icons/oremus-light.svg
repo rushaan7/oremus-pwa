@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Oremus mark">
+  <rect width="512" height="512" fill="#FAF8F3" />
+  <circle cx="256" cy="256" r="152.0" fill="none" stroke="#1C1B19" stroke-width="18.0" />
+  <line x1="256" y1="158.0" x2="256" y2="354.0" stroke="#1C1B19" stroke-width="16.0" stroke-linecap="butt" />
+  <line x1="194.0" y1="226.0" x2="318.0" y2="226.0" stroke="#1C1B19" stroke-width="16.0" stroke-linecap="butt" />
+  <circle cx="256" cy="226.0" r="13.0" fill="#8E2424" />
+</svg>

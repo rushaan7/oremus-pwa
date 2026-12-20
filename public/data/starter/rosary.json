@@ -1,0 +1,1095 @@
+{
+  "packId": "rosary",
+  "version": 1,
+  "sourceLicense": "Public Domain · Traditional Roman Rite, Douay-Rheims (DRC) & Clementine Vulgate (1592)",
+  "title": {
+    "en": "The Most Holy Rosary",
+    "la": "Rosarium Beatae Mariae Virginis",
+    "laAccented": "Rosárium Beátæ Maríæ Vírginis"
+  },
+  "subtitle": {
+    "en": "Five decades meditating upon the mysteries of our redemption",
+    "la": "Quinque decades mysteria redemptionis nostrae recolentes",
+    "laAccented": "Quinque décades mystéria redemptiónis nostræ recoléntes"
+  },
+  "weekdaySchedule": {
+    "0": "glorious",
+    "1": "joyful",
+    "2": "sorrowful",
+    "3": "glorious",
+    "4": "luminous",
+    "5": "sorrowful",
+    "6": "joyful"
+  },
+  "traditional15Schedule": {
+    "0": "glorious",
+    "1": "joyful",
+    "2": "sorrowful",
+    "3": "glorious",
+    "4": "joyful",
+    "5": "sorrowful",
+    "6": "glorious"
+  },
+  "openingSequence": [
+    {
+      "id": "open-sign",
+      "prayerId": "sign-of-cross",
+      "roleTitle": {
+        "en": "Sign of the Cross",
+        "la": "Signum Crucis",
+        "laAccented": "Signum Crucis"
+      },
+      "repeat": 1,
+      "beadKind": "cross"
+    },
+    {
+      "id": "open-creed",
+      "prayerId": "apostles-creed",
+      "roleTitle": {
+        "en": "The Apostles' Creed",
+        "la": "Symbolum Apostolorum",
+        "laAccented": "Sýmbolum Apostolórum"
+      },
+      "repeat": 1,
+      "beadKind": "cross"
+    },
+    {
+      "id": "open-pater",
+      "prayerId": "our-father",
+      "roleTitle": {
+        "en": "Our Father",
+        "la": "Pater Noster",
+        "laAccented": "Pater Noster"
+      },
+      "subtitle": {
+        "en": "For the intentions of the Sovereign Pontiff",
+        "la": "Pro intentione Summi Pontificis",
+        "laAccented": "Pro intentióne Summi Pontíficis"
+      },
+      "repeat": 1,
+      "beadKind": "large"
+    },
+    {
+      "id": "open-ave-faith",
+      "prayerId": "hail-mary",
+      "roleTitle": {
+        "en": "First Hail Mary · Faith",
+        "la": "Ave Maria I · Fides",
+        "laAccented": "Ave María I · Fides"
+      },
+      "subtitle": {
+        "en": "For an increase of Faith",
+        "la": "Pro augmento Fidei",
+        "laAccented": "Pro augménto Fídei"
+      },
+      "repeat": 1,
+      "beadKind": "small"
+    },
+    {
+      "id": "open-ave-hope",
+      "prayerId": "hail-mary",
+      "roleTitle": {
+        "en": "Second Hail Mary · Hope",
+        "la": "Ave Maria II · Spes",
+        "laAccented": "Ave María II · Spes"
+      },
+      "subtitle": {
+        "en": "For an increase of Hope",
+        "la": "Pro augmento Spei",
+        "laAccented": "Pro augménto Spei"
+      },
+      "repeat": 1,
+      "beadKind": "small"
+    },
+    {
+      "id": "open-ave-charity",
+      "prayerId": "hail-mary",
+      "roleTitle": {
+        "en": "Third Hail Mary · Charity",
+        "la": "Ave Maria III · Caritas",
+        "laAccented": "Ave María III · Cáritas"
+      },
+      "subtitle": {
+        "en": "For an increase of Charity",
+        "la": "Pro augmento Caritatis",
+        "laAccented": "Pro augménto Caritátis"
+      },
+      "repeat": 1,
+      "beadKind": "small"
+    },
+    {
+      "id": "open-gloria",
+      "prayerId": "glory-be",
+      "roleTitle": {
+        "en": "Glory Be",
+        "la": "Gloria Patri",
+        "laAccented": "Glória Patri"
+      },
+      "repeat": 1,
+      "beadKind": "small"
+    }
+  ],
+  "decadeTemplate": {
+    "leadPrayerId": "our-father",
+    "beadPrayerId": "hail-mary",
+    "beadCount": 10,
+    "tailPrayerIds": ["glory-be", "fatima-prayer"]
+  },
+  "closingSequence": [
+    {
+      "id": "close-salve",
+      "prayerId": "hail-holy-queen",
+      "roleTitle": {
+        "en": "Hail, Holy Queen",
+        "la": "Salve Regina",
+        "laAccented": "Salve Regína"
+      },
+      "repeat": 1,
+      "beadKind": "closing"
+    },
+    {
+      "id": "close-collect",
+      "prayerId": "rosary-collect",
+      "roleTitle": {
+        "en": "Concluding Rosary Collect",
+        "la": "Oratio",
+        "laAccented": "Orátio"
+      },
+      "repeat": 1,
+      "beadKind": "closing"
+    },
+    {
+      "id": "close-sub-tuum",
+      "prayerId": "sub-tuum-praesidium",
+      "roleTitle": {
+        "en": "Sub Tuum Praesidium",
+        "la": "Sub Tuum Praesidium",
+        "laAccented": "Sub Tuum Præsídium"
+      },
+      "repeat": 1,
+      "beadKind": "closing",
+      "optionalToggle": "subTuum"
+    },
+    {
+      "id": "close-st-michael",
+      "prayerId": "st-michael",
+      "roleTitle": {
+        "en": "Prayer to St. Michael",
+        "la": "Oratio ad Sanctum Michaelem",
+        "laAccented": "Orátio ad Sanctum Míchaëlem"
+      },
+      "repeat": 1,
+      "beadKind": "closing",
+      "optionalToggle": "stMichael"
+    },
+    {
+      "id": "close-loreto",
+      "prayerId": "litany-of-loreto",
+      "roleTitle": {
+        "en": "Litany of Loreto",
+        "la": "Litaniae Lauretanae",
+        "laAccented": "Litaniæ Lauretánæ"
+      },
+      "repeat": 1,
+      "beadKind": "closing",
+      "optionalToggle": "loreto"
+    },
+    {
+      "id": "close-sign",
+      "prayerId": "sign-of-cross",
+      "roleTitle": {
+        "en": "Final Sign of the Cross",
+        "la": "Signum Crucis",
+        "laAccented": "Signum Crucis"
+      },
+      "repeat": 1,
+      "beadKind": "closing"
+    }
+  ],
+  "sets": {
+    "joyful": {
+      "id": "joyful",
+      "title": {
+        "en": "The Joyful Mysteries",
+        "la": "Mysteria Gaudiosa",
+        "laAccented": "Mystéria Gaudiósa"
+      },
+      "daysLabel": {
+        "en": "Mondays & Saturdays",
+        "la": "Feria II et Sabbato",
+        "laAccented": "Féria II et Sábbato"
+      },
+      "traditionalDaysLabel": {
+        "en": "Mondays & Thursdays",
+        "la": "Feria II et Feria V",
+        "laAccented": "Féria II et Féria V"
+      },
+      "liturgicalColor": "white",
+      "mysteries": [
+        {
+          "id": "joyful-1",
+          "number": 1,
+          "title": {
+            "en": "The Annunciation",
+            "la": "Annuntiatio Beatae Mariae Virginis",
+            "laAccented": "Annuntiátio Beátæ Maríæ Vírginis"
+          },
+          "fruit": {
+            "en": "Humility",
+            "la": "Humilitas",
+            "laAccented": "Humílitas"
+          },
+          "meditation": {
+            "en": "The Archangel Gabriel brings God's message to the Virgin Mary at Nazareth, and by her humble consent the Word is made flesh.",
+            "la": "Gabriel Archangelus nuntium Dei ad Virginem Mariam defert, et per humilem consensum eius Verbum caro factum est.",
+            "laAccented": "Gábriel Archángelus núntium Dei ad Vírginem Maríam défert, et per húmilem consénsum eius Verbum caro factum est."
+          },
+          "decadeScripture": {
+            "citation": "Luke 1:28 (DRC)",
+            "bibleRef": "LUK.1.28",
+            "text": {
+              "en": "And the angel being come in, said unto her: Hail, full of grace, the Lord is with thee: blessed art thou among women.",
+              "la": "Et ingressus angelus ad eam dixit: Ave gratia plena: Dominus tecum: benedicta tu in mulieribus.",
+              "laAccented": "Et ingréssus ángelus ad eam dixit: Ave grátia plena: Dóminus tecum: benedícta tu in muliéribus."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Luke 1:26", "bibleRef": "LUK.1.26" },
+            { "bead": 2, "citation": "Luke 1:27", "bibleRef": "LUK.1.27" },
+            { "bead": 3, "citation": "Luke 1:28", "bibleRef": "LUK.1.28", "text": { "en": "And the angel being come in, said unto her: Hail, full of grace, the Lord is with thee: blessed art thou among women.", "la": "Et ingressus angelus ad eam dixit: Ave gratia plena: Dominus tecum: benedicta tu in mulieribus.", "laAccented": "Et ingréssus ángelus ad eam dixit: Ave grátia plena: Dóminus tecum: benedícta tu in muliéribus." } },
+            { "bead": 4, "citation": "Luke 1:29", "bibleRef": "LUK.1.29" },
+            { "bead": 5, "citation": "Luke 1:30", "bibleRef": "LUK.1.30" },
+            { "bead": 6, "citation": "Luke 1:31", "bibleRef": "LUK.1.31" },
+            { "bead": 7, "citation": "Luke 1:32", "bibleRef": "LUK.1.32" },
+            { "bead": 8, "citation": "Luke 1:35", "bibleRef": "LUK.1.35" },
+            { "bead": 9, "citation": "Luke 1:37", "bibleRef": "LUK.1.37" },
+            { "bead": 10, "citation": "Luke 1:38", "bibleRef": "LUK.1.38", "text": { "en": "And Mary said: Behold the handmaid of the Lord; be it done to me according to thy word. And the angel departed from her.", "la": "Dixit autem Maria: Ecce ancilla Domini, fiat mihi secundum verbum tuum. Et discessit ab illa angelus.", "laAccented": "Dixit autem María: Ecce ancílla Dómini, fiat mihi secúndum verbum tuum. Et discéssit ab illa ángelus." } }
+          ]
+        },
+        {
+          "id": "joyful-2",
+          "number": 2,
+          "title": {
+            "en": "The Visitation",
+            "la": "Visitatio Beatae Mariae Virginis",
+            "laAccented": "Visitátio Beátæ Maríæ Vírginis"
+          },
+          "fruit": {
+            "en": "Love of Neighbor",
+            "la": "Caritas erga proximum",
+            "laAccented": "Cáritas erga próximum"
+          },
+          "meditation": {
+            "en": "Mary hastens into the hill country of Judea to serve her kinswoman Elizabeth, and proclaims the Magnificat in praise of the Lord.",
+            "la": "Maria festinans in montana Iudaeae Elisabeth cognatae suae ministrat, et Dominum cantico Magnificat glorificat.",
+            "laAccented": "María festínans in montána Iudǽæ Elísabeth cognátæ suæ minístrat, et Dóminum cántico Magníficat gloríficat."
+          },
+          "decadeScripture": {
+            "citation": "Luke 1:42 (DRC)",
+            "bibleRef": "LUK.1.42",
+            "text": {
+              "en": "And she cried out with a loud voice, and said: Blessed art thou among women, and blessed is the fruit of thy womb.",
+              "la": "Et exclamavit voce magna, et dixit: Benedicta tu inter mulieres, et benedictus fructus ventris tui.",
+              "laAccented": "Et exclamávit voce magna, et dixit: Benedícta tu inter mulíeres, et benedíctus fructus ventris tui."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Luke 1:39", "bibleRef": "LUK.1.39" },
+            { "bead": 2, "citation": "Luke 1:40", "bibleRef": "LUK.1.40" },
+            { "bead": 3, "citation": "Luke 1:41", "bibleRef": "LUK.1.41" },
+            { "bead": 4, "citation": "Luke 1:42", "bibleRef": "LUK.1.42", "text": { "en": "And she cried out with a loud voice, and said: Blessed art thou among women, and blessed is the fruit of thy womb.", "la": "Et exclamavit voce magna, et dixit: Benedicta tu inter mulieres, et benedictus fructus ventris tui.", "laAccented": "Et exclamávit voce magna, et dixit: Benedícta tu inter mulíeres, et benedíctus fructus ventris tui." } },
+            { "bead": 5, "citation": "Luke 1:43", "bibleRef": "LUK.1.43" },
+            { "bead": 6, "citation": "Luke 1:44", "bibleRef": "LUK.1.44" },
+            { "bead": 7, "citation": "Luke 1:45", "bibleRef": "LUK.1.45" },
+            { "bead": 8, "citation": "Luke 1:46", "bibleRef": "LUK.1.46", "text": { "en": "And Mary said: My soul doth magnify the Lord.", "la": "Et ait Maria: Magnificat anima mea Dominum.", "laAccented": "Et ait María: Magníficat ánima mea Dóminum." } },
+            { "bead": 9, "citation": "Luke 1:47", "bibleRef": "LUK.1.47", "text": { "en": "And my spirit hath rejoiced in God my Saviour.", "la": "Et exsultavit spiritus meus in Deo salutari meo.", "laAccented": "Et exsultávit spíritus meus in Deo salutári meo." } },
+            { "bead": 10, "citation": "Luke 1:56", "bibleRef": "LUK.1.56" }
+          ]
+        },
+        {
+          "id": "joyful-3",
+          "number": 3,
+          "title": {
+            "en": "The Nativity",
+            "la": "Nativitas Domini Nostri Iesu Christi",
+            "laAccented": "Natívitas Dómini Nostri Iesu Christi"
+          },
+          "fruit": {
+            "en": "Poverty of Spirit",
+            "la": "Paupertas spiritus",
+            "laAccented": "Paupértas spíritus"
+          },
+          "meditation": {
+            "en": "In the quiet night at Bethlehem, the Virgin Mary brings forth the Saviour of the world and lays Him in a humble manger.",
+            "la": "In nocte silenti Bethlehem Maria Virgo Salvatorem mundi parit et in humili praesepio reclinat.",
+            "laAccented": "In nocte silénti Béthlehem María Virgo Salvatórem mundi parit et in húmili præsépio reclínat."
+          },
+          "decadeScripture": {
+            "citation": "Luke 2:7 (DRC)",
+            "bibleRef": "LUK.2.7",
+            "text": {
+              "en": "And she brought forth her firstborn son, and wrapped him up in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.",
+              "la": "Et peperit filium suum primogenitum, et pannis eum involvit, et reclinavit eum in praesepio: quia non erat eis locus in diversorio.",
+              "laAccented": "Et péperit fílium suum primogénitum, et pannis eum invólvit, et reclinávit eum in præsépio: quia non erat eis locus in diversório."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Luke 2:1", "bibleRef": "LUK.2.1" },
+            { "bead": 2, "citation": "Luke 2:4", "bibleRef": "LUK.2.4" },
+            { "bead": 3, "citation": "Luke 2:6", "bibleRef": "LUK.2.6" },
+            { "bead": 4, "citation": "Luke 2:7", "bibleRef": "LUK.2.7", "text": { "en": "And she brought forth her firstborn son, and wrapped him up in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.", "la": "Et peperit filium suum primogenitum, et pannis eum involvit, et reclinavit eum in praesepio: quia non erat eis locus in diversorio.", "laAccented": "Et péperit fílium suum primogénitum, et pannis eum invólvit, et reclinávit eum in præsépio: quia non erat eis locus in diversório." } },
+            { "bead": 5, "citation": "Luke 2:10", "bibleRef": "LUK.2.10" },
+            { "bead": 6, "citation": "Luke 2:11", "bibleRef": "LUK.2.11" },
+            { "bead": 7, "citation": "Luke 2:12", "bibleRef": "LUK.2.12" },
+            { "bead": 8, "citation": "Luke 2:14", "bibleRef": "LUK.2.14", "text": { "en": "Glory to God in the highest; and on earth peace to men of good will.", "la": "Gloria in altissimis Deo, et in terra pax hominibus bonae voluntatis.", "laAccented": "Glória in altíssimis Deo, et in terra pax homínibus bonæ voluntátis." } },
+            { "bead": 9, "citation": "Luke 2:16", "bibleRef": "LUK.2.16" },
+            { "bead": 10, "citation": "Luke 2:19", "bibleRef": "LUK.2.19" }
+          ]
+        },
+        {
+          "id": "joyful-4",
+          "number": 4,
+          "title": {
+            "en": "The Presentation in the Temple",
+            "la": "Praesentatio Domini in Templo",
+            "laAccented": "Præsentátio Dómini in Templo"
+          },
+          "fruit": {
+            "en": "Obedience & Purity",
+            "la": "Oboedientia et Puritas",
+            "laAccented": "Obœdiéntia et Púritas"
+          },
+          "meditation": {
+            "en": "Mary and Joseph present the Child Jesus in the Temple according to the Law, where holy Simeon hails Him as a light to the Gentiles.",
+            "la": "Maria et Ioseph puerum Iesum secundum Legem in templo sistunt, quem Simeon lumen ad revelationem gentium praedicat.",
+            "laAccented": "María et Ioseph púerum Iesum secúndum Legem in templo sistunt, quem Símeon lumen ad revelatiónem géntium prǽdicat."
+          },
+          "decadeScripture": {
+            "citation": "Luke 2:22 (DRC)",
+            "bibleRef": "LUK.2.22",
+            "text": {
+              "en": "And after the days of her purification, according to the law of Moses, were accomplished, they carried him to Jerusalem, to present him to the Lord.",
+              "la": "Et postquam impleti sunt dies purgationis eius secundum legem Moysi, tulerunt illum in Ierusalem, ut sisterent eum Domino.",
+              "laAccented": "Et postquam impléti sunt dies purgatiónis eius secúndum legem Moysi, tulérunt illum in Ierúsalem, ut sísterent eum Dómino."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Luke 2:22", "bibleRef": "LUK.2.22", "text": { "en": "And after the days of her purification, according to the law of Moses, were accomplished, they carried him to Jerusalem, to present him to the Lord.", "la": "Et postquam impleti sunt dies purgationis eius secundum legem Moysi, tulerunt illum in Ierusalem, ut sisterent eum Domino.", "laAccented": "Et postquam impléti sunt dies purgatiónis eius secúndum legem Moysi, tulérunt illum in Ierúsalem, ut sísterent eum Dómino." } },
+            { "bead": 2, "citation": "Luke 2:23", "bibleRef": "LUK.2.23" },
+            { "bead": 3, "citation": "Luke 2:24", "bibleRef": "LUK.2.24" },
+            { "bead": 4, "citation": "Luke 2:25", "bibleRef": "LUK.2.25" },
+            { "bead": 5, "citation": "Luke 2:27", "bibleRef": "LUK.2.27" },
+            { "bead": 6, "citation": "Luke 2:29", "bibleRef": "LUK.2.29", "text": { "en": "Now thou dost dismiss thy servant, O Lord, according to thy word in peace.", "la": "Nunc dimittis servum tuum, Domine, secundum verbum tuum in pace.", "laAccented": "Nunc dimíttis servum tuum, Dómine, secúndum verbum tuum in pace." } },
+            { "bead": 7, "citation": "Luke 2:30", "bibleRef": "LUK.2.30", "text": { "en": "Because my eyes have seen thy salvation.", "la": "Quia viderunt oculi mei salutare tuum.", "laAccented": "Quia vidérunt óculi mei salutáre tuum." } },
+            { "bead": 8, "citation": "Luke 2:32", "bibleRef": "LUK.2.32" },
+            { "bead": 9, "citation": "Luke 2:34", "bibleRef": "LUK.2.34" },
+            { "bead": 10, "citation": "Luke 2:35", "bibleRef": "LUK.2.35" }
+          ]
+        },
+        {
+          "id": "joyful-5",
+          "number": 5,
+          "title": {
+            "en": "The Finding in the Temple",
+            "la": "Inventio Pueri Iesu in Templo",
+            "laAccented": "Invéntio Púeri Iesu in Templo"
+          },
+          "fruit": {
+            "en": "Joy in Finding Jesus",
+            "la": "Gaudium in Iesu invento",
+            "laAccented": "Gáudium in Iesu invénto"
+          },
+          "meditation": {
+            "en": "After three days of sorrowful searching, Mary and Joseph find Jesus in His Father's house among the teachers, and He returns with them to Nazareth.",
+            "la": "Post triduum doloris Iesus in templo in medio doctorum invenitur, et cum Maria et Ioseph Nazareth descendens erat subditus illis.",
+            "laAccented": "Post tríduum dolóris Iesus in templo in médio doctórum invenítur, et cum María et Ioseph Názareth descéndens erat súbditus illis."
+          },
+          "decadeScripture": {
+            "citation": "Luke 2:46 (DRC)",
+            "bibleRef": "LUK.2.46",
+            "text": {
+              "en": "And it came to pass, that, after three days, they found him in the temple, sitting in the midst of the doctors, hearing them, and asking them questions.",
+              "la": "Et factum est, post triduum invenerunt illum in templo sedentem in medio doctorum, audientem illos, et interrogantem eos.",
+              "laAccented": "Et factum est, post tríduum invenérunt illum in templo sedéntem in médio doctórum, audiéntem illos, et interrogántem eos."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Luke 2:41", "bibleRef": "LUK.2.41" },
+            { "bead": 2, "citation": "Luke 2:42", "bibleRef": "LUK.2.42" },
+            { "bead": 3, "citation": "Luke 2:43", "bibleRef": "LUK.2.43" },
+            { "bead": 4, "citation": "Luke 2:44", "bibleRef": "LUK.2.44" },
+            { "bead": 5, "citation": "Luke 2:45", "bibleRef": "LUK.2.45" },
+            { "bead": 6, "citation": "Luke 2:46", "bibleRef": "LUK.2.46", "text": { "en": "And it came to pass, that, after three days, they found him in the temple, sitting in the midst of the doctors, hearing them, and asking them questions.", "la": "Et factum est, post triduum invenerunt illum in templo sedentem in medio doctorum, audientem illos, et interrogantem eos.", "laAccented": "Et factum est, post tríduum invenérunt illum in templo sedéntem in médio doctórum, audiéntem illos, et interrogántem eos." } },
+            { "bead": 7, "citation": "Luke 2:47", "bibleRef": "LUK.2.47" },
+            { "bead": 8, "citation": "Luke 2:48", "bibleRef": "LUK.2.48" },
+            { "bead": 9, "citation": "Luke 2:49", "bibleRef": "LUK.2.49" },
+            { "bead": 10, "citation": "Luke 2:51", "bibleRef": "LUK.2.51" }
+          ]
+        }
+      ]
+    },
+    "sorrowful": {
+      "id": "sorrowful",
+      "title": {
+        "en": "The Sorrowful Mysteries",
+        "la": "Mysteria Dolorosa",
+        "laAccented": "Mystéria Dolorósa"
+      },
+      "daysLabel": {
+        "en": "Tuesdays & Fridays",
+        "la": "Feria III et Feria VI",
+        "laAccented": "Féria III et Féria VI"
+      },
+      "traditionalDaysLabel": {
+        "en": "Tuesdays & Fridays",
+        "la": "Feria III et Feria VI",
+        "laAccented": "Féria III et Féria VI"
+      },
+      "liturgicalColor": "red",
+      "mysteries": [
+        {
+          "id": "sorrowful-1",
+          "number": 1,
+          "title": {
+            "en": "The Agony in the Garden",
+            "la": "Agonia Domini in Horto",
+            "laAccented": "Agónia Dómini in Horto"
+          },
+          "fruit": {
+            "en": "Contrition for Sin",
+            "la": "Contritio cordis",
+            "laAccented": "Contrítio cordis"
+          },
+          "meditation": {
+            "en": "In Gethsemane our Lord watches and prays in bitter anguish, surrendering His human will wholly to the Father's saving design.",
+            "la": "In horto Gethsemani Dominus tristis orat usque ad sudorem sanguinis, voluntatem suam Patri penitus submittens.",
+            "laAccented": "In horto Gethsémani Dóminus tristis orat usque ad sudórem sánguinis, voluntátem suam Patri pénitus submíttens."
+          },
+          "decadeScripture": {
+            "citation": "Luke 22:42 (DRC)",
+            "bibleRef": "LUK.22.42",
+            "text": {
+              "en": "Saying: Father, if thou wilt, remove this chalice from me: but yet not my will, but thine be done.",
+              "la": "Dicens: Pater, si vis, transfer calicem istum a me: verumtamen non mea voluntas, sed tua fiat.",
+              "laAccented": "Dicens: Pater, si vis, transfer cálicem istum a me: verúmtamen non mea volúntas, sed tua fiat."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Luke 22:39", "bibleRef": "LUK.22.39" },
+            { "bead": 2, "citation": "Luke 22:40", "bibleRef": "LUK.22.40" },
+            { "bead": 3, "citation": "Luke 22:41", "bibleRef": "LUK.22.41" },
+            { "bead": 4, "citation": "Luke 22:42", "bibleRef": "LUK.22.42", "text": { "en": "Saying: Father, if thou wilt, remove this chalice from me: but yet not my will, but thine be done.", "la": "Dicens: Pater, si vis, transfer calicem istum a me: verumtamen non mea voluntas, sed tua fiat.", "laAccented": "Dicens: Pater, si vis, transfer cálicem istum a me: verúmtamen non mea volúntas, sed tua fiat." } },
+            { "bead": 5, "citation": "Luke 22:43", "bibleRef": "LUK.22.43" },
+            { "bead": 6, "citation": "Luke 22:44", "bibleRef": "LUK.22.44" },
+            { "bead": 7, "citation": "Luke 22:45", "bibleRef": "LUK.22.45" },
+            { "bead": 8, "citation": "Luke 22:46", "bibleRef": "LUK.22.46" },
+            { "bead": 9, "citation": "Matthew 26:38", "bibleRef": "MAT.26.38" },
+            { "bead": 10, "citation": "Matthew 26:41", "bibleRef": "MAT.26.41" }
+          ]
+        },
+        {
+          "id": "sorrowful-2",
+          "number": 2,
+          "title": {
+            "en": "The Scourging at the Pillar",
+            "la": "Flagellatio Domini ad Columnam",
+            "laAccented": "Flagellátio Dómini ad Colúmnam"
+          },
+          "fruit": {
+            "en": "Mortification of the Senses",
+            "la": "Mortificatio sensuum",
+            "laAccented": "Mortificátio sénsuum"
+          },
+          "meditation": {
+            "en": "Bound to the pillar, the innocent Lamb of God endures the cruel scourging in silence for our sins of the flesh.",
+            "la": "Ad columnam ligatus Agnus Dei innocens flagellis pro peccatis nostris caeditur et tacet.",
+            "laAccented": "Ad colúmnam ligátus Agnus Dei ínnocens flagéllis pro peccátis nostris cǽditur et tacet."
+          },
+          "decadeScripture": {
+            "citation": "John 19:1 (DRC)",
+            "bibleRef": "JHN.19.1",
+            "text": {
+              "en": "Then therefore Pilate took Jesus, and scourged him.",
+              "la": "Tunc ergo apprehendit Pilatus Iesum, et flagellavit.",
+              "laAccented": "Tunc ergo apprehéndit Pilátus Iesum, et flagellávit."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "John 19:1", "bibleRef": "JHN.19.1", "text": { "en": "Then therefore Pilate took Jesus, and scourged him.", "la": "Tunc ergo apprehendit Pilatus Iesum, et flagellavit.", "laAccented": "Tunc ergo apprehéndit Pilátus Iesum, et flagellávit." } },
+            { "bead": 2, "citation": "Matthew 27:26", "bibleRef": "MAT.27.26" },
+            { "bead": 3, "citation": "Mark 15:15", "bibleRef": "MRK.15.15" },
+            { "bead": 4, "citation": "Isaias 53:3", "bibleRef": "ISA.53.3" },
+            { "bead": 5, "citation": "Isaias 53:4", "bibleRef": "ISA.53.4" },
+            { "bead": 6, "citation": "Isaias 53:5", "bibleRef": "ISA.53.5" },
+            { "bead": 7, "citation": "Isaias 53:6", "bibleRef": "ISA.53.6" },
+            { "bead": 8, "citation": "Isaias 53:7", "bibleRef": "ISA.53.7" },
+            { "bead": 9, "citation": "1 Peter 2:24", "bibleRef": "1PE.2.24" },
+            { "bead": 10, "citation": "Psalm 37:18", "bibleRef": "PSA.37.18" }
+          ]
+        },
+        {
+          "id": "sorrowful-3",
+          "number": 3,
+          "title": {
+            "en": "The Crowning with Thorns",
+            "la": "Coronatio Spinis",
+            "laAccented": "Coronátio Spinis"
+          },
+          "fruit": {
+            "en": "Moral Courage",
+            "la": "Fortitudo animi",
+            "laAccented": "Fortitúdo ánimi"
+          },
+          "meditation": {
+            "en": "Mocked as a king in purple and crowned with sharp thorns, Christ bears our pride and heals our wounded thoughts.",
+            "la": "Corona spinea capiti Regis gloriae imponitur, qui opprobria militum mansuetus sustinet.",
+            "laAccented": "Coróna spínea cápiti Regis glóriæ impónitur, qui oppróbria mílitum mansuétus sústinet."
+          },
+          "decadeScripture": {
+            "citation": "Matthew 27:29 (DRC)",
+            "bibleRef": "MAT.27.29",
+            "text": {
+              "en": "And platting a crown of thorns, they put it upon his head, and a reed in his right hand. And bowing the knee before him, they mocked him, saying: Hail, king of the Jews.",
+              "la": "Et plectentes coronam de spinis, posuerunt super caput eius, et arundinem in dextera eius. Et genu flexo ante eum, illudebant ei, dicentes: Ave rex Iudaeorum.",
+              "laAccented": "Et plecténtes corónam de spinis, posuérunt super caput eius, et arúndinem in déxtera eius. Et genu flexo ante eum, illudébant ei, dicéntes: Ave rex Iudæórum."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Matthew 27:27", "bibleRef": "MAT.27.27" },
+            { "bead": 2, "citation": "Matthew 27:28", "bibleRef": "MAT.27.28" },
+            { "bead": 3, "citation": "Matthew 27:29", "bibleRef": "MAT.27.29", "text": { "en": "And platting a crown of thorns, they put it upon his head, and a reed in his right hand. And bowing the knee before him, they mocked him, saying: Hail, king of the Jews.", "la": "Et plectentes coronam de spinis, posuerunt super caput eius, et arundinem in dextera eius. Et genu flexo ante eum, illudebant ei, dicentes: Ave rex Iudaeorum.", "laAccented": "Et plecténtes corónam de spinis, posuérunt super caput eius, et arúndinem in déxtera eius. Et genu flexo ante eum, illudébant ei, dicéntes: Ave rex Iudæórum." } },
+            { "bead": 4, "citation": "Matthew 27:30", "bibleRef": "MAT.27.30" },
+            { "bead": 5, "citation": "John 19:2", "bibleRef": "JHN.19.2" },
+            { "bead": 6, "citation": "John 19:3", "bibleRef": "JHN.19.3" },
+            { "bead": 7, "citation": "John 19:5", "bibleRef": "JHN.19.5", "text": { "en": "Jesus therefore came forth, bearing the crown of thorns and the purple garment. And he saith to them: Behold the Man.", "la": "Exivit ergo Iesus portans coronam spineam, et purpureum vestimentum. Et dicit eis: Ecce homo.", "laAccented": "Exívit ergo Iesus portans corónam spíneam, et purpúreum vestiméntum. Et dicit eis: Ecce homo." } },
+            { "bead": 8, "citation": "John 18:36", "bibleRef": "JHN.18.36" },
+            { "bead": 9, "citation": "John 18:37", "bibleRef": "JHN.18.37" },
+            { "bead": 10, "citation": "Mark 15:19", "bibleRef": "MRK.15.19" }
+          ]
+        },
+        {
+          "id": "sorrowful-4",
+          "number": 4,
+          "title": {
+            "en": "The Carrying of the Cross",
+            "la": "Baiulatio Crucis",
+            "laAccented": "Baiulátio Crucis"
+          },
+          "fruit": {
+            "en": "Patience in Trials",
+            "la": "Patientia in adversis",
+            "laAccented": "Patiéntia in advérsis"
+          },
+          "meditation": {
+            "en": "Exhausted and bruised, Jesus embraces the heavy wood of the Cross along the road to Calvary, meeting His afflicted Mother.",
+            "la": "Lassus et vulneratus Iesus gravem crucem usque ad Calvariae locum baiulat, Matri maestissimae occurrens.",
+            "laAccented": "Lassus et vulnerátus Iesus gravem crucem usque ad Calváriæ locum báiulat, Matri mæstíssimæ occúrrens."
+          },
+          "decadeScripture": {
+            "citation": "John 19:17 (DRC)",
+            "bibleRef": "JHN.19.17",
+            "text": {
+              "en": "And bearing his own cross, he went forth to that place which is called Calvary, but in Hebrew Golgotha.",
+              "la": "Et baiulans sibi crucem exivit in eum, qui dicitur Calvariae locum, hebraice autem Golgotha.",
+              "laAccented": "Et báiulans sibi crucem exívit in eum, qui dícitur Calváriæ locum, hebráice autem Gólgotha."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "John 19:17", "bibleRef": "JHN.19.17", "text": { "en": "And bearing his own cross, he went forth to that place which is called Calvary, but in Hebrew Golgotha.", "la": "Et baiulans sibi crucem exivit in eum, qui dicitur Calvariae locum, hebraice autem Golgotha.", "laAccented": "Et báiulans sibi crucem exívit in eum, qui dícitur Calváriæ locum, hebráice autem Gólgotha." } },
+            { "bead": 2, "citation": "Luke 23:26", "bibleRef": "LUK.23.26" },
+            { "bead": 3, "citation": "Luke 23:27", "bibleRef": "LUK.23.27" },
+            { "bead": 4, "citation": "Luke 23:28", "bibleRef": "LUK.23.28" },
+            { "bead": 5, "citation": "Luke 23:31", "bibleRef": "LUK.23.31" },
+            { "bead": 6, "citation": "Luke 9:23", "bibleRef": "LUK.9.23" },
+            { "bead": 7, "citation": "Matthew 11:29", "bibleRef": "MAT.11.29" },
+            { "bead": 8, "citation": "Matthew 11:30", "bibleRef": "MAT.11.30" },
+            { "bead": 9, "citation": "Mark 15:21", "bibleRef": "MRK.15.21" },
+            { "bead": 10, "citation": "Matthew 27:32", "bibleRef": "MAT.27.32" }
+          ]
+        },
+        {
+          "id": "sorrowful-5",
+          "number": 5,
+          "title": {
+            "en": "The Crucifixion and Death",
+            "la": "Crucifixio et Mors Domini",
+            "laAccented": "Crucifíxio et Mors Dómini"
+          },
+          "fruit": {
+            "en": "Perseverance & Love",
+            "la": "Perseverantia et Amor",
+            "laAccented": "Perseverántia et Amor"
+          },
+          "meditation": {
+            "en": "Nailed to the Cross beside His Mother and the beloved disciple, Christ forgives His executioners and commends His spirit to the Father.",
+            "la": "In cruce elevatus iuxta Matrem stantem, Christus inimicis ignoscit et spiritum suum in manus Patris commendat.",
+            "laAccented": "In cruce elevátus iuxta Matrem stantem, Christus inimícis ignóscit et spíritum suum in manus Patris comméndat."
+          },
+          "decadeScripture": {
+            "citation": "Luke 23:46 (DRC)",
+            "bibleRef": "LUK.23.46",
+            "text": {
+              "en": "And Jesus crying with a loud voice, said: Father, into thy hands I commend my spirit. And saying this, he gave up the ghost.",
+              "la": "Et clamans voce magna Iesus ait: Pater, in manus tuas commendo spiritum meum. Et haec dicens, expiravit.",
+              "laAccented": "Et clamans voce magna Iesus ait: Pater, in manus tuas comméndo spíritum meum. Et hæc dicens, expirávit."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Luke 23:33", "bibleRef": "LUK.23.33" },
+            { "bead": 2, "citation": "Luke 23:34", "bibleRef": "LUK.23.34" },
+            { "bead": 3, "citation": "Luke 23:42", "bibleRef": "LUK.23.42" },
+            { "bead": 4, "citation": "Luke 23:43", "bibleRef": "LUK.23.43" },
+            { "bead": 5, "citation": "John 19:25", "bibleRef": "JHN.19.25" },
+            { "bead": 6, "citation": "John 19:26", "bibleRef": "JHN.19.26" },
+            { "bead": 7, "citation": "John 19:27", "bibleRef": "JHN.19.27" },
+            { "bead": 8, "citation": "John 19:30", "bibleRef": "JHN.19.30" },
+            { "bead": 9, "citation": "Luke 23:46", "bibleRef": "LUK.23.46", "text": { "en": "And Jesus crying with a loud voice, said: Father, into thy hands I commend my spirit. And saying this, he gave up the ghost.", "la": "Et clamans voce magna Iesus ait: Pater, in manus tuas commendo spiritum meum. Et haec dicens, expiravit.", "laAccented": "Et clamans voce magna Iesus ait: Pater, in manus tuas comméndo spíritum meum. Et hæc dicens, expirávit." } },
+            { "bead": 10, "citation": "John 19:34", "bibleRef": "JHN.19.34" }
+          ]
+        }
+      ]
+    },
+    "glorious": {
+      "id": "glorious",
+      "title": {
+        "en": "The Glorious Mysteries",
+        "la": "Mysteria Gloriosa",
+        "laAccented": "Mystéria Gloriósa"
+      },
+      "daysLabel": {
+        "en": "Wednesdays & Sundays",
+        "la": "Feria IV et Dominica",
+        "laAccented": "Féria IV et Domínica"
+      },
+      "traditionalDaysLabel": {
+        "en": "Wednesdays, Saturdays & Sundays",
+        "la": "Feria IV, Sabbato et Dominica",
+        "laAccented": "Féria IV, Sábbato et Domínica"
+      },
+      "liturgicalColor": "white",
+      "mysteries": [
+        {
+          "id": "glorious-1",
+          "number": 1,
+          "title": {
+            "en": "The Resurrection",
+            "la": "Resurrectio Domini",
+            "laAccented": "Resurréctio Dómini"
+          },
+          "fruit": {
+            "en": "Faith",
+            "la": "Fides",
+            "laAccented": "Fides"
+          },
+          "meditation": {
+            "en": "At dawn on the first day of the week, Christ rises victorious from the tomb, conquering death and opening eternal life.",
+            "la": "Prima sabbati luce Christus e sepulcro victor resurgit, mortem devincens et vitam aeternam reserans.",
+            "laAccented": "Prima sábbati luce Christus e sepúlcro victor resúrgit, mortem devíncens et vitam ætérnam resérans."
+          },
+          "decadeScripture": {
+            "citation": "Mark 16:6 (DRC)",
+            "bibleRef": "MRK.16.6",
+            "text": {
+              "en": "Who saith to them: Be not affrighted; you seek Jesus of Nazareth, who was crucified: he is risen, he is not here, behold the place where they laid him.",
+              "la": "Qui dicit illis: Nolite expavescere: Iesum quaeritis Nazarenum, crucifixum: surrexit, non est hic, ecce locus ubi posuerunt eum.",
+              "laAccented": "Qui dicit illis: Nolíte expavéscere: Iesum quǽritis Nazarénum, crucifíxum: surréxit, non est hic, ecce locus ubi posuérunt eum."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Mark 16:1", "bibleRef": "MRK.16.1" },
+            { "bead": 2, "citation": "Mark 16:2", "bibleRef": "MRK.16.2" },
+            { "bead": 3, "citation": "Mark 16:5", "bibleRef": "MRK.16.5" },
+            { "bead": 4, "citation": "Mark 16:6", "bibleRef": "MRK.16.6", "text": { "en": "Who saith to them: Be not affrighted; you seek Jesus of Nazareth, who was crucified: he is risen, he is not here, behold the place where they laid him.", "la": "Qui dicit illis: Nolite expavescere: Iesum quaeritis Nazarenum, crucifixum: surrexit, non est hic, ecce locus ubi posuerunt eum.", "laAccented": "Qui dicit illis: Nolíte expavéscere: Iesum quǽritis Nazarénum, crucifíxum: surréxit, non est hic, ecce locus ubi posuérunt eum." } },
+            { "bead": 5, "citation": "Luke 24:5", "bibleRef": "LUK.24.5" },
+            { "bead": 6, "citation": "Luke 24:6", "bibleRef": "LUK.24.6" },
+            { "bead": 7, "citation": "Luke 24:34", "bibleRef": "LUK.24.34" },
+            { "bead": 8, "citation": "John 20:19", "bibleRef": "JHN.20.19" },
+            { "bead": 9, "citation": "John 20:28", "bibleRef": "JHN.20.28" },
+            { "bead": 10, "citation": "John 20:29", "bibleRef": "JHN.20.29" }
+          ]
+        },
+        {
+          "id": "glorious-2",
+          "number": 2,
+          "title": {
+            "en": "The Ascension",
+            "la": "Ascensio Domini in Caelum",
+            "laAccented": "Ascénsio Dómini in Cǽlum"
+          },
+          "fruit": {
+            "en": "Hope & Desire for Heaven",
+            "la": "Spes et Desiderium caeli",
+            "laAccented": "Spes et Desidérium cæli"
+          },
+          "meditation": {
+            "en": "Forty days after His Resurrection, our Lord blesses His Apostles on Mount Olivet and ascends to the right hand of the Father.",
+            "la": "Quadragesimo die post Resurrectionem Dominus discipulos suos benedicens in caelum ascendit et ad dexteram Dei sedet.",
+            "laAccented": "Quadragésimo die post Resurrectiónem Dóminus discípulos suos benedícens in cælum ascéndit et ad déxteram Dei sedet."
+          },
+          "decadeScripture": {
+            "citation": "Mark 16:19 (DRC)",
+            "bibleRef": "MRK.16.19",
+            "text": {
+              "en": "And the Lord Jesus, after he had spoken to them, was taken up into heaven, and sitteth on the right hand of God.",
+              "la": "Et Dominus quidem Iesus postquam locutus est eis, assumptus est in caelum, et sedet a dextris Dei.",
+              "laAccented": "Et Dóminus quidem Iesus postquam locútus est eis, assúmptus est in cælum, et sedet a dextris Dei."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Acts 1:3", "bibleRef": "ACT.1.3" },
+            { "bead": 2, "citation": "Acts 1:8", "bibleRef": "ACT.1.8" },
+            { "bead": 3, "citation": "Acts 1:9", "bibleRef": "ACT.1.9" },
+            { "bead": 4, "citation": "Acts 1:11", "bibleRef": "ACT.1.11" },
+            { "bead": 5, "citation": "Luke 24:50", "bibleRef": "LUK.24.50" },
+            { "bead": 6, "citation": "Luke 24:51", "bibleRef": "LUK.24.51" },
+            { "bead": 7, "citation": "Mark 16:15", "bibleRef": "MRK.16.15" },
+            { "bead": 8, "citation": "Mark 16:19", "bibleRef": "MRK.16.19", "text": { "en": "And the Lord Jesus, after he had spoken to them, was taken up into heaven, and sitteth on the right hand of God.", "la": "Et Dominus quidem Iesus postquam locutus est eis, assumptus est in caelum, et sedet a dextris Dei.", "laAccented": "Et Dóminus quidem Iesus postquam locútus est eis, assúmptus est in cælum, et sedet a dextris Dei." } },
+            { "bead": 9, "citation": "Matthew 28:19", "bibleRef": "MAT.28.19" },
+            { "bead": 10, "citation": "Matthew 28:20", "bibleRef": "MAT.28.20" }
+          ]
+        },
+        {
+          "id": "glorious-3",
+          "number": 3,
+          "title": {
+            "en": "The Descent of the Holy Ghost",
+            "la": "Descensus Spiritus Sancti",
+            "laAccented": "Descénsus Spíritus Sancti"
+          },
+          "fruit": {
+            "en": "Zeal & Wisdom of the Spirit",
+            "la": "Zelus et Sapientia Spiritus",
+            "laAccented": "Zelus et Sapiéntia Spíritus"
+          },
+          "meditation": {
+            "en": "Gathered in prayer with Mary in the Upper Room, the Apostles receive the promised Spirit as tongues of fire on Pentecost.",
+            "la": "Cum Maria Matre Iesu in cenaculo orantes Apostoli Spiritum Sanctum in linguis igneis die Pentecostes accipiunt.",
+            "laAccented": "Cum María Matre Iesu in cenáculo orántes Apóstoli Spíritum Sanctum in linguis ígneis die Pentecóstes accípiunt."
+          },
+          "decadeScripture": {
+            "citation": "Acts 2:4 (DRC)",
+            "bibleRef": "ACT.2.4",
+            "text": {
+              "en": "And they were all filled with the Holy Ghost, and they began to speak with divers tongues, according as the Holy Ghost gave them to speak.",
+              "la": "Et repleti sunt omnes Spiritu Sancto, et coeperunt loqui variis linguis, prout Spiritus Sanctus dabat eloqui illis.",
+              "laAccented": "Et repléti sunt omnes Spíritu Sancto, et cœpérunt loqui váriis linguis, prout Spíritus Sanctus dabat éloqui illis."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Acts 1:14", "bibleRef": "ACT.1.14" },
+            { "bead": 2, "citation": "Acts 2:1", "bibleRef": "ACT.2.1" },
+            { "bead": 3, "citation": "Acts 2:2", "bibleRef": "ACT.2.2" },
+            { "bead": 4, "citation": "Acts 2:3", "bibleRef": "ACT.2.3" },
+            { "bead": 5, "citation": "Acts 2:4", "bibleRef": "ACT.2.4", "text": { "en": "And they were all filled with the Holy Ghost, and they began to speak with divers tongues, according as the Holy Ghost gave them to speak.", "la": "Et repleti sunt omnes Spiritu Sancto, et coeperunt loqui variis linguis, prout Spiritus Sanctus dabat eloqui illis.", "laAccented": "Et repléti sunt omnes Spíritu Sancto, et cœpérunt loqui váriis linguis, prout Spíritus Sanctus dabat éloqui illis." } },
+            { "bead": 6, "citation": "Acts 2:11", "bibleRef": "ACT.2.11" },
+            { "bead": 7, "citation": "Acts 2:38", "bibleRef": "ACT.2.38" },
+            { "bead": 8, "citation": "John 14:26", "bibleRef": "JHN.14.26" },
+            { "bead": 9, "citation": "Galatians 5:22", "bibleRef": "GAL.5.22" },
+            { "bead": 10, "citation": "Romans 8:15", "bibleRef": "ROM.8.15" }
+          ]
+        },
+        {
+          "id": "glorious-4",
+          "number": 4,
+          "title": {
+            "en": "The Assumption of Mary",
+            "la": "Assumptio Beatae Mariae Virginis",
+            "laAccented": "Assúmptio Beátæ Maríæ Vírginis"
+          },
+          "fruit": {
+            "en": "Grace of a Happy Death",
+            "la": "Gratia bonae mortis",
+            "laAccented": "Grátia bonæ mortis"
+          },
+          "meditation": {
+            "en": "At the completion of her earthly course, the Immaculate Mother of God is assumed body and soul into heavenly glory.",
+            "la": "Expleto terrestris vitae cursu, Immaculata Dei Genitrix corpore et anima ad caelestem gloriam assumpta est.",
+            "laAccented": "Expléto terréstris vitæ cursu, Immaculáta Dei Génitrix córpore et ánima ad cæléstem glóriam assúmpta est."
+          },
+          "decadeScripture": {
+            "citation": "Luke 1:48 (DRC)",
+            "bibleRef": "LUK.1.48",
+            "text": {
+              "en": "Because he hath regarded the humility of his handmaid; for behold from henceforth all generations shall call me blessed.",
+              "la": "Quia respexit humilitatem ancillae suae: ecce enim ex hoc beatam me dicent omnes generationes.",
+              "laAccented": "Quia respéxit humilitátem ancíllæ suæ: ecce enim ex hoc beátam me dicent omnes generatiónes."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Luke 1:48", "bibleRef": "LUK.1.48", "text": { "en": "Because he hath regarded the humility of his handmaid; for behold from henceforth all generations shall call me blessed.", "la": "Quia respexit humilitatem ancillae suae: ecce enim ex hoc beatam me dicent omnes generationes.", "laAccented": "Quia respéxit humilitátem ancíllæ suæ: ecce enim ex hoc beátam me dicent omnes generatiónes." } },
+            { "bead": 2, "citation": "Luke 1:49", "bibleRef": "LUK.1.49" },
+            { "bead": 3, "citation": "Judith 15:10", "bibleRef": "JDT.15.10" },
+            { "bead": 4, "citation": "Psalm 44:10", "bibleRef": "PSA.44.10" },
+            { "bead": 5, "citation": "Psalm 44:14", "bibleRef": "PSA.44.14" },
+            { "bead": 6, "citation": "Psalm 131:8", "bibleRef": "PSA.131.8" },
+            { "bead": 7, "citation": "Canticle 6:9", "bibleRef": "SNG.6.9" },
+            { "bead": 8, "citation": "Apocalypse 11:19", "bibleRef": "REV.11.19" },
+            { "bead": 9, "citation": "1 Corinthians 15:20", "bibleRef": "1CO.15.20" },
+            { "bead": 10, "citation": "1 Corinthians 15:54", "bibleRef": "1CO.15.54" }
+          ]
+        },
+        {
+          "id": "glorious-5",
+          "number": 5,
+          "title": {
+            "en": "The Coronation of Mary",
+            "la": "Coronatio Beatae Mariae Virginis",
+            "laAccented": "Coronátio Beátæ Maríæ Vírginis"
+          },
+          "fruit": {
+            "en": "Trust in Mary's Intercession",
+            "la": "Fiducia in intercessione Mariae",
+            "laAccented": "Fidúcia in intercessióne Maríæ"
+          },
+          "meditation": {
+            "en": "Exalted by her Son above all choirs of angels and saints, the Virgin Mary is crowned Queen of Heaven and Earth.",
+            "la": "Super choros angelorum et sanctorum a Filio exaltata, Virgo Maria Regina caeli et terrae coronatur.",
+            "laAccented": "Super choros angelórum et sanctórum a Fílio exaltáta, Virgo María Regína cæli et terræ coronátur."
+          },
+          "decadeScripture": {
+            "citation": "Apocalypse 12:1 (DRC)",
+            "bibleRef": "REV.12.1",
+            "text": {
+              "en": "And a great sign appeared in heaven: A woman clothed with the sun, and the moon under her feet, and on her head a crown of twelve stars.",
+              "la": "Et signum magnum apparuit in caelo: mulier amicta sole, et luna sub pedibus eius, et in capite eius corona stellarum duodecim.",
+              "laAccented": "Et signum magnum appáruit in cælo: múlier amícta sole, et luna sub pédibus eius, et in cápite eius coróna stellárum duódecim."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Apocalypse 12:1", "bibleRef": "REV.12.1", "text": { "en": "And a great sign appeared in heaven: A woman clothed with the sun, and the moon under her feet, and on her head a crown of twelve stars.", "la": "Et signum magnum apparuit in caelo: mulier amicta sole, et luna sub pedibus eius, et in capite eius corona stellarum duodecim.", "laAccented": "Et signum magnum appáruit in cælo: múlier amícta sole, et luna sub pédibus eius, et in cápite eius coróna stellárum duódecim." } },
+            { "bead": 2, "citation": "Psalm 44:10", "bibleRef": "PSA.44.10" },
+            { "bead": 3, "citation": "Psalm 44:11", "bibleRef": "PSA.44.11" },
+            { "bead": 4, "citation": "Psalm 44:12", "bibleRef": "PSA.44.12" },
+            { "bead": 5, "citation": "Judith 13:23", "bibleRef": "JDT.13.23" },
+            { "bead": 6, "citation": "Judith 15:10", "bibleRef": "JDT.15.10" },
+            { "bead": 7, "citation": "Ecclesiasticus 24:17", "bibleRef": "SIR.24.17" },
+            { "bead": 8, "citation": "Luke 1:32", "bibleRef": "LUK.1.32" },
+            { "bead": 9, "citation": "Luke 1:33", "bibleRef": "LUK.1.33" },
+            { "bead": 10, "citation": "Apocalypse 21:3", "bibleRef": "REV.21.3" }
+          ]
+        }
+      ]
+    },
+    "luminous": {
+      "id": "luminous",
+      "title": {
+        "en": "The Luminous Mysteries",
+        "la": "Mysteria Lucis",
+        "laAccented": "Mystéria Lucis"
+      },
+      "daysLabel": {
+        "en": "Thursdays",
+        "la": "Feria V",
+        "laAccented": "Féria V"
+      },
+      "traditionalDaysLabel": {
+        "en": "Optional (Excluded in Traditional 15-Decade Schedule)",
+        "la": "Ad libitum",
+        "laAccented": "Ad líbitum"
+      },
+      "liturgicalColor": "white",
+      "mysteries": [
+        {
+          "id": "luminous-1",
+          "number": 1,
+          "title": {
+            "en": "The Baptism of Jesus in the Jordan",
+            "la": "Baptisma Domini in Iordane",
+            "laAccented": "Baptísma Dómini in Iordáne"
+          },
+          "fruit": {
+            "en": "Openness to the Holy Ghost",
+            "la": "Fidelitas promissis baptismalibus",
+            "laAccented": "Fidélitas promíssis baptismálibus"
+          },
+          "meditation": {
+            "en": "As Jesus steps into the waters of the Jordan, the heavens open, the Spirit descends like a dove, and the Father proclaims His beloved Son.",
+            "la": "Iesu in Iordane baptizato, caeli aperti sunt, Spiritus Sanctus tamquam columba descendit, et vox Patris Filium dilectum testatur.",
+            "laAccented": "Iesu in Iordáne baptizáto, cæli apérti sunt, Spíritus Sanctus tamquam colúmba descéndit, et vox Patris Fílium diléctum testátur."
+          },
+          "decadeScripture": {
+            "citation": "Matthew 3:17 (DRC)",
+            "bibleRef": "MAT.3.17",
+            "text": {
+              "en": "And behold a voice from heaven, saying: This is my beloved Son, in whom I am well pleased.",
+              "la": "Et ecce vox de caelis dicens: Hic est Filius meus dilectus, in quo mihi complacui.",
+              "laAccented": "Et ecce vox de cælis dicens: Hic est Fílius meus diléctus, in quo mihi complácui."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Matthew 3:13", "bibleRef": "MAT.3.13" },
+            { "bead": 2, "citation": "Matthew 3:14", "bibleRef": "MAT.3.14" },
+            { "bead": 3, "citation": "Matthew 3:15", "bibleRef": "MAT.3.15" },
+            { "bead": 4, "citation": "Matthew 3:16", "bibleRef": "MAT.3.16" },
+            { "bead": 5, "citation": "Matthew 3:17", "bibleRef": "MAT.3.17", "text": { "en": "And behold a voice from heaven, saying: This is my beloved Son, in whom I am well pleased.", "la": "Et ecce vox de caelis dicens: Hic est Filius meus dilectus, in quo mihi complacui.", "laAccented": "Et ecce vox de cælis dicens: Hic est Fílius meus diléctus, in quo mihi complácui." } },
+            { "bead": 6, "citation": "John 1:29", "bibleRef": "JHN.1.29" },
+            { "bead": 7, "citation": "John 1:32", "bibleRef": "JHN.1.32" },
+            { "bead": 8, "citation": "John 1:34", "bibleRef": "JHN.1.34" },
+            { "bead": 9, "citation": "Mark 1:10", "bibleRef": "MRK.1.10" },
+            { "bead": 10, "citation": "Mark 1:11", "bibleRef": "MRK.1.11" }
+          ]
+        },
+        {
+          "id": "luminous-2",
+          "number": 2,
+          "title": {
+            "en": "The Wedding Feast at Cana",
+            "la": "Nuptiae in Cana Galilaeae",
+            "laAccented": "Núptiæ in Cana Galilǽæ"
+          },
+          "fruit": {
+            "en": "To Jesus through Mary",
+            "la": "Ad Iesum per Mariam",
+            "laAccented": "Ad Iesum per Maríam"
+          },
+          "meditation": {
+            "en": "At Mary's gentle intercession, Christ works His first sign, turning water into choice wine and manifesting His glory to His disciples.",
+            "la": "Intercedente Maria, Christus primum signum facit aquam in vinum convertens et gloriam suam discipulis manifestat.",
+            "laAccented": "Intercedénte María, Christus primum signum facit aquam in vinum convértens et glóriam suam discípulis maniféstat."
+          },
+          "decadeScripture": {
+            "citation": "John 2:5 (DRC)",
+            "bibleRef": "JHN.2.5",
+            "text": {
+              "en": "His mother saith to the waiters: Whatsoever he shall say to you, do ye.",
+              "la": "Dicit mater eius ministris: Quodcumque dixerit vobis, facite.",
+              "laAccented": "Dicit mater eius minístris: Quodcúmque díxerit vobis, fácite."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "John 2:1", "bibleRef": "JHN.2.1" },
+            { "bead": 2, "citation": "John 2:2", "bibleRef": "JHN.2.2" },
+            { "bead": 3, "citation": "John 2:3", "bibleRef": "JHN.2.3" },
+            { "bead": 4, "citation": "John 2:4", "bibleRef": "JHN.2.4" },
+            { "bead": 5, "citation": "John 2:5", "bibleRef": "JHN.2.5", "text": { "en": "His mother saith to the waiters: Whatsoever he shall say to you, do ye.", "la": "Dicit mater eius ministris: Quodcumque dixerit vobis, facite.", "laAccented": "Dicit mater eius minístris: Quodcúmque díxerit vobis, fácite." } },
+            { "bead": 6, "citation": "John 2:6", "bibleRef": "JHN.2.6" },
+            { "bead": 7, "citation": "John 2:7", "bibleRef": "JHN.2.7" },
+            { "bead": 8, "citation": "John 2:8", "bibleRef": "JHN.2.8" },
+            { "bead": 9, "citation": "John 2:10", "bibleRef": "JHN.2.10" },
+            { "bead": 10, "citation": "John 2:11", "bibleRef": "JHN.2.11" }
+          ]
+        },
+        {
+          "id": "luminous-3",
+          "number": 3,
+          "title": {
+            "en": "The Proclamation of the Kingdom",
+            "la": "Proclamatio Regni Dei",
+            "laAccented": "Proclamátio Regni Dei"
+          },
+          "fruit": {
+            "en": "Repentance & Trust in God",
+            "la": "Conversio et Fiducia",
+            "laAccented": "Convérsio et Fidúcia"
+          },
+          "meditation": {
+            "en": "Walking the roads of Galilee, Jesus proclaims the Kingdom of God, calls sinners to repentance, and heals the brokenhearted.",
+            "la": "Per Galilaeam transiens Iesus Regnum Dei praedicat, peccatores ad paenitentiam vocat, et languentes sanat.",
+            "laAccented": "Per Galilǽam tránsiens Iesus Regnum Dei prǽdicat, peccatóres ad pæniténtiam vocat, et languéntes sanat."
+          },
+          "decadeScripture": {
+            "citation": "Mark 1:15 (DRC)",
+            "bibleRef": "MRK.1.15",
+            "text": {
+              "en": "And saying: The time is accomplished, and the kingdom of God is at hand: repent, and believe the gospel.",
+              "la": "Et dicens: Quoniam impletum est tempus, et appropinquavit regnum Dei: poenitemini, et credite Evangelio.",
+              "laAccented": "Et dicens: Quóniam implétum est tempus, et appropinquávit regnum Dei: pœnitémini, et crédite Evangélio."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Mark 1:14", "bibleRef": "MRK.1.14" },
+            { "bead": 2, "citation": "Mark 1:15", "bibleRef": "MRK.1.15", "text": { "en": "And saying: The time is accomplished, and the kingdom of God is at hand: repent, and believe the gospel.", "la": "Et dicens: Quoniam impletum est tempus, et appropinquavit regnum Dei: poenitemini, et credite Evangelio.", "laAccented": "Et dicens: Quóniam implétum est tempus, et appropinquávit regnum Dei: pœnitémini, et crédite Evangélio." } },
+            { "bead": 3, "citation": "Matthew 5:3", "bibleRef": "MAT.5.3" },
+            { "bead": 4, "citation": "Matthew 5:8", "bibleRef": "MAT.5.8" },
+            { "bead": 5, "citation": "Matthew 5:9", "bibleRef": "MAT.5.9" },
+            { "bead": 6, "citation": "Matthew 6:33", "bibleRef": "MAT.6.33" },
+            { "bead": 7, "citation": "Luke 4:18", "bibleRef": "LUK.4.18" },
+            { "bead": 8, "citation": "Luke 7:48", "bibleRef": "LUK.7.48" },
+            { "bead": 9, "citation": "Luke 15:7", "bibleRef": "LUK.15.7" },
+            { "bead": 10, "citation": "Mark 2:17", "bibleRef": "MRK.2.17" }
+          ]
+        },
+        {
+          "id": "luminous-4",
+          "number": 4,
+          "title": {
+            "en": "The Transfiguration",
+            "la": "Transfiguratio Domini",
+            "laAccented": "Transfigurátio Dómini"
+          },
+          "fruit": {
+            "en": "Desire for Holiness",
+            "la": "Desiderium sanctitatis",
+            "laAccented": "Desidérium sanctitátis"
+          },
+          "meditation": {
+            "en": "On Mount Tabor, Christ reveals His divine glory before Peter, James, and John, strengthening them for the scandal of the Cross.",
+            "la": "In monte Thabor Christus coram Petro, Iacobo et Ioanne transfiguratur, eos ad passionis scandalum confortans.",
+            "laAccented": "In monte Thabor Christus coram Petro, Iacóbo et Ioánne transfigurátur, eos ad passiónis scándalum confórtans."
+          },
+          "decadeScripture": {
+            "citation": "Matthew 17:5 (DRC)",
+            "bibleRef": "MAT.17.5",
+            "text": {
+              "en": "And as he was yet speaking, behold a bright cloud overshadowed them. And lo, a voice out of the cloud, saying: This is my beloved Son, in whom I am well pleased: hear ye him.",
+              "la": "Adhuc eo loquente, ecce nubes lucida obumbravit eos. Et ecce vox de nube, dicens: Hic est Filius meus dilectus, in quo mihi bene complacui: ipsum audite.",
+              "laAccented": "Adhuc eo loquénte, ecce nubes lúcida obumbrávit eos. Et ecce vox de nube, dicens: Hic est Fílius meus diléctus, in quo mihi bene complácui: ipsum audíte."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Matthew 17:1", "bibleRef": "MAT.17.1" },
+            { "bead": 2, "citation": "Matthew 17:2", "bibleRef": "MAT.17.2" },
+            { "bead": 3, "citation": "Matthew 17:3", "bibleRef": "MAT.17.3" },
+            { "bead": 4, "citation": "Matthew 17:4", "bibleRef": "MAT.17.4" },
+            { "bead": 5, "citation": "Matthew 17:5", "bibleRef": "MAT.17.5", "text": { "en": "And as he was yet speaking, behold a bright cloud overshadowed them. And lo, a voice out of the cloud, saying: This is my beloved Son, in whom I am well pleased: hear ye him.", "la": "Adhuc eo loquente, ecce nubes lucida obumbravit eos. Et ecce vox de nube, dicens: Hic est Filius meus dilectus, in quo mihi bene complacui: ipsum audite.", "laAccented": "Adhuc eo loquénte, ecce nubes lúcida obumbrávit eos. Et ecce vox de nube, dicens: Hic est Fílius meus diléctus, in quo mihi bene complácui: ipsum audíte." } },
+            { "bead": 6, "citation": "Matthew 17:6", "bibleRef": "MAT.17.6" },
+            { "bead": 7, "citation": "Matthew 17:7", "bibleRef": "MAT.17.7" },
+            { "bead": 8, "citation": "Luke 9:29", "bibleRef": "LUK.9.29" },
+            { "bead": 9, "citation": "Luke 9:35", "bibleRef": "LUK.9.35" },
+            { "bead": 10, "citation": "2 Peter 1:17", "bibleRef": "2PE.1.17" }
+          ]
+        },
+        {
+          "id": "luminous-5",
+          "number": 5,
+          "title": {
+            "en": "The Institution of the Eucharist",
+            "la": "Institutio Sanctissimae Eucharistiae",
+            "laAccented": "Institútio Sanctíssimæ Eucharístiæ"
+          },
+          "fruit": {
+            "en": "Adoration of the Blessed Sacrament",
+            "la": "Adoratio Sanctissimi Sacramenti",
+            "laAccented": "Adorátio Sanctíssimi Sacraménti"
+          },
+          "meditation": {
+            "en": "At the Last Supper, Christ gives His own Body and Blood under the appearances of bread and wine as the perpetual sacrifice of the New Covenant.",
+            "la": "In ultima Cena Christus Corpus et Sanguinem suum sub speciebus panis et vini in sacrificium Novi Foederis tradit.",
+            "laAccented": "In última Cena Christus Corpus et Sánguinem suum sub speciébus panis et vini in sacrifícium Novi Fœ́deris tradit."
+          },
+          "decadeScripture": {
+            "citation": "Matthew 26:26 (DRC)",
+            "bibleRef": "MAT.26.26",
+            "text": {
+              "en": "And whilst they were at supper, Jesus took bread, and blessed, and broke: and gave to his disciples, and said: Take ye, and eat. This is my body.",
+              "la": "Coenantibus autem eis, accepit Iesus panem, et benedixit, ac fregit, deditque discipulis suis, et ait: Accipite, et comedite: hoc est corpus meum.",
+              "laAccented": "Cœnántibus autem eis, accépit Iesus panem, et benedíxit, ac fregit, dedítque discípulis suis, et ait: Accípite, et comédite: hoc est corpus meum."
+            }
+          },
+          "beadScriptures": [
+            { "bead": 1, "citation": "Luke 22:15", "bibleRef": "LUK.22.15" },
+            { "bead": 2, "citation": "Matthew 26:26", "bibleRef": "MAT.26.26", "text": { "en": "And whilst they were at supper, Jesus took bread, and blessed, and broke: and gave to his disciples, and said: Take ye, and eat. This is my body.", "la": "Coenantibus autem eis, accepit Iesus panem, et benedixit, ac fregit, deditque discipulis suis, et ait: Accipite, et comedite: hoc est corpus meum.", "laAccented": "Cœnántibus autem eis, accépit Iesus panem, et benedíxit, ac fregit, dedítque discípulis suis, et ait: Accípite, et comédite: hoc est corpus meum." } },
+            { "bead": 3, "citation": "Matthew 26:27", "bibleRef": "MAT.26.27" },
+            { "bead": 4, "citation": "Matthew 26:28", "bibleRef": "MAT.26.28" },
+            { "bead": 5, "citation": "Luke 22:19", "bibleRef": "LUK.22.19" },
+            { "bead": 6, "citation": "Luke 22:20", "bibleRef": "LUK.22.20" },
+            { "bead": 7, "citation": "John 6:35", "bibleRef": "JHN.6.35" },
+            { "bead": 8, "citation": "John 6:51", "bibleRef": "JHN.6.51" },
+            { "bead": 9, "citation": "John 6:55", "bibleRef": "JHN.6.55" },
+            { "bead": 10, "citation": "1 Corinthians 11:26", "bibleRef": "1CO.11.26" }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "oremus-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first Rosary, Liturgy of the Hours, Rites, and public-domain Catholic Bible in English and Ecclesiastical Latin.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "generate:icons": "tsx scripts/generate-icons.ts",
+    "ingest:office": "tsx scripts/ingest-divinum-officium.ts",
+    "ingest:treasury": "tsx scripts/ingest-treasury.ts",
+    "ingest:bibles": "tsx scripts/ingest-bibles.ts",
+    "test:psalm-bridge": "tsx scripts/test-psalm-bridge.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "prebuild": "tsx scripts/generate-icons.ts"
+  },
+  "dependencies": {
+    "@romcal/calendar.general-roman": "^3.0.0-dev.148",
+    "@serwist/next": "9.6.0",
+    "clsx": "2.1.1",
+    "dexie": "4.4.7",
+    "lucide-react": "1.94.0",
+    "minisearch": "^7.2.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "romcal": "^3.0.0-dev.148",
+    "serwist": "9.6.0",
+    "tailwind-merge": "3.7.3",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

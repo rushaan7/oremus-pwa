@@ -1,0 +1,65 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js & build artifacts
+/.next/
+/out/
+/build/
+/dist/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Serwist generated service worker artifacts
+/public/sw.js
+/public/sw.js.map
+/public/swe-worker-*.js
+/public/swe-worker-*.js.map
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Downloaded full Bible corpora & external cloned repositories (commit only app source, scripts, tests, compact starter JSON)
+/data/
+/corpora/
+/tmp/
+/vendor/
+/external/
+divinum-officium/
+bible_databases/
+bible_databases_deuterocanonical/
+scrollmapper/
+public/data/bibles/
+public/data/full/
+*.sqlite
+*.db
+
+# Logs & caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+*.log
+
+# Testing & coverage
+/coverage/
+/playwright-report/
+/test-results/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

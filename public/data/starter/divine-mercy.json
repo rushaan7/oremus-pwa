@@ -1,0 +1,256 @@
+{
+  "packId": "divine-mercy",
+  "version": 1,
+  "sourceLicense": "Public Domain · Traditional Roman Devotional Form & Ancient Trisagion",
+  "title": {
+    "en": "Chaplet of Divine Mercy",
+    "la": "Corona Divinae Misericordiae",
+    "laAccented": "Coróna Divínæ Misericórdiæ"
+  },
+  "subtitle": {
+    "en": "Five decades offered in union with the Passion of Christ",
+    "la": "Quinque decades in unione cum Passione Christi oblatae",
+    "laAccented": "Quinque décades in unióne cum Passióne Christi oblátæ"
+  },
+  "liturgicalColor": "red",
+  "openingSequence": [
+    {
+      "id": "dm-sign",
+      "prayerId": "sign-of-cross",
+      "roleTitle": {
+        "en": "Sign of the Cross",
+        "la": "Signum Crucis",
+        "laAccented": "Signum Crucis"
+      },
+      "repeat": 1,
+      "beadKind": "cross"
+    },
+    {
+      "id": "dm-pater",
+      "prayerId": "our-father",
+      "roleTitle": {
+        "en": "Our Father",
+        "la": "Pater Noster",
+        "laAccented": "Pater Noster"
+      },
+      "repeat": 1,
+      "beadKind": "large"
+    },
+    {
+      "id": "dm-ave",
+      "prayerId": "hail-mary",
+      "roleTitle": {
+        "en": "Hail Mary",
+        "la": "Ave Maria",
+        "laAccented": "Ave María"
+      },
+      "repeat": 1,
+      "beadKind": "small"
+    },
+    {
+      "id": "dm-creed",
+      "prayerId": "apostles-creed",
+      "roleTitle": {
+        "en": "The Apostles' Creed",
+        "la": "Symbolum Apostolorum",
+        "laAccented": "Sýmbolum Apostolórum"
+      },
+      "repeat": 1,
+      "beadKind": "small"
+    }
+  ],
+  "groups": [
+    {
+      "id": "dm-decade-1",
+      "number": 1,
+      "title": {
+        "en": "First Decade · The Precious Blood",
+        "la": "Decas I · Pretiosus Sanguis",
+        "laAccented": "Decas I · Pretiósus Sanguis"
+      },
+      "meditation": {
+        "en": "In union with the Eucharistic Heart of Jesus, we offer His Body, Blood, Soul, and Divinity in atonement for our sins.",
+        "la": "In unione cum Corde Iesu Eucharistico, Corpus et Sanguinem eius pro peccatis nostris offerimus.",
+        "laAccented": "In unióne cum Corde Iesu Eucharístico, Corpus et Sánguinem eius pro peccátis nostris offérimus."
+      },
+      "leadPrayerId": "eternal-father",
+      "leadRoleTitle": {
+        "en": "Eternal Father",
+        "la": "Pater Aeterne",
+        "laAccented": "Pater Ætérne"
+      },
+      "beadPrayerId": "sorrowful-passion",
+      "beadRoleTitle": {
+        "en": "For the Sake of His Sorrowful Passion",
+        "la": "Pro Dolorosa Eius Passione",
+        "laAccented": "Pro Dolorósa Eius Passióne"
+      },
+      "beadCount": 10
+    },
+    {
+      "id": "dm-decade-2",
+      "number": 2,
+      "title": {
+        "en": "Second Decade · Mercy for Sinners",
+        "la": "Decas II · Misericordia pro Peccatoribus",
+        "laAccented": "Decas II · Misericórdia pro Peccatóribus"
+      },
+      "meditation": {
+        "en": "We implore the Father's boundless mercy upon all who are far from grace, trusting in the merits of the Cross.",
+        "la": "Misericordiam Patris pro omnibus a gratia remotis imploramus, in meritis Crucis confidentes.",
+        "laAccented": "Misericórdiam Patris pro ómnibus a grátia remótis implorámus, in méritis Crucis confidéntes."
+      },
+      "leadPrayerId": "eternal-father",
+      "leadRoleTitle": {
+        "en": "Eternal Father",
+        "la": "Pater Aeterne",
+        "laAccented": "Pater Ætérne"
+      },
+      "beadPrayerId": "sorrowful-passion",
+      "beadRoleTitle": {
+        "en": "For the Sake of His Sorrowful Passion",
+        "la": "Pro Dolorosa Eius Passione",
+        "laAccented": "Pro Dolorósa Eius Passióne"
+      },
+      "beadCount": 10
+    },
+    {
+      "id": "dm-decade-3",
+      "number": 3,
+      "title": {
+        "en": "Third Decade · The Suffering & Dying",
+        "la": "Decas III · Pro Infirmis et Agonizantibus",
+        "laAccented": "Decas III · Pro Infírmis et Agonizántibus"
+      },
+      "meditation": {
+        "en": "We unite our prayers with the agony of Jesus to intercede for the sick, the sorrowing, and those in their final hour.",
+        "la": "Orationes nostras cum agonia Iesu pro infirmis et in hora mortis positis coniungimus.",
+        "laAccented": "Oratiónes nostras cum agónia Iesu pro infírmis et in hora mortis pósitis coniúngimus."
+      },
+      "leadPrayerId": "eternal-father",
+      "leadRoleTitle": {
+        "en": "Eternal Father",
+        "la": "Pater Aeterne",
+        "laAccented": "Pater Ætérne"
+      },
+      "beadPrayerId": "sorrowful-passion",
+      "beadRoleTitle": {
+        "en": "For the Sake of His Sorrowful Passion",
+        "la": "Pro Dolorosa Eius Passione",
+        "laAccented": "Pro Dolorósa Eius Passióne"
+      },
+      "beadCount": 10
+    },
+    {
+      "id": "dm-decade-4",
+      "number": 4,
+      "title": {
+        "en": "Fourth Decade · Peace in the Church",
+        "la": "Decas IV · Pax Ecclesiae",
+        "laAccented": "Decas IV · Pax Ecclésiæ"
+      },
+      "meditation": {
+        "en": "We pray for unity, fidelity, and peace throughout the Church and among all nations.",
+        "la": "Pro unitate, fidelitate et pace in tota Ecclesia atque inter omnes gentes deprecamur.",
+        "laAccented": "Pro unitáte, fidelitáte et pace in tota Ecclésia atque inter omnes gentes deprecámur."
+      },
+      "leadPrayerId": "eternal-father",
+      "leadRoleTitle": {
+        "en": "Eternal Father",
+        "la": "Pater Aeterne",
+        "laAccented": "Pater Ætérne"
+      },
+      "beadPrayerId": "sorrowful-passion",
+      "beadRoleTitle": {
+        "en": "For the Sake of His Sorrowful Passion",
+        "la": "Pro Dolorosa Eius Passione",
+        "laAccented": "Pro Dolorósa Eius Passióne"
+      },
+      "beadCount": 10
+    },
+    {
+      "id": "dm-decade-5",
+      "number": 5,
+      "title": {
+        "en": "Fifth Decade · All Souls & the Whole World",
+        "la": "Decas V · Pro Fidelibus Defunctis et Toto Mundo",
+        "laAccented": "Decas V · Pro Fidélibus Defúnctis et Toto Mundo"
+      },
+      "meditation": {
+        "en": "We commend the souls in purgatory and the whole world to the infinite mercy of the Father.",
+        "la": "Animas fidelium defunctorum totumque mundum infinitae Patris misericordiae commendamus.",
+        "laAccented": "Ánimas fidélium defunctórum totúmque mundum infinítæ Patris misericórdiæ commendámus."
+      },
+      "leadPrayerId": "eternal-father",
+      "leadRoleTitle": {
+        "en": "Eternal Father",
+        "la": "Pater Aeterne",
+        "laAccented": "Pater Ætérne"
+      },
+      "beadPrayerId": "sorrowful-passion",
+      "beadRoleTitle": {
+        "en": "For the Sake of His Sorrowful Passion",
+        "la": "Pro Dolorosa Eius Passione",
+        "laAccented": "Pro Dolorósa Eius Passióne"
+      },
+      "beadCount": 10
+    }
+  ],
+  "closingSequence": [
+    {
+      "id": "dm-trisagion-1",
+      "prayerId": "holy-god-trisagion",
+      "roleTitle": {
+        "en": "Holy God (1 of 3)",
+        "la": "Sanctus Deus (I)",
+        "laAccented": "Sanctus Deus (I)"
+      },
+      "repeat": 1,
+      "beadKind": "closing"
+    },
+    {
+      "id": "dm-trisagion-2",
+      "prayerId": "holy-god-trisagion",
+      "roleTitle": {
+        "en": "Holy God (2 of 3)",
+        "la": "Sanctus Deus (II)",
+        "laAccented": "Sanctus Deus (II)"
+      },
+      "repeat": 1,
+      "beadKind": "closing"
+    },
+    {
+      "id": "dm-trisagion-3",
+      "prayerId": "holy-god-trisagion",
+      "roleTitle": {
+        "en": "Holy God (3 of 3)",
+        "la": "Sanctus Deus (III)",
+        "laAccented": "Sanctus Deus (III)"
+      },
+      "repeat": 1,
+      "beadKind": "closing"
+    },
+    {
+      "id": "dm-closing-prayer",
+      "prayerId": "divine-mercy-closing",
+      "roleTitle": {
+        "en": "Concluding Prayer",
+        "la": "Oratio Conclusiva",
+        "laAccented": "Orátio Conclusíva"
+      },
+      "repeat": 1,
+      "beadKind": "closing"
+    },
+    {
+      "id": "dm-sign-end",
+      "prayerId": "sign-of-cross",
+      "roleTitle": {
+        "en": "Final Sign of the Cross",
+        "la": "Signum Crucis",
+        "laAccented": "Signum Crucis"
+      },
+      "repeat": 1,
+      "beadKind": "closing"
+    }
+  ]
+}

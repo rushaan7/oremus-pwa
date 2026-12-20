@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Oremus — Sacred Editorial Minimalism Design Tokens
+   Themes: Parchment (default light), Vellum (sepia), Nocturne (dark OLED)
+   ========================================================================== */
+
+:root,
+[data-theme="parchment"] {
+  --bg-page: #FAF8F3;
+  --bg-card: #F3EFE6;
+  --bg-elevated: #ECE6D8;
+  --ink-primary: #1C1B19;
+  --ink-secondary: #64615B;
+  --border-hairline: #E4DFD4;
+  --rubric: #8E2424;
+  color-scheme: light;
+}
+
+[data-theme="vellum"] {
+  --bg-page: #F2E9D8;
+  --bg-card: #EAE0CC;
+  --bg-elevated: #E1D5BD;
+  --ink-primary: #2B2118;
+  --ink-secondary: #68594A;
+  --border-hairline: #DDD0B8;
+  --rubric: #8E2424;
+  color-scheme: light;
+}
+
+[data-theme="nocturne"] {
+  --bg-page: #0E0E0F;
+  --bg-card: #161618;
+  --bg-elevated: #1E1E22;
+  --ink-primary: #E8E4DC;
+  --ink-secondary: #959088;
+  --border-hairline: #262629;
+  --rubric: #CF6A60;
+  color-scheme: dark;
+}
+
+/* Optional WCAG high-contrast boost while preserving paper surface character */
+[data-theme="parchment"][data-contrast="high"] {
+  --ink-primary: #111110;
+  --ink-secondary: #43403B;
+  --border-hairline: #C7C0B2;
+  --rubric: #7B1818;
+}
+
+[data-theme="vellum"][data-contrast="high"] {
+  --ink-primary: #1E160F;
+  --ink-secondary: #4B3E31;
+  --border-hairline: #C2B295;
+  --rubric: #7B1818;
+}
+
+[data-theme="nocturne"][data-contrast="high"] {
+  --ink-primary: #F7F4ED;
+  --ink-secondary: #B9B3AA;
+  --border-hairline: #3C3C42;
+  --rubric: #E57F75;
+}
+
+/* Liturgical Color System */
+:root {
+  --liturgical-green: #2D5A3D;
+  --liturgical-violet: #543864;
+  --liturgical-white: #9A7B3E;
+  --liturgical-red: #8B2626;
+  --liturgical-rose: #9E5A6B;
+  --liturgical-black: #2E2E30;
+  --liturgical-active: var(--liturgical-green);
+
+  /* Reading typography defaults (synced live from oremus_settings) */
+  --oremus-font-size: 18px;
+  --oremus-line-height: 1.72;
+  --oremus-reading-font: var(--font-eb-garamond), Georgia, "Times New Roman", serif;
+}
+
+[data-liturgical="green"] {
+  --liturgical-active: var(--liturgical-green);
+}
+
+[data-liturgical="violet"] {
+  --liturgical-active: var(--liturgical-violet);
+}
+
+[data-liturgical="white"] {
+  --liturgical-active: var(--liturgical-white);
+}
+
+[data-liturgical="red"] {
+  --liturgical-active: var(--liturgical-red);
+}
+
+[data-liturgical="rose"] {
+  --liturgical-active: var(--liturgical-rose);
+}
+
+[data-liturgical="black"] {
+  --liturgical-active: var(--liturgical-black);
+}
+
+[data-font="serif"] {
+  --oremus-reading-font: var(--font-eb-garamond), Georgia, "Times New Roman", serif;
+}
+
+[data-font="sans"] {
+  --oremus-reading-font: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+[data-font="accessible"] {
+  --oremus-reading-font: var(--font-atkinson), system-ui, -apple-system, sans-serif;
+}
+
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-card: var(--bg-card);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-secondary);
+  --color-hairline: var(--border-hairline);
+  --color-rubric: var(--rubric);
+  --color-liturgical: var(--liturgical-active);
+
+  --font-serif: var(--font-eb-garamond), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-accessible: var(--font-atkinson), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  /* Normal tracking: negative tracking made straight pairs stick. */
+  letter-spacing: 0;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  letter-spacing: inherit;
+  font-kerning: normal;
+}
+
+/*
+ * EB Garamond applies a classical u -> v glyph substitution under
+ * lang="la" (qui renders as qvi, tuum as tvvm). Keep lang="la" for
+ * screen readers/TTS, but select English OpenType language rules so
+ * Ecclesiastical Latin renders with a normal lowercase u. The ae/oe
+ * ligature glyphs (æ, œ) are unaffected.
+ */
+[lang="la"] {
+  font-language-override: "ENG";
+}
+
+/* Theme swatch dots: visible hairline ring on every surface, including
+   the near-black Nocturne dot against the Nocturne background. */
+.theme-swatch {
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 38%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.35);
+}
+
+/* Crisp accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--liturgical-active);
+  outline-offset: 2px;
+}
+
+/* Editorial reading prose container */
+.prayer-prose {
+  font-family: var(--oremus-reading-font);
+  font-size: var(--oremus-font-size);
+  line-height: var(--oremus-line-height);
+  font-kerning: normal;
+  max-width: 65ch;
+  color: var(--ink-primary);
+}
+
+/* Chant/breath pause (*) and flex (†) cues in muted Rubric Crimson. */
+.chant-cue {
+  color: var(--rubric);
+}
+
+.small-caps {
+  font-variant-caps: small-caps;
+}
+
+/* Respect reduced motion strictly across the entire app */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

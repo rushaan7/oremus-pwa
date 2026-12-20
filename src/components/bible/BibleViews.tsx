@@ -1,0 +1,739 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import {
+  Bookmark,
+  BookOpen,
+  Check,
+  Copy,
+  Download,
+  HardDrive,
+  Link2,
+  StickyNote,
+  Trash2,
+} from "lucide-react";
+import {
+  BIBLE_BOOKS,
+  BIBLE_VERSIONS,
+  BOOK_BY_ID,
+  VERSION_BY_CODE,
+  bibleHref,
+  parseCitation,
+} from "@/lib/bible/catalog";
+import {
+  deletePack,
+  downloadPack,
+  loadChapter,
+  loadChapterCounts,
+  packStats,
+  type ChapterData,
+} from "@/lib/bible/load";
+import {
+  DEUTEROCANONICAL_ADDITIONS,
+  psalmBridgeLabel,
+} from "@/lib/bible/psalm-bridge";
+import { CROSS_REFS, READING_PLANS } from "@/lib/bible/study";
+import { getDb } from "@/lib/db/schema";
+import { useSettingsStore } from "@/lib/store/settings";
+import { PaperCard } from "@/components/ui/PaperCard";
+import { RubricText } from "@/components/ui/RubricText";
+import { cn } from "@/lib/utils/cn";
+import type { HighlightTone } from "@/types";
+
+const GROUPS = [
+  "Pentateuch",
+  "Historical",
+  "Wisdom",
+  "Prophets",
+  "Gospels",
+  "Acts",
+  "Epistles",
+  "Apocalypse",
+] as const;
+
+export function VersionBadges({ code }: { code: string }) {
+  const version = VERSION_BY_CODE.get(code);
+  if (!version) return null;
+  return (
+    <span className="flex flex-wrap gap-1.5">
+      {[version.canonBadge, version.license, version.source].map((badge) => (
+        <span
+          key={badge}
+          className="inline-flex items-center rounded-full border border-hairline bg-page px-2 py-0.5 text-[11px] text-muted"
+        >
+          {badge}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export function BibleHome() {
+  const router = useRouter();
+  const version = useSettingsStore((s) => s.primaryBibleVersion);
+  const setVersion = useSettingsStore((s) => s.setPrimaryBibleVersion);
+  const [counts, setCounts] = useState<Map<string, number>>(new Map());
+  const [stats, setStats] = useState<
+    Map<string, { verses: number; sizeBytes: number; installedAt: string }>
+  >(new Map());
+  const [downloading, setDownloading] = useState<string | null>(null);
+  const [progress, setProgress] = useState("");
+  const [planProgress, setPlanProgress] = useState<Map<string, number[]>>(
+    new Map(),
+  );
+
+  const refresh = () => {
+    packStats().then(setStats).catch(() => {});
+  };
+  useEffect(() => {
+    loadChapterCounts().then(setCounts).catch(() => {});
+    refresh();
+    try {
+      const db = getDb();
+      db.readingPlans
+        .toArray()
+        .then((rows) =>
+          setPlanProgress(
+            new Map(rows.map((r) => [r.planId, r.completedDays])),
+          ),
+        )
+        .catch(() => {});
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const totalMb = [...stats.values()].reduce((a, s) => a + s.sizeBytes, 0);
+
+  return (
+    <div className="space-y-6">
+      <header className="space-y-2 border-b border-hairline pb-5">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
+          Sacred Scripture · Public Domain
+        </p>
+        <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+          Bible Reader
+        </h1>
+        <p lang="la" className="italic text-muted">
+          Biblia Sacra · Vulgata Clementina &amp; Douay-Rheims
+        </p>
+        <form
+          className="flex flex-wrap gap-2 pt-1"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const input = new FormData(e.currentTarget).get("ref");
+            const parsed = parseCitation(String(input ?? ""));
+            if (parsed) {
+              router.push(
+                bibleHref(version, parsed.bookId, parsed.chapter, parsed.verse),
+              );
+            }
+          }}
+        >
+          <input
+            name="ref"
+            placeholder="Jump to reference — John 3:16, Ps 50, Sir 2:1-5"
+            className="min-h-[44px] min-w-64 flex-1 rounded-md border border-hairline bg-page px-3 text-sm text-ink placeholder:text-muted"
+            aria-label="Bible reference"
+          />
+          <button
+            type="submit"
+            className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-4 text-sm font-medium text-ink hover:bg-card"
+          >
+            Open
+          </button>
+        </form>
+      </header>
+
+      <section className="space-y-3" aria-label="Translations">
+        <h2 className="font-serif text-2xl font-normal text-ink">Translations</h2>
+        <div className="grid gap-3 lg:grid-cols-2">
+          {BIBLE_VERSIONS.map((v) => (
+            <PaperCard
+              key={v.code}
+              padding="md"
+              className={cn(
+                "space-y-2",
+                version === v.code && "border-liturgical",
+              )}
+            >
+              <button
+                type="button"
+                onClick={() => setVersion(v.code)}
+                className="w-full text-left"
+                aria-pressed={version === v.code}
+              >
+                <span className="font-serif text-lg text-ink">{v.name}</span>
+                <span className="ml-2 text-xs font-medium uppercase tracking-[0.14em] text-rubric">
+                  {v.code}
+                </span>
+              </button>
+              <VersionBadges code={v.code} />
+              {v.note ? (
+                <p className="text-xs leading-relaxed text-muted">{v.note}</p>
+              ) : null}
+            </PaperCard>
+          ))}
+        </div>
+        <p className="text-xs text-muted">
+          No copyrighted translations are bundled or offered (no NABRE,
+          RSV-2CE, NRSV, NIV, ESV or Nova Vulgata). Gospels + Psalms in DRC
+          and Clementine Vulgate ship offline in the starter subset; other
+          chapters load on demand or as full downloaded packs below.
+        </p>
+      </section>
+
+      <section className="space-y-3" aria-label="Book drawer">
+        <h2 className="font-serif text-2xl font-normal text-ink">
+          Books · {version}
+        </h2>
+        {GROUPS.map((group) => (
+          <div key={group} className="space-y-2">
+            <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
+              {group}
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {BIBLE_BOOKS.filter((b) => b.group === group).map((book) => (
+                <Link
+                  key={book.id}
+                  href={bibleHref(version, book.id, 1)}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
+                >
+                  {book.nameEn}
+                  {book.deuterocanonical ? (
+                    <span className="rounded-full border border-rubric px-1.5 text-[10px] font-medium text-rubric">
+                      Deuterocanonical
+                    </span>
+                  ) : null}
+                  {counts.get(book.id) ? (
+                    <span className="text-[11px] text-muted">
+                      {counts.get(book.id)} ch
+                    </span>
+                  ) : null}
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section className="space-y-3" aria-label="Storage manager">
+        <h2 className="flex items-center gap-2 font-serif text-2xl font-normal text-ink">
+          <HardDrive className="h-5 w-5" strokeWidth={1.5} /> Pack &amp; Storage
+          Manager
+        </h2>
+        <p className="text-sm text-muted">
+          Downloaded packs live in IndexedDB on this device (
+          {(totalMb / 1024 / 1024).toFixed(2)} MB used). Downloads write
+          book-by-book with progress so the app never freezes.
+        </p>
+        {progress ? <p className="text-sm text-ink">{progress}</p> : null}
+        <div className="grid gap-3 lg:grid-cols-2">
+          {BIBLE_VERSIONS.map((v) => {
+            const stat = stats.get(v.code);
+            return (
+              <PaperCard key={v.code} padding="md" className="space-y-2">
+                <p className="font-serif text-lg text-ink">
+                  {v.name}{" "}
+                  <span className="text-xs tracking-[0.08em] text-rubric">
+                    {v.code === "VulgClementine" ? "VULG" : v.code}
+                  </span>
+                </p>
+                <p className="text-xs text-muted">
+                  {stat
+                    ? `Installed · ${stat.verses.toLocaleString()} verses · ${(stat.sizeBytes / 1024 / 1024).toFixed(2)} MB · ${new Date(stat.installedAt).toLocaleDateString()}`
+                    : !v.helloaoId
+                      ? "Requires local Scrollmapper import — not fetched from HelloAO."
+                      : v.code === "DRC" || v.code === "VulgClementine"
+                        ? "Starter included offline: Gospels & Psalms · Full 73-book pack not yet downloaded."
+                        : "Not downloaded — chapters load on demand when online."}
+                </p>
+                {v.note ? (
+                  <p className="text-xs leading-relaxed text-muted">{v.note}</p>
+                ) : null}
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={downloading !== null || !v.helloaoId}
+                    onClick={async () => {
+                      setDownloading(v.code);
+                      try {
+                        const result = await downloadPack(
+                          v.code,
+                          (done, total, bookId) =>
+                            setProgress(
+                              `Downloading ${v.code}: book ${done}/${total} (${bookId})…`,
+                            ),
+                        );
+                        setProgress(
+                          `${v.code} installed: ${result.books} books, ${result.verses.toLocaleString()} verses, ${(result.sizeBytes / 1024 / 1024).toFixed(2)} MB.`,
+                        );
+                        refresh();
+                      } catch (err) {
+                        setProgress(
+                          `Download failed: ${err instanceof Error ? err.message : "unknown error"}`,
+                        );
+                      } finally {
+                        setDownloading(null);
+                      }
+                    }}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm font-medium text-ink hover:bg-card disabled:opacity-50"
+                  >
+                    <Download className="h-4 w-4" strokeWidth={1.5} />
+                    {!v.helloaoId ? "Import-only" : stat ? "Verify / Update" : "Download pack"}
+                  </button>
+                  {stat ? (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await deletePack(v.code);
+                        setProgress(`${v.code} deleted from this device.`);
+                        refresh();
+                      }}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rubric bg-page px-3 text-sm font-medium text-rubric hover:bg-card"
+                    >
+                      <Trash2 className="h-4 w-4" strokeWidth={1.5} /> Delete
+                    </button>
+                  ) : null}
+                </div>
+              </PaperCard>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="space-y-3" aria-label="Reading plans">
+        <h2 className="font-serif text-2xl font-normal text-ink">Reading Plans</h2>
+        <div className="grid gap-3 lg:grid-cols-2">
+          {READING_PLANS.map((plan) => {
+            const done = planProgress.get(plan.id) ?? [];
+            const nextDay =
+              plan.schedule.findIndex((_, i) => !done.includes(i + 1)) + 1;
+            return (
+              <PaperCard key={plan.id} padding="md" className="space-y-2">
+                <p className="font-serif text-lg text-ink">{plan.titleEn}</p>
+                <p className="text-sm text-muted">{plan.description}</p>
+                <p className="text-xs text-muted">
+                  {done.length}/{plan.schedule.length} days complete
+                </p>
+                {nextDay > 0 ? (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm text-ink">
+                      Day {nextDay}: {plan.schedule[nextDay - 1]?.join(", ")}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const next = [...done, nextDay];
+                        try {
+                          await getDb().readingPlans.put({
+                            planId: plan.id,
+                            completedDays: next,
+                            currentDay: nextDay + 1,
+                            startedAt: new Date().toISOString(),
+                            updatedAt: new Date().toISOString(),
+                          });
+                        } catch {
+                          /* ignore */
+                        }
+                        setPlanProgress(
+                          new Map(planProgress).set(plan.id, next),
+                        );
+                      }}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm font-medium text-ink hover:bg-card"
+                    >
+                      <Check className="h-4 w-4" strokeWidth={1.5} /> Mark day
+                      done
+                    </button>
+                  </div>
+                ) : (
+                  <p className="text-sm text-rubric">Plan complete. Deo gratias.</p>
+                )}
+              </PaperCard>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+const TONES: { tone: HighlightTone; label: string; className: string }[] = [
+  { tone: "ochre", label: "Ochre", className: "bg-[#E8D9A8]/70" },
+  { tone: "sage", label: "Sage", className: "bg-[#C9D6BE]/70" },
+  { tone: "slate", label: "Slate", className: "bg-[#C3CEDA]/70" },
+  { tone: "rose", label: "Rose", className: "bg-[#E3C4C4]/70" },
+];
+
+export function BibleReader({
+  version,
+  bookId,
+  chapter,
+}: {
+  version: string;
+  bookId: string;
+  chapter: number;
+}) {
+  const [primary, setPrimary] = useState<ChapterData | null>(null);
+  const [parallelVersion, setParallelVersion] = useState(
+    version === "VulgClementine" ? "DRC" : "VulgClementine",
+  );
+  const [parallel, setParallel] = useState<ChapterData | null>(null);
+  const [counts, setCounts] = useState<Map<string, number>>(new Map());
+  const [selected, setSelected] = useState<number | null>(null);
+  const [highlights, setHighlights] = useState<Map<number, HighlightTone>>(
+    new Map(),
+  );
+  const [notes, setNotes] = useState<Map<number, string>>(new Map());
+  const [noteDraft, setNoteDraft] = useState("");
+  const [copied, setCopied] = useState(false);
+  const book = BOOK_BY_ID.get(bookId);
+  const versionMeta = VERSION_BY_CODE.get(version);
+
+  useEffect(() => {
+    let active = true;
+    loadChapter(version, bookId, chapter).then((d) => {
+      if (active) setPrimary(d);
+    });
+    loadChapterCounts().then(setCounts).catch(() => {});
+    try {
+      const db = getDb();
+      db.highlights
+        .where("[packId+bookId+chapter]")
+        .equals([version, bookId, chapter])
+        .toArray()
+        .then((rows) => {
+          if (active)
+            setHighlights(new Map(rows.map((r) => [r.verse, r.tone])));
+        })
+        .catch(() => {});
+      db.notes
+        .where("[packId+bookId+chapter]")
+        .equals([version, bookId, chapter])
+        .toArray()
+        .then((rows) => {
+          if (active)
+            setNotes(new Map(rows.map((r) => [r.verse, r.content])));
+        })
+        .catch(() => {});
+    } catch {
+      /* ignore */
+    }
+    return () => {
+      active = false;
+    };
+  }, [version, bookId, chapter]);
+
+  useEffect(() => {
+    let active = true;
+    loadChapter(parallelVersion, bookId, chapter).then((d) => {
+      if (active) setParallel(d);
+    });
+    return () => {
+      active = false;
+    };
+  }, [parallelVersion, bookId, chapter]);
+
+  const crossRefs = useMemo(
+    () =>
+      selected
+        ? (CROSS_REFS[`${bookId}.${chapter}.${selected}`] ?? [])
+        : [],
+    [bookId, chapter, selected],
+  );
+  const totalChapters = counts.get(bookId) ?? chapter;
+  const additionNote = DEUTEROCANONICAL_ADDITIONS[`${bookId}.${chapter}`];
+
+  const saveHighlight = async (verse: number, tone: HighlightTone) => {
+    setHighlights(new Map(highlights).set(verse, tone));
+    try {
+      await getDb().highlights.put({
+        id: `${version}:${bookId}:${chapter}:${verse}`,
+        packId: version,
+        bookId,
+        chapter,
+        verse,
+        tone,
+        createdAt: new Date().toISOString(),
+      });
+    } catch {
+      /* ignore */
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <header className="space-y-3 border-b border-hairline pb-5">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
+          {book?.group}
+          {book?.deuterocanonical ? " · Deuterocanonical" : ""}
+        </p>
+        <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+          {bookId === "PSA" ? "Psalm" : (book?.nameEn ?? bookId)} {chapter}
+        </h1>
+        <p lang="la" className="italic text-muted">
+          {book?.nameLa} · {versionMeta?.name}
+        </p>
+        <VersionBadges code={version} />
+        {bookId === "PSA" && versionMeta ? (
+          <p className="inline-flex rounded-full border border-liturgical px-3 py-1 text-xs font-medium text-ink">
+            {psalmBridgeLabel(chapter, versionMeta.psalmNumbering)}
+          </p>
+        ) : null}
+        {additionNote ? <RubricText className="block">{additionNote}</RubricText> : null}
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="flex min-h-[44px] w-full min-w-0 items-center gap-2 text-sm text-muted sm:w-auto">
+            Parallel
+            <select
+              value={parallelVersion}
+              onChange={(e) => setParallelVersion(e.target.value)}
+              className="min-h-[44px] w-full min-w-0 flex-1 rounded-md border border-hairline bg-page px-3 text-sm text-ink sm:w-auto"
+              aria-label="Parallel version"
+            >
+              {BIBLE_VERSIONS.map((v) => (
+                <option key={v.code} value={v.code}>
+                  {v.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          {chapter > 1 ? (
+            <Link
+              href={bibleHref(version, bookId, chapter - 1)}
+              className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
+            >
+              ← Ch. {chapter - 1}
+            </Link>
+          ) : null}
+          {chapter < totalChapters ? (
+            <Link
+              href={bibleHref(version, bookId, chapter + 1)}
+              className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
+            >
+              Ch. {chapter + 1} →
+            </Link>
+          ) : null}
+          <Link
+            href="/bible"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
+          >
+            <BookOpen className="h-4 w-4" strokeWidth={1.5} /> All books
+          </Link>
+        </div>
+        <details className="w-full">
+          <summary className="inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-hairline bg-page px-3 text-sm font-medium text-ink hover:bg-card">
+            Ch. {chapter} ▾ · all {totalChapters} chapters
+          </summary>
+        <nav aria-label="Chapters" className="mt-2 flex flex-wrap gap-1.5">
+          {Array.from({ length: totalChapters }, (_, i) => i + 1).map((ch) => (
+            <Link
+              key={ch}
+              href={bibleHref(version, bookId, ch)}
+              aria-current={ch === chapter ? "page" : undefined}
+              className={cn(
+                "inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md border px-2 text-sm tabular-nums",
+                ch === chapter
+                  ? "border-liturgical bg-card font-medium text-ink"
+                  : "border-hairline bg-page text-muted hover:text-ink",
+              )}
+            >
+              {ch}
+            </Link>
+          ))}
+        </nav>
+        </details>
+      </header>
+
+      {!primary ? (
+        <PaperCard padding="lg">
+          <p className="text-sm text-muted">
+            Loading {book?.nameEn} {chapter} ({version})… If this chapter is
+            not in the offline starter subset, it loads on demand when online,
+            or download the full pack in the Storage Manager.
+          </p>
+        </PaperCard>
+      ) : (
+        <div className="space-y-1">
+          <p className="pb-2 text-xs text-muted">
+            {VERSION_BY_CODE.get(version)?.name ?? version} · {primary.source} ·{" "}
+            {VERSION_BY_CODE.get(parallelVersion)?.name ?? parallelVersion}
+            {parallel ? ` · ${parallel.source}` : " loading…"} — tap a verse
+            for highlights, notes, bookmarks and cross-references.
+          </p>
+          {primary.verses.map((text, idx) => {
+            const verse = idx + 1;
+            const tone = highlights.get(verse);
+            return (
+              <div key={verse} id={`v${verse}`}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelected(selected === verse ? null : verse);
+                    setNoteDraft(notes.get(verse) ?? "");
+                  }}
+                  className={cn(
+                    "grid w-full gap-1 rounded-md px-2 py-1.5 text-left md:grid-cols-2 md:gap-6",
+                    tone
+                      ? TONES.find((t) => t.tone === tone)?.className
+                      : "hover:bg-card",
+                  )}
+                >
+                  <span className="prayer-prose">
+                    <sup className="mr-1.5 text-[11px] font-medium text-rubric">
+                      {verse}
+                    </sup>
+                    {text}
+                  </span>
+                  <span
+                    lang={VERSION_BY_CODE.get(parallelVersion)?.language === "la" ? "la" : "en"}
+                    className="prayer-prose text-ink/90"
+                  >
+                    <sup className="mr-1.5 text-[11px] font-medium text-rubric">
+                      {verse}
+                    </sup>
+                    {parallel?.verses[idx] ?? ""}
+                  </span>
+                </button>
+                {notes.get(verse) ? (
+                  <p className="px-2 pb-1 text-xs italic text-muted">
+                    Note: {notes.get(verse)}
+                  </p>
+                ) : null}
+                {selected === verse ? (
+                  <PaperCard padding="md" className="my-2 space-y-3">
+                    <p className="text-sm font-medium text-ink">
+                      {book?.nameEn} {chapter}:{verse} ({version})
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {TONES.map(({ tone: t, label, className }) => (
+                        <button
+                          key={t}
+                          type="button"
+                          onClick={() => saveHighlight(verse, t)}
+                          className={cn(
+                            "inline-flex min-h-[44px] items-center rounded-md border border-hairline px-3 text-sm text-ink",
+                            className,
+                          )}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(
+                              `${text} — ${book?.nameEn} ${chapter}:${verse} (${version})`,
+                            );
+                            setCopied(true);
+                          } catch {
+                            setCopied(false);
+                          }
+                        }}
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
+                      >
+                        <Copy className="h-4 w-4" strokeWidth={1.5} />
+                        {copied ? "Copied" : "Copy with citation"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await getDb().bookmarks.put({
+                              id: `bible:${version}:${bookId}:${chapter}:${verse}`,
+                              type: "bible",
+                              ref: `${version}/${bookId}/${chapter}#v${verse}`,
+                              label: `${book?.nameEn} ${chapter}:${verse} (${version})`,
+                              createdAt: new Date().toISOString(),
+                            });
+                          } catch {
+                            /* ignore */
+                          }
+                        }}
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
+                      >
+                        <Bookmark className="h-4 w-4" strokeWidth={1.5} /> Bookmark
+                      </button>
+                    </div>
+                    <label className="block space-y-1.5">
+                      <span className="flex items-center gap-2 text-sm text-muted">
+                        <StickyNote className="h-4 w-4" strokeWidth={1.5} /> Verse
+                        note (stored on this device)
+                      </span>
+                      <textarea
+                        value={noteDraft}
+                        onChange={(e) => setNoteDraft(e.target.value)}
+                        rows={3}
+                        className="w-full rounded-md border border-hairline bg-page px-3 py-2 text-sm text-ink"
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        setNotes(new Map(notes).set(verse, noteDraft));
+                        try {
+                          await getDb().notes.put({
+                            id: `${version}:${bookId}:${chapter}:${verse}`,
+                            packId: version,
+                            bookId,
+                            chapter,
+                            verse,
+                            content: noteDraft,
+                            createdAt: new Date().toISOString(),
+                            updatedAt: new Date().toISOString(),
+                          });
+                        } catch {
+                          /* ignore */
+                        }
+                      }}
+                      className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-4 text-sm font-medium text-ink hover:bg-card"
+                    >
+                      Save note
+                    </button>
+                    {crossRefs.length ? (
+                      <div className="space-y-1.5">
+                        <p className="flex items-center gap-2 text-sm font-medium text-ink">
+                          <Link2 className="h-4 w-4" strokeWidth={1.5} />{" "}
+                          Cross-references
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {crossRefs.map((ref) => {
+                            const parsed = parseCitation(ref.ref);
+                            return parsed ? (
+                              <Link
+                                key={ref.ref}
+                                href={bibleHref(
+                                  version,
+                                  parsed.bookId,
+                                  parsed.chapter,
+                                  parsed.verse,
+                                )}
+                                className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
+                              >
+                                {ref.ref}
+                                <span className="ml-1.5 text-[11px] text-muted">
+                                  {ref.votes}
+                                </span>
+                              </Link>
+                            ) : null;
+                          })}
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="text-xs text-muted">
+                        No starter cross-references for this verse; the full
+                        scrollmapper dataset loads with downloaded packs.
+                      </p>
+                    )}
+                  </PaperCard>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

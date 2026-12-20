@@ -1,0 +1,2079 @@
+{
+  "items": [
+    {
+      "slug": "angelus",
+      "category": "essential",
+      "titleEn": "The Angelus",
+      "titleLa": "Angelus Domini",
+      "descriptionEn": "Prayed morning, noon and evening; Regina Caeli replaces it in Eastertide.",
+      "tags": [
+        "angelus",
+        "mary",
+        "daily"
+      ],
+      "sections": [
+        {
+          "titleEn": "Angelus",
+          "titleLa": "Angelus Domini",
+          "lines": {
+            "en": [
+              "V/. The Angel of the Lord declared unto Mary.",
+              "R/. And she conceived of the Holy Spirit.",
+              "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+              "V/. Behold the handmaid of the Lord.",
+              "R/. Be it done unto me according to thy word.",
+              "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+              "V/. And the Word was made flesh.",
+              "R/. And dwelt among us.",
+              "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+              "V/. Pray for us, O holy Mother of God.",
+              "R/. That we may be made worthy of the promises of Christ.",
+              "Let us pray. Pour forth, we beseech thee, O Lord, thy grace into our hearts; that we, to whom the incarnation of Christ thy Son was made known by the message of an angel, may by his passion and cross be brought to the glory of his resurrection. Through the same Christ our Lord. Amen."
+            ],
+            "la": [
+              "V/. Angelus Domini nuntiavit Mariae.",
+              "R/. Et concepit de Spiritu Sancto.",
+              "Ave Maria, gratia plena, Dominus tecum; benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.",
+              "V/. Ecce ancilla Domini.",
+              "R/. Fiat mihi secundum verbum tuum.",
+              "Ave Maria, gratia plena, Dominus tecum; benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.",
+              "V/. Et Verbum caro factum est.",
+              "R/. Et habitavit in nobis.",
+              "Ave Maria, gratia plena, Dominus tecum; benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.",
+              "V/. Ora pro nobis, sancta Dei Genetrix.",
+              "R/. Ut digni efficiamur promissionibus Christi.",
+              "Oremus. Gratiam tuam, quaesumus, Domine, mentibus nostris infunde; ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem eius et crucem ad resurrectionis gloriam perducamur. Per eundem Christum Dominum nostrum. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "regina-caeli",
+      "category": "essential",
+      "titleEn": "Regina Caeli",
+      "titleLa": "Regina Caeli",
+      "descriptionEn": "Eastertide antiphon replacing the Angelus.",
+      "tags": [
+        "regina caeli",
+        "easter",
+        "mary"
+      ],
+      "sections": [
+        {
+          "titleEn": "Regina Caeli",
+          "titleLa": "Regina Caeli",
+          "lines": {
+            "en": [
+              "Queen of heaven, rejoice, alleluia. For he whom thou didst merit to bear, alleluia, hath risen as he said, alleluia. Pray for us to God, alleluia.",
+              "V/. Rejoice and be glad, O Virgin Mary, alleluia.",
+              "R/. For the Lord hath truly risen, alleluia.",
+              "Let us pray. O God, who gavest joy to the world through the resurrection of thy Son, our Lord Jesus Christ; grant, we beseech thee, that through his Mother, the Virgin Mary, we may obtain the joys of everlasting life. Through the same Christ our Lord. Amen."
+            ],
+            "la": [
+              "Regina caeli, laetare, alleluia. Quia quem meruisti portare, alleluia, resurrexit, sicut dixit, alleluia. Ora pro nobis Deum, alleluia.",
+              "V/. Gaude et laetare, Virgo Maria, alleluia.",
+              "R/. Quia surrexit Dominus vere, alleluia.",
+              "Oremus. Deus, qui per resurrectionem Filii tui, Domini nostri Iesu Christi, mundum laetificare dignatus es; praesta, quaesumus, ut per eius Genetricem Virginem Mariam perpetuae capiamus gaudia vitae. Per eundem Christum Dominum nostrum. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "morning-offering",
+      "category": "essential",
+      "titleEn": "Morning Offering",
+      "titleLa": "Oblatio Matutina",
+      "descriptionEn": "Daily offering of the day to God.",
+      "tags": [
+        "morning",
+        "offering",
+        "daily"
+      ],
+      "sections": [
+        {
+          "titleEn": "Morning Offering",
+          "titleLa": "Oblatio Matutina",
+          "lines": {
+            "en": [
+              "O Jesus, through the Immaculate Heart of Mary, I offer thee my prayers, works, joys and sufferings of this day, in union with the Holy Sacrifice of the Mass throughout the world, for all the intentions of thy Sacred Heart, for the salvation of souls, the reparation of sins, and the reunion of all Christians. Amen."
+            ],
+            "la": [
+              "O Iesu, per Cor immaculatum Mariae, tibi offero orationes, opera, gaudia et dolores huius diei, in unione cum sancto Missae sacrificio per totum mundum, pro omnibus intentionibus Cordis tui sacratissimi, pro salute animarum, pro reparatione peccatorum, et pro reunione omnium christianorum. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "act-of-faith",
+      "category": "essential",
+      "titleEn": "Act of Faith",
+      "titleLa": "Actus Fidei",
+      "descriptionEn": "Traditional daily prayer.",
+      "tags": [
+        "daily"
+      ],
+      "sections": [
+        {
+          "titleEn": "Act of Faith",
+          "titleLa": "Actus Fidei",
+          "lines": {
+            "en": [
+              "O my God, I firmly believe that thou art one God in three divine Persons, Father, Son and Holy Spirit. I believe that thy divine Son became man and died for our sins, and that he will come to judge the living and the dead. I believe these and all the truths which the holy Catholic Church teaches, because thou hast revealed them, who canst neither deceive nor be deceived. Amen."
+            ],
+            "la": [
+              "Deus meus, firmiter credo te esse unum Deum in tribus Personis divinis, Patrem, Filium et Spiritum Sanctum. Credo Filium tuum divinum hominem factum esse et pro peccatis nostris mortuum esse, et venturum esse iudicare vivos et mortuos. Credo has et omnes veritates quas sancta Ecclesia catholica docet, quia tu eas revelasti, qui nec fallere nec falli potes. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "act-of-hope",
+      "category": "essential",
+      "titleEn": "Act of Hope",
+      "titleLa": "Actus Spei",
+      "descriptionEn": "Traditional daily prayer.",
+      "tags": [
+        "daily"
+      ],
+      "sections": [
+        {
+          "titleEn": "Act of Hope",
+          "titleLa": "Actus Spei",
+          "lines": {
+            "en": [
+              "O my God, relying on thy infinite goodness and promises, I hope to obtain pardon of my sins, the help of thy grace, and life everlasting, through the merits of Jesus Christ, my Lord and Redeemer. Amen."
+            ],
+            "la": [
+              "Deus meus, infinitae bonitati et promissionibus tuis innixus, spero me veniam peccatorum, auxilium gratiae tuae, et vitam aeternam obtenturum esse, per merita Iesu Christi, Domini et Redemptoris mei. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "act-of-charity",
+      "category": "essential",
+      "titleEn": "Act of Charity",
+      "titleLa": "Actus Caritatis",
+      "descriptionEn": "Traditional daily prayer.",
+      "tags": [
+        "daily"
+      ],
+      "sections": [
+        {
+          "titleEn": "Act of Charity",
+          "titleLa": "Actus Caritatis",
+          "lines": {
+            "en": [
+              "O my God, I love thee above all things with my whole heart and soul, because thou art all good and worthy of all love. I love my neighbour as myself for the love of thee. I forgive all who have injured me, and ask pardon of all whom I have injured. Amen."
+            ],
+            "la": [
+              "Deus meus, te super omnia toto corde et anima amo, quia summe bonus es et omni amore dignus. Proximum meum sicut me ipsum propter amorem tuum amo. Omnibus qui me laeserunt ignosco, et ab omnibus quos laesi veniam peto. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "guardian-angel",
+      "category": "essential",
+      "titleEn": "Guardian Angel Prayer",
+      "titleLa": "Angele Dei",
+      "descriptionEn": "Traditional daily prayer.",
+      "tags": [
+        "daily"
+      ],
+      "sections": [
+        {
+          "titleEn": "Guardian Angel Prayer",
+          "titleLa": "Angele Dei",
+          "lines": {
+            "en": [
+              "Angel of God, my guardian dear, to whom God's love commits me here, ever this day be at my side, to light and guard, to rule and guide. Amen."
+            ],
+            "la": [
+              "Angele Dei, qui custos es mei, me tibi commissum pietate superna, hodie illumina, custodi, rege et guberna. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "grace-before-meals",
+      "category": "essential",
+      "titleEn": "Grace Before Meals",
+      "titleLa": "Benedictio Mensae",
+      "descriptionEn": "Traditional daily prayer.",
+      "tags": [
+        "daily"
+      ],
+      "sections": [
+        {
+          "titleEn": "Grace Before Meals",
+          "titleLa": "Benedictio Mensae",
+          "lines": {
+            "en": [
+              "Bless us, O Lord, and these thy gifts, which we are about to receive from thy bounty, through Christ our Lord. Amen."
+            ],
+            "la": [
+              "Benedic, Domine, nos et haec tua dona, quae de tua largitate sumus sumpturi, per Christum Dominum nostrum. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "grace-after-meals",
+      "category": "essential",
+      "titleEn": "Grace After Meals",
+      "titleLa": "Gratiarum Actio",
+      "descriptionEn": "Traditional daily prayer.",
+      "tags": [
+        "daily"
+      ],
+      "sections": [
+        {
+          "titleEn": "Grace After Meals",
+          "titleLa": "Gratiarum Actio",
+          "lines": {
+            "en": [
+              "We give thee thanks for all thy benefits, O almighty God, who livest and reignest world without end. Amen. May the souls of the faithful departed, through the mercy of God, rest in peace. Amen."
+            ],
+            "la": [
+              "Agimus tibi gratias pro universis beneficiis tuis, omnipotens Deus, qui vivis et regnas in saecula saeculorum. Amen. Fidelium animae, per misericordiam Dei, requiescant in pace. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "veni-creator",
+      "category": "essential",
+      "titleEn": "Veni Creator Spiritus",
+      "titleLa": "Veni Creator Spiritus",
+      "descriptionEn": "Hymn to the Holy Spirit.",
+      "tags": [
+        "holy spirit",
+        "hymn",
+        "pentecost"
+      ],
+      "sections": [
+        {
+          "titleEn": "Veni Creator",
+          "titleLa": "Veni Creator Spiritus",
+          "lines": {
+            "en": [
+              "Come, Holy Ghost, Creator blest, and in our hearts take up thy rest; come with thy grace and heavenly aid to fill the hearts which thou hast made.",
+              "O Comforter, to thee we cry, thou heavenly gift of God most high, thou fount of life and fire of love, and sweet anointing from above.",
+              "Thou in thy sevenfold gifts art known; thou, finger of God's hand, we own; the promise of the Father thou, who dost the tongue with power endow.",
+              "Kindle our senses from above, and make our hearts o'erflow with love; with patience firm and virtue high the weakness of our flesh supply.",
+              "Far from us drive our ghostly foe, and grant us thy true peace to know; and through the ages all along, this be our endless song: praise to the Father and the Son, and Holy Spirit, three in one. Amen."
+            ],
+            "la": [
+              "Veni, Creator Spiritus, mentes tuorum visita, imple superna gratia quae tu creasti pectora.",
+              "Qui diceris Paraclitus, altissimi donum Dei, fons vivus, ignis, caritas, et spiritalis unctio.",
+              "Tu septiformis munere, digitus paternae dexterae, tu rite promissum Patris, sermone ditans guttura.",
+              "Accende lumen sensibus, infunde amorem cordibus, infirma nostri corporis virtute firmans perpeti.",
+              "Hostem repellas longius, pacemque dones protinus; ductore sic te praevio, vitemus omne noxium. Deo Patri sit gloria, et Filio, qui a mortuis surrexit, ac Paraclito, in saeculorum saecula. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "veni-sancte-spiritus",
+      "category": "essential",
+      "titleEn": "Veni Sancte Spiritus",
+      "titleLa": "Veni Sancte Spiritus",
+      "descriptionEn": "Sequence of Pentecost.",
+      "tags": [
+        "holy spirit",
+        "sequence",
+        "pentecost"
+      ],
+      "sections": [
+        {
+          "titleEn": "Veni Sancte Spiritus",
+          "titleLa": "Veni Sancte Spiritus",
+          "lines": {
+            "en": [
+              "Come, Holy Spirit, send forth the heavenly radiance of thy light. Come, Father of the poor, come, giver of gifts, come, light of hearts.",
+              "O most blessed Light, fill the inmost hearts of thy faithful. Without thy grace, there is nothing in man, nothing that is harmless.",
+              "Wash what is soiled, water what is dry, heal what is wounded. Bend what is rigid, warm what is cold, guide what has gone astray.",
+              "Give to thy faithful who trust in thee the sevenfold gifts. Grant the reward of virtue, grant the end of salvation, grant everlasting joy. Amen. Alleluia."
+            ],
+            "la": [
+              "Veni, Sancte Spiritus, et emitte caelitus lucis tuae radium. Veni, pater pauperum, veni, dator munerum, veni, lumen cordium.",
+              "O lux beatissima, reple cordis intima tuorum fidelium. Sine tuo numine, nihil est in homine, nihil est innoxium.",
+              "Lava quod est sordidum, riga quod est aridum, sana quod est saucium. Flecte quod est rigidum, fove quod est frigidum, rege quod est devium.",
+              "Da tuis fidelibus in te confidentibus sacrum septenarium. Da virtutis meritum, da salutis exitum, da perenne gaudium. Amen. Alleluia."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "nicene-creed",
+      "category": "essential",
+      "titleEn": "Nicene Creed",
+      "titleLa": "Symbolum Nicaenum",
+      "descriptionEn": "Creed of the Mass.",
+      "tags": [
+        "credo",
+        "creed",
+        "mass"
+      ],
+      "sections": [
+        {
+          "titleEn": "Nicene Creed",
+          "titleLa": "Symbolum Nicaenum",
+          "lines": {
+            "en": [
+              "I believe in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible. And in one Lord Jesus Christ, the only-begotten Son of God, born of the Father before all ages. God from God, Light from Light, true God from true God, begotten, not made, consubstantial with the Father; through him all things were made. For us men and for our salvation he came down from heaven, and by the Holy Spirit was incarnate of the Virgin Mary, and became man. For our sake he was crucified under Pontius Pilate, he suffered death and was buried, and rose again on the third day in accordance with the Scriptures. He ascended into heaven and is seated at the right hand of the Father. He will come again in glory to judge the living and the dead, and his kingdom will have no end. I believe in the Holy Spirit, the Lord, the giver of life, who proceeds from the Father and the Son, who with the Father and the Son is adored and glorified, who has spoken through the prophets. I believe in one, holy, catholic and apostolic Church. I confess one baptism for the forgiveness of sins, and I look forward to the resurrection of the dead and the life of the world to come. Amen."
+            ],
+            "la": [
+              "Credo in unum Deum, Patrem omnipotentem, factorem caeli et terrae, visibilium omnium et invisibilium. Et in unum Dominum Iesum Christum, Filium Dei unigenitum, et ex Patre natum ante omnia saecula. Deum de Deo, lumen de lumine, Deum verum de Deo vero, genitum, non factum, consubstantialem Patri; per quem omnia facta sunt. Qui propter nos homines et propter nostram salutem descendit de caelis, et incarnatus est de Spiritu Sancto ex Maria Virgine, et homo factus est. Crucifixus etiam pro nobis sub Pontio Pilato, passus et sepultus est, et resurrexit tertia die, secundum Scripturas, et ascendit in caelum, sedet ad dexteram Patris. Et iterum venturus est cum gloria, iudicare vivos et mortuos, cuius regni non erit finis. Et in Spiritum Sanctum, Dominum et vivificantem, qui ex Patre Filioque procedit, qui cum Patre et Filio simul adoratur et conglorificatur, qui locutus est per prophetas. Et unam, sanctam, catholicam et apostolicam Ecclesiam. Confiteor unum baptisma in remissionem peccatorum, et exspecto resurrectionem mortuorum, et vitam venturi saeculi. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "litany-sacred-heart",
+      "category": "litany",
+      "titleEn": "Litany of the Sacred Heart",
+      "titleLa": "Litaniae Sacratissimi Cordis Iesu",
+      "descriptionEn": "Invocations to the Heart of Jesus, fountain of life and holiness.",
+      "tags": [
+        "litany"
+      ],
+      "sections": [
+        {
+          "titleEn": "Invocations",
+          "titleLa": "Invocationes",
+          "lines": {
+            "en": [
+              "Lord, have mercy. ",
+              "Christ, have mercy. ",
+              "Lord, have mercy. ",
+              "Christ, hear us. ",
+              "Christ, graciously hear us. ",
+              "God the Father of heaven, ",
+              "God the Son, Redeemer of the world, ",
+              "God the Holy Spirit, ",
+              "Holy Trinity, one God, ",
+              "Heart of Jesus, Son of the eternal Father, ",
+              "Heart of Jesus, formed by the Holy Spirit in the womb of the Virgin Mother, ",
+              "Heart of Jesus, substantially united to the Word of God, ",
+              "Heart of Jesus, of infinite majesty, ",
+              "Heart of Jesus, holy temple of God, ",
+              "Heart of Jesus, tabernacle of the Most High, ",
+              "Heart of Jesus, house of God and gate of heaven, ",
+              "Heart of Jesus, burning furnace of charity, ",
+              "Heart of Jesus, abode of justice and love, ",
+              "Heart of Jesus, full of goodness and love, ",
+              "Heart of Jesus, abyss of all virtues, ",
+              "Heart of Jesus, most worthy of all praise, ",
+              "Heart of Jesus, king and centre of all hearts, ",
+              "Heart of Jesus, in whom are all the treasures of wisdom and knowledge, ",
+              "Heart of Jesus, in whom dwelleth all the fullness of the divinity, ",
+              "Heart of Jesus, in whom the Father was well pleased, ",
+              "Heart of Jesus, of whose fullness we have all received, ",
+              "Heart of Jesus, desire of the everlasting hills, ",
+              "Heart of Jesus, patient and most merciful, ",
+              "Heart of Jesus, rich unto all who call upon thee, ",
+              "Heart of Jesus, fountain of life and holiness, ",
+              "Heart of Jesus, propitiation for our sins, ",
+              "Heart of Jesus, overwhelmed with reproaches, ",
+              "Heart of Jesus, bruised for our iniquities, ",
+              "Heart of Jesus, obedient even unto death, ",
+              "Heart of Jesus, pierced with a lance, ",
+              "Heart of Jesus, source of all consolation, ",
+              "Heart of Jesus, our life and resurrection, ",
+              "Heart of Jesus, our peace and reconciliation, ",
+              "Heart of Jesus, victim for sins, ",
+              "Heart of Jesus, salvation of those who trust in thee, ",
+              "Heart of Jesus, hope of those who die in thee, ",
+              "Heart of Jesus, delight of all the saints, ",
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord. ",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord. ",
+              "Lamb of God, who takest away the sins of the world, have mercy on us. "
+            ],
+            "la": [
+              "Lord, have mercy. ",
+              "Christ, have mercy. ",
+              "Lord, have mercy. ",
+              "Christ, hear us. ",
+              "Christ, graciously hear us. ",
+              "God the Father of heaven, ",
+              "God the Son, Redeemer of the world, ",
+              "God the Holy Spirit, ",
+              "Holy Trinity, one God, ",
+              "Heart of Jesus, Son of the eternal Father, ",
+              "Heart of Jesus, formed by the Holy Spirit in the womb of the Virgin Mother, ",
+              "Heart of Jesus, substantially united to the Word of God, ",
+              "Heart of Jesus, of infinite majesty, ",
+              "Heart of Jesus, holy temple of God, ",
+              "Heart of Jesus, tabernacle of the Most High, ",
+              "Heart of Jesus, house of God and gate of heaven, ",
+              "Heart of Jesus, burning furnace of charity, ",
+              "Heart of Jesus, abode of justice and love, ",
+              "Heart of Jesus, full of goodness and love, ",
+              "Heart of Jesus, abyss of all virtues, ",
+              "Heart of Jesus, most worthy of all praise, ",
+              "Heart of Jesus, king and centre of all hearts, ",
+              "Heart of Jesus, in whom are all the treasures of wisdom and knowledge, ",
+              "Heart of Jesus, in whom dwelleth all the fullness of the divinity, ",
+              "Heart of Jesus, in whom the Father was well pleased, ",
+              "Heart of Jesus, of whose fullness we have all received, ",
+              "Heart of Jesus, desire of the everlasting hills, ",
+              "Heart of Jesus, patient and most merciful, ",
+              "Heart of Jesus, rich unto all who call upon thee, ",
+              "Heart of Jesus, fountain of life and holiness, ",
+              "Heart of Jesus, propitiation for our sins, ",
+              "Heart of Jesus, overwhelmed with reproaches, ",
+              "Heart of Jesus, bruised for our iniquities, ",
+              "Heart of Jesus, obedient even unto death, ",
+              "Heart of Jesus, pierced with a lance, ",
+              "Heart of Jesus, source of all consolation, ",
+              "Heart of Jesus, our life and resurrection, ",
+              "Heart of Jesus, our peace and reconciliation, ",
+              "Heart of Jesus, victim for sins, ",
+              "Heart of Jesus, salvation of those who trust in thee, ",
+              "Heart of Jesus, hope of those who die in thee, ",
+              "Heart of Jesus, delight of all the saints, ",
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord. ",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord. ",
+              "Lamb of God, who takest away the sins of the world, have mercy on us. "
+            ]
+          }
+        },
+        {
+          "titleEn": "Concluding Prayer",
+          "titleLa": "Oratio",
+          "lines": {
+            "en": [
+              "V/. Jesus, meek and humble of heart.",
+              "R/. Make our hearts like unto thine.",
+              "Let us pray. Almighty and everlasting God, look upon the Heart of thy most beloved Son, and upon the praises and satisfaction which he offers thee in the name of sinners; and grant, we beseech thee, that we who implore thy mercy may obtain pardon for our sins in the name of the same Jesus Christ thy Son, who liveth and reigneth with thee, in the unity of the Holy Spirit, God, world without end. Amen."
+            ],
+            "la": [
+              "V/. Iesu, mitis et humilis corde.",
+              "R/. Fac cor nostrum secundum cor tuum.",
+              "Oremus. Omnipotens sempiterne Deus, respice in Cor dilectissimi Filii tui, et in laudes et satisfactiones quas tibi in nomine peccatorum defert; eisque misericordiam tuam implorantibus, veniam delictorum concede, in nomine eiusdem Iesu Christi Filii tui, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "litany-st-joseph",
+      "category": "litany",
+      "titleEn": "Litany of St Joseph",
+      "titleLa": "Litaniae Sancti Ioseph",
+      "descriptionEn": "Joseph, spouse of Mary, guardian of the Redeemer and patron of the dying.",
+      "tags": [
+        "litany"
+      ],
+      "sections": [
+        {
+          "titleEn": "Invocations",
+          "titleLa": "Invocationes",
+          "lines": {
+            "en": [
+              "Lord, have mercy on us. pray for us.",
+              "Christ, have mercy on us. pray for us.",
+              "Lord, have mercy on us. pray for us.",
+              "Christ, hear us. pray for us.",
+              "Christ, graciously hear us. pray for us.",
+              "God the Father of heaven, have mercy on us. pray for us.",
+              "God the Son, Redeemer of the world, have mercy on us. pray for us.",
+              "God the Holy Spirit, have mercy on us. pray for us.",
+              "Holy Trinity, one God, have mercy on us. pray for us.",
+              "Holy Mary, pray for us.",
+              "Saint Joseph, pray for us.",
+              "Noble offspring of David, pray for us.",
+              "Light of the patriarchs, pray for us.",
+              "Spouse of the Mother of God, pray for us.",
+              "Chaste guardian of the Virgin, pray for us.",
+              "Foster father of the Son of God, pray for us.",
+              "Zealous defender of Christ, pray for us.",
+              "Head of the Holy Family, pray for us.",
+              "Joseph most just, pray for us.",
+              "Joseph most chaste, pray for us.",
+              "Joseph most prudent, pray for us.",
+              "Joseph most strong, pray for us.",
+              "Joseph most obedient, pray for us.",
+              "Joseph most faithful, pray for us.",
+              "Mirror of patience, pray for us.",
+              "Lover of poverty, pray for us.",
+              "Model of workmen, pray for us.",
+              "Glory of home life, pray for us.",
+              "Guardian of virgins, pray for us.",
+              "Pillar of families, pray for us.",
+              "Solace of the wretched, pray for us.",
+              "Hope of the sick, pray for us.",
+              "Patron of the dying, pray for us.",
+              "Terror of demons, pray for us.",
+              "Protector of the Holy Church, pray for us.",
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord. pray for us.",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord. pray for us.",
+              "Lamb of God, who takest away the sins of the world, have mercy on us. pray for us."
+            ],
+            "la": [
+              "Lord, have mercy on us. ora pro nobis.",
+              "Christ, have mercy on us. ora pro nobis.",
+              "Lord, have mercy on us. ora pro nobis.",
+              "Christ, hear us. ora pro nobis.",
+              "Christ, graciously hear us. ora pro nobis.",
+              "God the Father of heaven, have mercy on us. ora pro nobis.",
+              "God the Son, Redeemer of the world, have mercy on us. ora pro nobis.",
+              "God the Holy Spirit, have mercy on us. ora pro nobis.",
+              "Holy Trinity, one God, have mercy on us. ora pro nobis.",
+              "Holy Mary, ora pro nobis.",
+              "Saint Joseph, ora pro nobis.",
+              "Noble offspring of David, ora pro nobis.",
+              "Light of the patriarchs, ora pro nobis.",
+              "Spouse of the Mother of God, ora pro nobis.",
+              "Chaste guardian of the Virgin, ora pro nobis.",
+              "Foster father of the Son of God, ora pro nobis.",
+              "Zealous defender of Christ, ora pro nobis.",
+              "Head of the Holy Family, ora pro nobis.",
+              "Joseph most just, ora pro nobis.",
+              "Joseph most chaste, ora pro nobis.",
+              "Joseph most prudent, ora pro nobis.",
+              "Joseph most strong, ora pro nobis.",
+              "Joseph most obedient, ora pro nobis.",
+              "Joseph most faithful, ora pro nobis.",
+              "Mirror of patience, ora pro nobis.",
+              "Lover of poverty, ora pro nobis.",
+              "Model of workmen, ora pro nobis.",
+              "Glory of home life, ora pro nobis.",
+              "Guardian of virgins, ora pro nobis.",
+              "Pillar of families, ora pro nobis.",
+              "Solace of the wretched, ora pro nobis.",
+              "Hope of the sick, ora pro nobis.",
+              "Patron of the dying, ora pro nobis.",
+              "Terror of demons, ora pro nobis.",
+              "Protector of the Holy Church, ora pro nobis.",
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord. ora pro nobis.",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord. ora pro nobis.",
+              "Lamb of God, who takest away the sins of the world, have mercy on us. ora pro nobis."
+            ]
+          }
+        },
+        {
+          "titleEn": "Concluding Prayer",
+          "titleLa": "Oratio",
+          "lines": {
+            "en": [
+              "V/. He made him lord of his house.",
+              "R/. And ruler of all his possessions.",
+              "Let us pray. O God, who in thine ineffable providence didst choose blessed Joseph to be the spouse of thy most holy Mother, grant, we beseech thee, that we may be made worthy to have him for our intercessor in heaven, whom on earth we venerate as our protector. Who livest and reignest world without end. Amen."
+            ],
+            "la": [
+              "V/. Constituit eum dominum domus suae.",
+              "R/. Et principem omnis possessionis suae.",
+              "Oremus. Deus, qui ineffabili providentia beatum Ioseph sanctissimae Genetricis tuae sponsum eligere dignatus es; praesta, quaesumus, ut quem protectorem veneramur in terris, intercessorem habere mereamur in caelis. Qui vivis et regnas in saecula saeculorum. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "litany-holy-name",
+      "category": "litany",
+      "titleEn": "Litany of the Most Holy Name of Jesus",
+      "titleLa": "Litaniae Sanctissimi Nominis Iesu",
+      "descriptionEn": "The Holy Name of Jesus, King of glory and Sun of justice.",
+      "tags": [
+        "litany"
+      ],
+      "sections": [
+        {
+          "titleEn": "Invocations",
+          "titleLa": "Invocationes",
+          "lines": {
+            "en": [
+              "Lord, have mercy on us. have mercy on us.",
+              "Christ, have mercy on us. have mercy on us.",
+              "Lord, have mercy on us. have mercy on us.",
+              "Christ, hear us. have mercy on us.",
+              "Christ, graciously hear us. have mercy on us.",
+              "God the Father of heaven, have mercy on us. have mercy on us.",
+              "God the Son, Redeemer of the world, have mercy on us. have mercy on us.",
+              "God the Holy Spirit, have mercy on us. have mercy on us.",
+              "Holy Trinity, one God, have mercy on us. have mercy on us.",
+              "Jesus, Son of the living God, have mercy on us.",
+              "Jesus, splendour of the Father, have mercy on us.",
+              "Jesus, brightness of eternal light, have mercy on us.",
+              "Jesus, King of glory, have mercy on us.",
+              "Jesus, Sun of justice, have mercy on us.",
+              "Jesus, Son of the Virgin Mary, have mercy on us.",
+              "Jesus, most amiable, have mercy on us.",
+              "Jesus, most admirable, have mercy on us.",
+              "Jesus, mighty God, have mercy on us.",
+              "Jesus, Father of the world to come, have mercy on us.",
+              "Jesus, Angel of great counsel, have mercy on us.",
+              "Jesus, most powerful, have mercy on us.",
+              "Jesus, most patient, have mercy on us.",
+              "Jesus, most obedient, have mercy on us.",
+              "Jesus, meek and humble of heart, have mercy on us.",
+              "Jesus, lover of chastity, have mercy on us.",
+              "Jesus, lover of us, have mercy on us.",
+              "Jesus, God of peace, have mercy on us.",
+              "Jesus, author of life, have mercy on us.",
+              "Jesus, model of virtues, have mercy on us.",
+              "Jesus, zealous lover of souls, have mercy on us.",
+              "Jesus, our God, have mercy on us.",
+              "Jesus, our refuge, have mercy on us.",
+              "Jesus, Father of the poor, have mercy on us.",
+              "Jesus, treasure of the faithful, have mercy on us.",
+              "Jesus, good Shepherd, have mercy on us.",
+              "Jesus, true Light, have mercy on us.",
+              "Jesus, eternal Wisdom, have mercy on us.",
+              "Jesus, infinite Goodness, have mercy on us.",
+              "Jesus, our way and our life, have mercy on us.",
+              "Jesus, joy of angels, have mercy on us.",
+              "Jesus, King of patriarchs, have mercy on us.",
+              "Jesus, Master of apostles, have mercy on us.",
+              "Jesus, teacher of evangelists, have mercy on us.",
+              "Jesus, strength of martyrs, have mercy on us.",
+              "Jesus, light of confessors, have mercy on us.",
+              "Jesus, purity of virgins, have mercy on us.",
+              "Jesus, crown of all saints, have mercy on us.",
+              "Be merciful, spare us, O Jesus. have mercy on us.",
+              "Be merciful, graciously hear us, O Jesus. have mercy on us.",
+              "From all evil, deliver us, O Jesus. have mercy on us.",
+              "From all sin, deliver us, O Jesus. have mercy on us.",
+              "From thy wrath, deliver us, O Jesus. have mercy on us.",
+              "From the snares of the devil, deliver us, O Jesus. have mercy on us.",
+              "From the spirit of fornication, deliver us, O Jesus. have mercy on us.",
+              "From everlasting death, deliver us, O Jesus. have mercy on us.",
+              "From neglect of thy inspirations, deliver us, O Jesus. have mercy on us.",
+              "By the mystery of thy holy incarnation, deliver us, O Jesus. have mercy on us.",
+              "By thy nativity, deliver us, O Jesus. have mercy on us.",
+              "By thy infancy, deliver us, O Jesus. have mercy on us.",
+              "By thy most divine life, deliver us, O Jesus. have mercy on us.",
+              "By thy labours, deliver us, O Jesus. have mercy on us.",
+              "By thine agony and passion, deliver us, O Jesus. have mercy on us.",
+              "By thy cross and dereliction, deliver us, O Jesus. have mercy on us.",
+              "By thy languors, deliver us, O Jesus. have mercy on us.",
+              "By thy death and burial, deliver us, O Jesus. have mercy on us.",
+              "By thy resurrection, deliver us, O Jesus. have mercy on us.",
+              "By thine ascension, deliver us, O Jesus. have mercy on us.",
+              "By thine institution of the most holy Eucharist, deliver us, O Jesus. have mercy on us.",
+              "By thy joys, deliver us, O Jesus. have mercy on us.",
+              "By thy glory, deliver us, O Jesus. have mercy on us.",
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord. have mercy on us.",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord. have mercy on us.",
+              "Lamb of God, who takest away the sins of the world, have mercy on us. have mercy on us."
+            ],
+            "la": [
+              "Lord, have mercy on us. miserere nobis.",
+              "Christ, have mercy on us. miserere nobis.",
+              "Lord, have mercy on us. miserere nobis.",
+              "Christ, hear us. miserere nobis.",
+              "Christ, graciously hear us. miserere nobis.",
+              "God the Father of heaven, have mercy on us. miserere nobis.",
+              "God the Son, Redeemer of the world, have mercy on us. miserere nobis.",
+              "God the Holy Spirit, have mercy on us. miserere nobis.",
+              "Holy Trinity, one God, have mercy on us. miserere nobis.",
+              "Jesus, Son of the living God, miserere nobis.",
+              "Jesus, splendour of the Father, miserere nobis.",
+              "Jesus, brightness of eternal light, miserere nobis.",
+              "Jesus, King of glory, miserere nobis.",
+              "Jesus, Sun of justice, miserere nobis.",
+              "Jesus, Son of the Virgin Mary, miserere nobis.",
+              "Jesus, most amiable, miserere nobis.",
+              "Jesus, most admirable, miserere nobis.",
+              "Jesus, mighty God, miserere nobis.",
+              "Jesus, Father of the world to come, miserere nobis.",
+              "Jesus, Angel of great counsel, miserere nobis.",
+              "Jesus, most powerful, miserere nobis.",
+              "Jesus, most patient, miserere nobis.",
+              "Jesus, most obedient, miserere nobis.",
+              "Jesus, meek and humble of heart, miserere nobis.",
+              "Jesus, lover of chastity, miserere nobis.",
+              "Jesus, lover of us, miserere nobis.",
+              "Jesus, God of peace, miserere nobis.",
+              "Jesus, author of life, miserere nobis.",
+              "Jesus, model of virtues, miserere nobis.",
+              "Jesus, zealous lover of souls, miserere nobis.",
+              "Jesus, our God, miserere nobis.",
+              "Jesus, our refuge, miserere nobis.",
+              "Jesus, Father of the poor, miserere nobis.",
+              "Jesus, treasure of the faithful, miserere nobis.",
+              "Jesus, good Shepherd, miserere nobis.",
+              "Jesus, true Light, miserere nobis.",
+              "Jesus, eternal Wisdom, miserere nobis.",
+              "Jesus, infinite Goodness, miserere nobis.",
+              "Jesus, our way and our life, miserere nobis.",
+              "Jesus, joy of angels, miserere nobis.",
+              "Jesus, King of patriarchs, miserere nobis.",
+              "Jesus, Master of apostles, miserere nobis.",
+              "Jesus, teacher of evangelists, miserere nobis.",
+              "Jesus, strength of martyrs, miserere nobis.",
+              "Jesus, light of confessors, miserere nobis.",
+              "Jesus, purity of virgins, miserere nobis.",
+              "Jesus, crown of all saints, miserere nobis.",
+              "Be merciful, spare us, O Jesus. miserere nobis.",
+              "Be merciful, graciously hear us, O Jesus. miserere nobis.",
+              "From all evil, deliver us, O Jesus. miserere nobis.",
+              "From all sin, deliver us, O Jesus. miserere nobis.",
+              "From thy wrath, deliver us, O Jesus. miserere nobis.",
+              "From the snares of the devil, deliver us, O Jesus. miserere nobis.",
+              "From the spirit of fornication, deliver us, O Jesus. miserere nobis.",
+              "From everlasting death, deliver us, O Jesus. miserere nobis.",
+              "From neglect of thy inspirations, deliver us, O Jesus. miserere nobis.",
+              "By the mystery of thy holy incarnation, deliver us, O Jesus. miserere nobis.",
+              "By thy nativity, deliver us, O Jesus. miserere nobis.",
+              "By thy infancy, deliver us, O Jesus. miserere nobis.",
+              "By thy most divine life, deliver us, O Jesus. miserere nobis.",
+              "By thy labours, deliver us, O Jesus. miserere nobis.",
+              "By thine agony and passion, deliver us, O Jesus. miserere nobis.",
+              "By thy cross and dereliction, deliver us, O Jesus. miserere nobis.",
+              "By thy languors, deliver us, O Jesus. miserere nobis.",
+              "By thy death and burial, deliver us, O Jesus. miserere nobis.",
+              "By thy resurrection, deliver us, O Jesus. miserere nobis.",
+              "By thine ascension, deliver us, O Jesus. miserere nobis.",
+              "By thine institution of the most holy Eucharist, deliver us, O Jesus. miserere nobis.",
+              "By thy joys, deliver us, O Jesus. miserere nobis.",
+              "By thy glory, deliver us, O Jesus. miserere nobis.",
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord. miserere nobis.",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord. miserere nobis.",
+              "Lamb of God, who takest away the sins of the world, have mercy on us. miserere nobis."
+            ]
+          }
+        },
+        {
+          "titleEn": "Concluding Prayer",
+          "titleLa": "Oratio",
+          "lines": {
+            "en": [
+              "V/. Blessed be the Name of the Lord.",
+              "R/. From henceforth now and for ever.",
+              "Let us pray. O Lord Jesus Christ, who hast said: Ask and ye shall receive, seek and ye shall find, knock and it shall be opened unto you; grant, we beseech thee, to us who ask the gift of thy most divine love, that we may ever love thee with our whole heart, word and work, and never cease from thy praise. Who livest and reignest world without end. Amen."
+            ],
+            "la": [
+              "V/. Sit nomen Domini benedictum.",
+              "R/. Ex hoc nunc et usque in saeculum.",
+              "Oremus. Domine Iesu Christe, qui dixisti: Petite et accipietis, quaerite et invenietis, pulsate et aperietur vobis; quaesumus, ut nobis petentibus divinissimi tui amoris affectum concedas, ut te toto corde, ore et opere diligamus, et a tua numquam laude cessemus. Qui vivis et regnas in saecula saeculorum. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "litany-saints",
+      "category": "litany",
+      "titleEn": "Litany of the Saints",
+      "titleLa": "Litaniae Sanctorum",
+      "descriptionEn": "The great litany of the Church, invoking angels, apostles, martyrs and virgins.",
+      "tags": [
+        "litany"
+      ],
+      "sections": [
+        {
+          "titleEn": "Invocations",
+          "titleLa": "Invocationes",
+          "lines": {
+            "en": [
+              "Lord, have mercy. pray for us.",
+              "Christ, have mercy. pray for us.",
+              "Lord, have mercy. pray for us.",
+              "Christ, hear us. pray for us.",
+              "Christ, graciously hear us. pray for us.",
+              "God the Father of heaven, have mercy on us. pray for us.",
+              "God the Son, Redeemer of the world, have mercy on us. pray for us.",
+              "God the Holy Spirit, have mercy on us. pray for us.",
+              "Holy Trinity, one God, have mercy on us. pray for us.",
+              "Holy Mary, pray for us.",
+              "Holy Mother of God, pray for us.",
+              "Holy Virgin of virgins, pray for us.",
+              "Saint Michael, pray for us.",
+              "Saint Gabriel, pray for us.",
+              "Saint Raphael, pray for us.",
+              "All ye holy Angels and Archangels, pray for us.",
+              "All ye holy orders of blessed spirits, pray for us.",
+              "Saint John the Baptist, pray for us.",
+              "Saint Joseph, pray for us.",
+              "All ye holy Patriarchs and Prophets, pray for us.",
+              "Saint Peter, pray for us.",
+              "Saint Paul, pray for us.",
+              "Saint Andrew, pray for us.",
+              "Saint John, pray for us.",
+              "All ye holy Apostles and Evangelists, pray for us.",
+              "All ye holy Disciples of the Lord, pray for us.",
+              "All ye holy Innocents, pray for us.",
+              "Saint Stephen, pray for us.",
+              "Saint Lawrence, pray for us.",
+              "All ye holy Martyrs, pray for us.",
+              "Saint Sylvester, pray for us.",
+              "Saint Gregory, pray for us.",
+              "Saint Augustine, pray for us.",
+              "All ye holy Bishops and Confessors, pray for us.",
+              "Saint Benedict, pray for us.",
+              "Saint Francis, pray for us.",
+              "Saint Dominic, pray for us.",
+              "All ye holy Priests and Levites, pray for us.",
+              "All ye holy Monks and Hermits, pray for us.",
+              "Saint Mary Magdalene, pray for us.",
+              "Saint Agatha, pray for us.",
+              "Saint Lucy, pray for us.",
+              "Saint Agnes, pray for us.",
+              "Saint Cecilia, pray for us.",
+              "Saint Catherine, pray for us.",
+              "All ye holy Virgins and Widows, pray for us.",
+              "All ye holy Saints of God, make intercession for us. pray for us.",
+              "Be merciful, spare us, O Lord. pray for us.",
+              "Be merciful, graciously hear us, O Lord. pray for us.",
+              "From all evil, deliver us, O Lord. pray for us.",
+              "From all sin, deliver us, O Lord. pray for us.",
+              "From thy wrath, deliver us, O Lord. pray for us.",
+              "From sudden and unprovided death, deliver us, O Lord. pray for us.",
+              "From the snares of the devil, deliver us, O Lord. pray for us.",
+              "From anger, hatred and all ill will, deliver us, O Lord. pray for us.",
+              "From the spirit of fornication, deliver us, O Lord. pray for us.",
+              "From lightning and tempest, deliver us, O Lord. pray for us.",
+              "From the scourge of earthquake, deliver us, O Lord. pray for us.",
+              "From plague, famine and war, deliver us, O Lord. pray for us.",
+              "From everlasting death, deliver us, O Lord. pray for us.",
+              "By the mystery of thy holy incarnation, deliver us, O Lord. pray for us.",
+              "By thy coming, deliver us, O Lord. pray for us.",
+              "By thy nativity, deliver us, O Lord. pray for us.",
+              "By thy baptism and holy fasting, deliver us, O Lord. pray for us.",
+              "By thy cross and passion, deliver us, O Lord. pray for us.",
+              "By thy death and burial, deliver us, O Lord. pray for us.",
+              "By thy holy resurrection, deliver us, O Lord. pray for us.",
+              "By thine admirable ascension, deliver us, O Lord. pray for us.",
+              "By the coming of the Holy Spirit, the Paraclete, deliver us, O Lord. pray for us.",
+              "In the day of judgment, deliver us, O Lord. pray for us.",
+              "We sinners, beseech thee, hear us. pray for us.",
+              "That thou wouldst spare us, we beseech thee, hear us. pray for us.",
+              "That thou wouldst pardon us, we beseech thee, hear us. pray for us.",
+              "That thou wouldst bring us to true penance, we beseech thee, hear us. pray for us.",
+              "That thou wouldst govern and preserve thy holy Church, we beseech thee, hear us. pray for us.",
+              "That thou wouldst preserve our Apostolic Prelate and all orders of the Church in holy religion, we beseech thee, hear us. pray for us.",
+              "That thou wouldst humble the enemies of holy Church, we beseech thee, hear us. pray for us.",
+              "That thou wouldst give peace and true concord to Christian kings and princes, we beseech thee, hear us. pray for us.",
+              "That thou wouldst grant peace and unity to all Christian people, we beseech thee, hear us. pray for us.",
+              "That thou wouldst bring back to the unity of the Church all who have strayed from the truth, we beseech thee, hear us. pray for us.",
+              "That thou wouldst vouchsafe to give and preserve the fruits of the earth, we beseech thee, hear us. pray for us.",
+              "That thou wouldst grant eternal rest to all the faithful departed, we beseech thee, hear us. pray for us.",
+              "That thou wouldst graciously hear us, we beseech thee, hear us. pray for us.",
+              "Son of God, we beseech thee, hear us. pray for us.",
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord. pray for us.",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord. pray for us.",
+              "Lamb of God, who takest away the sins of the world, have mercy on us. pray for us.",
+              "Christ, hear us. pray for us.",
+              "Christ, graciously hear us. pray for us."
+            ],
+            "la": [
+              "Lord, have mercy. ora pro nobis.",
+              "Christ, have mercy. ora pro nobis.",
+              "Lord, have mercy. ora pro nobis.",
+              "Christ, hear us. ora pro nobis.",
+              "Christ, graciously hear us. ora pro nobis.",
+              "God the Father of heaven, have mercy on us. ora pro nobis.",
+              "God the Son, Redeemer of the world, have mercy on us. ora pro nobis.",
+              "God the Holy Spirit, have mercy on us. ora pro nobis.",
+              "Holy Trinity, one God, have mercy on us. ora pro nobis.",
+              "Holy Mary, ora pro nobis.",
+              "Holy Mother of God, ora pro nobis.",
+              "Holy Virgin of virgins, ora pro nobis.",
+              "Saint Michael, ora pro nobis.",
+              "Saint Gabriel, ora pro nobis.",
+              "Saint Raphael, ora pro nobis.",
+              "All ye holy Angels and Archangels, ora pro nobis.",
+              "All ye holy orders of blessed spirits, ora pro nobis.",
+              "Saint John the Baptist, ora pro nobis.",
+              "Saint Joseph, ora pro nobis.",
+              "All ye holy Patriarchs and Prophets, ora pro nobis.",
+              "Saint Peter, ora pro nobis.",
+              "Saint Paul, ora pro nobis.",
+              "Saint Andrew, ora pro nobis.",
+              "Saint John, ora pro nobis.",
+              "All ye holy Apostles and Evangelists, ora pro nobis.",
+              "All ye holy Disciples of the Lord, ora pro nobis.",
+              "All ye holy Innocents, ora pro nobis.",
+              "Saint Stephen, ora pro nobis.",
+              "Saint Lawrence, ora pro nobis.",
+              "All ye holy Martyrs, ora pro nobis.",
+              "Saint Sylvester, ora pro nobis.",
+              "Saint Gregory, ora pro nobis.",
+              "Saint Augustine, ora pro nobis.",
+              "All ye holy Bishops and Confessors, ora pro nobis.",
+              "Saint Benedict, ora pro nobis.",
+              "Saint Francis, ora pro nobis.",
+              "Saint Dominic, ora pro nobis.",
+              "All ye holy Priests and Levites, ora pro nobis.",
+              "All ye holy Monks and Hermits, ora pro nobis.",
+              "Saint Mary Magdalene, ora pro nobis.",
+              "Saint Agatha, ora pro nobis.",
+              "Saint Lucy, ora pro nobis.",
+              "Saint Agnes, ora pro nobis.",
+              "Saint Cecilia, ora pro nobis.",
+              "Saint Catherine, ora pro nobis.",
+              "All ye holy Virgins and Widows, ora pro nobis.",
+              "All ye holy Saints of God, make intercession for us. ora pro nobis.",
+              "Be merciful, spare us, O Lord. ora pro nobis.",
+              "Be merciful, graciously hear us, O Lord. ora pro nobis.",
+              "From all evil, deliver us, O Lord. ora pro nobis.",
+              "From all sin, deliver us, O Lord. ora pro nobis.",
+              "From thy wrath, deliver us, O Lord. ora pro nobis.",
+              "From sudden and unprovided death, deliver us, O Lord. ora pro nobis.",
+              "From the snares of the devil, deliver us, O Lord. ora pro nobis.",
+              "From anger, hatred and all ill will, deliver us, O Lord. ora pro nobis.",
+              "From the spirit of fornication, deliver us, O Lord. ora pro nobis.",
+              "From lightning and tempest, deliver us, O Lord. ora pro nobis.",
+              "From the scourge of earthquake, deliver us, O Lord. ora pro nobis.",
+              "From plague, famine and war, deliver us, O Lord. ora pro nobis.",
+              "From everlasting death, deliver us, O Lord. ora pro nobis.",
+              "By the mystery of thy holy incarnation, deliver us, O Lord. ora pro nobis.",
+              "By thy coming, deliver us, O Lord. ora pro nobis.",
+              "By thy nativity, deliver us, O Lord. ora pro nobis.",
+              "By thy baptism and holy fasting, deliver us, O Lord. ora pro nobis.",
+              "By thy cross and passion, deliver us, O Lord. ora pro nobis.",
+              "By thy death and burial, deliver us, O Lord. ora pro nobis.",
+              "By thy holy resurrection, deliver us, O Lord. ora pro nobis.",
+              "By thine admirable ascension, deliver us, O Lord. ora pro nobis.",
+              "By the coming of the Holy Spirit, the Paraclete, deliver us, O Lord. ora pro nobis.",
+              "In the day of judgment, deliver us, O Lord. ora pro nobis.",
+              "We sinners, beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst spare us, we beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst pardon us, we beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst bring us to true penance, we beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst govern and preserve thy holy Church, we beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst preserve our Apostolic Prelate and all orders of the Church in holy religion, we beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst humble the enemies of holy Church, we beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst give peace and true concord to Christian kings and princes, we beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst grant peace and unity to all Christian people, we beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst bring back to the unity of the Church all who have strayed from the truth, we beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst vouchsafe to give and preserve the fruits of the earth, we beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst grant eternal rest to all the faithful departed, we beseech thee, hear us. ora pro nobis.",
+              "That thou wouldst graciously hear us, we beseech thee, hear us. ora pro nobis.",
+              "Son of God, we beseech thee, hear us. ora pro nobis.",
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord. ora pro nobis.",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord. ora pro nobis.",
+              "Lamb of God, who takest away the sins of the world, have mercy on us. ora pro nobis.",
+              "Christ, hear us. ora pro nobis.",
+              "Christ, graciously hear us. ora pro nobis."
+            ]
+          }
+        },
+        {
+          "titleEn": "Concluding Prayer",
+          "titleLa": "Oratio",
+          "lines": {
+            "en": [
+              "V/. O Lord, deal not with us according to our sins.",
+              "R/. Neither reward us according to our iniquities.",
+              "Let us pray. O God, whose property is ever to have mercy and to spare, receive our supplication, that we and all thy servants, who are bound by the chain of sins, may by the compassion of thy goodness be mercifully absolved. Through Christ our Lord. Amen."
+            ],
+            "la": [
+              "V/. Domine, non secundum peccata nostra facias nobis.",
+              "R/. Neque secundum iniquitates nostras retribuas nobis.",
+              "Oremus. Deus, cui proprium est misereri semper et parcere, suscipe deprecationem nostram, ut nos et omnes famulos tuos, quos delictorum catena constringit, miseratio tuae pietatis clementer absolvat. Per Christum Dominum nostrum. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "litany-dying",
+      "category": "litany",
+      "titleEn": "Litany for the Dying",
+      "titleLa": "Litaniae pro Morientibus",
+      "descriptionEn": "Intercessions for a soul departing this life.",
+      "tags": [
+        "litany"
+      ],
+      "sections": [
+        {
+          "titleEn": "Invocations",
+          "titleLa": "Invocationes",
+          "lines": {
+            "en": [
+              "Lord, have mercy. pray for this soul.",
+              "Christ, have mercy. pray for this soul.",
+              "Lord, have mercy. pray for this soul.",
+              "Holy Mary, pray for this soul.",
+              "Saint Joseph, pray for this soul.",
+              "Saint Michael the Archangel, pray for this soul.",
+              "All ye holy Angels and Archangels, pray for this soul.",
+              "Saint John the Baptist, pray for this soul.",
+              "All ye holy Apostles, pray for this soul.",
+              "All ye holy Martyrs, pray for this soul.",
+              "All ye holy Confessors, pray for this soul.",
+              "All ye holy Virgins, pray for this soul.",
+              "All ye Saints of God, make intercession for this soul. pray for this soul.",
+              "Be merciful, spare this soul, O Lord. pray for this soul.",
+              "Be merciful, deliver this soul, O Lord. pray for this soul.",
+              "From thy wrath, deliver this soul, O Lord. pray for this soul.",
+              "From the danger of death, deliver this soul, O Lord. pray for this soul.",
+              "From an evil death, deliver this soul, O Lord. pray for this soul.",
+              "From the pains of hell, deliver this soul, O Lord. pray for this soul.",
+              "From all evil, deliver this soul, O Lord. pray for this soul.",
+              "From the power of the devil, deliver this soul, O Lord. pray for this soul.",
+              "By thy nativity, deliver this soul, O Lord. pray for this soul.",
+              "By thy cross and passion, deliver this soul, O Lord. pray for this soul.",
+              "By thy death and burial, deliver this soul, O Lord. pray for this soul.",
+              "By thy glorious resurrection, deliver this soul, O Lord. pray for this soul.",
+              "By thine admirable ascension, deliver this soul, O Lord. pray for this soul.",
+              "By the grace of the Holy Spirit, deliver this soul, O Lord. pray for this soul.",
+              "In the day of judgment, deliver this soul, O Lord. pray for this soul.",
+              "We sinners, beseech thee, hear us. pray for this soul.",
+              "That thou wouldst pardon this soul, we beseech thee, hear us. pray for this soul.",
+              "That thou wouldst open to this soul the gates of paradise, we beseech thee, hear us. pray for this soul.",
+              "Lamb of God, who takest away the sins of the world, spare this soul, O Lord. pray for this soul.",
+              "Lamb of God, who takest away the sins of the world, deliver this soul, O Lord. pray for this soul.",
+              "Lamb of God, who takest away the sins of the world, have mercy on this soul. pray for this soul."
+            ],
+            "la": [
+              "Lord, have mercy. ora pro anima hac.",
+              "Christ, have mercy. ora pro anima hac.",
+              "Lord, have mercy. ora pro anima hac.",
+              "Holy Mary, ora pro anima hac.",
+              "Saint Joseph, ora pro anima hac.",
+              "Saint Michael the Archangel, ora pro anima hac.",
+              "All ye holy Angels and Archangels, ora pro anima hac.",
+              "Saint John the Baptist, ora pro anima hac.",
+              "All ye holy Apostles, ora pro anima hac.",
+              "All ye holy Martyrs, ora pro anima hac.",
+              "All ye holy Confessors, ora pro anima hac.",
+              "All ye holy Virgins, ora pro anima hac.",
+              "All ye Saints of God, make intercession for this soul. ora pro anima hac.",
+              "Be merciful, spare this soul, O Lord. ora pro anima hac.",
+              "Be merciful, deliver this soul, O Lord. ora pro anima hac.",
+              "From thy wrath, deliver this soul, O Lord. ora pro anima hac.",
+              "From the danger of death, deliver this soul, O Lord. ora pro anima hac.",
+              "From an evil death, deliver this soul, O Lord. ora pro anima hac.",
+              "From the pains of hell, deliver this soul, O Lord. ora pro anima hac.",
+              "From all evil, deliver this soul, O Lord. ora pro anima hac.",
+              "From the power of the devil, deliver this soul, O Lord. ora pro anima hac.",
+              "By thy nativity, deliver this soul, O Lord. ora pro anima hac.",
+              "By thy cross and passion, deliver this soul, O Lord. ora pro anima hac.",
+              "By thy death and burial, deliver this soul, O Lord. ora pro anima hac.",
+              "By thy glorious resurrection, deliver this soul, O Lord. ora pro anima hac.",
+              "By thine admirable ascension, deliver this soul, O Lord. ora pro anima hac.",
+              "By the grace of the Holy Spirit, deliver this soul, O Lord. ora pro anima hac.",
+              "In the day of judgment, deliver this soul, O Lord. ora pro anima hac.",
+              "We sinners, beseech thee, hear us. ora pro anima hac.",
+              "That thou wouldst pardon this soul, we beseech thee, hear us. ora pro anima hac.",
+              "That thou wouldst open to this soul the gates of paradise, we beseech thee, hear us. ora pro anima hac.",
+              "Lamb of God, who takest away the sins of the world, spare this soul, O Lord. ora pro anima hac.",
+              "Lamb of God, who takest away the sins of the world, deliver this soul, O Lord. ora pro anima hac.",
+              "Lamb of God, who takest away the sins of the world, have mercy on this soul. ora pro anima hac."
+            ]
+          }
+        },
+        {
+          "titleEn": "Concluding Prayer",
+          "titleLa": "Oratio",
+          "lines": {
+            "en": [
+              "V/. Receive, O Lord, thy servant into the place of salvation.",
+              "R/. Which he hopes to obtain through thy mercy. Amen."
+            ],
+            "la": [
+              "V/. Suscipe, Domine, servum tuum in locum salutis.",
+              "R/. Quam sperat a te consequi misericordiam. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "litany-humility",
+      "category": "litany",
+      "titleEn": "Litany of Humility",
+      "titleLa": "Litaniae Humilitatis",
+      "descriptionEn": "Cardinal Merry del Val’s prayer for freedom from pride and fear.",
+      "tags": [
+        "litany"
+      ],
+      "sections": [
+        {
+          "titleEn": "Invocations",
+          "titleLa": "Invocationes",
+          "lines": {
+            "en": [
+              "O Jesus, meek and humble of heart, hear me.",
+              "From the desire of being esteemed, deliver me, O Jesus.",
+              "From the desire of being loved, deliver me, O Jesus.",
+              "From the desire of being extolled, deliver me, O Jesus.",
+              "From the desire of being honoured, deliver me, O Jesus.",
+              "From the desire of being praised, deliver me, O Jesus.",
+              "From the desire of being preferred to others, deliver me, O Jesus.",
+              "From the desire of being consulted, deliver me, O Jesus.",
+              "From the desire of being approved, deliver me, O Jesus.",
+              "From the fear of being humiliated, deliver me, O Jesus.",
+              "From the fear of being despised, deliver me, O Jesus.",
+              "From the fear of suffering rebukes, deliver me, O Jesus.",
+              "From the fear of being calumniated, deliver me, O Jesus.",
+              "From the fear of being forgotten, deliver me, O Jesus.",
+              "From the fear of being ridiculed, deliver me, O Jesus.",
+              "From the fear of being wronged, deliver me, O Jesus.",
+              "From the fear of being suspected, deliver me, O Jesus.",
+              "That others may be loved more than I, Jesus, grant me the grace to desire it.",
+              "That others may be esteemed more than I, Jesus, grant me the grace to desire it.",
+              "That in the opinion of the world, others may increase and I may decrease, Jesus, grant me the grace to desire it.",
+              "That others may be chosen and I set aside, Jesus, grant me the grace to desire it.",
+              "That others may be praised and I unnoticed, Jesus, grant me the grace to desire it.",
+              "That others may be preferred to me in everything, Jesus, grant me the grace to desire it.",
+              "That others may become holier than I, provided that I may become as holy as I should, Jesus, grant me the grace to desire it."
+            ],
+            "la": [
+              "O Iesu, mitis et humilis corde, exaudi me.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Libera me, Iesu.",
+              "Iesu, da mihi gratiam id desiderandi.",
+              "Iesu, da mihi gratiam id desiderandi.",
+              "Iesu, da mihi gratiam id desiderandi.",
+              "Iesu, da mihi gratiam id desiderandi.",
+              "Iesu, da mihi gratiam id desiderandi.",
+              "Iesu, da mihi gratiam id desiderandi.",
+              "Iesu, da mihi gratiam id desiderandi."
+            ]
+          }
+        },
+        {
+          "titleEn": "Concluding Prayer",
+          "titleLa": "Oratio",
+          "lines": {
+            "en": [
+              "O Jesus, meek and humble of heart, make my heart like unto thine. Amen."
+            ],
+            "la": [
+              "O Iesu, mitis et humilis corde, fac cor meum secundum cor tuum. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "benediction",
+      "category": "eucharistic",
+      "titleEn": "Benediction of the Blessed Sacrament",
+      "titleLa": "Benedictio Sanctissimi Sacramenti",
+      "descriptionEn": "O Salutaris, Tantum Ergo and the Divine Praises.",
+      "tags": [
+        "benediction",
+        "eucharist",
+        "adoration"
+      ],
+      "sections": [
+        {
+          "titleEn": "O Salutaris Hostia",
+          "titleLa": "O Salutaris Hostia",
+          "lines": {
+            "en": [
+              "O saving Victim, opening wide the gate of heaven to man below; our foes press on from every side; thine aid supply, thy strength bestow.",
+              "To thy great name be endless praise, immortal Godhead, one in three; O grant us endless length of days in our true native land with thee. Amen."
+            ],
+            "la": [
+              "O salutaris hostia, quae caeli pandis ostium, bella premunt hostilia, da robur, fer auxilium.",
+              "Uni trinoque Domino sit sempiterna gloria, qui vitam sine termino nobis donet in patria. Amen."
+            ]
+          }
+        },
+        {
+          "titleEn": "Tantum Ergo",
+          "titleLa": "Tantum Ergo Sacramentum",
+          "lines": {
+            "en": [
+              "Down in adoration falling, lo! the sacred Host we hail; lo! o'er ancient forms departing, newer rites of grace prevail; faith for all defects supplying, where the feeble senses fail.",
+              "To the everlasting Father, and the Son who reigns on high, with the Holy Ghost proceeding forth from each eternally, be salvation, honour, blessing, might and endless majesty. Amen."
+            ],
+            "la": [
+              "Tantum ergo Sacramentum veneremur cernui; et antiquum documentum novo cedat ritui; praestet fides supplementum sensuum defectui.",
+              "Genitori, Genitoque laus et iubilatio, salus, honor, virtus quoque sit et benedictio; procedenti ab utroque compar sit laudatio. Amen."
+            ]
+          }
+        },
+        {
+          "titleEn": "Divine Praises",
+          "titleLa": "Laudes Divinae",
+          "lines": {
+            "en": [
+              "Blessed be God.",
+              "Blessed be his holy Name.",
+              "Blessed be Jesus Christ, true God and true Man.",
+              "Blessed be the Name of Jesus.",
+              "Blessed be his most Sacred Heart.",
+              "Blessed be his most Precious Blood.",
+              "Blessed be Jesus in the most holy Sacrament of the Altar.",
+              "Blessed be the Holy Spirit, the Paraclete.",
+              "Blessed be the great Mother of God, Mary most holy.",
+              "Blessed be her holy and immaculate Conception.",
+              "Blessed be her glorious Assumption.",
+              "Blessed be the name of Mary, Virgin and Mother.",
+              "Blessed be Saint Joseph, her most chaste spouse.",
+              "Blessed be God in his angels and in his saints."
+            ],
+            "la": [
+              "Benedictus Deus.",
+              "Benedictum nomen sanctum eius.",
+              "Benedictus Iesus Christus, verus Deus et verus homo.",
+              "Benedictum nomen Iesu.",
+              "Benedictum Cor eius sacratissimum.",
+              "Benedictus Sanguis eius pretiosissimus.",
+              "Benedictus Iesus in sanctissimo altaris Sacramento.",
+              "Benedictus Spiritus Sanctus Paraclitus.",
+              "Benedicta excelsa Mater Dei, Maria sanctissima.",
+              "Benedicta sancta eius et immaculata Conceptio.",
+              "Benedicta eius gloriosa Assumptio.",
+              "Benedictum nomen Mariae, Virginis et Matris.",
+              "Benedictus sanctus Ioseph, eius castissimus sponsus.",
+              "Benedictus Deus in angelis suis et in sanctis suis."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "adoro-te-devote",
+      "category": "eucharistic",
+      "titleEn": "Adoro Te Devote",
+      "titleLa": "Adoro Te Devote",
+      "descriptionEn": "Hymn of St Thomas Aquinas to the Blessed Sacrament.",
+      "tags": [
+        "eucharist",
+        "hymn",
+        "adoration"
+      ],
+      "sections": [
+        {
+          "titleEn": "Adoro Te Devote",
+          "titleLa": "Adoro Te Devote",
+          "lines": {
+            "en": [
+              "Humbly I adore thee, Verity unseen, who thy glory hidest 'neath these shadows mean; lo, to thee surrendered, my whole heart is bowed, tranced as it beholds thee, shrined within the cloud.",
+              "Taste and touch and vision to discern thee fail; faith that comes by hearing pierces through the veil. I believe whatever God's own Son declared; nothing can be truer than Truth's own word.",
+              "On the cross lay hidden but thy Deity; here is also hidden thy humanity; but in both believing and confessing, Lord, ask I what the dying thief of thee implored.",
+              "Though thy wounds, like Thomas, I behold not now, thee my Lord confessing and my God, I bow; give me ever stronger faith in thee above, daily brighter hope, and ever greater love.",
+              "O memorial wondrous of the Lord's own death, living Bread, that givest life to man beneath; grant my soul may ever feed on thee, and taste the sweetness thou bestowest, never to waste.",
+              "Pelican of mercy, Jesus, Lord and God, cleanse me, wretched sinner, in thy precious Blood; Blood whereof a single drop for sinners spilt can purge the entire world from all its guilt.",
+              "Jesus, whom I look at shrouded here below, I beseech thee, send me what I thirst for so: some day to gaze on thee face to face in light, and be blest for ever with thy glory's sight. Amen."
+            ],
+            "la": [
+              "Adoro te devote, latens Deitas, quae sub his figuris vere latitas; tibi se cor meum totum subiicit, quia te contemplans totum deficit.",
+              "Visus, tactus, gustus in te fallitur, sed auditu solo tuto creditur. Credo quidquid dixit Dei Filius; nil hoc verbo Veritatis verius.",
+              "In cruce latebat sola Deitas, at hic latet simul et humanitas; ambo tamen credens atque confitens, peto quod petivit latro paenitens.",
+              "Plagas, sicut Thomas, non intueor, Deum tamen meum te confiteor. Fac me tibi semper magis credere, in te spem habere, te diligere.",
+              "O memoriale mortis Domini, panis vivus, vitam praestans homini, praesta meae menti de te vivere, et te illi semper dulce sapere.",
+              "Pie pellicane, Iesu Domine, me immundum munda tuo sanguine, cuius una stilla salvum facere totum mundum quit ab omni scelere.",
+              "Iesu, quem velatum nunc aspicio, oro, fiat illud quod tam sitio; ut te revelata cernens facie, visu sim beatus tuae gloriae. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ave-verum",
+      "category": "eucharistic",
+      "titleEn": "Ave Verum Corpus",
+      "titleLa": "Ave Verum Corpus",
+      "descriptionEn": "Eucharistic hymn.",
+      "tags": [
+        "eucharist",
+        "hymn"
+      ],
+      "sections": [
+        {
+          "titleEn": "Ave Verum Corpus",
+          "titleLa": "Ave Verum Corpus",
+          "lines": {
+            "en": [
+              "Hail, true Body, born of the Virgin Mary, who truly suffered and was sacrificed on the cross for man; whose pierced side flowed with water and blood; be for us a foretaste in the trial of death. O sweet Jesus, O merciful Jesus, O Jesus, Son of Mary."
+            ],
+            "la": [
+              "Ave verum corpus, natum de Maria Virgine, vere passum, immolatum in cruce pro homine, cuius latus perforatum fluxit aqua et sanguine; esto nobis praegustatum in mortis examine. O dulcis Iesu, o pie Iesu, o Iesu, fili Mariae."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "anima-christi",
+      "category": "eucharistic",
+      "titleEn": "Anima Christi",
+      "titleLa": "Anima Christi",
+      "descriptionEn": "Prayer after Communion.",
+      "tags": [
+        "communion",
+        "eucharist"
+      ],
+      "sections": [
+        {
+          "titleEn": "Anima Christi",
+          "titleLa": "Anima Christi",
+          "lines": {
+            "en": [
+              "Soul of Christ, sanctify me. Body of Christ, save me. Blood of Christ, inebriate me. Water from the side of Christ, wash me. Passion of Christ, strengthen me. O good Jesus, hear me. Within thy wounds hide me. Suffer me not to be separated from thee. From the malignant enemy defend me. In the hour of my death call me, and bid me come unto thee, that with thy saints I may praise thee for ever and ever. Amen."
+            ],
+            "la": [
+              "Anima Christi, sanctifica me. Corpus Christi, salva me. Sanguis Christi, inebria me. Aqua lateris Christi, lava me. Passio Christi, conforta me. O bone Iesu, exaudi me. Intra tua vulnera absconde me. Ne permittas me separari a te. Ab hoste maligno defende me. In hora mortis meae voca me, et iube me venire ad te, ut cum sanctis tuis laudem te in saecula saeculorum. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "spiritual-communion",
+      "category": "eucharistic",
+      "titleEn": "Act of Spiritual Communion",
+      "titleLa": "Communio Spiritualis",
+      "descriptionEn": "Prayer of St Alphonsus Liguori.",
+      "tags": [
+        "communion",
+        "eucharist"
+      ],
+      "sections": [
+        {
+          "titleEn": "Spiritual Communion",
+          "titleLa": "Communio Spiritualis",
+          "lines": {
+            "en": [
+              "My Jesus, I believe that thou art present in the most holy Sacrament. I love thee above all things, and I desire to receive thee into my soul. Since I cannot now receive thee sacramentally, come at least spiritually into my heart. I embrace thee as if thou wert already there, and unite myself wholly to thee. Never permit me to be separated from thee. Amen."
+            ],
+            "la": [
+              "Iesu mi, credo te in sanctissimo Sacramento praesentem esse. Te super omnia amo, et in animam meam te recipere desidero. Cum te nunc sacramentaliter recipere non possim, veni saltem spiritualiter in cor meum. Te amplector quasi iam adsis, et me totum tibi unio. Ne umquam a te separari permittas. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "acts-of-contrition",
+      "category": "confession",
+      "titleEn": "Acts of Contrition",
+      "titleLa": "Actus Contritionis",
+      "descriptionEn": "Traditional and alternate forms.",
+      "tags": [
+        "confession",
+        "contrition"
+      ],
+      "sections": [
+        {
+          "titleEn": "Traditional Act of Contrition",
+          "titleLa": "Actus Contritionis",
+          "lines": {
+            "en": [
+              "O my God, I am heartily sorry for having offended thee, and I detest all my sins because I dread the loss of heaven and the pains of hell; but most of all because they offend thee, my God, who art all good and deserving of all my love. I firmly resolve, with the help of thy grace, to confess my sins, to do penance, and to amend my life. Amen."
+            ],
+            "la": [
+              "Deus meus, ex toto corde paenitet me omnium meorum peccatorum, eaque detestor, quia peccando, non solum poenas a te iuste statutas promeritus sum, sed praesertim quia offendi te, summum bonum, ac dignum qui super omnia diligaris. Ideo firmiter propono, adiuvante gratia tua, de cetero me non peccaturum peccandique occasiones proximas fugiturum. Amen."
+            ]
+          }
+        },
+        {
+          "titleEn": "Alternate Act of Contrition",
+          "titleLa": "Alia Forma",
+          "lines": {
+            "en": [
+              "Lord Jesus, Son of God, have mercy on me, a sinner. I am sorry for my sins with all my heart; in choosing to do wrong and failing to do good, I have sinned against thee, whom I should love above all things. I firmly intend, with thy help, to do penance, to sin no more, and to avoid whatever leads me to sin. Our Saviour Jesus Christ suffered and died for us; in his name, my God, have mercy. Amen."
+            ],
+            "la": [
+              "Domine Iesu, Fili Dei, miserere mei peccatoris. Ex toto corde de peccatis meis doleo; eligendo malum et omittendo bonum, peccavi in te, quem super omnia diligere debeo. Firmiter propono, adiuvante gratia tua, paenitentiam agere, non amplius peccare, et omnia quae ad peccatum inducunt fugere. Salvator noster Iesus Christus passus et mortuus est pro nobis; in nomine eius, Deus meus, miserere. Amen."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "confession-guide",
+      "category": "confession",
+      "titleEn": "Guide to Confession",
+      "titleLa": "De Confessione",
+      "descriptionEn": "Step-by-step preparation and celebration.",
+      "tags": [
+        "confession",
+        "guide"
+      ],
+      "sections": [
+        {
+          "titleEn": "Before Confession",
+          "titleLa": "Ante Confessionem",
+          "lines": {
+            "en": [
+              "1. Examine your conscience by the Ten Commandments and the Beatitudes, noting mortal sins in kind and number.",
+              "2. Be truly sorry for your sins and resolve, with God's grace, not to sin again and to avoid near occasions of sin.",
+              "3. Pray to the Holy Spirit for light and courage."
+            ],
+            "la": [
+              "1. Conscientiam tuam per Decem Praecepta et Beatitudines examina, peccata mortalia specie et numero notans.",
+              "2. Vere de peccatis dole et propone, gratia Dei adiuvante, non amplius peccare et occasiones proximas fugere.",
+              "3. Spiritum Sanctum pro lumine et fortitudine invoca."
+            ]
+          }
+        },
+        {
+          "titleEn": "In the Confessional",
+          "titleLa": "In Confessione",
+          "lines": {
+            "en": [
+              "Make the Sign of the Cross and say: Bless me, Father, for I have sinned. It has been (time) since my last confession.",
+              "Confess your sins simply and honestly, beginning with the most serious. Answer the priest's questions truthfully.",
+              "Listen to his counsel and accept the penance he gives. Pray an Act of Contrition with true sorrow.",
+              "Receive absolution: I absolve you from your sins, in the name of the Father, and of the Son, and of the Holy Spirit. Amen."
+            ],
+            "la": [
+              "Signum crucis fac et dic: Benedic mihi, Pater, quia peccavi. A tempore (tempus) ab ultima confessione.",
+              "Peccata tua simpliciter et sincere confitere, a gravioribus incipiens. Quaestionibus sacerdotis veraciter responde.",
+              "Consilium eius audi et paenitentiam ab eo datam accipe. Actum contritionis vero dolore recita.",
+              "Absolutionem accipe: Ego te absolvo a peccatis tuis, in nomine Patris, et Filii, et Spiritus Sancti. Amen."
+            ]
+          }
+        },
+        {
+          "titleEn": "After Confession",
+          "titleLa": "Post Confessionem",
+          "lines": {
+            "en": [
+              "Do your penance promptly and devoutly. Thank God for his mercy, and keep your resolution of amendment."
+            ],
+            "la": [
+              "Paenitentiam prompte et devote perage. Deo pro misericordia eius gratias age, et propositum emendationis serva."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "stations-of-the-cross",
+      "category": "stations",
+      "titleEn": "Stations of the Cross",
+      "titleLa": "Via Crucis",
+      "descriptionEn": "Fourteen stations with Stabat Mater stanzas.",
+      "tags": [
+        "stations",
+        "lent",
+        "passion",
+        "stabat mater"
+      ],
+      "sections": [
+        {
+          "titleEn": "Station 1: Jesus is condemned to death",
+          "titleLa": "Statio 1: Iesus ad mortem damnatur",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus is condemned to death. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "At the cross her station keeping, stood the mournful Mother weeping, close to Jesus to the last.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus ad mortem damnatur. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Stabat Mater dolorosa iuxta crucem lacrimosa, dum pendebat Filius.",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 2: Jesus carries his cross",
+          "titleLa": "Statio 2: Iesus crucem baiulat",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus carries his cross. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "Through her heart, his sorrow sharing, all his bitter anguish bearing, now at length the sword had passed.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus crucem baiulat. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Cuius animam gementem, contristatam et dolentem, pertransivit gladius.",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 3: Jesus falls the first time",
+          "titleLa": "Statio 3: Iesus primo cadit",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus falls the first time. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "O how sad and sore distressed was that Mother highly blessed of the sole-begotten One.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus primo cadit. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "O quam tristis et afflicta fuit illa benedicta, Mater Unigeniti!",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 4: Jesus meets his Mother",
+          "titleLa": "Statio 4: Iesus Matri occurrit",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus meets his Mother. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "Christ above in torment hangs; she beneath beholds the pangs of her dying, glorious Son.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus Matri occurrit. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Quae maerebat et dolebat, pia Mater, dum videbat nati poenas incliti.",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 5: Simon of Cyrene helps Jesus carry the cross",
+          "titleLa": "Statio 5: Simon Cyrenaeus Iesum adiuvat",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Simon of Cyrene helps Jesus carry the cross. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "Is there one who would not weep, whelmed in miseries so deep, Christ's dear Mother to behold?",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Simon Cyrenaeus Iesum adiuvat. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Quis est homo qui non fleret, Matrem Christi si videret in tanto supplicio?",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 6: Veronica wipes the face of Jesus",
+          "titleLa": "Statio 6: Veronica faciem Iesu abstergit",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Veronica wipes the face of Jesus. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "Can the human heart refrain from partaking in her pain, in that Mother's pain untold?",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Veronica faciem Iesu abstergit. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Quis non posset contristari, Christi Matrem contemplari dolentem cum Filio?",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 7: Jesus falls the second time",
+          "titleLa": "Statio 7: Iesus secundo cadit",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus falls the second time. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "Bruised, derided, cursed, defiled, she beheld her tender child, all with bloody scourges rent.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus secundo cadit. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Pro peccatis suae gentis vidit Iesum in tormentis, et flagellis subditum.",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 8: Jesus meets the women of Jerusalem",
+          "titleLa": "Statio 8: Iesus mulieribus Hierosolymitanis occurrit",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus meets the women of Jerusalem. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "For the sins of his own nation, saw him hang in desolation, till his spirit forth he sent.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus mulieribus Hierosolymitanis occurrit. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Vidit suum dulcem Natum morientem, desolatum, cum emisit spiritum.",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 9: Jesus falls the third time",
+          "titleLa": "Statio 9: Iesus tertio cadit",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus falls the third time. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "O thou Mother, fount of love, touch my spirit from above, make my heart with thine accord.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus tertio cadit. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Eia, Mater, fons amoris, me sentire vim doloris fac, ut tecum lugeam.",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 10: Jesus is stripped of his garments",
+          "titleLa": "Statio 10: Iesus vestibus exuitur",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus is stripped of his garments. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "Make me feel as thou hast felt; make my soul to glow and melt with the love of Christ our Lord.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus vestibus exuitur. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Fac ut ardeat cor meum in amando Christum Deum, ut sibi complaceam.",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 11: Jesus is nailed to the cross",
+          "titleLa": "Statio 11: Iesus cruci affigitur",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus is nailed to the cross. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "Holy Mother, pierce me through; in my heart each wound renew of my Saviour crucified.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus cruci affigitur. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Sancta Mater, istud agas, crucifixi fige plagas cordi meo valide.",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 12: Jesus dies on the cross",
+          "titleLa": "Statio 12: Iesus in cruce moritur",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus dies on the cross. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "Let me share with thee his pain, who for all our sins was slain, who for me in torment died.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus in cruce moritur. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Tui Nati vulnerati, tam dignati pro me pati, poenas mecum divide.",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 13: Jesus is taken down from the cross",
+          "titleLa": "Statio 13: Iesus de cruce deponitur",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus is taken down from the cross. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "Let me mingle tears with thee, mourning him who mourned for me, all the days that I may live.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus de cruce deponitur. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Fac me vere tecum flere, crucifixo condolere, donec ego vixero.",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        },
+        {
+          "titleEn": "Station 14: Jesus is laid in the tomb",
+          "titleLa": "Statio 14: Iesus in sepulcro ponitur",
+          "lines": {
+            "en": [
+              "V/. We adore thee, O Christ, and we bless thee.",
+              "R/. Because by thy holy cross thou hast redeemed the world.",
+              "Meditation: Jesus is laid in the tomb. Lord Jesus, by thy passion, teach me to follow thee with a contrite and loving heart.",
+              "By the cross with thee to stay, there with thee to weep and pray, is all I ask of thee to give.",
+              "Our Father. Hail Mary. Glory be to the Father."
+            ],
+            "la": [
+              "V/. Adoramus te, Christe, et benedicimus tibi.",
+              "R/. Quia per sanctam crucem tuam redemisti mundum.",
+              "Meditatio: Iesus in sepulcro ponitur. Domine Iesu, per passionem tuam, doce me te sequi corde contrito et amanti.",
+              "Iuxta crucem tecum stare, et me tibi sociare in planctu desidero.",
+              "Pater noster. Ave Maria. Gloria Patri."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "blessing-of-water",
+      "category": "rite",
+      "titleEn": "Blessing of Holy Water",
+      "titleLa": "Benedictio Aquae",
+      "descriptionEn": "Rituale Romanum blessing of water.",
+      "tags": [
+        "blessing",
+        "water",
+        "rituale"
+      ],
+      "sections": [
+        {
+          "titleEn": "Exorcism of Salt",
+          "titleLa": "Exorcismus Salis",
+          "lines": {
+            "en": [
+              "I exorcise thee, creature of salt, by the living † God, by the true † God, by the holy † God, by God † who commanded thee to be cast into the water by Eliseus the prophet, that the barrenness of the water might be healed; that thou mayest become salt exorcised for the health of believers, and be unto all who take thee health of soul and body; and that every phantasm and wickedness and cunning of diabolical deceit, and every unclean spirit, adjured by him who shall come to judge the living and the dead and the world by fire, may flee and depart from the place where thou shalt be sprinkled. Amen."
+            ],
+            "la": [
+              "Exorcizo te, creatura salis, per Deum † vivum, per Deum † verum, per Deum † sanctum, per Deum † qui te per Elisaeum prophetam in aquam mitti iussit, ut sanaretur sterilitas aquae; ut efficiaris sal exorcizatum in salutem credentium, et sis omnibus te sumentibus sanitas animae et corporis; et ut effugiat atque discedat a loco, in quo aspersum fueris, omnis phantasia, et nequitia, vel versutia diabolicae fraudis, omnisque spiritus immundus, adiuratus per eum qui venturus est iudicare vivos et mortuos, et saeculum per ignem. Amen."
+            ]
+          },
+          "rubricEn": "The priest, vested in surplice and violet stole, exorcises the salt, then the water."
+        },
+        {
+          "titleEn": "Exorcism of Water",
+          "titleLa": "Exorcismus Aquae",
+          "lines": {
+            "en": [
+              "I exorcise thee, creature of water, in the name of God † the Father almighty, and in the name of Jesus † Christ his Son our Lord, and in the power of the Holy † Spirit; that thou mayest become water exorcised for driving away all power of the enemy, and for rooting out and supplanting that enemy himself with his apostate angels, through the power of the same our Lord Jesus Christ, who shall come to judge the living and the dead and the world by fire. Amen."
+            ],
+            "la": [
+              "Exorcizo te, creatura aquae, in nomine Dei † Patris omnipotentis, et in nomine Iesu † Christi Filii eius Domini nostri, et in virtute Spiritus † Sancti; ut fias aqua exorcizata ad effugandam omnem potestatem inimici, et ipsum inimicum eradicare et explantare valeas cum angelis suis apostaticis, per virtutem eiusdem Domini nostri Iesu Christi, qui venturus est iudicare vivos et mortuos, et saeculum per ignem. Amen."
+            ]
+          }
+        },
+        {
+          "titleEn": "Blessing",
+          "titleLa": "Benedictio",
+          "lines": {
+            "en": [
+              "O God, who for the salvation of mankind hast established the greatest sacraments in the substance of water, hear our prayers, and pour into this element, prepared by many purifications, the power of thy blessing; that this thy creature, serving thy mysteries, may by divine grace receive the effect of driving away demons and expelling diseases; that whatsoever in the houses or places of the faithful this water shall sprinkle, may be freed from all uncleanness and delivered from harm; that no breath of pestilence, no air of corruption, may remain there; that all snares of the lurking enemy may depart; and that if anything should threaten the safety or quiet of the inhabitants, by the sprinkling of this water it may flee away; that the health besought by invoking thy holy Name may be defended from all attacks. Through Christ our Lord. Amen.",
+              "V/. The Lord be with you.",
+              "R/. And with thy spirit.",
+              "Let us pray."
+            ],
+            "la": [
+              "Deus, qui ad salutem humani generis maxima quaeque sacramenta in aquarum substantia condidisti, adesto propitius invocationibus nostris, et elemento huic, multimodis purificationibus praeparato, virtutem tuae benedictionis infunde; ut creatura tua, mysteriis tuis serviens, ad abigendos daemones morbosque pellendos divinae gratiae sumat effectum; ut quidquid in domibus vel locis fidelium haec unda resperserit, careat omni immunditia, liberetur a noxa; non illic resideat spiritus pestilens, non aura corrumpens; discedant omnes insidiae latentis inimici; et si quid est quod aut incolumitati habitantium invidet aut quieti, aspersione huius aquae effugiat; ut salubritas, per invocationem sancti Nominis tui expetita, ab omnibus sit impugnationibus defensa. Per Christum Dominum nostrum. Amen.",
+              "V/. Dominus vobiscum.",
+              "R/. Et cum spiritu tuo.",
+              "Oremus."
+            ]
+          },
+          "rubricEn": "Salt is then cast into the water in the form of a cross."
+        },
+        {
+          "titleEn": "Psalm 50",
+          "titleLa": "Psalmus 50",
+          "lines": {
+            "en": [],
+            "la": []
+          },
+          "psalmRef": "50"
+        }
+      ]
+    },
+    {
+      "slug": "blessing-of-home",
+      "category": "rite",
+      "titleEn": "Blessing of a Home",
+      "titleLa": "Benedictio Domus",
+      "descriptionEn": "Rituale Romanum blessing of a house.",
+      "tags": [
+        "blessing",
+        "home",
+        "house"
+      ],
+      "sections": [
+        {
+          "titleEn": "Blessing of a Home",
+          "titleLa": "Benedictio Domus",
+          "lines": {
+            "en": [
+              "V/. Peace to this house.",
+              "R/. And to all who dwell herein.",
+              "Let us pray. Hear us, holy Lord, almighty Father, eternal God, and deign to send thy holy Angel from heaven to guard, cherish, protect, visit and defend all who dwell in this house. Through Christ our Lord. Amen.",
+              "Let us pray. Bless, O Lord God almighty, this house, that in it there may be health, chastity, victory, virtue, humility, goodness and meekness, fullness of law and thanksgiving to God the Father and the Son and the Holy Spirit; and let this blessing remain upon this house and upon all who dwell herein. Through Christ our Lord. Amen."
+            ],
+            "la": [
+              "V/. Pax huic domui.",
+              "R/. Et omnibus habitantibus in ea.",
+              "Oremus. Exaudi nos, Domine sancte, Pater omnipotens, aeterne Deus, et mittere digneris sanctum Angelum tuum de caelis, qui custodiat, foveat, protegat, visitet atque defendat omnes habitantes in hoc habitaculo. Per Christum Dominum nostrum. Amen.",
+              "Oremus. Benedic, Domine Deus omnipotens, locum istum, ut sit in eo sanitas, castitas, victoria, virtus, humilitas, bonitas et mansuetudo, plenitudo legis et gratiarum actio Deo Patri et Filio et Spiritui Sancto; et haec benedictio maneat super hanc domum et super omnes habitantes in ea. Per Christum Dominum nostrum. Amen."
+            ]
+          },
+          "rubricEn": "The priest sprinkles the rooms with holy water, saying the antiphon Asperges me."
+        },
+        {
+          "titleEn": "Psalm 90",
+          "titleLa": "Psalmus 90",
+          "lines": {
+            "en": [],
+            "la": []
+          },
+          "psalmRef": "90"
+        }
+      ]
+    },
+    {
+      "slug": "blessing-of-sick",
+      "category": "rite",
+      "titleEn": "Blessing of the Sick",
+      "titleLa": "Benedictio Infirmorum",
+      "descriptionEn": "Prayers for the sick.",
+      "tags": [
+        "blessing",
+        "sick",
+        "healing"
+      ],
+      "sections": [
+        {
+          "titleEn": "Blessing of the Sick",
+          "titleLa": "Benedictio Infirmorum",
+          "lines": {
+            "en": [
+              "V/. Our help is in the name of the Lord.",
+              "R/. Who made heaven and earth.",
+              "V/. The Lord be with you.",
+              "R/. And with thy spirit.",
+              "Let us pray. O God, who by the power of thy word dost drive away the infirmities of bodies, be present to thy servant N., that, his sickness being removed and health restored, he may bless thy holy Name. Through Christ our Lord. Amen.",
+              "Let us pray. Almighty and everlasting God, eternal salvation of those who believe, hear us for thy sick servant N., for whom we implore the help of thy mercy, that, health being restored to him, he may render thanks to thee in thy Church. Through Christ our Lord. Amen."
+            ],
+            "la": [
+              "V/. Adiutorium nostrum in nomine Domini.",
+              "R/. Qui fecit caelum et terram.",
+              "V/. Dominus vobiscum.",
+              "R/. Et cum spiritu tuo.",
+              "Oremus. Deus, qui famulo tuo Ezechiae ter quinos annos ad vitam donasti, concede famulo tuo N., ut, omni infirmitate depulsa, sanitate recepta, nomen sanctum tuum benedicat. Per Christum Dominum nostrum. Amen.",
+              "Oremus. Omnipotens sempiterne Deus, salus aeterna credentium, exaudi nos pro famulo tuo infirmo N., pro quo misericordiae tuae imploramus auxilium, ut, reddita sibi sanitate, gratiarum tibi in Ecclesia tua referat actiones. Per Christum Dominum nostrum. Amen."
+            ]
+          },
+          "rubricEn": "The priest lays his hand on the sick person and blesses him."
+        },
+        {
+          "titleEn": "Psalm 6",
+          "titleLa": "Psalmus 6",
+          "lines": {
+            "en": [],
+            "la": []
+          },
+          "psalmRef": "6"
+        }
+      ]
+    },
+    {
+      "slug": "prayers-for-dying",
+      "category": "rite",
+      "titleEn": "Prayers for the Dying & Commendation of the Soul",
+      "titleLa": "Commendatio Animae",
+      "descriptionEn": "Rituale Romanum commendation of a departing soul.",
+      "tags": [
+        "dying",
+        "death",
+        "commendation"
+      ],
+      "sections": [
+        {
+          "titleEn": "Commendation of the Soul",
+          "titleLa": "Commendatio Animae",
+          "lines": {
+            "en": [
+              "Go forth, Christian soul, from this world, in the name of God the Father almighty, who created thee; in the name of Jesus Christ, Son of the living God, who suffered for thee; in the name of the Holy Spirit, who was poured forth upon thee; in the name of the glorious and holy Mother of God, the Virgin Mary; in the name of blessed Joseph, her illustrious spouse; in the name of the Angels and Archangels; in the name of the Thrones and Dominations; in the name of the Principalities and Powers; in the name of the Virtues and Cherubim and Seraphim; in the name of the Patriarchs and Prophets; in the name of the holy Apostles and Evangelists; in the name of the holy Martyrs and Confessors; in the name of the holy Monks and Hermits; in the name of the holy Virgins and of all the Saints of God; may thy place be this day in peace, and thy dwelling in holy Sion. Through Christ our Lord. Amen.",
+              "V/. Eternal rest grant unto him, O Lord.",
+              "R/. And let perpetual light shine upon him."
+            ],
+            "la": [
+              "Proficiscere, anima christiana, de hoc mundo, in nomine Dei Patris omnipotentis, qui te creavit; in nomine Iesu Christi, Filii Dei vivi, qui pro te passus est; in nomine Spiritus Sancti, qui in te effusus est; in nomine gloriosae et sanctae Dei Genetricis Virginis Mariae; in nomine beati Ioseph, eiusdem Virginis incliti sponsi; in nomine Angelorum et Archangelorum; in nomine Thronorum et Dominationum; in nomine Principatuum et Potestatum; in nomine Virtutum et Cherubim ac Seraphim; in nomine Patriarcharum et Prophetarum; in nomine sanctorum Apostolorum et Evangelistarum; in nomine sanctorum Martyrum et Confessorum; in nomine sanctorum Monachorum et Eremitarum; in nomine sanctarum Virginum et omnium Sanctorum Dei; hodie sit in pace locus tuus, et habitatio tua in sancta Sion. Per Christum Dominum nostrum. Amen.",
+              "V/. Requiem aeternam dona ei, Domine.",
+              "R/. Et lux perpetua luceat ei."
+            ]
+          },
+          "rubricEn": "When the soul is departing, those present kneel and pray the Litany for the Dying."
+        },
+        {
+          "titleEn": "Psalm 113",
+          "titleLa": "Psalmus 113",
+          "lines": {
+            "en": [],
+            "la": []
+          },
+          "psalmRef": "113"
+        }
+      ]
+    },
+    {
+      "slug": "office-of-dead",
+      "category": "rite",
+      "titleEn": "Office & Prayers for the Dead",
+      "titleLa": "Officium Defunctorum",
+      "descriptionEn": "Prayers for the faithful departed with psalms.",
+      "tags": [
+        "dead",
+        "requiem",
+        "funeral"
+      ],
+      "sections": [
+        {
+          "titleEn": "Prayers for the Dead",
+          "titleLa": "Orationes pro Defunctis",
+          "lines": {
+            "en": [
+              "V/. Eternal rest grant unto them, O Lord.",
+              "R/. And let perpetual light shine upon them.",
+              "V/. From the gates of hell.",
+              "R/. Deliver their souls, O Lord.",
+              "V/. May they rest in peace.",
+              "R/. Amen.",
+              "V/. O Lord, hear my prayer.",
+              "R/. And let my cry come unto thee.",
+              "Let us pray. O God, Creator and Redeemer of all the faithful, grant to the souls of thy servants departed the remission of all their sins, that through pious supplications they may obtain the pardon which they have always desired. Who livest and reignest world without end. Amen."
+            ],
+            "la": [
+              "V/. Requiem aeternam dona eis, Domine.",
+              "R/. Et lux perpetua luceat eis.",
+              "V/. A porta inferi.",
+              "R/. Erue, Domine, animas eorum.",
+              "V/. Requiescant in pace.",
+              "R/. Amen.",
+              "V/. Domine, exaudi orationem meam.",
+              "R/. Et clamor meus ad te veniat.",
+              "Oremus. Deus, omnium fidelium conditor et redemptor, animabus famulorum famularumque tuarum remissionem cunctorum tribue peccatorum, ut indulgentiam, quam semper optaverunt, piis supplicationibus consequantur. Qui vivis et regnas in saecula saeculorum. Amen."
+            ]
+          }
+        },
+        {
+          "titleEn": "Psalm 129",
+          "titleLa": "Psalmus 129",
+          "lines": {
+            "en": [],
+            "la": []
+          },
+          "psalmRef": "129"
+        },
+        {
+          "titleEn": "Psalm 50",
+          "titleLa": "Psalmus 50",
+          "lines": {
+            "en": [],
+            "la": []
+          },
+          "psalmRef": "50"
+        }
+      ]
+    }
+  ],
+  "readingsIndex": [
+    {
+      "key": "advent-1-sunday",
+      "labelEn": "First Sunday of Advent",
+      "firstReading": "Isaiah 63:16-17; 64:1, 3-8",
+      "psalm": "Psalm 79",
+      "secondReading": "1 Corinthians 1:3-9",
+      "gospel": "Mark 13:33-37"
+    },
+    {
+      "key": "advent-2-sunday",
+      "labelEn": "Second Sunday of Advent",
+      "firstReading": "Isaiah 40:1-5, 9-11",
+      "psalm": "Psalm 84",
+      "secondReading": "2 Peter 3:8-14",
+      "gospel": "Mark 1:1-8"
+    },
+    {
+      "key": "advent-3-sunday",
+      "labelEn": "Third Sunday of Advent",
+      "firstReading": "Isaiah 61:1-2, 10-11",
+      "psalm": "Luke 1:46-54",
+      "secondReading": "1 Thessalonians 5:16-24",
+      "gospel": "John 1:6-8, 19-28"
+    },
+    {
+      "key": "advent-4-sunday",
+      "labelEn": "Fourth Sunday of Advent",
+      "firstReading": "2 Samuel 7:1-5, 8-12, 14, 16",
+      "psalm": "Psalm 88",
+      "secondReading": "Romans 16:25-27",
+      "gospel": "Luke 1:26-38"
+    },
+    {
+      "key": "christmas-day",
+      "labelEn": "Christmas Day",
+      "firstReading": "Isaiah 52:7-10",
+      "psalm": "Psalm 97",
+      "secondReading": "Hebrews 1:1-6",
+      "gospel": "John 1:1-18"
+    },
+    {
+      "key": "lent-1-sunday",
+      "labelEn": "First Sunday of Lent",
+      "firstReading": "Genesis 9:8-15",
+      "psalm": "Psalm 24",
+      "secondReading": "1 Peter 3:18-22",
+      "gospel": "Mark 1:12-15"
+    },
+    {
+      "key": "easter-sunday",
+      "labelEn": "Easter Sunday",
+      "firstReading": "Acts 10:34, 37-43",
+      "psalm": "Psalm 117",
+      "secondReading": "Colossians 3:1-4",
+      "gospel": "John 20:1-9"
+    },
+    {
+      "key": "ordinary-sunday",
+      "labelEn": "Sunday in Ordinary Time",
+      "firstReading": "Proper of the Sunday",
+      "psalm": "Psalm of the Sunday",
+      "secondReading": "Proper of the Sunday",
+      "gospel": "Gospel of the Sunday"
+    }
+  ]
+}
