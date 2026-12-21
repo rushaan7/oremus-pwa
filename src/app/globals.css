@@ -231,3 +231,17 @@ main{animation:oremus-settle 260ms var(--ease-calm)}
 [data-motion="off"] button:active{transform:none}
 
 nav a span{transition:opacity 240ms var(--ease-calm),transform 240ms var(--ease-calm)}
+
+/* v1.1 visible animations */
+@keyframes oremus-breathe{0%,100%{opacity:.35}50%{opacity:.8}}
+.oremus-halo{animation:oremus-breathe 2.6s var(--ease-contemplative) infinite}
+@keyframes oremus-ripple{from{opacity:.45;transform:scale(.2)}to{opacity:0;transform:scale(1)}}
+.oremus-ripple{animation:oremus-ripple 480ms var(--ease-calm) forwards}
+@keyframes oremus-slide-r{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes oremus-slide-l{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+.oremus-slide-r{animation:oremus-slide-r 220ms var(--ease-calm)}
+.oremus-slide-l{animation:oremus-slide-l 220ms var(--ease-calm)}
+.oremus-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:oremus-draw 320ms var(--ease-calm) forwards}
+@keyframes oremus-draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.oremus-halo,.oremus-ripple,.oremus-slide-r,.oremus-slide-l{animation:none}.oremus-check path{animation:none;stroke-dashoffset:0}}
+[data-motion="off"] .oremus-halo,[data-motion="off"] .oremus-ripple,[data-motion="off"] .oremus-slide-r,[data-motion="off"] .oremus-slide-l{animation:none}
