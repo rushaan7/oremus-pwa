@@ -200,3 +200,12 @@ describe("backup import hygiene", () => {
     expect(() => BackupSchema.parse(null)).toThrow();
   });
 });
+
+describe("backup back-compat", () => {
+  it("older backup without motionPreference still parses", () => {
+    const settings = { theme: "parchment", languageMode: "en", fontSize: 18, lineHeight: "normal", fontFamily: "serif", showLatinAccents: true, showRubrics: true, showChantMarkers: true, showVerseNumbers: true, showDualPsalmNumbers: true, keepScreenAwake: true, hapticsEnabled: true, audioChimeEnabled: false, readingFocusMode: false, highContrast: false, primaryBibleVersion: "DRC" };
+    const data = { rosarySessions: [], rosaryLogs: [], intentions: [], officeCompletions: [], highlights: [], notes: [], bookmarks: [], readingPlans: [] };
+    const parsed = BackupSchema.parse({ app: "oremus-pwa", version: 1, exportedAt: "2026-12-21", settings, data });
+    expect(parsed).toBeTruthy();
+  });
+});

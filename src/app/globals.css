@@ -229,3 +229,5 @@ main{animation:oremus-settle 260ms var(--ease-calm)}
 }
 [data-motion="off"] main{animation:none}
 [data-motion="off"] button:active{transform:none}
+
+nav a span{transition:opacity 240ms var(--ease-calm),transform 240ms var(--ease-calm)}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -517,11 +518,11 @@ export function BibleReader({
           </label>
           <div className="flex overflow-hidden rounded-md border border-hairline" role="group" aria-label="Bible reading mode">
             {(["single", "compare"] as const).map((m) => (
-              <button key={m} type="button" aria-pressed={compareMode === m}
-                onClick={() => setMode(m)}
+              <HapticTrigger key={m} ariaLabel={m}
+                onAction={() => setMode(m)}
                 className={cn("min-h-[44px] px-3 text-sm capitalize", compareMode === m ? "bg-card font-medium text-ink" : "text-muted")}>
                 {m}
-              </button>
+              </HapticTrigger>
             ))}
           </div>
           {compareMode === "compare" ? (
