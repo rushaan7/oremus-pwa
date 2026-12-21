@@ -1,3 +1,4 @@
+// WARNING: after any fresh re-ingest from Divinum Officium, scripts/validate-packs.ts must pass before committing.
 /**
  * Build the Treasury pack from real sources:
  *  - DivinumOfficium missa/ Ordo (Order of Mass Ordinary, EN/LA)

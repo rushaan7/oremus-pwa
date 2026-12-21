@@ -26,6 +26,16 @@ describe("romcal liturgical calendar", () => {
     expect(day!.nameLa).toContain("Die 21 decembris");
   });
 
+  it("holiday dates resolve incl. octave and year rollover", async () => {
+    for (const d of ["2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01"]) {
+      const day = await getLiturgicalDay(d);
+      expect(day, d).not.toBeNull();
+      expect(day!.nameEn.length, d).toBeGreaterThan(0);
+    }
+    const jan1 = await getLiturgicalDay("2027-01-01");
+    expect(jan1!.seasonNameEn).toContain("Christmas");
+  });
+
   it("Christmas Day 2026 is white", async () => {
     const day = await getLiturgicalDay("2026-12-25");
     expect(day!.color).toBe("white");
@@ -180,5 +190,13 @@ describe("pack leak guard + reading plans", () => {
     for (const plan of READING_PLANS) {
       expect(plan.schedule.length, plan.id).toBe(plan.days);
     }
+  });
+});
+
+describe("backup import hygiene", () => {
+  it("rejects malformed and wrong-schema JSON", () => {
+    expect(() => BackupSchema.parse(JSON.parse("{nope"))).toThrow();
+    expect(() => BackupSchema.parse({ hello: "world" })).toThrow();
+    expect(() => BackupSchema.parse(null)).toThrow();
   });
 });
