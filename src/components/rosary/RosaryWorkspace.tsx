@@ -1037,7 +1037,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                     handleJumpToStep(getGroupStartIndex(plan.steps, groupNum))
                   }
                 />
-                <div className="flex flex-wrap justify-center gap-1.5" aria-label="Decade tabs">
+                <div className="flex flex-wrap justify-center gap-1.5" aria-label="Rosary decades">
                   {[1, 2, 3, 4, 5].map((d) => (
                     <HapticTrigger key={d} kind="transition" ariaLabel={`Decade ${d}`}
                       onAction={() => handleJumpToStep(getGroupStartIndex(plan.steps, d))}

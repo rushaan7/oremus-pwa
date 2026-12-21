@@ -60,7 +60,7 @@ export function CommandPalette() {
           target.isContentEditable);
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        if (open) closePalette(); else { if (closeTimer.current) clearTimeout(closeTimer.current); setClosing(false); setOpen(true); }
+        if (open && !closing) closePalette(); else { if (closeTimer.current) clearTimeout(closeTimer.current); setClosing(false); setOpen(true); }
       } else if (e.key === "/" && !typing) {
         e.preventDefault();
         setOpen(true);
@@ -70,7 +70,7 @@ export function CommandPalette() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, closing]);
 
   useEffect(() => {
     if (!open) return;

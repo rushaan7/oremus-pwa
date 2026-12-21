@@ -255,3 +255,9 @@ p{overflow-wrap:anywhere}
 .oremus-sheet-out{animation:oremus-sheet-out 200ms var(--ease-calm) forwards;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.oremus-sheet-out{animation:none}}
 [data-motion="off"] .oremus-sheet-out{animation:none}
+
+[data-motion="subtle"] main{animation-duration:140ms}
+[data-motion="subtle"] .oremus-halo{animation:none}
+[data-motion="subtle"] .oremus-slide-r,[data-motion="subtle"] .oremus-slide-l{animation-duration:140ms}
+[data-motion="subtle"] .oremus-sheet{animation-duration:160ms}
+[data-motion="subtle"] button:active{transform:scale(0.99)}
