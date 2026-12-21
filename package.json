@@ -16,7 +16,8 @@
     "test:psalm-bridge": "tsx scripts/test-psalm-bridge.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "prebuild": "tsx scripts/generate-icons.ts"
+    "prebuild": "tsx scripts/generate-icons.ts",
+    "audit:scripture": "tsx scripts/audit-scripture.ts"
   },
   "dependencies": {
     "@romcal/calendar.general-roman": "^3.0.0-dev.148",
