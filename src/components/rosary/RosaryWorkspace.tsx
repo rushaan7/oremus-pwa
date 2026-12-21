@@ -972,7 +972,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
 
           {/* Completion Summary Card */}
           {completedSummary ? (
-            <PaperCard liturgicalRibbon padding="lg" className="space-y-5">
+            <PaperCard liturgicalRibbon padding="lg" className="oremus-sheet space-y-5">
               <div className="space-y-2">
                 <p
                   lang="la"

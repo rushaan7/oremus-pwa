@@ -213,7 +213,7 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-4 pt-[10vh]"
+      className="oremus-sheet fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-4 pt-[10vh]"
       role="dialog"
       aria-modal="true"
       aria-label="Search Oremus"

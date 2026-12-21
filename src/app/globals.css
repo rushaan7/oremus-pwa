@@ -245,3 +245,7 @@ nav a span{transition:opacity 240ms var(--ease-calm),transform 240ms var(--ease-
 @keyframes oremus-draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.oremus-halo,.oremus-ripple,.oremus-slide-r,.oremus-slide-l{animation:none}.oremus-check path{animation:none;stroke-dashoffset:0}}
 [data-motion="off"] .oremus-halo,[data-motion="off"] .oremus-ripple,[data-motion="off"] .oremus-slide-r,[data-motion="off"] .oremus-slide-l{animation:none}
+@keyframes oremus-sheet-in{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+.oremus-sheet{animation:oremus-sheet-in 300ms var(--ease-calm)}
+@media (prefers-reduced-motion:reduce){.oremus-sheet{animation:none}}
+[data-motion="off"] .oremus-sheet{animation:none}
