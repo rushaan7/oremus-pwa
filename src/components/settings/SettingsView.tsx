@@ -21,7 +21,7 @@ import type {
 } from "@/types";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { DataPrivacySection } from "./DataPrivacySection";
-import { triggerRosaryHaptic } from "@/lib/audio/haptics";
+import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { RubricText } from "@/components/ui/RubricText";
 import {
   SegmentedToggle,
@@ -455,10 +455,7 @@ export function SettingsView() {
             onToggle={settings.toggleBooleanPreference}
           />
           <div className="flex items-center gap-3 px-1 py-2">
-            <button type="button" className="min-h-[44px] rounded-md border border-hairline px-4 text-sm text-ink"
-onClick={() => triggerRosaryHaptic(true, "transition")}>
-              Test Tap
-            </button>
+            <HapticTrigger kind="transition" ariaLabel="Test haptic tap" onAction={() => {}} className="min-h-[44px] items-center rounded-md border border-hairline px-4 text-sm text-ink">Test Tap</HapticTrigger>
             <label className="flex items-center gap-2 text-sm text-ink">
               <input type="checkbox" aria-label="Native iOS haptic switch test"
                 {...({ switch: "" } as Record<string, string>)} />

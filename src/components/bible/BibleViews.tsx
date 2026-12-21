@@ -376,6 +376,8 @@ export function BibleReader({
   bookId: string;
   chapter: number;
 }) {
+  const router = useRouter();
+  const setPreferred = useSettingsStore((s) => s.setPrimaryBibleVersion);
   const [primary, setPrimary] = useState<ChapterData | null>(null);
   const [parallelVersion, setParallelVersion] = useState(
     version === "VulgClementine" ? "DRC" : "VulgClementine",
@@ -495,6 +497,24 @@ export function BibleReader({
         ) : null}
         {additionNote ? <RubricText className="block">{additionNote}</RubricText> : null}
         <div className="flex flex-wrap items-center gap-2">
+          <label className="flex min-h-[44px] items-center gap-2 text-sm text-muted">
+            Version
+            <select
+              value={version}
+              aria-label="Primary Bible version"
+              className="min-h-[44px] rounded-md border border-hairline bg-page px-3 text-sm text-ink"
+              onChange={(e) => {
+                setPreferred(e.target.value);
+                router.push(bibleHref(e.target.value, bookId, chapter));
+              }}
+            >
+              {BIBLE_VERSIONS.map((v) => (
+                <option key={v.code} value={v.code} disabled={!v.helloaoId}>
+                  {v.name}{!v.helloaoId ? " — Import required" : ""}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="flex overflow-hidden rounded-md border border-hairline" role="group" aria-label="Bible reading mode">
             {(["single", "compare"] as const).map((m) => (
               <button key={m} type="button" aria-pressed={compareMode === m}
@@ -515,7 +535,7 @@ export function BibleReader({
               <option value="none">None (Single version)</option>
               {BIBLE_VERSIONS.map((v) => (
                 <option key={v.code} value={v.code} disabled={v.code === version}>
-                  {v.name}
+                  {v.name}{v.code === version ? " — current" : ""}
                 </option>
               ))}
             </select>
