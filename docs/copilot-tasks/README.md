@@ -7,3 +7,5 @@ commits/PRs so Copilot-merged work is never overwritten.
 
 v1.0.0 = remote main e33b1a9 (21 Dec 2026). Connector cannot create
 tags/releases; tag recorded here.
+
+<!-- redeploy trigger: audit TS fix verified -->
