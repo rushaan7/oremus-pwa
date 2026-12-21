@@ -249,3 +249,5 @@ nav a span{transition:opacity 240ms var(--ease-calm),transform 240ms var(--ease-
 .oremus-sheet{animation:oremus-sheet-in 300ms var(--ease-calm)}
 @media (prefers-reduced-motion:reduce){.oremus-sheet{animation:none}}
 [data-motion="off"] .oremus-sheet{animation:none}
+
+p{overflow-wrap:anywhere}

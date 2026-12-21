@@ -350,7 +350,7 @@ export function SettingsView() {
         </div>
 
         {/* Line Height & Font Family */}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 [&>*]:min-w-0 sm:grid-cols-2">
           <div className="space-y-2">
             <p className="text-sm font-medium text-ink">Line Height Preset</p>
             <SegmentedToggle
@@ -387,7 +387,7 @@ export function SettingsView() {
             Live Typography Preview
           </p>
           {settings.languageMode === "parallel" ? (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 [&>*]:min-w-0 md:grid-cols-2">
               <p lang="en" className="prayer-prose">
                 <RubricText variant="marker">V/.</RubricText>
                 {previewEnglish}
@@ -454,9 +454,9 @@ export function SettingsView() {
             checked={settings.hapticsEnabled}
             onToggle={settings.toggleBooleanPreference}
           />
-          <div className="flex items-center gap-3 px-1 py-2">
+          <div className="flex flex-wrap items-center gap-3 px-1 py-2">
             <HapticTrigger kind="transition" ariaLabel="Test haptic tap" onAction={() => {}} className="min-h-[44px] items-center rounded-md border border-hairline px-4 text-sm text-ink">Test Tap</HapticTrigger>
-            <label className="flex items-center gap-2 text-sm text-ink">Motion
+            <label className="flex flex-wrap items-center gap-2 text-sm text-ink">Motion
               <select aria-label="Motion preference" className="min-h-[44px] rounded-md border border-hairline bg-page px-3 text-sm"
                 value={settings.motionPreference} onChange={(e) => settings.setMotionPreference(e.target.value as "full" | "subtle" | "off")}>
                 <option value="full">Full</option><option value="subtle">Subtle</option><option value="off">Off</option>
