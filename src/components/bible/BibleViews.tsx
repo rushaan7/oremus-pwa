@@ -497,12 +497,12 @@ export function BibleReader({
         ) : null}
         {additionNote ? <RubricText className="block">{additionNote}</RubricText> : null}
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex min-h-[44px] items-center gap-2 text-sm text-muted">
+          <label className="flex min-h-[44px] w-full min-w-0 max-w-full items-center gap-2 text-sm text-muted sm:w-auto">
             Version
             <select
               value={version}
               aria-label="Primary Bible version"
-              className="min-h-[44px] rounded-md border border-hairline bg-page px-3 text-sm text-ink"
+              className="min-h-[44px] w-full min-w-0 max-w-full flex-1 overflow-hidden text-ellipsis rounded-md border border-hairline bg-page px-3 text-sm text-ink"
               onChange={(e) => {
                 setPreferred(e.target.value);
                 router.push(bibleHref(e.target.value, bookId, chapter));
@@ -524,10 +524,11 @@ export function BibleReader({
               </button>
             ))}
           </div>
-          <label className="flex min-h-[44px] w-full min-w-0 items-center gap-2 text-sm text-muted sm:w-auto">
+          {compareMode === "compare" ? (
+          <label className="flex min-h-[44px] w-full min-w-0 max-w-full items-center gap-2 text-sm text-muted sm:w-auto">
             Compare
             <select
-              value={compareMode === "single" ? "none" : parallelVersion}
+              value={parallelVersion}
               onChange={(e) => { if (e.target.value === "none") { setMode("single"); return; } setMode("compare"); setParallel(null); setParallelVersion(e.target.value); }}
               className="min-h-[44px] w-full min-w-0 flex-1 rounded-md border border-hairline bg-page px-3 text-sm text-ink sm:w-auto"
               aria-label="Parallel version"
@@ -540,6 +541,7 @@ export function BibleReader({
               ))}
             </select>
           </label>
+          ) : null}
           {chapter > 1 ? (
             <Link
               href={bibleHref(version, bookId, chapter - 1)}

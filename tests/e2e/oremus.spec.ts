@@ -34,6 +34,7 @@ test("bible parallel reader and version switch", async ({ page }) => {
   await page.goto("/bible/DRC/PSA/50");
   await expect(page.getByText("Psalm 50")).toBeVisible();
   await expect(page.getByText(/Vulgate Ps 50 = Hebrew Ps 51/)).toBeVisible();
+  await page.getByRole("button", { name: "compare" }).click();
   await page.getByLabel("Parallel version").selectOption("WEBC");
   await expect(page.getByLabel("Parallel version")).toHaveValue("WEBC");
 });
@@ -47,7 +48,9 @@ test("manifest is installable and offline reload works", async ({ page, context 
   expect(body.icons.length).toBeGreaterThan(0);
 
   await page.goto("/");
-  await page.waitForTimeout(2500);
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.reload();
+  await page.waitForTimeout(1500);
   await context.setOffline(true);
   await page.reload();
   await page.waitForTimeout(1500);

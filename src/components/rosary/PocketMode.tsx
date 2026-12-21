@@ -46,6 +46,7 @@ export function PocketMode({
     (s) => s.toggleBooleanPreference,
   );
 
+  const swipedRef = useRef(false);
   const touchStartX = useRef<number | null>(null);
 
   const primaryLabel =
@@ -134,6 +135,7 @@ export function PocketMode({
       </header>
 
       {/* Giant Tap-to-Advance Sanctuary Surface */}
+      <div className="relative flex flex-1">
       <button
         type="button"
 onClick={onAdvance}
@@ -195,6 +197,25 @@ onClick={onAdvance}
             : "Tap anywhere to advance · Swipe right or press Rewind to go back"}
         </p>
       </button>
+      {hapticsEnabled &&
+      typeof navigator !== "undefined" &&
+      typeof navigator.vibrate !== "function" ? (
+        <input
+          type="checkbox"
+          aria-label="Tap to advance with haptic feedback"
+          {...({ switch: "" } as Record<string, string>)}
+          onChange={() => { if (!swipedRef.current) onAdvance(); swipedRef.current = false; }}
+          onTouchStart={(e) => { touchStartX.current = e.touches[0]?.clientX ?? null; }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const deltaX = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+            touchStartX.current = null;
+            if (deltaX > 64) { swipedRef.current = true; onRewind(); }
+          }}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.001, margin: 0, cursor: "pointer" }}
+        />
+      ) : null}
+      </div>
 
       {/* Bottom Rewind & Step Footer */}
       <footer

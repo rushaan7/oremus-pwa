@@ -135,6 +135,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background-color: var(--bg-page);
   color: var(--ink-primary);
   font-family: var(--font-sans);
