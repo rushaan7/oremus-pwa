@@ -29,7 +29,7 @@ for (const file of walk("public/data")) {
 // Latin guard: la lines must not be English invocation + ora pro nobis
 for (const file of walk("public/data")) {
   const text = readFileSync(file, "utf8");
-  if (/(Lord, have mercy|Christ, have mercy|Holy Trinity, one God)[^"]*ora pro nobis/.test(text)) {
+  if (/(Lord, have mercy|Christ, have mercy|Holy Trinity, one God|Holy Mary|Holy Mother|Saint [A-Z]|Heart of Jesus|All ye holy)[^"]*(ora pro nobis|orate pro nobis)/.test(text)) {
     console.error(`LEAK latin-english-leak in ${file}`); failures++;
   }
 }
