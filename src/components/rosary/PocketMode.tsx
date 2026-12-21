@@ -140,6 +140,7 @@ export function PocketMode({
 
       {/* Giant Tap-to-Advance Sanctuary Surface */}
       <div className="relative flex flex-1">
+      {groupTitle ? (<span key={groupTitle} aria-hidden="true" className="oremus-ripple pointer-events-none absolute inset-0 z-0 shadow-[inset_0_0_60px_var(--liturgical-active)] opacity-20" />) : null}
       {rewindKey > 0 ? (<span key={`rw-${rewindKey}`} aria-hidden="true" className="oremus-ripple pointer-events-none absolute left-4 top-1/2 z-10 rounded-full border border-hairline bg-card px-3 py-1 text-xs text-ink">‹ Previous bead</span>) : null}
       {rippleKey > 0 ? (<span key={rippleKey} aria-hidden="true" className="oremus-ripple pointer-events-none absolute inset-0 m-auto h-40 w-40 rounded-full bg-liturgical/20" />) : null}
       <button
