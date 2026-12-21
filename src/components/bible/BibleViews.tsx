@@ -544,20 +544,14 @@ export function BibleReader({
           </label>
           ) : null}
           {chapter > 1 ? (
-            <Link
-              href={bibleHref(version, bookId, chapter - 1)}
-              className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
-            >
+            <HapticTrigger kind="transition" ariaLabel={`Previous chapter ${chapter - 1}`} onAction={() => router.push(bibleHref(version, bookId, chapter - 1))} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
               ← Ch. {chapter - 1}
-            </Link>
+            </HapticTrigger>
           ) : null}
           {chapter < totalChapters ? (
-            <Link
-              href={bibleHref(version, bookId, chapter + 1)}
-              className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
-            >
+            <HapticTrigger kind="transition" ariaLabel={`Next chapter ${chapter + 1}`} onAction={() => router.push(bibleHref(version, bookId, chapter + 1))} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
               Ch. {chapter + 1} →
-            </Link>
+            </HapticTrigger>
           ) : null}
           <Link
             href="/bible"

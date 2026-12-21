@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
@@ -520,12 +521,9 @@ export function OfficeWorkspace() {
                   </span>
                   <span className="text-[11px] opacity-75">{h.titleEn}</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => void togglePrayed(h.id)}
-                  aria-pressed={prayed.has(h.id)}
-                  aria-label={`Mark ${h.titleEn} as prayed`}
-                  title="Prayed"
+                <HapticTrigger kind="complete"
+                  onAction={() => void togglePrayed(h.id)}
+                  ariaLabel={`Mark ${h.titleEn} as prayed`}
                   className={cn(
                     "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-r-md border border-l-0",
                     prayed.has(h.id)
@@ -534,7 +532,7 @@ export function OfficeWorkspace() {
                   )}
                 >
                   <Check className="h-4 w-4" strokeWidth={2} />
-                </button>
+                </HapticTrigger>
               </div>
             ))}
           </div>
@@ -608,9 +606,8 @@ export function OfficeWorkspace() {
                     ? "Marked as prayed for this day."
                     : "Finished this hour?"}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => void togglePrayed(hour)}
+                <HapticTrigger kind="complete" ariaLabel="Mark hour as prayed"
+                  onAction={() => void togglePrayed(hour)}
                   className={cn(
                     "inline-flex min-h-[44px] items-center gap-2 rounded-md border px-4 text-sm font-medium",
                     prayed.has(hour)
@@ -620,7 +617,7 @@ export function OfficeWorkspace() {
                 >
                   <Check className="h-4 w-4" strokeWidth={2} />
                   Prayed
-                </button>
+                </HapticTrigger>
               </PaperCard>
             </div>
           )}
