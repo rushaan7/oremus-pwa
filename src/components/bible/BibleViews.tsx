@@ -607,6 +607,13 @@ export function BibleReader({
             — tap a verse
             for highlights, notes, bookmarks and cross-references.
           </p>
+          {compareMode === "compare" && bookId === "PSA" &&
+          [50, 51, 53, 59, 141].includes(chapter) ? (
+            <p className="pb-2 text-xs italic text-muted">
+              Versification note: Vulgate Psalm titles count as verse 1, so
+              lines may shift by one against Hebrew-numbered translations.
+            </p>
+          ) : null}
           {primary.verses.map((text, idx) => {
             const verse = idx + 1;
             const tone = highlights.get(verse);

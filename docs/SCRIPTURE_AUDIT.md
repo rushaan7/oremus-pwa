@@ -56,3 +56,9 @@ lectionary/pack by eye.
   Compare drift possible where titles are standalone verses (Vulg Ps
   50/51, 51/52, 53/54, 59/60, 141/142). Plan: quiet one-line versification
   note in Compare mode (UI change, separate commit).
+- [auto] Reading plans unit-verified totals 89/150/260/1334 chapters, zero
+  skips/dupes by construction (chunked canonical order). Rite Psalms and
+  Office canticles present in packs; non-Psalm versification (Joel/Malachi/
+  Esther/Daniel/1 Chr) not separately swept — catalog counts follow
+  Catholic canon. HelloAO metadata never gates canon/licenses in src/
+  (grep: no numberOfBooks/licenseNotice usage).

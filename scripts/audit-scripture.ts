@@ -61,7 +61,7 @@ const bookIds = new Set(books.map((b) => b.id));
 let broken = 0;
 for (const r of refs) {
   const m = r.match(/^([1-3]?[A-Z]{2,4})[. ](\d+)[:.](\d+)/);
-  if (!m || !bookIds.has(m[1])) { broken++; note("P1", `Rosary broken bibleRef: ${r}`); }
+  if (!m || !bookIds.has(m[1] ?? "")) { broken++; note("P1", `Rosary broken bibleRef: ${r}`); }
 }
 console.log(`Rosary bibleRefs: ${refs.length}, broken=${broken}`);
 
