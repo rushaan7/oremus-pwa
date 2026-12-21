@@ -55,9 +55,12 @@ test("manifest is installable and offline reload works", async ({ page, context 
   await context.setOffline(false);
 });
 
-test("psalm 50 parallel verse alignment", async ({ page }) => {
+test("psalm 50 single default then compare alignment", async ({ page }) => {
   await page.goto("/bible/DRC/PSA/50");
   await expect(page.getByText(/Unto the end, a psalm of David/)).toBeVisible();
+  // Single mode default: no Latin parallel line yet
+  await expect(page.getByText(/In finem\. Psalmus David/)).toHaveCount(0);
+  await page.getByRole("button", { name: "compare" }).click();
   await expect(page.getByText(/In finem\. Psalmus David/)).toBeVisible();
   await expect(page.getByText(/Miserere mei, Deus/)).toBeVisible();
 });
