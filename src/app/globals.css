@@ -211,3 +211,21 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* Liturgical Calm motion tokens */
+:root{
+  --ease-calm:cubic-bezier(0.22,1,0.36,1);
+  --ease-tactile:cubic-bezier(0.2,0.8,0.2,1);
+  --ease-contemplative:cubic-bezier(0.4,0,0.2,1);
+}
+*{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button:active{transform:scale(0.97);transition:transform 120ms var(--ease-tactile)}
+main{animation:oremus-settle 260ms var(--ease-calm)}
+@keyframes oremus-settle{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  main{animation:none}
+  button:active{transform:none}
+}
+[data-motion="off"] main{animation:none}
+[data-motion="off"] button:active{transform:none}
