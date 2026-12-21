@@ -17,6 +17,7 @@ import type { LanguageMode } from "@/types";
 import { BilingualBlock } from "./BilingualBlock";
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";
 import { hebrewToVulgate } from "@/lib/bible/psalm-bridge";
+import { getMissalReadingKey } from "@/lib/treasury/readings";
 
 function readingHref(ref: string): string {
   const psalm = ref.match(/^Psalm\s+(\d+)$/);
@@ -443,19 +444,9 @@ export function MissalView() {
       .then((day) => {
         if (!day) return;
         setTodayLabel(`${day.nameEn} · ${day.seasonNameEn}`);
-        setIsSunday(new Date().getDay() === 0);
         const now = new Date();
-        if (now.getMonth() === 11 && now.getDate() === 21) {
-          setReadingKey("advent-dec-21");
-          return;
-        }
-        const season = day.season.toLowerCase();
-        if (season.includes("advent")) {
-          setReadingKey(`advent-${Math.min(4, Math.max(1, day.weekOfSeason))}-sunday`);
-        } else if (season.includes("christmas")) setReadingKey("christmas-day");
-        else if (season.includes("lent")) setReadingKey("lent-1-sunday");
-        else if (season.includes("easter")) setReadingKey("easter-sunday");
-        else setReadingKey("ordinary-sunday");
+        setIsSunday(now.getDay() === 0);
+        setReadingKey(getMissalReadingKey(now, day.season, day.weekOfSeason));
       })
       .catch(() => {});
   }, []);
