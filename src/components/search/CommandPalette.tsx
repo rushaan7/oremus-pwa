@@ -69,7 +69,9 @@ export function CommandPalette() {
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const onSearch = () => { if (open && !closing) closePalette(); else { if (closeTimer.current) clearTimeout(closeTimer.current); setClosing(false); setOpen(true); } };
+    window.addEventListener("oremus:search", onSearch);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("oremus:search", onSearch); };
   }, [open, closing]);
 
   useEffect(() => {
