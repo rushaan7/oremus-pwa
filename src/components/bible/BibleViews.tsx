@@ -220,7 +220,7 @@ export function BibleHome() {
         ))}
       </section>
 
-      <section className="space-y-3" aria-label="Storage manager">
+      <section className="oremus-sheet space-y-3" aria-label="Storage manager">
         <h2 className="flex items-center gap-2 font-serif text-2xl font-normal text-ink">
           <HardDrive className="h-5 w-5" strokeWidth={1.5} /> Pack &amp; Storage
           Manager
@@ -666,7 +666,7 @@ export function BibleReader({
                   </p>
                 ) : null}
                 {selected === verse ? (
-                  <PaperCard padding="md" className="my-2 space-y-3">
+                  <PaperCard padding="md" className="oremus-sheet my-2 space-y-3">
                     <p className="text-sm font-medium text-ink">
                       {book?.nameEn} {chapter}:{verse} ({version})
                     </p>
