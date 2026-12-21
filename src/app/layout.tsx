@@ -42,13 +42,13 @@ const atkinson = Atkinson_Hyperlegible({
   display: "swap",
 });
 
-const siteUrl =
+const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-    : "http://localhost:3000");
+    : "http://localhost:3000")).replace(/\/$/, "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -134,7 +134,7 @@ export default function RootLayout({
         <CommandPalette />
         <InstallPrompt />
         <ServiceWorkerUpdateToast />
-      <span aria-hidden="true" className="sr-only">
+      <span aria-hidden="true" style={{ position: "fixed", left: -9999, top: 0, width: 44, height: 44, opacity: 0.001 }}>
           <input type="checkbox" id="oremus-haptic-switch" tabIndex={-1} {...({ switch: "" } as Record<string, string>)} />
           <label htmlFor="oremus-haptic-switch" />
         </span>

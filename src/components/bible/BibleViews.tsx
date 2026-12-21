@@ -488,12 +488,12 @@ export function BibleReader({
             Parallel
             <select
               value={parallelVersion}
-              onChange={(e) => setParallelVersion(e.target.value)}
+              onChange={(e) => { setParallel(null); setParallelVersion(e.target.value); }}
               className="min-h-[44px] w-full min-w-0 flex-1 rounded-md border border-hairline bg-page px-3 text-sm text-ink sm:w-auto"
               aria-label="Parallel version"
             >
               {BIBLE_VERSIONS.map((v) => (
-                <option key={v.code} value={v.code}>
+                <option key={v.code} value={v.code} disabled={v.code === version}>
                   {v.name}
                 </option>
               ))}
@@ -593,7 +593,7 @@ export function BibleReader({
                     <sup className="mr-1.5 text-[11px] font-medium text-rubric">
                       {verse}
                     </sup>
-                    {parallel?.verses[idx] ?? ""}
+                    {parallelVersion === version ? "" : parallel ? (parallel.verses[idx] ?? "") : idx === 0 ? "Parallel text loading or unavailable offline — download the pack in the Storage Manager." : ""}
                   </span>
                 </button>
                 {notes.get(verse) ? (

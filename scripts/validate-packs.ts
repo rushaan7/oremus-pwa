@@ -9,6 +9,8 @@ const PATTERNS: [string, RegExp][] = [
   ["bang-citation", /![0-9]?\s?[A-Z][a-z]{1,}\s\d+/],
   ["triple-dagger", /†††/],
   ["versicle-nospace", /[VR]\/\.[^\s"]/],
+  ["bang-rubric", /"! [A-Z]/],
+  ["truncated-rubric", /(^|[":.]\s)(hen |he server|igning |owing |irst |urning |aking |utting |neeling |tanding )/],
 ];
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((e) => {

@@ -21,6 +21,7 @@ import type {
 } from "@/types";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { DataPrivacySection } from "./DataPrivacySection";
+import { triggerRosaryHaptic } from "@/lib/audio/haptics";
 import { RubricText } from "@/components/ui/RubricText";
 import {
   SegmentedToggle,
@@ -453,6 +454,17 @@ export function SettingsView() {
             checked={settings.hapticsEnabled}
             onToggle={settings.toggleBooleanPreference}
           />
+          <div className="flex items-center gap-3 px-1 py-2">
+            <button type="button" className="min-h-[44px] rounded-md border border-hairline px-4 text-sm text-ink"
+onClick={() => triggerRosaryHaptic(true, "transition")}>
+              Test Tap
+            </button>
+            <p className="text-xs text-muted">
+              {typeof navigator !== "undefined" && typeof navigator.vibrate === "function"
+                ? "Detected: Vibration API"
+                : "Detected: iOS switch fallback (requires iOS 17.4+ & System Haptics ON; may be suppressed in Low Power Mode)"}
+            </p>
+          </div>
           <SettingToggleRow
             id="audioChimeEnabled"
             label="Soft Web Audio Bell Chime"

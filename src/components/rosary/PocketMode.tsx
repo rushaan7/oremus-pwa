@@ -136,7 +136,7 @@ export function PocketMode({
       {/* Giant Tap-to-Advance Sanctuary Surface */}
       <button
         type="button"
-        onClick={onAdvance}
+onClick={onAdvance}
         onTouchStart={(e) => {
           touchStartX.current = e.touches[0]?.clientX ?? null;
         }}
@@ -155,7 +155,7 @@ export function PocketMode({
             ? "Tap to complete chaplet"
             : `Tap anywhere to advance from ${primaryLabel}`
         }
-        className="flex flex-1 cursor-pointer flex-col items-center justify-center px-6 py-8 text-center focus:outline-none"
+        className="flex flex-1 cursor-pointer flex-col items-center justify-center px-6 py-8 text-center transition focus:outline-none motion-safe:active:scale-[0.995] motion-safe:active:opacity-90"
       >
         <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
           {currentStep.section === "group" && currentStep.groupNumber

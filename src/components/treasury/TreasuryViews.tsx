@@ -16,10 +16,12 @@ import {
 import type { LanguageMode } from "@/types";
 import { BilingualBlock } from "./BilingualBlock";
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";
+import { hebrewToVulgate } from "@/lib/bible/psalm-bridge";
 
 function readingHref(ref: string): string {
   const psalm = ref.match(/^Psalm\s+(\d+)$/);
-  if (psalm) return bibleHref("DRC", "PSA", Number(psalm[1]));
+  // Lectionary psalms use Hebrew numbering; DRC uses Vulgate numbering.
+  if (psalm) return bibleHref("DRC", "PSA", hebrewToVulgate(Number(psalm[1]))[0] ?? Number(psalm[1]));
   const first = ref.split(";")[0] ?? ref;
   const parsed = parseCitation(first.replace(/,.*$/, ""));
   return parsed
