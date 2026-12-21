@@ -531,7 +531,7 @@ export function OfficeWorkspace() {
                       : "border-hairline bg-page text-muted hover:text-ink",
                   )}
                 >
-                  <Check className="h-4 w-4" strokeWidth={2} />
+                  <Check className="oremus-check h-4 w-4" strokeWidth={2} />
                 </HapticTrigger>
               </div>
             ))}
@@ -615,7 +615,7 @@ export function OfficeWorkspace() {
                       : "border-hairline bg-page text-ink hover:bg-card",
                   )}
                 >
-                  <Check className="h-4 w-4" strokeWidth={2} />
+                  <Check className="oremus-check h-4 w-4" strokeWidth={2} />
                   Prayed
                 </HapticTrigger>
               </PaperCard>
