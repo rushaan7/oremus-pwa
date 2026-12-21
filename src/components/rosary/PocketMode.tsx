@@ -48,6 +48,9 @@ export function PocketMode({
 
   const swipedRef = useRef(false);
   const [rippleKey, setRippleKey] = useState(0);
+  const [rewindKey, setRewindKey] = useState(0);
+  const lastRippleAt = useRef(0);
+  const fireRipple = () => { const now = Date.now(); if (now - lastRippleAt.current < 120) return; lastRippleAt.current = now; setRippleKey((k) => k + 1); };
   const touchStartX = useRef<number | null>(null);
 
   const primaryLabel =
@@ -137,10 +140,11 @@ export function PocketMode({
 
       {/* Giant Tap-to-Advance Sanctuary Surface */}
       <div className="relative flex flex-1">
+      {rewindKey > 0 ? (<span key={`rw-${rewindKey}`} aria-hidden="true" className="oremus-ripple pointer-events-none absolute left-4 top-1/2 z-10 rounded-full border border-hairline bg-card px-3 py-1 text-xs text-ink">‹ Previous bead</span>) : null}
       {rippleKey > 0 ? (<span key={rippleKey} aria-hidden="true" className="oremus-ripple pointer-events-none absolute inset-0 m-auto h-40 w-40 rounded-full bg-liturgical/20" />) : null}
       <button
         type="button"
-onClick={() => { setRippleKey((k) => k + 1); onAdvance(); }}
+onClick={() => { fireRipple(); onAdvance(); }}
         onTouchStart={(e) => {
           touchStartX.current = e.touches[0]?.clientX ?? null;
         }}
@@ -206,13 +210,13 @@ onClick={() => { setRippleKey((k) => k + 1); onAdvance(); }}
           type="checkbox"
           aria-label="Tap to advance with haptic feedback"
           {...({ switch: "" } as Record<string, string>)}
-          onChange={() => { if (!swipedRef.current) { setRippleKey((k) => k + 1); onAdvance(); } swipedRef.current = false; }}
+          onChange={() => { if (!swipedRef.current) { fireRipple(); onAdvance(); } swipedRef.current = false; }}
           onTouchStart={(e) => { touchStartX.current = e.touches[0]?.clientX ?? null; }}
           onTouchEnd={(e) => {
             if (touchStartX.current === null) return;
             const deltaX = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
             touchStartX.current = null;
-            if (deltaX > 64) { swipedRef.current = true; onRewind(); }
+            if (deltaX > 64) { swipedRef.current = true; setRewindKey((k) => k + 1); onRewind(); }
           }}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.001, margin: 0, cursor: "pointer" }}
         />
