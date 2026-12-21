@@ -251,6 +251,7 @@ export interface AppSettingsPreferences {
   showDualPsalmNumbers: boolean;
   keepScreenAwake: boolean;
   hapticsEnabled: boolean;
+  motionPreference: "full" | "subtle" | "off";
   audioChimeEnabled: boolean;
   readingFocusMode: boolean;
   highContrast: boolean;

@@ -16,9 +16,11 @@ export function ThemeSync() {
   const lineHeight = useSettingsStore((s) => s.lineHeight);
   const fontFamily = useSettingsStore((s) => s.fontFamily);
   const highContrast = useSettingsStore((s) => s.highContrast);
+  const motionPreference = useSettingsStore((s) => s.motionPreference);
 
   useEffect(() => {
     const root = document.documentElement;
+    root.dataset.motion = motionPreference;
     const palette = APP_CONFIG.themes[theme];
 
     root.dataset.theme = theme;
@@ -35,7 +37,7 @@ export function ThemeSync() {
     if (metaTheme) {
       metaTheme.setAttribute("content", palette.background);
     }
-  }, [theme, fontSize, lineHeight, fontFamily, highContrast]);
+  }, [theme, fontSize, lineHeight, fontFamily, highContrast, motionPreference]);
 
   // Seasonal liturgical color from the offline romcal calendar
   // (e.g. Advent Violet, Ordinary Time Green, Easter White).

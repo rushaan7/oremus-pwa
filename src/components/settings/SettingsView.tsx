@@ -456,6 +456,13 @@ export function SettingsView() {
           />
           <div className="flex items-center gap-3 px-1 py-2">
             <HapticTrigger kind="transition" ariaLabel="Test haptic tap" onAction={() => {}} className="min-h-[44px] items-center rounded-md border border-hairline px-4 text-sm text-ink">Test Tap</HapticTrigger>
+            <label className="flex items-center gap-2 text-sm text-ink">Motion
+              <select aria-label="Motion preference" className="min-h-[44px] rounded-md border border-hairline bg-page px-3 text-sm"
+                value={settings.motionPreference} onChange={(e) => settings.setMotionPreference(e.target.value as "full" | "subtle" | "off")}>
+                <option value="full">Full</option><option value="subtle">Subtle</option><option value="off">Off</option>
+              </select>
+            </label>
+            <p className="text-xs text-muted">On iPhone, haptics use native switch Taptic feedback paired with visual feedback.</p>
             <label className="flex items-center gap-2 text-sm text-ink">
               <input type="checkbox" aria-label="Native iOS haptic switch test"
                 {...({ switch: "" } as Record<string, string>)} />
