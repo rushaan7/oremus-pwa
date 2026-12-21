@@ -2044,6 +2044,62 @@
       "gospel": "Luke 1:26-38"
     },
     {
+      "key": "advent-dec-17",
+      "labelEn": "17 December — Advent Feria",
+      "firstReading": "Genesis 49:2, 8-10",
+      "psalm": "Psalm 72",
+      "gospel": "Matthew 1:1-17"
+    },
+    {
+      "key": "advent-dec-18",
+      "labelEn": "18 December — Advent Feria",
+      "firstReading": "Jeremiah 23:5-8",
+      "psalm": "Psalm 72",
+      "gospel": "Matthew 1:18-25"
+    },
+    {
+      "key": "advent-dec-19",
+      "labelEn": "19 December — Advent Feria",
+      "firstReading": "Judges 13:2-7, 24-25a",
+      "psalm": "Psalm 71",
+      "gospel": "Luke 1:5-25"
+    },
+    {
+      "key": "advent-dec-20",
+      "labelEn": "20 December — Advent Feria",
+      "firstReading": "Isaiah 7:10-14",
+      "psalm": "Psalm 24",
+      "gospel": "Luke 1:26-38"
+    },
+    {
+      "key": "advent-dec-21",
+      "labelEn": "21 December — Advent Feria",
+      "firstReading": "Song of Songs 2:8-14",
+      "psalm": "Psalm 33",
+      "gospel": "Luke 1:39-45"
+    },
+    {
+      "key": "advent-dec-22",
+      "labelEn": "22 December — Advent Feria",
+      "firstReading": "1 Samuel 1:24-28",
+      "psalm": "1 Samuel 2:1, 4-5, 6-7, 8abcd",
+      "gospel": "Luke 1:46-56"
+    },
+    {
+      "key": "advent-dec-23",
+      "labelEn": "23 December — Advent Feria",
+      "firstReading": "Malachi 3:1-4, 23-24",
+      "psalm": "Psalm 25",
+      "gospel": "Luke 1:57-66"
+    },
+    {
+      "key": "advent-dec-24",
+      "labelEn": "24 December — Advent Feria",
+      "firstReading": "2 Samuel 7:1-5, 8b-12, 14a, 16",
+      "psalm": "Psalm 89",
+      "gospel": "Luke 1:67-79"
+    },
+    {
       "key": "christmas-day",
       "labelEn": "Christmas Day",
       "firstReading": "Isaiah 52:7-10",

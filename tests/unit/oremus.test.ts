@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { getLiturgicalDay } from "@/lib/liturgy/calendar";
 import {
   hebrewToVulgate,
@@ -13,6 +14,7 @@ import {
   rewindStepIndex,
 } from "@/lib/rosary/engine";
 import { BackupSchema } from "@/lib/backup";
+import { getMissalReadingKey } from "@/lib/treasury/readings";
 
 describe("romcal liturgical calendar", () => {
   it("21 Dec 2026 is Advent, violet, Psalter Week IV", async () => {
@@ -28,6 +30,22 @@ describe("romcal liturgical calendar", () => {
     const day = await getLiturgicalDay("2026-12-25");
     expect(day!.color).toBe("white");
     expect(day!.seasonNameEn).toContain("Christmas");
+  });
+});
+
+describe("Advent feria readings", () => {
+  it("indexes references for 17–24 December and selects weekday dates", () => {
+    const pack = JSON.parse(
+      readFileSync("public/data/treasury/treasury-pack.json", "utf8"),
+    ) as { readingsIndex: { key: string; firstReading: string; psalm: string; gospel: string }[] };
+    const entries = pack.readingsIndex.filter((entry) =>
+      /^advent-dec-(1[7-9]|2[0-4])$/.test(entry.key),
+    );
+    expect(entries).toHaveLength(8);
+    expect(entries.every((entry) => entry.firstReading && entry.psalm && entry.gospel)).toBe(true);
+    expect(getMissalReadingKey(new Date(2026, 11, 17), "Advent", 3)).toBe("advent-dec-17");
+    expect(getMissalReadingKey(new Date(2026, 11, 21), "Advent", 4)).toBe("advent-dec-21");
+    expect(getMissalReadingKey(new Date(2026, 11, 20), "Advent", 4)).toBe("advent-4-sunday");
   });
 });
 
