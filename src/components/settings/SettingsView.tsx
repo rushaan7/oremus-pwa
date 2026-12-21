@@ -459,6 +459,11 @@ export function SettingsView() {
 onClick={() => triggerRosaryHaptic(true, "transition")}>
               Test Tap
             </button>
+            <label className="flex items-center gap-2 text-sm text-ink">
+              <input type="checkbox" aria-label="Native iOS haptic switch test"
+                {...({ switch: "" } as Record<string, string>)} />
+              Native switch — tap me
+            </label>
             <p className="text-xs text-muted">
               {typeof navigator !== "undefined" && typeof navigator.vibrate === "function"
                 ? "Detected: Vibration API"

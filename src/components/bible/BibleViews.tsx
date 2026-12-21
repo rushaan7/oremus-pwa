@@ -381,6 +381,17 @@ export function BibleReader({
     version === "VulgClementine" ? "DRC" : "VulgClementine",
   );
   const [parallel, setParallel] = useState<ChapterData | null>(null);
+  // Bible reading mode is decoupled from the global prayer language toggle.
+  const [compareMode, setCompareMode] = useState<"single" | "compare">(() =>
+    typeof window !== "undefined" &&
+    window.localStorage.getItem("oremus_bible_mode") === "compare"
+      ? "compare"
+      : "single",
+  );
+  const setMode = (m: "single" | "compare") => {
+    setCompareMode(m);
+    try { window.localStorage.setItem("oremus_bible_mode", m); } catch {}
+  };
   const [counts, setCounts] = useState<Map<string, number>>(new Map());
   const [selected, setSelected] = useState<number | null>(null);
   const [highlights, setHighlights] = useState<Map<number, HighlightTone>>(
@@ -484,14 +495,24 @@ export function BibleReader({
         ) : null}
         {additionNote ? <RubricText className="block">{additionNote}</RubricText> : null}
         <div className="flex flex-wrap items-center gap-2">
+          <div className="flex overflow-hidden rounded-md border border-hairline" role="group" aria-label="Bible reading mode">
+            {(["single", "compare"] as const).map((m) => (
+              <button key={m} type="button" aria-pressed={compareMode === m}
+                onClick={() => setMode(m)}
+                className={cn("min-h-[44px] px-3 text-sm capitalize", compareMode === m ? "bg-card font-medium text-ink" : "text-muted")}>
+                {m}
+              </button>
+            ))}
+          </div>
           <label className="flex min-h-[44px] w-full min-w-0 items-center gap-2 text-sm text-muted sm:w-auto">
-            Parallel
+            Compare
             <select
-              value={parallelVersion}
-              onChange={(e) => { setParallel(null); setParallelVersion(e.target.value); }}
+              value={compareMode === "single" ? "none" : parallelVersion}
+              onChange={(e) => { if (e.target.value === "none") { setMode("single"); return; } setMode("compare"); setParallel(null); setParallelVersion(e.target.value); }}
               className="min-h-[44px] w-full min-w-0 flex-1 rounded-md border border-hairline bg-page px-3 text-sm text-ink sm:w-auto"
               aria-label="Parallel version"
             >
+              <option value="none">None (Single version)</option>
               {BIBLE_VERSIONS.map((v) => (
                 <option key={v.code} value={v.code} disabled={v.code === version}>
                   {v.name}
@@ -557,9 +578,11 @@ export function BibleReader({
       ) : (
         <div className="space-y-1">
           <p className="pb-2 text-xs text-muted">
-            {VERSION_BY_CODE.get(version)?.name ?? version} · {primary.source} ·{" "}
-            {VERSION_BY_CODE.get(parallelVersion)?.name ?? parallelVersion}
-            {parallel ? ` · ${parallel.source}` : " loading…"} — tap a verse
+            {VERSION_BY_CODE.get(version)?.name ?? version}
+            {compareMode === "compare"
+              ? ` · ${VERSION_BY_CODE.get(parallelVersion)?.name ?? parallelVersion}`
+              : ""}{" "}
+            — tap a verse
             for highlights, notes, bookmarks and cross-references.
           </p>
           {primary.verses.map((text, idx) => {
@@ -574,7 +597,8 @@ export function BibleReader({
                     setNoteDraft(notes.get(verse) ?? "");
                   }}
                   className={cn(
-                    "grid w-full gap-1 rounded-md px-2 py-1.5 text-left md:grid-cols-2 md:gap-6",
+                    "grid w-full gap-1 rounded-md px-2 py-1.5 text-left",
+                    compareMode === "compare" && "md:grid-cols-2 md:gap-6",
                     tone
                       ? TONES.find((t) => t.tone === tone)?.className
                       : "hover:bg-card",
@@ -584,17 +608,27 @@ export function BibleReader({
                     <sup className="mr-1.5 text-[11px] font-medium text-rubric">
                       {verse}
                     </sup>
+                    {compareMode === "compare" ? (
+                      <span className="mr-1.5 text-[10px] font-medium uppercase tracking-wide text-muted">
+                        {version === "VulgClementine" ? "VULG" : version}
+                      </span>
+                    ) : null}
                     {text}
                   </span>
+                  {compareMode === "compare" ? (
                   <span
                     lang={VERSION_BY_CODE.get(parallelVersion)?.language === "la" ? "la" : "en"}
-                    className="prayer-prose text-ink/90"
+                    className="prayer-prose border-l border-hairline pl-3 text-ink/80 md:border-l-0 md:pl-0"
                   >
                     <sup className="mr-1.5 text-[11px] font-medium text-rubric">
                       {verse}
                     </sup>
-                    {parallelVersion === version ? "" : parallel ? (parallel.verses[idx] ?? "") : idx === 0 ? "Parallel text loading or unavailable offline — download the pack in the Storage Manager." : ""}
+                    <span className="mr-1.5 text-[10px] font-medium uppercase tracking-wide text-muted">
+                      {parallelVersion === "VulgClementine" ? "VULG" : parallelVersion}
+                    </span>
+                    {parallelVersion === version ? "" : parallel ? (parallel.verses[idx] ?? "") : idx === 0 ? "Compare text loading or unavailable offline — download the pack in the Storage Manager." : ""}
                   </span>
+                  ) : null}
                 </button>
                 {notes.get(verse) ? (
                   <p className="px-2 pb-1 text-xs italic text-muted">
