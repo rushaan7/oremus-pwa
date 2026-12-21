@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   BookMarked,
   BookOpenText,
@@ -67,6 +67,9 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
+  const iosHaptics = hapticsEnabled && typeof navigator !== "undefined" && typeof navigator.vibrate !== "function";
   const theme = useSettingsStore((s) => s.theme);
   const languageMode = useSettingsStore((s) => s.languageMode);
 
@@ -220,6 +223,12 @@ export function AppShell({ children }: AppShellProps) {
                   />
                   <Icon className="h-5 w-5" strokeWidth={1.5} />
                   <span className="truncate">{item.shortLabel}</span>
+                  {iosHaptics ? (
+                    <input type="checkbox" aria-label={item.shortLabel}
+                      {...({ switch: "" } as Record<string, string>)}
+                      onChange={() => router.push(item.href)}
+                      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.001, margin: 0, cursor: "pointer" }} />
+                  ) : null}
                 </Link>
               </li>
             );

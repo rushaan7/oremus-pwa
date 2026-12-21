@@ -48,9 +48,13 @@ test("manifest is installable and offline reload works", async ({ page, context 
   expect(body.icons.length).toBeGreaterThan(0);
 
   await page.goto("/");
-  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
-  await page.reload();
-  await page.waitForTimeout(1500);
+  await page.waitForFunction(async () => {
+    const reg = await navigator.serviceWorker.ready;
+    return !!reg.active;
+  });
+  await page.reload().catch(() => {});
+  await page.waitForLoadState("load").catch(() => {});
+  await page.waitForTimeout(1000);
   await context.setOffline(true);
   await page.reload();
   await page.waitForTimeout(1500);

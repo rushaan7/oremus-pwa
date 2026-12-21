@@ -1,5 +1,6 @@
 "use client";
 
+import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
@@ -1325,19 +1326,17 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
 
                   {/* Primary Step Controls (44px+ touch targets) */}
                   <div className="flex items-center justify-between gap-3 border-t border-hairline pt-4">
-                    <button
-                      type="button"
-                      onClick={handleRewind}
+                    <HapticTrigger
+                      onAction={handleRewind}
                       disabled={safeIndex === 0}
                       className="inline-flex min-h-[48px] cursor-pointer items-center gap-1.5 rounded-md border border-hairline bg-page px-4 text-sm font-medium text-ink transition-colors hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
                       <span>Previous</span>
-                    </button>
+                    </HapticTrigger>
 
-                    <button
-                      type="button"
-                      onClick={handleAdvance}
+                    <HapticTrigger
+                      onAction={handleAdvance}
                       className="inline-flex min-h-[48px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-liturgical bg-page px-5 text-sm font-medium text-ink transition-colors hover:bg-elevated sm:flex-initial sm:min-w-[180px]"
                     >
                       <span>
@@ -1348,7 +1347,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                             : "Next Bead"}
                       </span>
                       <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
-                    </button>
+                    </HapticTrigger>
                   </div>
 
                   <p className="hidden text-[11px] text-muted sm:block">

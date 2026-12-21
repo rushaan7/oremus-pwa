@@ -18,12 +18,14 @@ export function HapticTrigger({
   kind = "bead",
   className,
   ariaLabel,
+  disabled,
   children,
 }: {
   onAction: () => void;
   kind?: HapticKind;
   className?: string;
   ariaLabel?: string;
+  disabled?: boolean;
   children: ReactNode;
 }) {
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
@@ -36,6 +38,7 @@ export function HapticTrigger({
       <button
         type="button"
         aria-label={ariaLabel}
+        disabled={disabled}
         className={className}
         onClick={() => {
           triggerRosaryHaptic(hapticsEnabled, kind);
@@ -55,6 +58,7 @@ export function HapticTrigger({
       <input
         type="checkbox"
         aria-label={ariaLabel}
+        disabled={disabled}
         {...({ switch: "" } as Record<string, string>)}
         onChange={onAction}
         style={{

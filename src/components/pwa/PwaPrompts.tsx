@@ -70,7 +70,7 @@ export function ServiceWorkerUpdateToast() {
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
     let registration: ServiceWorkerRegistration | undefined;
-    navigator.serviceWorker.getRegistration().then((reg) => {
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).then((reg) => {
       registration = reg;
       if (reg?.waiting) setWaiting(reg.waiting);
       reg?.addEventListener("updatefound", () => {

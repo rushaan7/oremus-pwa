@@ -103,7 +103,7 @@ const oremusRuntimeCaching: RuntimeCaching[] = [
 
 const serwist = new Serwist({
   precacheEntries,
-  skipWaiting: false,
+  skipWaiting: true,
   clientsClaim: true,
   navigationPreload: true,
   runtimeCaching: oremusRuntimeCaching,
