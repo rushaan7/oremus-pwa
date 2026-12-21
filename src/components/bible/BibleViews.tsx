@@ -798,6 +798,18 @@ export function BibleReader({
           })}
         </div>
       )}
+      <nav aria-label="Chapter navigation" className="flex flex-wrap items-center gap-2 pb-24 pt-2">
+        {chapter > 1 ? (
+          <HapticTrigger kind="transition" ariaLabel={`Previous chapter ${chapter - 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "prev"); router.push(bibleHref(version, bookId, chapter - 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
+            ← Ch. {chapter - 1}
+          </HapticTrigger>
+        ) : null}
+        {chapter < totalChapters ? (
+          <HapticTrigger kind="transition" ariaLabel={`Next chapter ${chapter + 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "next"); router.push(bibleHref(version, bookId, chapter + 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
+            Ch. {chapter + 1} →
+          </HapticTrigger>
+        ) : null}
+      </nav>
     </div>
   );
 }
