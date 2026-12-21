@@ -972,7 +972,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
 
           {/* Completion Summary Card */}
           {completedSummary ? (
-            <PaperCard liturgicalRibbon padding="lg" className="space-y-5">
+            <PaperCard liturgicalRibbon padding="lg" className="oremus-sheet space-y-5">
               <div className="space-y-2">
                 <p
                   lang="la"
@@ -1037,6 +1037,15 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                     handleJumpToStep(getGroupStartIndex(plan.steps, groupNum))
                   }
                 />
+                <div className="flex flex-wrap justify-center gap-1.5" aria-label="Rosary decades">
+                  {[1, 2, 3, 4, 5].map((d) => (
+                    <HapticTrigger key={d} kind="transition" ariaLabel={`Decade ${d}`}
+                      onAction={() => handleJumpToStep(getGroupStartIndex(plan.steps, d))}
+                      className="min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-hairline bg-page px-2 text-xs text-ink transition-colors">
+                      {d}
+                    </HapticTrigger>
+                  ))}
+                </div>
 
                 {/* Attached Intention Quick Bar */}
                 <div className="border-t border-hairline pt-3">

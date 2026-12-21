@@ -19,11 +19,11 @@ export function triggerRosaryHaptic(
       return;
     }
     if (kind === "bead") {
-      navigator.vibrate(14);
+      navigator.vibrate(15);
     } else if (kind === "transition") {
-      navigator.vibrate([18, 48, 24]);
+      navigator.vibrate(10);
     } else {
-      navigator.vibrate([22, 55, 22, 55, 34]);
+      navigator.vibrate([18, 45, 28]);
     }
   } catch {
     // Ignore vibration permission/environment rejections

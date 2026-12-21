@@ -133,6 +133,12 @@ export function BeadRingSVG({
           strokeWidth={1.25}
         />
 
+        {/* Progress arc */}
+        <circle cx={160} cy={126} r={102} fill="none" stroke="var(--liturgical-active)" strokeWidth={2}
+          strokeLinecap="round" transform="rotate(-90 160 126)"
+          strokeDasharray={2 * Math.PI * 102}
+          strokeDashoffset={2 * Math.PI * 102 * (1 - (plan.totalSteps > 1 ? currentIndex / (plan.totalSteps - 1) : 0))}
+          style={{ transition: "stroke-dashoffset 320ms var(--ease-calm)" }} />
         {/* Pendant stem hairline */}
         <line
           x1={160}
@@ -197,6 +203,8 @@ export function BeadRingSVG({
                   fill="none"
                   stroke="var(--rubric)"
                   strokeWidth={1.3}
+                  className="oremus-halo"
+                  style={{ transformBox: "fill-box", transformOrigin: "center" }}
                 />
               ) : null}
 

@@ -8,6 +8,7 @@ import {
   BookOpenText,
   CircleDot,
   MoreHorizontal,
+  Search,
   Settings,
   Sun,
 } from "lucide-react";
@@ -167,9 +168,15 @@ export function AppShell({ children }: AppShellProps) {
           <OremusWordmark size="sm" showWhisper={false} />
         </Link>
         <div className="flex items-center gap-1">
+          <button type="button" aria-label="Search" onClick={() => window.dispatchEvent(new Event("oremus:search"))}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-transparent text-muted hover:text-ink">
+            <Search className="h-5 w-5" strokeWidth={1.5} />
+          </button>
           <Link
-            href="/settings"
-            aria-label="Settings"
+            href={isRouteActive(pathname, "/settings") ? (typeof window !== "undefined" ? sessionStorage.getItem("oremus_prev_route") || "/" : "/") : "/settings"}
+            onClick={() => { if (!isRouteActive(pathname, "/settings")) sessionStorage.setItem("oremus_prev_route", pathname); }}
+            aria-label={isRouteActive(pathname, "/settings") ? "Close settings" : "Open settings"}
+            aria-pressed={isRouteActive(pathname, "/settings")}
             className={cn(
               "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border transition-colors",
               isRouteActive(pathname, "/settings")

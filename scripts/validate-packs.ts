@@ -26,5 +26,12 @@ for (const file of walk("public/data")) {
     if (m) { console.error(`LEAK ${name} in ${file}: ${m[0]}`); failures++; }
   }
 }
+// Latin guard: la lines must not be English invocation + ora pro nobis
+for (const file of walk("public/data")) {
+  const text = readFileSync(file, "utf8");
+  if (/(Lord, have mercy|Christ, have mercy|Holy Trinity, one God|Holy Mary|Holy Mother|Saint [A-Z]|Heart of Jesus|All ye holy|From all|deliver us, O Lord|We sinners|That thou)[^"]*(ora pro nobis|orate pro nobis)/.test(text)) {
+    console.error(`LEAK latin-english-leak in ${file}`); failures++;
+  }
+}
 if (failures) { console.error(`validate-packs: ${failures} leak(s)`); process.exit(1); }
 console.log("validate-packs: all packs clean");

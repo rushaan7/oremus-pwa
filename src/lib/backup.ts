@@ -59,6 +59,7 @@ export async function exportBackup(): Promise<AppBackupV1> {
     readingFocusMode: s.readingFocusMode,
     highContrast: s.highContrast,
     primaryBibleVersion: s.primaryBibleVersion,
+    motionPreference: s.motionPreference,
   };
   const [rosarySessions, rosaryLogs, intentions, officeCompletions, highlights, notes, bookmarks, readingPlans] =
     await Promise.all([
@@ -127,7 +128,7 @@ export async function importBackup(
   }
   useSettingsStore.setState({
     ...DEFAULT_SETTINGS,
-    ...(parsed.settings as typeof DEFAULT_SETTINGS),
+    ...(parsed.settings as unknown as typeof DEFAULT_SETTINGS),
   });
   return { imported };
 }

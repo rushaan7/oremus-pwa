@@ -27,6 +27,7 @@ export interface SettingsStoreState extends AppSettingsPreferences {
   setLineHeight: (lineHeight: LineHeightPreset) => void;
   setFontFamily: (fontFamily: FontFamilyPreset) => void;
   setPrimaryBibleVersion: (code: string) => void;
+  setMotionPreference: (m: "full" | "subtle" | "off") => void;
   setBooleanPreference: (key: BooleanSettingKey, value: boolean) => void;
   toggleBooleanPreference: (key: BooleanSettingKey) => void;
   resetPreferences: () => void;
@@ -45,6 +46,7 @@ export const DEFAULT_SETTINGS: AppSettingsPreferences = {
   showDualPsalmNumbers: true,
   keepScreenAwake: true,
   hapticsEnabled: true,
+  motionPreference: "full",
   audioChimeEnabled: false,
   readingFocusMode: false,
   highContrast: false,
@@ -73,6 +75,7 @@ export const useSettingsStore = create<SettingsStoreState>()(
       setLineHeight: (lineHeight) => set({ lineHeight }),
       setFontFamily: (fontFamily) => set({ fontFamily }),
       setPrimaryBibleVersion: (primaryBibleVersion) => set({ primaryBibleVersion }),
+      setMotionPreference: (motionPreference) => set({ motionPreference }),
       setBooleanPreference: (key, value) => set({ [key]: value }),
       toggleBooleanPreference: (key) =>
         set((state) => ({ [key]: !state[key] })),
@@ -94,6 +97,7 @@ export const useSettingsStore = create<SettingsStoreState>()(
         showDualPsalmNumbers: state.showDualPsalmNumbers,
         keepScreenAwake: state.keepScreenAwake,
         hapticsEnabled: state.hapticsEnabled,
+        motionPreference: state.motionPreference,
         audioChimeEnabled: state.audioChimeEnabled,
         readingFocusMode: state.readingFocusMode,
         highContrast: state.highContrast,

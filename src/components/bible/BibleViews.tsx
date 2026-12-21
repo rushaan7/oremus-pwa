@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -219,7 +220,7 @@ export function BibleHome() {
         ))}
       </section>
 
-      <section className="space-y-3" aria-label="Storage manager">
+      <section className="oremus-sheet space-y-3" aria-label="Storage manager">
         <h2 className="flex items-center gap-2 font-serif text-2xl font-normal text-ink">
           <HardDrive className="h-5 w-5" strokeWidth={1.5} /> Pack &amp; Storage
           Manager
@@ -377,6 +378,12 @@ export function BibleReader({
   chapter: number;
 }) {
   const router = useRouter();
+  const [slideClass] = useState(() => {
+    if (typeof window === "undefined") return "";
+    const dir = window.sessionStorage.getItem("oremus_ch_dir");
+    window.sessionStorage.removeItem("oremus_ch_dir");
+    return dir === "next" ? "oremus-slide-r" : dir === "prev" ? "oremus-slide-l" : "";
+  });
   const setPreferred = useSettingsStore((s) => s.setPrimaryBibleVersion);
   const [primary, setPrimary] = useState<ChapterData | null>(null);
   const [parallelVersion, setParallelVersion] = useState(
@@ -477,7 +484,7 @@ export function BibleReader({
   };
 
   return (
-    <div className="space-y-6">
+    <div className={`space-y-6 ${slideClass}`}>
       <header className="space-y-3 border-b border-hairline pb-5">
         <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
           {book?.group}
@@ -517,11 +524,11 @@ export function BibleReader({
           </label>
           <div className="flex overflow-hidden rounded-md border border-hairline" role="group" aria-label="Bible reading mode">
             {(["single", "compare"] as const).map((m) => (
-              <button key={m} type="button" aria-pressed={compareMode === m}
-                onClick={() => setMode(m)}
+              <HapticTrigger key={m} ariaLabel={m}
+                onAction={() => setMode(m)}
                 className={cn("min-h-[44px] px-3 text-sm capitalize", compareMode === m ? "bg-card font-medium text-ink" : "text-muted")}>
                 {m}
-              </button>
+              </HapticTrigger>
             ))}
           </div>
           {compareMode === "compare" ? (
@@ -543,20 +550,14 @@ export function BibleReader({
           </label>
           ) : null}
           {chapter > 1 ? (
-            <Link
-              href={bibleHref(version, bookId, chapter - 1)}
-              className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
-            >
+            <HapticTrigger kind="transition" ariaLabel={`Previous chapter ${chapter - 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "prev"); router.push(bibleHref(version, bookId, chapter - 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
               ← Ch. {chapter - 1}
-            </Link>
+            </HapticTrigger>
           ) : null}
           {chapter < totalChapters ? (
-            <Link
-              href={bibleHref(version, bookId, chapter + 1)}
-              className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
-            >
+            <HapticTrigger kind="transition" ariaLabel={`Next chapter ${chapter + 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "next"); router.push(bibleHref(version, bookId, chapter + 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
               Ch. {chapter + 1} →
-            </Link>
+            </HapticTrigger>
           ) : null}
           <Link
             href="/bible"
@@ -665,7 +666,7 @@ export function BibleReader({
                   </p>
                 ) : null}
                 {selected === verse ? (
-                  <PaperCard padding="md" className="my-2 space-y-3">
+                  <PaperCard padding="md" className="oremus-sheet my-2 space-y-3">
                     <p className="text-sm font-medium text-ink">
                       {book?.nameEn} {chapter}:{verse} ({version})
                     </p>
@@ -797,6 +798,18 @@ export function BibleReader({
           })}
         </div>
       )}
+      <nav aria-label="Chapter navigation" className="flex flex-wrap items-center gap-2 pb-24 pt-2">
+        {chapter > 1 ? (
+          <HapticTrigger kind="transition" ariaLabel={`Previous chapter ${chapter - 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "prev"); router.push(bibleHref(version, bookId, chapter - 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
+            ← Ch. {chapter - 1}
+          </HapticTrigger>
+        ) : null}
+        {chapter < totalChapters ? (
+          <HapticTrigger kind="transition" ariaLabel={`Next chapter ${chapter + 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "next"); router.push(bibleHref(version, bookId, chapter + 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
+            Ch. {chapter + 1} →
+          </HapticTrigger>
+        ) : null}
+      </nav>
     </div>
   );
 }

@@ -33,7 +33,7 @@ export function SegmentedToggle<T extends string>({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        "inline-flex w-full items-stretch rounded-md border border-hairline bg-page p-1 sm:w-auto",
+        "flex w-full min-w-0 items-stretch rounded-md border border-hairline bg-page p-1 sm:w-auto",
         className,
       )}
     >
@@ -47,7 +47,7 @@ export function SegmentedToggle<T extends string>({
             aria-checked={isActive}
             onClick={() => onChange(option.value)}
             className={cn(
-              "flex flex-1 cursor-pointer items-center justify-center rounded-[5px] px-3 text-center text-sm transition-colors sm:flex-initial",
+              "flex min-w-0 flex-1 cursor-pointer items-center justify-center rounded-[5px] px-3 text-center text-sm transition-colors sm:flex-initial",
               compact ? "min-h-[40px] py-1.5" : "min-h-[44px] py-2",
               isActive
                 ? "border border-hairline bg-card font-medium text-ink"
