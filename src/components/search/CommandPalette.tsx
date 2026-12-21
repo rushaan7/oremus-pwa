@@ -36,6 +36,14 @@ export function CommandPalette() {
   const router = useRouter();
   const primaryBibleVersion = useSettingsStore((s) => s.primaryBibleVersion);
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const closePalette = () => {
+    if (document.documentElement.dataset.motion === "off") { setOpen(false); return; }
+    setClosing(true);
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => { setOpen(false); setClosing(false); }, 200);
+  };
   const [query, setQuery] = useState("");
   const [docs, setDocs] = useState<SearchDoc[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -52,17 +60,17 @@ export function CommandPalette() {
           target.isContentEditable);
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((v) => !v);
+        if (open) closePalette(); else { if (closeTimer.current) clearTimeout(closeTimer.current); setClosing(false); setOpen(true); }
       } else if (e.key === "/" && !typing) {
         e.preventDefault();
         setOpen(true);
       } else if (e.key === "Escape") {
-        setOpen(false);
+        closePalette();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -213,11 +221,11 @@ export function CommandPalette() {
 
   return (
     <div
-      className="oremus-sheet fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-4 pt-[10vh]"
+      className={`${closing ? "oremus-sheet-out" : "oremus-sheet"} fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-4 pt-[10vh]`}
       role="dialog"
       aria-modal="true"
       aria-label="Search Oremus"
-      onClick={() => setOpen(false)}
+      onClick={closePalette}
     >
       <div
         className="w-full max-w-xl overflow-hidden rounded-lg border border-hairline bg-card shadow-xl"
@@ -249,7 +257,7 @@ export function CommandPalette() {
           />
           <button
             type="button"
-            onClick={() => setOpen(false)}
+            onClick={closePalette}
             aria-label="Close search"
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-muted hover:text-ink"
           >

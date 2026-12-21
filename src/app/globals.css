@@ -251,3 +251,7 @@ nav a span{transition:opacity 240ms var(--ease-calm),transform 240ms var(--ease-
 [data-motion="off"] .oremus-sheet{animation:none}
 
 p{overflow-wrap:anywhere}
+@keyframes oremus-sheet-out{from{opacity:1}to{opacity:0;transform:translateY(8px) scale(.99)}}
+.oremus-sheet-out{animation:oremus-sheet-out 200ms var(--ease-calm) forwards;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.oremus-sheet-out{animation:none}}
+[data-motion="off"] .oremus-sheet-out{animation:none}
