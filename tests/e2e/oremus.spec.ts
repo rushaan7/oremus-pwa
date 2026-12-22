@@ -121,6 +121,6 @@ test("axe sweep home", async ({ page }) => {
   const AxeBuilder = (await import("@axe-core/playwright")).default;
   await page.goto("/");
   const results = await new AxeBuilder({ page }).analyze();
-  console.log("AXE", results.violations.map(v=>`${v.id}:${v.nodes.length}`).join(",") || "none");
+  console.log("AXE", JSON.stringify(results.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,html:n.html.slice(0,200)}))}))));
   expect(results.violations.length).toBeLessThan(5);
 });

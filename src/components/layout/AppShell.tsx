@@ -183,7 +183,6 @@ export function AppShell({ children }: AppShellProps) {
             href={isRouteActive(pathname, "/settings") ? (typeof window !== "undefined" ? sessionStorage.getItem("oremus_prev_route") || "/" : "/") : "/settings"}
             onClick={() => { if (!isRouteActive(pathname, "/settings")) sessionStorage.setItem("oremus_prev_route", pathname); }}
             aria-label={isRouteActive(pathname, "/settings") ? "Close settings" : "Open settings"}
-            aria-pressed={isRouteActive(pathname, "/settings")}
             className={cn(
               "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border transition-colors",
               isRouteActive(pathname, "/settings")
