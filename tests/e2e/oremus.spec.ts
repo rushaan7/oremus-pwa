@@ -116,3 +116,11 @@ test("Aa sheet opens and changes language", async ({ page }) => {
   await page.getByRole("button", { name: "Latin", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 });
+
+test("axe sweep home", async ({ page }) => {
+  const AxeBuilder = (await import("@axe-core/playwright")).default;
+  await page.goto("/");
+  const results = await new AxeBuilder({ page }).analyze();
+  console.log("AXE", results.violations.map(v=>`${v.id}:${v.nodes.length}`).join(",") || "none");
+  expect(results.violations.filter(v=>v.impact==="critical")).toEqual([]);
+});
