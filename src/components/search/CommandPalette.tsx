@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import MiniSearch from "minisearch";
 import { AnimatePresence, motion } from "motion/react";
 import { Search, X } from "lucide-react";
 import { loadTreasury } from "@/lib/treasury/load";
@@ -163,7 +162,8 @@ export function CommandPalette() {
     };
   }, [open, docs.length]);
 
-  const index = useMemo(() => {
+  const [index, setIndex] = useState<{search:(q:string)=>Array<Record<string,unknown>>}|null>(null);
+  useEffect(() => { if (!docs.length) return; let on=true; void import("minisearch").then(({default:MiniSearch})=>{ if(!on) return;
     const mini = new MiniSearch<SearchDoc>({
       fields: ["title", "subtitle", "body"],
       storeFields: ["title", "subtitle", "href"],
@@ -176,14 +176,13 @@ export function CommandPalette() {
       },
     });
     mini.addAll(docs);
-    return mini;
-  }, [docs]);
+    setIndex(mini as never);
+  }); return ()=>{on=false;}; }, [docs]);
 
   const results = useMemo(() => {
     const q = query.trim();
     if (!q) return docs.slice(0, 8);
-    const found = index
-      .search(q)
+    const found = (index?.search(q) ?? [])
       .slice(0, 12)
       .map((r) => ({
         id: String(r.id),

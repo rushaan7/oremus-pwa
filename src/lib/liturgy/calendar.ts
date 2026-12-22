@@ -1,8 +1,3 @@
-import { Romcal } from "romcal";
-import {
-  GeneralRoman_En,
-  GeneralRoman_La,
-} from "@romcal/calendar.general-roman";
 import type { LiturgicalColor } from "@/types";
 
 /**
@@ -97,6 +92,7 @@ function commonsToStrings(commonsDef: unknown[]): string[] {
 async function buildYear(
   year: number,
 ): Promise<Map<string, LiturgicalDayInfo>> {
+  const [{ Romcal }, { GeneralRoman_En, GeneralRoman_La }] = await Promise.all([import("romcal"), import("@romcal/calendar.general-roman")]);
   const [calEn, calLa] = await Promise.all([
     new Romcal({ localizedCalendar: GeneralRoman_En }).generateCalendar(year),
     new Romcal({ localizedCalendar: GeneralRoman_La }).generateCalendar(year),
