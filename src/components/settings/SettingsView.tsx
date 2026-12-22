@@ -19,6 +19,7 @@ import type {
   LineHeightPreset,
   ThemeMode,
 } from "@/types";
+import { Accordion } from "@/components/ui/Accordion";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { DataPrivacySection } from "./DataPrivacySection";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
@@ -159,7 +160,7 @@ export function SettingsView() {
       </header>
 
       {/* 1. Theme Surface */}
-      <PaperCard padding="md" className="space-y-4">
+      <Accordion title="Appearance & Motion" preview="Theme · motion · language" defaultOpen><PaperCard padding="md" className="space-y-4">
         <div className="space-y-1">
           <h2 className="font-serif text-xl font-normal text-ink">
             Reading Surface Theme
@@ -227,10 +228,10 @@ export function SettingsView() {
             onToggle={settings.toggleBooleanPreference}
           />
         </div>
-      </PaperCard>
+      </PaperCard></Accordion>
 
       {/* 2. Language & Liturgical Notation */}
-      <PaperCard padding="md" className="space-y-5">
+      <Accordion title="Appearance & Motion" preview="Theme · motion · language" defaultOpen><PaperCard padding="md" className="space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <h2 className="font-serif text-xl font-normal text-ink">
@@ -286,10 +287,10 @@ export function SettingsView() {
             onToggle={settings.toggleBooleanPreference}
           />
         </div>
-      </PaperCard>
+      </PaperCard></Accordion>
 
       {/* 3. Typography & Live Preview */}
-      <PaperCard padding="md" className="space-y-5">
+      <Accordion title="Sounds & Haptics" preview="Chime, vibration, wake lock"><PaperCard padding="md" className="space-y-5">
         <div className="space-y-1">
           <h2 className="font-serif text-xl font-normal text-ink">
             Typography &amp; Reading Comfort
@@ -422,10 +423,10 @@ export function SettingsView() {
             </p>
           )}
         </div>
-      </PaperCard>
+      </PaperCard></Accordion>
 
       {/* 4. Prayer Ergonomics (Wake Lock, Haptics, Audio) */}
-      <PaperCard padding="md" className="space-y-3">
+      <Accordion title="Offline & Storage" preview="Local database & packs"><PaperCard padding="md" className="space-y-3">
         <div className="space-y-1">
           <h2 className="font-serif text-xl font-normal text-ink">
             Prayer Ergonomics &amp; Sensory Cues
@@ -482,10 +483,10 @@ export function SettingsView() {
             onToggle={settings.toggleBooleanPreference}
           />
         </div>
-      </PaperCard>
+      </PaperCard></Accordion>
 
       {/* 5. Local Storage & Reset */}
-      <PaperCard padding="md" className="space-y-4">
+      <Accordion title="Backup & Privacy" preview="Export, import, privacy lock"><PaperCard padding="md" className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <h2 className="font-serif text-xl font-normal text-ink">
@@ -560,7 +561,7 @@ export function SettingsView() {
             <dd className="mt-1 font-medium text-ink">Local-Only</dd>
           </div>
         </dl>
-      </PaperCard>
+      </PaperCard></Accordion>
 
       <DataPrivacySection />
 

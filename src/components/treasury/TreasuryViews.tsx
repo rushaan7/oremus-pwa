@@ -7,6 +7,7 @@ import { useSettingsStore } from "@/lib/store/settings";
 import { loadTreasury } from "@/lib/treasury/load";
 import type { TreasuryItem, TreasuryPack } from "@/lib/treasury/schema";
 import { getLiturgicalDay } from "@/lib/liturgy/calendar";
+import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { RubricText } from "@/components/ui/RubricText";
 import {
@@ -146,18 +147,17 @@ export function TreasuryIndex({
           </p>
         ) : null}
       </Link>
-      <button
-        type="button"
-        onClick={() => toggle(item.slug)}
-        aria-label={pins.includes(item.slug) ? "Unpin" : "Pin"}
-        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-hairline bg-page text-muted hover:text-ink"
+      <HapticTrigger
+        onAction={() => toggle(item.slug)}
+        ariaLabel={pins.includes(item.slug) ? "Unpin" : "Pin"}
+        className="oremus-pop inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-hairline bg-page text-muted hover:text-ink"
       >
         {pins.includes(item.slug) ? (
           <PinOff className="h-4 w-4" strokeWidth={1.5} />
         ) : (
           <Pin className="h-4 w-4" strokeWidth={1.5} />
         )}
-      </button>
+      </HapticTrigger>
       <Link
         href={`${basePath}/${item.slug}`}
         aria-label={`Open ${item.titleEn}`}
@@ -400,18 +400,10 @@ export function Examination() {
           {group.items.map((text) => {
             const key = `${group.heading}:${text}`;
             return (
-              <label
-                key={key}
-                className="flex min-h-[44px] cursor-pointer items-start gap-3 text-sm leading-relaxed text-ink"
-              >
-                <input
-                  type="checkbox"
-                  checked={checked.has(key)}
-                  onChange={() => toggle(key)}
-                  className="mt-1 h-4 w-4 shrink-0 accent-[#8E2424]"
-                />
+              <HapticTrigger key={key} ariaLabel={text} onAction={() => toggle(key)} className="flex min-h-[44px] w-full cursor-pointer items-start gap-3 text-left text-sm leading-relaxed text-ink">
+                <span aria-hidden className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border ${checked.has(key) ? "border-rubric bg-rubric text-white" : "border-hairline"}`}>{checked.has(key) ? "✓" : ""}</span>
                 <span>{text}</span>
-              </label>
+              </HapticTrigger>
             );
           })}
         </PaperCard>

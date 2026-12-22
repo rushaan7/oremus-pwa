@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { RotateCcw, Smartphone, Volume2, VolumeX, X } from "lucide-react";
 import { pickLatinText } from "@/lib/rosary/packs";
 import type { ChapletPlan, ChapletStep } from "@/lib/rosary/engine";
@@ -47,6 +48,7 @@ export function PocketMode({
   );
 
   const swipedRef = useRef(false);
+  useEffect(()=>{document.body.dataset.overlay="pocket";return ()=>{delete document.body.dataset.overlay;};},[]);useEffect(()=>{const h=(e:KeyboardEvent)=>{if(e.key==="Escape")onExit();if(e.key==="Tab"){const els=[...document.querySelectorAll<HTMLElement>('[role="dialog"] button,[role="dialog"] input,[role="dialog"] a[href]')].filter(el=>el.offsetParent!==null);if(els.length){const f=els[0]!,l=els[els.length-1]!;if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus();}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus();}}}};window.addEventListener("keydown",h);return ()=>window.removeEventListener("keydown",h);},[onExit]);
   const [rippleKey, setRippleKey] = useState(0);
   const [rewindKey, setRewindKey] = useState(0);
   const lastRippleAt = useRef(0);
@@ -82,12 +84,12 @@ export function PocketMode({
   }, [currentIndex, groupTitle]);
   const isLastStep = currentIndex >= plan.totalSteps - 1;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Pocket Eyes-Free Prayer Mode"
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-page text-ink"
+      className="fixed inset-0 z-[90] flex flex-col justify-between bg-page text-ink after:absolute after:inset-x-0 after:top-full after:h-[120px] after:bg-page"
     >
       {/* Top Pocket Header */}
       <header
@@ -253,5 +255,5 @@ onClick={() => { fireRipple(); onAdvance(); }}
         </div>
       </footer>
     </div>
-  );
+    , document.body);
 }

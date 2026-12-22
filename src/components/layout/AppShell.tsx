@@ -1,6 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { SPRING_PILL } from "@/lib/motion/presets";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -68,9 +70,12 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
+  const [condensed, setCondensed] = useState(false);
+  useEffect(()=>{ const m=document.querySelector("main"); if(!m) return; const w=window as unknown as {__oremusScroll?:Map<string,number>,__oremusPop?:boolean}; w.__oremusScroll??=new Map(); const onPop=()=>{w.__oremusPop=true;}; window.addEventListener("popstate",onPop); const saved=w.__oremusScroll.get(pathname); m.scrollTop=w.__oremusPop&&saved?saved:0; w.__oremusPop=false; const onScroll=()=>w.__oremusScroll!.set(pathname,m.scrollTop); m.addEventListener("scroll",onScroll,{passive:true}); return ()=>{window.removeEventListener("popstate",onPop); m.removeEventListener("scroll",onScroll);}; },[pathname]);
+  useEffect(() => { const onScroll = () => { const p = Math.min(1, Math.max(0, (document.querySelector("main")?.scrollTop ?? 0) / 96)); document.documentElement.style.setProperty("--hdr", String(p)); setCondensed(p > 0.75); }; onScroll(); const m=document.querySelector("main"); m?.addEventListener("scroll", onScroll, { passive: true }); return () => m?.removeEventListener("scroll", onScroll); }, []);
   const router = useRouter();
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
-  const iosHaptics = hapticsEnabled && typeof navigator !== "undefined" && typeof navigator.vibrate !== "function";
+  const noVibrate = useSyncExternalStore(()=>()=>{}, ()=>typeof navigator.vibrate!=="function", ()=>false); const iosHaptics = hapticsEnabled && noVibrate;
   const theme = useSettingsStore((s) => s.theme);
   const languageMode = useSettingsStore((s) => s.languageMode);
 
@@ -163,10 +168,11 @@ export function AppShell({ children }: AppShellProps) {
       </aside>
 
       {/* Mobile Top Header (<1024px) */}
-      <header className="sticky top-0 z-30 flex min-h-[56px] items-center justify-between border-b border-hairline bg-page/95 px-4 backdrop-blur-sm lg:hidden">
+      <header className={`fixed inset-x-0 -top-[120px] z-40 flex bg-page pt-[calc(120px+env(safe-area-inset-top))] items-center justify-between border-b border-hairline px-4 transition-all duration-300 motion-reduce:transition-none lg:hidden ${condensed ? "min-h-[48px] bg-page" : "min-h-[56px] bg-page"}`}>
         <Link href="/" className="inline-flex min-h-[44px] items-center">
           <OremusWordmark size="sm" showWhisper={false} />
         </Link>
+        <span className="oremus-header-title min-w-0 flex-1 truncate px-2 text-center font-serif text-sm text-ink">{documentTitle(pathname)}</span>
         <div className="flex items-center gap-1">
           <button type="button" aria-label="Search" onClick={() => window.dispatchEvent(new Event("oremus:search"))}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-transparent text-muted hover:text-ink">
@@ -194,16 +200,16 @@ export function AppShell({ children }: AppShellProps) {
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-4xl px-4 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] focus:outline-none sm:px-8 lg:py-10"
+          className="focus:outline-none"
         >
-          {children}
+          <div key={pathname} className="mx-auto w-full max-w-4xl px-4 pt-[calc(5rem+env(safe-area-inset-top))] pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-8 lg:py-10">{children}</div>
         </main>
       </div>
 
       {/* Mobile Sticky Bottom Navigation (<1024px) */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-page/95 pt-1 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-sm lg:hidden"
+        className="fixed inset-x-0 -bottom-[120px] z-40 border-t border-hairline bg-page pt-1 pb-[calc(120px+max(0.5rem,env(safe-area-inset-bottom)))] lg:hidden"
       >
         <ul className="mx-auto grid max-w-lg grid-cols-5">
           {PRIMARY_NAV_ITEMS.map((item) => {
@@ -221,13 +227,7 @@ export function AppShell({ children }: AppShellProps) {
                     active ? "font-medium text-ink" : "text-muted hover:text-ink",
                   )}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute top-0 h-[2px] w-6 rounded-full transition-opacity",
-                      active ? "bg-liturgical opacity-100" : "opacity-0",
-                    )}
-                  />
+                  {active ? <motion.span layoutId="bottom-nav-indicator" transition={SPRING_PILL} aria-hidden="true" className="absolute top-0 h-[2px] w-6 rounded-full bg-liturgical" /> : null}
                   <Icon className="h-5 w-5" strokeWidth={1.5} />
                   <span className="truncate">{item.shortLabel}</span>
                   {iosHaptics ? (
@@ -244,4 +244,13 @@ export function AppShell({ children }: AppShellProps) {
       </nav>
     </div>
   );
+}
+
+function documentTitle(pathname: string): string {
+  if (pathname.startsWith("/bible/")) { const parts = pathname.split("/"); return `${parts[3] ?? ""} ${parts[4] ?? ""}`.trim(); }
+  if (pathname.startsWith("/office")) return "Divine Office";
+  if (pathname.startsWith("/missal")) return "Missal";
+  if (pathname.startsWith("/prayers")) return "Prayers";
+  if (pathname.startsWith("/rosary")) return "Rosary";
+  return "Oremus";
 }

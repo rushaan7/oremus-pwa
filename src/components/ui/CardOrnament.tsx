@@ -1,0 +1,9 @@
+export function CardOrnament() {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 120 12" className="mx-auto h-3 w-28 text-rubric opacity-50">
+      <line x1="0" y1="6" x2="48" y2="6" stroke="currentColor" strokeWidth="1" />
+      <path d="M60 1v10M55 4h10" stroke="currentColor" strokeWidth="1" />
+      <line x1="72" y1="6" x2="120" y2="6" stroke="currentColor" strokeWidth="1" />
+    </svg>
+  );
+}

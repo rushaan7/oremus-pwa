@@ -18,8 +18,8 @@ export function ReadingProgress() {
     const update = () => {
       const el = ref.current;
       if (!el) return;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      const m=document.querySelector("main"); const max=(m?.scrollHeight??0)-(m?.clientHeight??0);
+      const ratio = max > 0 ? Math.min(1, (document.querySelector("main")?.scrollTop ?? 0) / max) : 0;
       el.style.transform = `scaleX(${ratio})`;
       el.style.opacity = ratio > 0.005 ? "1" : "0";
     };
@@ -28,10 +28,10 @@ export function ReadingProgress() {
       raf = requestAnimationFrame(update);
     };
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    document.querySelector("main")?.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
+      document.querySelector("main")?.removeEventListener("scroll", onScroll);
     };
   }, [active, pathname]);
 

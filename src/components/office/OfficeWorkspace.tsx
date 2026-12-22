@@ -167,14 +167,14 @@ export function OfficeWorkspace() {
     scrollRestoredFor.current = key;
     getOfficeScroll(dateKey, hour)
       .then((offset) => {
-        if (offset > 0) window.scrollTo({ top: offset, behavior: "auto" });
+        if (offset > 0) document.querySelector("main")?.scrollTo({ top: offset, behavior: "auto" });
       })
       .catch(() => {});
     let timer: ReturnType<typeof setTimeout> | undefined;
     const onScroll = () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        void saveOfficeScroll(dateKey, hour, window.scrollY);
+        void saveOfficeScroll(dateKey, hour, (document.querySelector("main")?.scrollTop ?? 0));
       }, 400);
     };
     window.addEventListener("scroll", onScroll, { passive: true });

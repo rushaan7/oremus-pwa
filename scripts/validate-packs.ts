@@ -33,5 +33,7 @@ for (const file of walk("public/data")) {
     console.error(`LEAK latin-english-leak in ${file}`); failures++;
   }
 }
+// Missing-English Office blocks: allowlist existing count, fail on new
+try{const office=JSON.parse(readFileSync("public/data/office/office-pack.json","utf8"));const txt=JSON.stringify(office);const missing=(txt.match(/"en":\[\]/g)??[]).length;const ALLOW=100;if(missing>ALLOW){console.error(`missing-EN ${missing} > allowlist ${ALLOW}`);failures++;}}catch{}
 if (failures) { console.error(`validate-packs: ${failures} leak(s)`); process.exit(1); }
 console.log("validate-packs: all packs clean");

@@ -37,7 +37,7 @@ export function BilingualBlock({ lines }: { lines: BilingualLines }) {
   if (languageMode === "en") {
     return (
       <div className="space-y-2.5">
-        {lines.en.map((line, i) => (
+        {(lines.en.length ? lines.en : lines.la).map((line, i) => (
           <p key={i} lang="en" className="prayer-prose">
             <ChantText text={clean(line)} />
           </p>
@@ -56,13 +56,8 @@ export function BilingualBlock({ lines }: { lines: BilingualLines }) {
       </div>
     );
   }
-  // Sentence-pair long prose so mobile Parallel interleaves EN/LA
-  const splitSentences = (text: string): string[] =>
-    text.length > 240
-      ? (text.match(/[^.;:]+[.;:]+\s*/g) ?? [text]).map((t) => t.trim())
-      : [text];
-  const enLines = lines.en.flatMap(splitSentences);
-  const laLines = lines.la.flatMap(splitSentences);
+  const enLines = lines.en;
+  const laLines = lines.la;
   const count = Math.max(enLines.length, laLines.length);
   return (
     <div className="space-y-3">

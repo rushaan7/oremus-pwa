@@ -33,10 +33,8 @@ export function ThemeSync() {
       String(getLineHeightValue(lineHeight)),
     );
 
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute("content", palette.background);
-    }
+    const metaTheme = document.querySelectorAll('meta[name="theme-color"]');
+    metaTheme.forEach((m)=>m.setAttribute("content", palette.background));
   }, [theme, fontSize, lineHeight, fontFamily, highContrast, motionPreference]);
 
   // Seasonal liturgical color from the offline romcal calendar

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BottomSheet } from "@/components/ui/BottomSheet";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -283,7 +284,7 @@ export function BibleHome() {
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm font-medium text-ink hover:bg-card disabled:opacity-50"
                   >
                     <Download className="h-4 w-4" strokeWidth={1.5} />
-                    {!v.helloaoId ? "Import-only" : stat ? "Verify / Update" : "Download pack"}
+                    {!v.helloaoId ? "Import-only" : stat ? (stat.verses < 30000 ? "Resume download" : "Verify / Update") : "Download pack"}
                   </button>
                   {stat ? (
                     <button
@@ -386,6 +387,7 @@ export function BibleReader({
   });
   const setPreferred = useSettingsStore((s) => s.setPrimaryBibleVersion);
   const [primary, setPrimary] = useState<ChapterData | null>(null);
+  const [sheet, setSheet] = useState<null | "chapters" | "options">(null);
   const [parallelVersion, setParallelVersion] = useState(
     version === "VulgClementine" ? "DRC" : "VulgClementine",
   );
@@ -406,9 +408,12 @@ export function BibleReader({
   const [highlights, setHighlights] = useState<Map<number, HighlightTone>>(
     new Map(),
   );
+  const [bookmarked, setBookmarked] = useState<Set<number>>(new Set());
   const [notes, setNotes] = useState<Map<number, string>>(new Map());
   const [noteDraft, setNoteDraft] = useState("");
   const [copied, setCopied] = useState(false);
+  const [loadTimedOut, setLoadTimedOut] = useState(false);
+  useEffect(() => { const t=setTimeout(()=>setLoadTimedOut(true),9000); return ()=>clearTimeout(t); }, [version, bookId, chapter]);
   const book = BOOK_BY_ID.get(bookId);
   const versionMeta = VERSION_BY_CODE.get(version);
 
@@ -429,6 +434,7 @@ export function BibleReader({
             setHighlights(new Map(rows.map((r) => [r.verse, r.tone])));
         })
         .catch(() => {});
+      db.bookmarks.toArray().then((rows)=>{ if(active) setBookmarked(new Set(rows.filter(r=>r.id.startsWith(`bible:${version}:${bookId}:${chapter}:`)).map(r=>Number(r.id.split(":").pop())))); }).catch(()=>{});
       db.notes
         .where("[packId+bookId+chapter]")
         .equals([version, bookId, chapter])
@@ -467,6 +473,11 @@ export function BibleReader({
   const additionNote = DEUTEROCANONICAL_ADDITIONS[`${bookId}.${chapter}`];
 
   const saveHighlight = async (verse: number, tone: HighlightTone) => {
+    if (highlights.get(verse) === tone) {
+      const next = new Map(highlights); next.delete(verse); setHighlights(next);
+      try { await getDb().highlights.delete(`${version}:${bookId}:${chapter}:${verse}`); } catch {}
+      return;
+    }
     setHighlights(new Map(highlights).set(verse, tone));
     try {
       await getDb().highlights.put({
@@ -503,6 +514,12 @@ export function BibleReader({
           </p>
         ) : null}
         {additionNote ? <RubricText className="block">{additionNote}</RubricText> : null}
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => setSheet("chapters")} className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-page px-4 text-sm font-medium text-ink">Ch. {chapter} ▾</button>
+          <span className="flex-1" />
+          <button type="button" aria-label="Reading options" onClick={() => setSheet("options")} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page font-serif text-sm text-ink">Aa</button>
+        </div>
+        <BottomSheet open={sheet === "options"} onClose={() => setSheet(null)} title="Reading options">
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex min-h-[44px] w-full min-w-0 max-w-full items-center gap-2 text-sm text-muted sm:w-auto">
             Version
@@ -566,10 +583,8 @@ export function BibleReader({
             <BookOpen className="h-4 w-4" strokeWidth={1.5} /> All books
           </Link>
         </div>
-        <details className="w-full">
-          <summary className="inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-hairline bg-page px-3 text-sm font-medium text-ink hover:bg-card">
-            Ch. {chapter} ▾ · all {totalChapters} chapters
-          </summary>
+        </BottomSheet>
+        <BottomSheet open={sheet === "chapters"} onClose={() => setSheet(null)} title={`${book?.nameEn ?? bookId} — chapters`}>
         <nav aria-label="Chapters" className="mt-2 flex flex-wrap gap-1.5">
           {Array.from({ length: totalChapters }, (_, i) => i + 1).map((ch) => (
             <Link
@@ -587,15 +602,16 @@ export function BibleReader({
             </Link>
           ))}
         </nav>
-        </details>
+        </BottomSheet>
       </header>
 
       {!primary ? (
         <PaperCard padding="lg">
           <p className="text-sm text-muted">
-            Loading {book?.nameEn} {chapter} ({version})… If this chapter is
-            not in the offline starter subset, it loads on demand when online,
-            or download the full pack in the Storage Manager.
+            {loadTimedOut ? <>This chapter could not be loaded — it may not be cached offline. <button type="button" onClick={()=>window.location.reload()} className="underline text-rubric">Retry</button> · Cached: <a className="underline" href={`/bible/${version}/MAT/1`}>Matthew</a> <a className="underline" href={`/bible/${version}/PSA/1`}>Psalms</a></> : <>Loading {book?.nameEn} {chapter} ({version})…</>}
+            <span className="oremus-shimmer mt-3 block h-4 rounded" />
+            <span className="oremus-shimmer mt-2 block h-4 w-5/6 rounded" />
+            <span className="oremus-shimmer mt-2 block h-4 w-4/6 rounded" />
           </p>
         </PaperCard>
       ) : (
@@ -666,10 +682,11 @@ export function BibleReader({
                   </p>
                 ) : null}
                 {selected === verse ? (
-                  <PaperCard padding="md" className="oremus-sheet my-2 space-y-3">
-                    <p className="text-sm font-medium text-ink">
-                      {book?.nameEn} {chapter}:{verse} ({version})
-                    </p>
+                  <BottomSheet open onClose={() => setSelected(null)} title="Verse actions"><div className="space-y-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-sm font-medium text-ink">{book?.nameEn} {chapter}:{verse} ({version})</p>
+                      <button type="button" aria-label="Close verse actions" onClick={() => setSelected(null)} className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md text-muted hover:text-ink">×</button>
+                    </div>
                     <div className="flex flex-wrap gap-2">
                       {TONES.map(({ tone: t, label, className }) => (
                         <button
@@ -684,6 +701,9 @@ export function BibleReader({
                           {label}
                         </button>
                       ))}
+                      {tone ? (
+                        <button type="button" onClick={() => saveHighlight(verse, tone)} className="inline-flex min-h-[44px] items-center rounded-md border border-rubric px-3 text-sm text-rubric">Clear mark</button>
+                      ) : null}
                       <button
                         type="button"
                         onClick={async () => {
@@ -699,12 +719,14 @@ export function BibleReader({
                         className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
                       >
                         <Copy className="h-4 w-4" strokeWidth={1.5} />
-                        {copied ? "Copied" : "Copy with citation"}
+                        {copied ? "Copied ✓" : "Copy with citation"}
                       </button>
-                      <button
-                        type="button"
-                        onClick={async () => {
+                      <HapticTrigger
+                        ariaLabel={bookmarked.has(verse) ? "Remove bookmark" : "Bookmark verse"}
+                        onAction={async () => {
                           try {
+                            if (bookmarked.has(verse)) { await getDb().bookmarks.delete(`bible:${version}:${bookId}:${chapter}:${verse}`); const n=new Set(bookmarked); n.delete(verse); setBookmarked(n); return; }
+                            setBookmarked(new Set(bookmarked).add(verse));
                             await getDb().bookmarks.put({
                               id: `bible:${version}:${bookId}:${chapter}:${verse}`,
                               type: "bible",
@@ -718,8 +740,8 @@ export function BibleReader({
                         }}
                         className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
                       >
-                        <Bookmark className="h-4 w-4" strokeWidth={1.5} /> Bookmark
-                      </button>
+                        <Bookmark className="h-4 w-4" strokeWidth={1.5} fill={bookmarked.has(verse) ? "currentColor" : "none"} /> {bookmarked.has(verse) ? "Remove bookmark" : "Bookmark"}
+                      </HapticTrigger>
                     </div>
                     <label className="block space-y-1.5">
                       <span className="flex items-center gap-2 text-sm text-muted">
@@ -733,6 +755,9 @@ export function BibleReader({
                         className="w-full rounded-md border border-hairline bg-page px-3 py-2 text-sm text-ink"
                       />
                     </label>
+                    {notes.get(verse) ? (
+                      <button type="button" onClick={async () => { const n=new Map(notes); n.delete(verse); setNotes(n); setNoteDraft(""); try { await getDb().notes.delete(`${version}:${bookId}:${chapter}:${verse}`); } catch {} }} className="inline-flex min-h-[44px] items-center rounded-md border border-rubric px-3 text-sm text-rubric">Clear note</button>
+                    ) : null}
                     <button
                       type="button"
                       onClick={async () => {
@@ -791,7 +816,7 @@ export function BibleReader({
                         scrollmapper dataset loads with downloaded packs.
                       </p>
                     )}
-                  </PaperCard>
+                  </div></BottomSheet>
                 ) : null}
               </div>
             );

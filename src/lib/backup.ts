@@ -9,11 +9,11 @@ export const BackupSchema = z.object({
   exportedAt: z.string(),
   settings: z
     .object({
-      theme: z.string(),
-      languageMode: z.string(),
+      theme: z.enum(["parchment","vellum","nocturne"]),
+      languageMode: z.enum(["en","la","parallel"]),
       fontSize: z.number(),
-      lineHeight: z.string(),
-      fontFamily: z.string(),
+      lineHeight: z.enum(["compact","normal","book","airy"]).catch("normal"),
+      fontFamily: z.enum(["serif","sans","accessible"]).catch("serif"),
       showLatinAccents: z.boolean(),
       showRubrics: z.boolean(),
       showChantMarkers: z.boolean(),
@@ -115,6 +115,7 @@ export async function importBackup(
   const put = async (key: keyof typeof data, rows: never[]) => {
     imported[key] = rows.length;
   };
+  await db.transaction("rw", [db.rosarySessions,db.rosaryLogs,db.intentions,db.officeCompletions,db.highlights,db.notes,db.bookmarks,db.readingPlans], async () => {
   if (data.rosarySessions.length) await db.rosarySessions.bulkPut(data.rosarySessions);
   if (data.rosaryLogs.length) await db.rosaryLogs.bulkPut(data.rosaryLogs);
   if (data.intentions.length) await db.intentions.bulkPut(data.intentions);
@@ -123,6 +124,7 @@ export async function importBackup(
   if (data.notes.length) await db.notes.bulkPut(data.notes);
   if (data.bookmarks.length) await db.bookmarks.bulkPut(data.bookmarks);
   if (data.readingPlans.length) await db.readingPlans.bulkPut(data.readingPlans);
+  });
   for (const key of Object.keys(data) as (keyof typeof data)[]) {
     await put(key, data[key] as never[]);
   }
