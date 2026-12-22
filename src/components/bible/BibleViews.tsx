@@ -78,7 +78,7 @@ export function BibleHome() {
   const setVersion = useSettingsStore((s) => s.setPrimaryBibleVersion);
   const [counts, setCounts] = useState<Map<string, number>>(new Map());
   const [stats, setStats] = useState<
-    Map<string, { verses: number; sizeBytes: number; installedAt: string }>
+    Map<string, { verses: number; chapters: number; sizeBytes: number; installedAt: string }>
   >(new Map());
   const [downloading, setDownloading] = useState<string | null>(null);
   const [progress, setProgress] = useState("");
@@ -284,7 +284,7 @@ export function BibleHome() {
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm font-medium text-ink hover:bg-card disabled:opacity-50"
                   >
                     <Download className="h-4 w-4" strokeWidth={1.5} />
-                    {!v.helloaoId ? "Import-only" : stat ? (stat.verses < 30000 ? "Resume download" : "Verify / Update") : "Download pack"}
+                    {!v.helloaoId ? "Import-only" : stat ? (stat.chapters < 1334 ? "Resume download" : "Verify / Update") : "Download pack"}
                   </button>
                   {stat ? (
                     <button

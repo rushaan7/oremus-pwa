@@ -15,6 +15,7 @@ import {
   Sun,
 } from "lucide-react";
 import { APP_CONFIG } from "@/config/app";
+import { AaButton } from "@/components/ui/AaSheet";
 import { useSettingsStore } from "@/lib/store/settings";
 import { cn } from "@/lib/utils/cn";
 import { OremusWordmark } from "@/components/ui/OremusWordmark";
@@ -174,7 +175,7 @@ export function AppShell({ children }: AppShellProps) {
         </Link>
         <span className="oremus-header-title min-w-0 flex-1 truncate px-2 text-center font-serif text-sm text-ink">{documentTitle(pathname)}</span>
         <div className="flex items-center gap-1">
-          <button type="button" aria-label="Search" onClick={() => window.dispatchEvent(new Event("oremus:search"))}
+          <AaButton /><button type="button" aria-label="Search" onClick={() => window.dispatchEvent(new Event("oremus:search"))}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-transparent text-muted hover:text-ink">
             <Search className="h-5 w-5" strokeWidth={1.5} />
           </button>

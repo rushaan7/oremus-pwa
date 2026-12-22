@@ -345,3 +345,6 @@ html[data-launch-skip="1"] .launch-curtain{display:none!important}
 @supports (initial-letter:3){.drop-cap::first-letter{initial-letter:3;float:none;font-size:inherit}}
 [data-theme="parchment"] body,[data-theme="vellum"] body{background-image:radial-gradient(rgba(120,90,40,.03) 1px,transparent 1px);background-size:3px 3px}
 .rubric-action{color:var(--rubric)}
+
+@media(min-width:768px){.parallel-pair{display:grid;grid-template-columns:subgrid}}
+@media(max-width:767px){.parallel-latin{font-style:italic;margin-left:1rem;border-left:1px solid var(--border-hairline);padding-left:.75rem}}

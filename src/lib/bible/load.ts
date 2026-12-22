@@ -241,18 +241,18 @@ export async function deletePack(versionCode: string): Promise<void> {
 }
 
 export async function packStats(): Promise<
-  Map<string, { verses: number; sizeBytes: number; installedAt: string }>
+  Map<string, { verses: number; chapters: number; sizeBytes: number; installedAt: string }>
 > {
   const out = new Map<
     string,
-    { verses: number; sizeBytes: number; installedAt: string }
+    { verses: number; chapters: number; sizeBytes: number; installedAt: string }
   >();
   try {
     const db = getDb();
     for (const meta of await db.biblePacks.toArray()) {
-      const verses = await db.verses.where("packId").equals(meta.id).count();
+      const rows = await db.verses.where("packId").equals(meta.id).toArray(); const verses = rows.length; const chapters = new Set(rows.map(r=>`${r.bookId}:${r.chapter}`)).size;
       out.set(meta.id, {
-        verses,
+        verses, chapters,
         sizeBytes: meta.sizeBytes,
         installedAt: meta.installedAt,
       });
