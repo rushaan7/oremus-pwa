@@ -348,3 +348,5 @@ html[data-launch-skip="1"] .launch-curtain{display:none!important}
 
 @media(min-width:768px){.parallel-pair{display:grid;grid-template-columns:subgrid}}
 @media(max-width:767px){.parallel-latin{font-style:italic;margin-left:1rem;border-left:1px solid var(--border-hairline);padding-left:.75rem}}
+
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="off"]) .oremus-halo{animation:oremus-bead-spring .35s cubic-bezier(.2,.8,.2,1)}@keyframes oremus-bead-spring{40%{transform:scale(1.18)}}}

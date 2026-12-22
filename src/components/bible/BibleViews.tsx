@@ -379,6 +379,7 @@ export function BibleReader({
   chapter: number;
 }) {
   const router = useRouter();
+  useEffect(()=>{let x=0;const ts=(e:TouchEvent)=>{x=e.touches[0]?.clientX??0;};const te=(e:TouchEvent)=>{const dx=(e.changedTouches[0]?.clientX??0)-x;if(x<=24||Math.abs(dx)<70||document.documentElement.dataset.motion==="off")return;if(dx<0&&chapter<totalChaptersRef.current)router.push(bibleHref(version,bookId,chapter+1));if(dx>0&&chapter>1)router.push(bibleHref(version,bookId,chapter-1));};window.addEventListener("touchstart",ts,{passive:true});window.addEventListener("touchend",te,{passive:true});return ()=>{window.removeEventListener("touchstart",ts);window.removeEventListener("touchend",te);};},[router,version,bookId,chapter]);
   const [slideClass] = useState(() => {
     if (typeof window === "undefined") return "";
     const dir = window.sessionStorage.getItem("oremus_ch_dir");
@@ -386,7 +387,7 @@ export function BibleReader({
     return dir === "next" ? "oremus-slide-r" : dir === "prev" ? "oremus-slide-l" : "";
   });
   const setPreferred = useSettingsStore((s) => s.setPrimaryBibleVersion);
-  const [primary, setPrimary] = useState<ChapterData | null>(null);
+  const totalChaptersRef={current:150}; const [primary, setPrimary] = useState<ChapterData | null>(null);
   const [sheet, setSheet] = useState<null | "chapters" | "options">(null);
   const [parallelVersion, setParallelVersion] = useState(
     version === "VulgClementine" ? "DRC" : "VulgClementine",
