@@ -17,7 +17,7 @@ interface BilingualLineProps {
   line: PrayerLine;
   showLatinAccents: boolean;
   showChantMarkers: boolean;
-  languageMode: "en" | "la" | "parallel";
+  languageMode: "en" | "la" | "parallel"; activeLineIndex?: number | null;
 }
 
 function CueSuffix({
@@ -111,7 +111,7 @@ function PrayerView({
   showChantMarkers,
 }: {
   prayer: StarterPrayer;
-  languageMode: "en" | "la" | "parallel";
+  languageMode: "en" | "la" | "parallel"; activeLineIndex?: number | null;
   showLatinAccents: boolean;
   showChantMarkers: boolean;
 }) {
@@ -147,7 +147,7 @@ function LitanyView({
   showChantMarkers,
 }: {
   litany: StarterLitany;
-  languageMode: "en" | "la" | "parallel";
+  languageMode: "en" | "la" | "parallel"; activeLineIndex?: number | null;
   showLatinAccents: boolean;
   showChantMarkers: boolean;
 }) {

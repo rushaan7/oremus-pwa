@@ -1340,6 +1340,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                     </p>
                   )}
 
+                  <button type="button" disabled title="Audio pending review" onClick={()=>window.dispatchEvent(new Event("oremus:open-audio-panel"))} className="min-h-[44px] w-full rounded-md border border-hairline text-sm text-muted">Play · Audio pending review</button>
                   {/* Primary Step Controls (44px+ touch targets) */}
                   <div className="flex items-center justify-between gap-3 border-t border-hairline pt-4">
                     <HapticTrigger

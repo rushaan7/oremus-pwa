@@ -236,7 +236,7 @@ onClick={() => { fireRipple(); onAdvance(); }}
       </div>
 
       {/* Bottom Rewind & Step Footer */}
-      <footer
+      <button type="button" disabled className="text-xs text-muted">Audio pending review — exit Pocket Mode to download audio in Aa</button><footer
         onClick={(e) => e.stopPropagation()}
         className="flex items-center gap-3 border-t border-hairline px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6"
       >
