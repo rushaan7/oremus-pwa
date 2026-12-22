@@ -112,7 +112,7 @@ test("no pageerror mobile UA", async ({ page }) => {
 
 test("Aa sheet opens and changes language", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("Reading options").first().click();
+  await page.getByLabel("Aa reading sheet").first().click();
   await page.getByRole("button", { name: "Latin", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 });

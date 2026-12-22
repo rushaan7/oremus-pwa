@@ -8,7 +8,7 @@ export function AaButton(){
  const languageMode=useSettingsStore(s=>s.languageMode), setLanguageMode=useSettingsStore(s=>s.setLanguageMode);
  const fontSize=useSettingsStore(s=>s.fontSize), setFontSize=useSettingsStore(s=>s.setFontSize);
  return <>
-  <button type="button" aria-label="Reading options" onClick={()=>setOpen(true)} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-sm font-medium text-muted hover:text-ink">Aa</button>
+  <button type="button" aria-label="Aa reading sheet" onClick={()=>setOpen(true)} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-sm font-medium text-muted hover:text-ink">Aa</button>
   <BottomSheet open={open} onClose={()=>setOpen(false)} title="Reading">
    <div className="space-y-5">
     <div><p className="mb-2 text-sm text-muted">Theme</p><div className="flex gap-2">{(["parchment","vellum","nocturne"] as const).map(t=><button key={t} type="button" aria-pressed={theme===t} onClick={()=>setTheme(t)} className="min-h-[44px] flex-1 rounded-md border border-hairline capitalize">{t}</button>)}</div></div>
