@@ -8,7 +8,7 @@ const withSerwist = withSerwistInit({
   swDest: "public/sw.js",
   disable: process.env.NODE_ENV === "development",
   reloadOnOnline: false,
-  additionalPrecacheEntries: ["/","/rosary","/office","/missal","/settings","/bible","/bible/read","/more","/prayers","/rites","/calendar","/progress","/data/starter/rosary.json","/data/starter/divine-mercy.json","/data/starter/seven-sorrows.json","/data/starter/core-prayers.json","/data/starter/office-starter.json","/data/office/office-pack.json","/data/treasury/treasury-pack.json","/data/bible/catalog.json","/data/bible/starter.json","/manifest.webmanifest"].map((url)=>({url,revision:buildRevision})),
+  additionalPrecacheEntries: ["/","/rosary","/office","/missal","/settings","/bible","/bible/read","/more","/prayers","/rites","/calendar","/progress","/data/starter/rosary.json","/data/starter/divine-mercy.json","/data/starter/seven-sorrows.json","/data/starter/core-prayers.json","/data/starter/office-starter.json","/data/office/office-pack.json","/data/treasury/treasury-pack.json","/data/bible/catalog.json","/data/bible/starter.json","/manifest.webmanifest","/data/liturgical-calendar.json"].map((url)=>({url,revision:buildRevision})),
 });
 
 const nextConfig: NextConfig = {

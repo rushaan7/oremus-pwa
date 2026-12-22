@@ -89,68 +89,11 @@ function commonsToStrings(commonsDef: unknown[]): string[] {
   );
 }
 
-async function buildYear(
-  year: number,
-): Promise<Map<string, LiturgicalDayInfo>> {
-  const [{ Romcal }, { GeneralRoman_En, GeneralRoman_La }] = await Promise.all([import("romcal"), import("@romcal/calendar.general-roman")]);
-  const [calEn, calLa] = await Promise.all([
-    new Romcal({ localizedCalendar: GeneralRoman_En }).generateCalendar(year),
-    new Romcal({ localizedCalendar: GeneralRoman_La }).generateCalendar(year),
-  ]);
-  const en = calEn as unknown as Record<string, RomcalDay[]>;
-  const la = calLa as unknown as Record<string, RomcalDay[]>;
-  const out = new Map<string, LiturgicalDayInfo>();
-
-  for (const [date, days] of Object.entries(en)) {
-    if (!days.length) continue;
-    const principal = days[0]!;
-    const laDays = la[date] ?? [];
-    const laPrincipal =
-      laDays.find((d) => d.id === principal.id) ?? laDays[0];
-    const commemorations = days.slice(1).map((d) => ({
-      id: d.id,
-      nameEn: d.name,
-      nameLa: laDays.find((x) => x.id === d.id)?.name ?? d.name,
-      commons: commonsToStrings(d.commonsDef ?? []),
-    }));
-    const weekdayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    const ordinals = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth"];
-    const isWeekday = principal.rank === "WEEKDAY";
-    const seasonEn = principal.seasonNames[0] ?? "";
-    const [, monthStr, dayStr] = date.split("-");
-    const inChristmasOctave =
-      monthStr === "12" && Number(dayStr) >= 26 && Number(dayStr) <= 31;
-    const displayNameEn = inChristmasOctave && isWeekday
-      ? `${weekdayNames[principal.calendar.dayOfWeek]} within the Octave of the Nativity`
-      : isWeekday
-        ? `${weekdayNames[principal.calendar.dayOfWeek]} of the ${ordinals[principal.calendar.weekOfSeason] ?? principal.calendar.weekOfSeason} Week of ${seasonEn}`
-        : principal.name;
-    out.set(date, {
-      date,
-      id: principal.id,
-      nameEn: displayNameEn,
-      nameLa: (laPrincipal?.name ?? principal.name).replace(/^Dia\s/, "Die "),
-      rank: principal.rank,
-      rankNameEn: principal.rankName.charAt(0).toUpperCase() + principal.rankName.slice(1),
-      rankNameLa: laPrincipal?.rankName ?? principal.rankName,
-      precedence: principal.precedence,
-      season: principal.seasons[0] ?? "ORDINARY_TIME",
-      seasonNameEn: principal.seasonNames[0] ?? "",
-      seasonNameLa: laPrincipal?.seasonNames[0] ?? "",
-      color: COLOR_MAP[principal.colors[0] ?? "GREEN"] ?? "green",
-      colorNameEn: principal.colorNames[0] ?? "",
-      colorNameLa: laPrincipal?.colorNames[0] ?? "",
-      psalterWeek: PSALTER_WEEK_MAP[principal.cycles.psalterWeek] ?? 1,
-      weekOfSeason: principal.calendar.weekOfSeason,
-      sundayCycle: principal.cycles.sundayCycle,
-      weekdayCycle: principal.cycles.weekdayCycle,
-      isHolyDayOfObligation: principal.isHolyDayOfObligation,
-      isSunday: principal.calendar.dayOfWeek === 0,
-      commons: commonsToStrings(principal.commonsDef ?? []),
-      commemorations,
-    });
-  }
-  return out;
+async function buildYear(year: number): Promise<Map<string, LiturgicalDayInfo>> {
+  let data: Record<string, LiturgicalDayInfo>;
+  try { const res = await fetch("/data/liturgical-calendar.json"); data = await res.json(); }
+  catch { const fs = await import("node:fs"); data = JSON.parse(fs.readFileSync("public/data/liturgical-calendar.json","utf8")); }
+  return new Map(Object.entries(data).filter(([d]) => d.startsWith(String(year))));
 }
 
 export function toISODate(date: Date): string {
