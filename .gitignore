@@ -63,3 +63,4 @@ Thumbs.db
 *~
 .vscode/
 .idea/
+public/audio/spike/*.mp3
