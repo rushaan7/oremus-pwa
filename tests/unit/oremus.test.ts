@@ -220,3 +220,12 @@ describe("text integrity", () => {
 });
 
 describe("sepia fallback",()=>{it("rejects sepia theme in backup schema",()=>{expect(()=>BackupSchema.parse({version:1,exportedAt:"x",settings:{theme:"sepia",languageMode:"en",fontSize:16,lineHeight:"normal",fontFamily:"serif",showLatinAccents:true,showRubrics:true,showChantMarkers:true,showVerseNumbers:true,showDualPsalmNumbers:true,keepScreenAwake:false,hapticsEnabled:true,audioChimeEnabled:true,readingFocusMode:false,highContrast:false},data:{rosarySessions:[],rosaryLogs:[],intentions:[],officeCompletions:[],highlights:[],notes:[],bookmarks:[],readingPlans:[]}})).toThrow();});});
+
+describe("catalog chapter total", () => {
+  it("sums to 1334 for 73 books and smaller for mock", async () => {
+    const catalog = (await import("../../public/data/bible/catalog.json")).default;
+    expect(catalog.books).toHaveLength(73);
+    expect(catalog.books.reduce((n,b)=>n+b.chapters,0)).toBe(1334);
+    expect([{chapters:10},{chapters:5}].reduce((n,b)=>n+b.chapters,0)).toBe(15);
+  });
+});

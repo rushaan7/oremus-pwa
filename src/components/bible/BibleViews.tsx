@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import catalogData from "../../../public/data/bible/catalog.json";
+const EXPECTED_CHAPTERS = (catalogData.books ?? []).reduce((n,b)=>n+(b.chapters||0),0) || Number.POSITIVE_INFINITY;
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { useRouter } from "next/navigation";
@@ -284,7 +286,7 @@ export function BibleHome() {
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm font-medium text-ink hover:bg-card disabled:opacity-50"
                   >
                     <Download className="h-4 w-4" strokeWidth={1.5} />
-                    {!v.helloaoId ? "Import-only" : stat ? (stat.chapters < 1334 ? "Resume download" : "Verify / Update") : "Download pack"}
+                    {!v.helloaoId ? "Import-only" : stat ? (stat.chapters < EXPECTED_CHAPTERS ? "Resume download" : "Verify / Update") : "Download pack"}
                   </button>
                   {stat ? (
                     <button
