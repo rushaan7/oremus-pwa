@@ -12,11 +12,7 @@ import type {
   ThemeMode,
 } from "@/types";
 
-export type BooleanSettingKey = {
-  [K in keyof AppSettingsPreferences]: boolean extends AppSettingsPreferences[K]
-    ? K
-    : never;
-}[keyof AppSettingsPreferences];
+export type BooleanSettingKey = "showLatinAccents"|"showRubrics"|"showChantMarkers"|"showVerseNumbers"|"showDualPsalmNumbers"|"keepScreenAwake"|"hapticsEnabled"|"audioChimeEnabled"|"readingFocusMode"|"highContrast";
 
 export interface SettingsStoreState extends AppSettingsPreferences {
   hasHydrated: boolean;
