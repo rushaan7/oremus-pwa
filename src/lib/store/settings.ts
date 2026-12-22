@@ -13,7 +13,7 @@ import type {
 } from "@/types";
 
 export type BooleanSettingKey = {
-  [K in keyof AppSettingsPreferences]: AppSettingsPreferences[K] extends boolean
+  [K in keyof AppSettingsPreferences]: boolean extends AppSettingsPreferences[K]
     ? K
     : never;
 }[keyof AppSettingsPreferences];
