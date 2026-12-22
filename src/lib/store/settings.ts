@@ -46,7 +46,7 @@ export const DEFAULT_SETTINGS: AppSettingsPreferences = {
   showDualPsalmNumbers: true,
   keepScreenAwake: true,
   hapticsEnabled: true,
-  motionPreference: "full",
+  motionPreference: "full", ttsVoiceId: undefined, ttsSpeed: 1, ttsParallelLanguage: "en",
   audioChimeEnabled: true,
   readingFocusMode: false,
   highContrast: false,

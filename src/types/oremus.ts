@@ -251,7 +251,7 @@ export interface AppSettingsPreferences {
   showDualPsalmNumbers: boolean;
   keepScreenAwake: boolean;
   hapticsEnabled: boolean;
-  motionPreference: "full" | "subtle" | "off";
+  motionPreference: "full" | "subtle" | "off"; ttsVoiceId?: string; ttsSpeed?: 0.85|1|1.25; ttsParallelLanguage?: "en"|"la";
   audioChimeEnabled: boolean;
   readingFocusMode: boolean;
   highContrast: boolean;

@@ -1,0 +1,3 @@
+"use client";
+import manifest from "@/lib/tts/manifest.json";
+export default function VoicePanel(){return <div className="space-y-3"><p className="text-sm text-muted">Audio</p>{manifest.status!=="approved"?<p className="text-sm">Voice packs pending review</p>:null}<div className="flex gap-2">{[0.85,1,1.25].map(r=><button key={r} type="button" className="min-h-[44px] flex-1 rounded-md border border-hairline">{r}×</button>)}</div><div className="flex gap-2">{["English","Latin"].map(l=><button key={l} type="button" className="min-h-[44px] flex-1 rounded-md border border-hairline">{l}</button>)}</div></div>}
