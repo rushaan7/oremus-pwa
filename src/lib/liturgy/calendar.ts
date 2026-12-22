@@ -92,7 +92,7 @@ function commonsToStrings(commonsDef: unknown[]): string[] {
 async function buildYear(year: number): Promise<Map<string, LiturgicalDayInfo>> {
   let data: Record<string, LiturgicalDayInfo>;
   try { const res = await fetch("/data/liturgical-calendar.json"); data = await res.json(); }
-  catch { const fs = await import("node:fs"); data = JSON.parse(fs.readFileSync("public/data/liturgical-calendar.json","utf8")); }
+  catch { const fs = (process as unknown as {getBuiltinModule:(id:string)=>typeof import("fs")}).getBuiltinModule("node:fs"); data = JSON.parse(fs.readFileSync("public/data/liturgical-calendar.json","utf8")); }
   return new Map(Object.entries(data).filter(([d]) => d.startsWith(String(year))));
 }
 
