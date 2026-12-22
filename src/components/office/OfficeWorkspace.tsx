@@ -272,9 +272,9 @@ export function OfficeWorkspace() {
   const renderSection = (section: OfficeSection) => (
     <PaperCard key={section.id} padding="lg" className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-hairline pb-3">
-        <h3 className="font-serif text-xl font-normal text-ink">
+        <h2 className="font-serif text-xl font-normal text-ink">
           {languageMode === "la" ? section.titleLa : section.titleEn}
-        </h3>
+        </h2>
         <div className="flex items-center gap-3">
           {showPosture && section.posture && showRubrics ? (
             <RubricText>{section.posture}</RubricText>
@@ -519,7 +519,7 @@ export function OfficeWorkspace() {
                   <span className="text-sm">
                     {languageMode === "la" ? h.titleLa : h.shortEn} · {h.typicalTime}
                   </span>
-                  <span className="text-[11px] opacity-75">{h.titleEn}</span>
+                  <span className="text-[11px]">{h.titleEn}</span>
                 </button>
                 <HapticTrigger kind="complete"
                   onAction={() => void togglePrayed(h.id)}
@@ -637,14 +637,14 @@ export function OfficeWorkspace() {
           </PaperCard>
           {(pack?.commons ?? []).map((common) => (
             <PaperCard key={common.id} padding="lg" className="space-y-3">
-              <h3 className="font-serif text-xl font-normal text-ink">
+              <h2 className="font-serif text-xl font-normal text-ink">
                 {common.titleEn}
                 {common.titleLa && common.titleLa !== common.titleEn ? (
                   <span lang="la" className="ml-2 text-base italic text-muted">
                     {common.titleLa}
                   </span>
                 ) : null}
-              </h3>
+              </h2>
               {common.antiphonsVespers ? (
                 <div className="space-y-2">
                   <RubricText>Antiphons at Vespers</RubricText>

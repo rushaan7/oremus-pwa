@@ -114,6 +114,7 @@ export function SettingsView() {
   const [dbOverview, setDbOverview] = useState<DatabaseOverview | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
 
+  const hasVibrate = useSyncExternalStore(emptySubscribe, () => typeof navigator !== "undefined" && typeof navigator.vibrate === "function", () => false);
   const wakeLockSupported = useSyncExternalStore(
     emptySubscribe,
     () => typeof navigator !== "undefined" && "wakeLock" in navigator,
@@ -470,7 +471,7 @@ export function SettingsView() {
               Native switch — tap me
             </label>
             <p className="text-xs text-muted">
-              {typeof navigator !== "undefined" && typeof navigator.vibrate === "function"
+              {hasVibrate
                 ? "Detected: Vibration API"
                 : "Detected: iOS switch fallback (requires iOS 17.4+ & System Haptics ON; may be suppressed in Low Power Mode)"}
             </p>
