@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils/cn";
 import { formatCivilDate } from "@/lib/utils/date";
 import type { LanguageMode, RosarySession, ThemeMode } from "@/types";
 import { LiturgicalBadge } from "@/components/ui/LiturgicalBadge";
+import { CardOrnament } from "@/components/ui/CardOrnament";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { SegmentedToggle, type SegmentedOption } from "@/components/ui/SegmentedToggle";
 
@@ -127,7 +128,7 @@ export function TodayView() {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="oremus-stagger space-y-8">
       <header className="space-y-5 border-b border-hairline pb-6">
         <div className="flex flex-wrap items-start gap-4">
           <LiturgicalBadge
@@ -180,7 +181,7 @@ export function TodayView() {
       <PaperCard liturgicalRibbon padding="md" className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-rubric">Pray Right Now</p>
+            <CardOrnament /><p className="eyebrow text-rubric">Pray Right Now</p>
             <h2 className="font-serif text-2xl font-normal text-ink">
               {HOURS.find((h) => h.id === suggestedHour())?.titleEn ?? "Liturgy of the Hours"}
             </h2>
@@ -224,15 +225,15 @@ export function TodayView() {
       </PaperCard>
 
       <section aria-label="Quick tiles" className="space-y-3">
-        <h2 className="font-serif text-2xl font-normal text-ink">Quick Tiles</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="font-serif text-2xl font-normal text-ink">Contents</h2>
+        <div className="divide-y divide-hairline border-t border-hairline">
           {tiles.map((tile) => (
             <Link key={tile.title} href={tile.href} className="block">
-              <PaperCard padding="md" className="h-full space-y-2 transition-colors hover:bg-elevated">
+              <div className="flex items-baseline gap-4 py-4 transition-colors hover:bg-elevated">
                 <tile.icon className="h-5 w-5 text-rubric" strokeWidth={1.5} />
                 <h3 className="font-serif text-lg text-ink">{tile.title}</h3>
                 <p className="text-sm text-muted">{tile.detail}</p>
-              </PaperCard>
+              </div>
             </Link>
           ))}
         </div>

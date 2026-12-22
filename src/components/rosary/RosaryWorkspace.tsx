@@ -1,5 +1,8 @@
 "use client";
 
+import { SPRING_PILL } from "@/lib/motion/presets";
+import { motion } from "motion/react";
+import { BottomSheet } from "@/components/ui/BottomSheet";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -83,8 +86,8 @@ type WorkspaceTab = "pray" | "intentions" | "history";
 
 const CHAPLET_OPTIONS: readonly SegmentedOption<ChapletId>[] = [
   { value: "rosary", label: "Rosary" },
-  { value: "divine-mercy", label: "Divine Mercy" },
-  { value: "seven-sorrows", label: "Seven Sorrows" },
+  { value: "divine-mercy", label: "Mercy" },
+  { value: "seven-sorrows", label: "Sorrows" },
 ];
 
 const LANGUAGE_OPTIONS: readonly SegmentedOption<LanguageMode>[] = [
@@ -222,6 +225,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
   const [stepIndex, setStepIndex] = useState(0);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [pocketOpen, setPocketOpen] = useState(false);
+  const [formatOpen, setFormatOpen] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [completedSummary, setCompletedSummary] = useState<{
     title: string;
@@ -548,7 +552,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
-      const tagName = target?.tagName?.toLowerCase();
+      const tagName = target?.tagName?.toLowerCase(); if(document.body.dataset.overlay) return;
       if (
         tagName === "input" ||
         tagName === "textarea" ||
@@ -733,6 +737,8 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
       ) : (
         <div className="space-y-6">
           {/* Chaplet & Mystery Selectors */}
+          <button type="button" onClick={() => setFormatOpen(true)} className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-page px-4 text-sm font-medium text-ink">Format ▾</button>
+          <BottomSheet open={formatOpen} onClose={() => setFormatOpen(false)} title="Rosary format">
           <PaperCard padding="sm" className="space-y-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <SegmentedToggle
@@ -769,7 +775,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
 
                 <button
                   type="button"
-                  onClick={() => setPocketOpen(true)}
+                  onClick={() => { setFormatOpen(false); setPocketOpen(true); }}
                   disabled={Boolean(completedSummary)}
                   className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md border border-hairline bg-page px-3 text-xs font-medium text-ink transition-colors hover:bg-elevated disabled:opacity-45"
                 >
@@ -968,7 +974,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                 </div>
               </div>
             ) : null}
-          </PaperCard>
+          </PaperCard></BottomSheet>
 
           {/* Completion Summary Card */}
           {completedSummary ? (
@@ -1041,8 +1047,9 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                   {[1, 2, 3, 4, 5].map((d) => (
                     <HapticTrigger key={d} kind="transition" ariaLabel={`Decade ${d}`}
                       onAction={() => handleJumpToStep(getGroupStartIndex(plan.steps, d))}
-                      className="min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-hairline bg-page px-2 text-xs text-ink transition-colors">
-                      {d}
+                      className="relative min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-hairline bg-page px-2 text-xs text-ink transition-colors">
+                      {currentStep.groupContext?.number === d ? <motion.span layoutId="decade-pill" transition={SPRING_PILL} className="absolute inset-0 rounded-full border border-liturgical bg-card" /> : null}
+                      <span className="relative">{d}</span>
                     </HapticTrigger>
                   ))}
                 </div>

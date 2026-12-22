@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { RouteFolio } from "@/components/ui/RouteFolio";
+import { LaunchCurtain } from "@/components/ui/LaunchCurtain";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import {
   Atkinson_Hyperlegible,
@@ -132,6 +134,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-dvh bg-page font-sans text-ink antialiased">
         <AppShell>{children}</AppShell>
+        <LaunchCurtain />
+        <RouteFolio />
+        
         <ReadingProgress />
         <CommandPalette />
         <InstallPrompt />

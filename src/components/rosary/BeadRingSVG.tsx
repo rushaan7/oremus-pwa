@@ -119,7 +119,7 @@ export function BeadRingSVG({
     <div className={cn("flex flex-col items-center gap-3", className)}>
       <svg
         viewBox="0 0 320 340"
-        role="img"
+        role="group"
         aria-label={`${plan.title.en} chaplet progress ring: step ${currentIndex + 1} of ${plan.totalSteps}`}
         className="h-auto w-full max-w-[280px] select-none sm:max-w-[300px]"
       >

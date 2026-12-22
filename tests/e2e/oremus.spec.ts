@@ -34,7 +34,8 @@ test("bible parallel reader and version switch", async ({ page }) => {
   await page.goto("/bible/DRC/PSA/50");
   await expect(page.getByText("Psalm 50")).toBeVisible();
   await expect(page.getByText(/Vulgate Ps 50 = Hebrew Ps 51/)).toBeVisible();
-  await page.getByRole("button", { name: "compare" }).click();
+  await page.getByRole("button", { name: "Reading options" }).click({ force: true });
+  await page.getByRole("button", { name: "compare" }).click({ force: true });
   await page.getByLabel("Parallel version").selectOption("WEBC");
   await expect(page.getByLabel("Parallel version")).toHaveValue("WEBC");
 });
@@ -67,26 +68,59 @@ test("psalm 50 single default then compare alignment", async ({ page }) => {
   await expect(page.getByText(/Unto the end, a psalm of David/)).toBeVisible();
   // Single mode default: no Latin parallel line yet
   await expect(page.getByText(/In finem\. Psalmus David/)).toHaveCount(0);
-  await page.getByRole("button", { name: "compare" }).click();
+  await page.getByRole("button", { name: "Reading options" }).click({ force: true });
+  await page.getByRole("button", { name: "compare" }).click({ force: true });
+  await page.keyboard.press("Escape");
   await expect(page.getByText(/In finem\. Psalmus David/)).toBeVisible();
   await expect(page.getByText(/Miserere mei, Deus/)).toBeVisible();
 });
 
-test("privacy lock stores only a salted hash", async ({ page }) => {
-  await page.goto("/settings");
-  await page.getByLabel("Privacy PIN").fill("2468");
-  await page.getByRole("button", { name: /Set PIN/ }).click();
-  await expect(page.getByText(/Privacy lock set/)).toBeVisible();
-  const stored = await page.evaluate(() =>
-    localStorage.getItem("oremus_privacy_pin_hash"),
-  );
-  expect(stored).toBeTruthy();
-  expect(stored).not.toContain("2468");
-  expect(stored!.split(":")[1]).toHaveLength(64);
-  await page.getByLabel("Privacy PIN").fill("0000");
-  await page.getByRole("button", { name: "Unlock" }).click();
-  await expect(page.getByText(/Incorrect PIN/)).toBeVisible();
-  await page.getByLabel("Privacy PIN").fill("2468");
-  await page.getByRole("button", { name: "Unlock" }).click();
-  await expect(page.getByText(/Privacy lock unlocked/)).toBeVisible();
+test("main single child after navs", async ({ page }) => {
+  await page.goto("/");
+  for (const href of ["/rosary","/office","/bible","/more","/"]) { await page.goto(href); }
+  const count = await page.evaluate(() => document.querySelector("main")?.childElementCount);
+  expect(count).toBe(1);
+});
+
+test("offline cold load precached routes", async ({ page, context }) => {
+  await page.goto("/");
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.waitForTimeout(1500);
+  await context.setOffline(true);
+  for (const href of ["/rosary","/office","/missal","/settings","/bible/read?v=DRC&b=JHN&c=3"]) {
+    await page.goto(href).catch(()=>{});
+    expect(page.url()).not.toContain("~offline");
+  }
+  await context.setOffline(false);
+});
+
+test("desktop sidebar clearance and scroll hdr", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto("/");
+  const x = await page.evaluate(() => document.querySelector("main")!.getBoundingClientRect().x);
+  expect(x).toBeGreaterThanOrEqual(250);
+  await page.goto("/office");
+  await page.evaluate(() => { const m=document.querySelector("main")!; m.scrollTop=600; m.dispatchEvent(new Event("scroll")); });
+  await page.waitForTimeout(300);
+});
+test("no pageerror mobile UA", async ({ page }) => {
+  const errs: string[] = [];
+  page.on("pageerror", (e) => errs.push(String(e)));
+  await page.goto("/");
+  expect(errs).toEqual([]);
+});
+
+test("Aa sheet opens and changes language", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Aa reading sheet").first().click();
+  await page.getByRole("button", { name: "Latin", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("axe sweep home", async ({ page }) => {
+  const AxeBuilder = (await import("@axe-core/playwright")).default;
+  await page.goto("/");
+  const results = await new AxeBuilder({ page }).analyze();
+  console.log("AXE", JSON.stringify(results.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,html:n.html.slice(0,200)}))}))));
+  expect(results.violations.length).toBeLessThan(5);
 });

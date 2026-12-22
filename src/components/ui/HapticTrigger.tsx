@@ -1,4 +1,5 @@
 "use client";
+import { useSyncExternalStore } from "react";
 
 import type { ReactNode } from "react";
 import { useSettingsStore } from "@/lib/store/settings";
@@ -29,9 +30,7 @@ export function HapticTrigger({
   children: ReactNode;
 }) {
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
-  const hasVibrate =
-    typeof navigator !== "undefined" &&
-    typeof navigator.vibrate === "function";
+  const hasVibrate = useSyncExternalStore(()=>()=>{}, ()=>typeof navigator.vibrate==="function", ()=>false);
 
   if (!hapticsEnabled || hasVibrate) {
     return (

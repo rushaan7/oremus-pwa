@@ -24,9 +24,7 @@ export function RegisterPWA() {
       setUpdateWaiting(true);
     };
 
-    const onControlling = () => {
-      window.location.reload();
-    };
+    const onControlling = () => { if ((window as unknown as {__oremusRefresh?:boolean}).__oremusRefresh) window.location.reload(); };
 
     serwist.addEventListener("waiting", onWaiting);
     serwist.addEventListener("controlling", onControlling);
@@ -42,7 +40,7 @@ export function RegisterPWA() {
   }
 
   const applyUpdate = () => {
-    window.serwist?.messageSkipWaiting();
+    (window as unknown as {__oremusRefresh?:boolean}).__oremusRefresh=true; window.serwist?.messageSkipWaiting();
   };
 
   return (

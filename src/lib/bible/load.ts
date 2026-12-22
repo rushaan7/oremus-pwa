@@ -100,7 +100,7 @@ export async function fetchWldehChapter(
   if (!id) return null;
   try {
     const res = await fetch(
-      `https://cdn.jsdelivr.net/gh/wldeh/bible-api/bibles/${id}/books/${bookId.toLowerCase()}/chapters/${chapter}.json`,
+      `https://cdn.jsdelivr.net/gh/wldeh/bible-api@1d6987e268fcadb1e96ceb487e3d365a5e837f4a/bibles/${id}/books/${bookId.toLowerCase()}/chapters/${chapter}.json`,
     );
     if (!res.ok) return null;
     const data = (await res.json()) as {
@@ -131,7 +131,7 @@ export async function loadChapter(
         version: versionCode,
         bookId,
         chapter,
-        verses: rows.map((r) => r.text),
+        verses: (() => { const v: string[] = []; for (const r of rows) v[r.verse - 1] = r.text; return v; })(),
         source: "indexeddb",
       };
     }
@@ -178,6 +178,7 @@ export async function downloadPack(
   const counts = await loadChapterCounts();
   const bookIds = [...counts.keys()];
   const db = getDb();
+  void navigator.storage?.persist?.().catch(()=>false);
   let totalVerses = 0;
   let sizeBytes = 0;
   for (let i = 0; i < bookIds.length; i++) {
@@ -185,8 +186,9 @@ export async function downloadPack(
     const chapters = counts.get(bookId) ?? 0;
     const rows: VerseRecord[] = [];
     for (let ch = 1; ch <= chapters; ch++) {
-      const verses = await fetchHelloaoChapter(versionCode, bookId, ch);
-      if (!verses) continue;
+      let verses = await fetchHelloaoChapter(versionCode, bookId, ch);
+      for (let a=0; !verses && a<2; a++) verses = await fetchHelloaoChapter(versionCode, bookId, ch);
+      if (!verses) throw new Error(`Chapter ${bookId} ${ch} failed after retries; pack not marked installed. Resume to retry.`);
       verses.forEach((text, idx) => {
         if (!text) return;
         rows.push({
@@ -239,18 +241,18 @@ export async function deletePack(versionCode: string): Promise<void> {
 }
 
 export async function packStats(): Promise<
-  Map<string, { verses: number; sizeBytes: number; installedAt: string }>
+  Map<string, { verses: number; chapters: number; sizeBytes: number; installedAt: string }>
 > {
   const out = new Map<
     string,
-    { verses: number; sizeBytes: number; installedAt: string }
+    { verses: number; chapters: number; sizeBytes: number; installedAt: string }
   >();
   try {
     const db = getDb();
     for (const meta of await db.biblePacks.toArray()) {
-      const verses = await db.verses.where("packId").equals(meta.id).count();
+      const rows = await db.verses.where("packId").equals(meta.id).toArray(); const verses = rows.length; const chapters = new Set(rows.map(r=>`${r.bookId}:${r.chapter}`)).size;
       out.set(meta.id, {
-        verses,
+        verses, chapters,
         sizeBytes: meta.sizeBytes,
         installedAt: meta.installedAt,
       });

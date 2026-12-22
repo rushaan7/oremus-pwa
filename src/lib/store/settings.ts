@@ -47,7 +47,7 @@ export const DEFAULT_SETTINGS: AppSettingsPreferences = {
   keepScreenAwake: true,
   hapticsEnabled: true,
   motionPreference: "full",
-  audioChimeEnabled: false,
+  audioChimeEnabled: true,
   readingFocusMode: false,
   highContrast: false,
   primaryBibleVersion: "DRC",
@@ -103,6 +103,15 @@ export const useSettingsStore = create<SettingsStoreState>()(
         highContrast: state.highContrast,
         primaryBibleVersion: state.primaryBibleVersion,
       }),
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Record<string, unknown>;
+        const ok = <T,>(v: unknown, allowed: readonly T[], d: T): T => allowed.includes(v as T) ? (v as T) : d;
+        return { ...current, ...(p as object),
+          theme: ok(p.theme, ["parchment","vellum","nocturne"] as const, current.theme),
+          languageMode: ok(p.languageMode, ["en","la","parallel"] as const, current.languageMode),
+          motionPreference: ok(p.motionPreference, ["full","subtle","off"] as const, current.motionPreference),
+        };
+      },
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },

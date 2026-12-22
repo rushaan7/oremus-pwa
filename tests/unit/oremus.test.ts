@@ -209,3 +209,14 @@ describe("backup back-compat", () => {
     expect(parsed).toBeTruthy();
   });
 });
+
+import treasuryPack from "../../public/data/treasury/treasury-pack.json";
+describe("text integrity", () => {
+  it("order of mass keeps consecration tails", () => {
+    const s = JSON.stringify(treasuryPack);
+    expect(s).toContain("Take and eat ye all of this");
+    expect(s).toContain("Take and drink ye all of this");
+  });
+});
+
+describe("sepia fallback",()=>{it("rejects sepia theme in backup schema",()=>{expect(()=>BackupSchema.parse({version:1,exportedAt:"x",settings:{theme:"sepia",languageMode:"en",fontSize:16,lineHeight:"normal",fontFamily:"serif",showLatinAccents:true,showRubrics:true,showChantMarkers:true,showVerseNumbers:true,showDualPsalmNumbers:true,keepScreenAwake:false,hapticsEnabled:true,audioChimeEnabled:true,readingFocusMode:false,highContrast:false},data:{rosarySessions:[],rosaryLogs:[],intentions:[],officeCompletions:[],highlights:[],notes:[],bookmarks:[],readingPlans:[]}})).toThrow();});});

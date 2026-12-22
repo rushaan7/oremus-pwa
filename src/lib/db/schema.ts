@@ -41,7 +41,7 @@ export class OremusDatabase extends Dexie {
   constructor() {
     super(APP_CONFIG.dbName);
 
-    this.version(APP_CONFIG.dbVersion).stores({
+    this.version(1).stores({
       rosarySessions: "id, chapletId, mysterySet, completed, updatedAt",
       rosaryLogs: "id, chapletId, mysterySet, completedAt",
       intentions: "id, status, createdAt",

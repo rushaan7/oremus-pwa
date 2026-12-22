@@ -254,5 +254,5 @@ export function bibleHref(
   chapter: number,
   verse?: number,
 ): string {
-  return `/bible/${version}/${bookId}/${chapter}${verse ? `#v${verse}` : ""}`;
+  return `/bible/read?v=${version}&b=${bookId}&c=${chapter}${verse ? `#v${verse}` : ""}`;
 }

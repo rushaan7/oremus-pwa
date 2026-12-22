@@ -17,7 +17,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "prebuild": "tsx scripts/generate-icons.ts",
-    "audit:scripture": "tsx scripts/audit-scripture.ts"
+    "audit:scripture": "tsx scripts/audit-scripture.ts",
+    "bundle:check": "for f in .next/static/chunks/*.js; do gzip -c $f | wc -c; done | awk '{s+=$1} END {print s/1024 \" KB gzipped total chunks\"}'"
   },
   "dependencies": {
     "@romcal/calendar.general-roman": "^3.0.0-dev.148",
@@ -26,6 +27,7 @@
     "dexie": "4.4.7",
     "lucide-react": "1.94.0",
     "minisearch": "^7.2.0",
+    "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -36,6 +38,7 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "24.19.5",
