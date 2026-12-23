@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Latin TTS blind test: Kokoro-82M (direct IPA, no eSpeak phonemization) vs Pocket TTS Italian.
+"""Latin TTS blind test: Kokoro-82M (direct IPA, no eSpeak phonemization) Kokoro only.
 
 Modes: --dry-run (stdlib only, no network) | --blind-test
 Run from the repo root after `npx tsx scripts/tts/build-units.ts`.
