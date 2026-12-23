@@ -191,8 +191,6 @@ def main():
     blind_test(lines) if args.blind_test else audition_final(lines,args) if args.audition_final else build_pack(lines,args)
 
 
-if __name__ == "__main__":
-    sys.exit(main())
 
 def render(lines,voice,speed,out,speak):
     import numpy as np
@@ -229,3 +227,6 @@ def build_pack(lines_by_prayer,args):
     for slug,lines in lines_by_prayer.items():
         out=outdir/f"{slug}.mp3";info=render(lines,args.la_voice,args.la_speed,out,kokoro);meta.append({"file":out.name,**info})
     (outdir/"manifest.generated.json").write_text(json.dumps({"status":"pending_review","clips":meta},indent=1))
+
+if __name__ == "__main__":
+    sys.exit(main())
