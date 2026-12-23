@@ -233,7 +233,7 @@ def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true")
-    mode.add_argument("--blind-test", action="store_true")
+    mode.add_argument("--blind-test", action="store_true"); mode.add_argument("--audition-final", action="store_true"); mode.add_argument("--build-pack", action="store_true"); parser.add_argument("--speed", type=float, default=0.90); parser.add_argument("--en-voices", default=""); parser.add_argument("--la-voice", default="im_nicola"); parser.add_argument("--la-speed", type=float, default=0.90); parser.add_argument("--en-voice", default=""); parser.add_argument("--en-speed", type=float, default=0.92)
     args = parser.parse_args()
     lines = load_lines()
     if args.dry_run:

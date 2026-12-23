@@ -17,7 +17,7 @@ export function latinToIpa(input:string, accented?:string):string{
    .replace(/cc(?=ˈ?[eiɛy])/g,"ttʃ").replace(/c(?=ˈ?[eiɛy])/g,"tʃ").replace(/g(?=ˈ?[eiɛy])/g,"dʒ")
    .replace(/gn/g,"ɲ").replace(/(?<![stx])ti(?=ˈ?[aeiouɛ])/g,"tsi")
    .replace(/c/g,"k").replace(/x/g,"ks").replace(/ngu(?=ˈ?[aeiou])/g,"ŋgw").replace(/qu/g,"kw").replace(/z/g,"dz").replace(/^i(?=ˈ?[aeiou])/,"j").replace(/j/g,"j");
-  out.push(w);
+  if(!w.includes("ˈ")){const vs=[...w.matchAll(/[aeiouɛɔ]/g)];if(vs.length>=2){const i=vs[vs.length-2]!.index;w=w.slice(0,i)+"ˈ"+w.slice(i)}} out.push(w);
  }
  const ipa=out.join("");
  for(const ch of ipa.replace(/\s/g,"")) if(!KOKORO_IT_ALLOWLIST.has(ch)) throw new Error(`disallowed phoneme ${ch}`);
