@@ -6,17 +6,17 @@ export function latinToIpa(input:string, accented?:string):string{
  const out:string[]=[];
  for(const raw of src.split(/(\s+)/)){
   if(!raw.trim()){out.push(raw);continue}
-  const word=raw.replace(/[^A-Za-zÀ-ÿæœÆŒáéíóúý]/g,"");
+  const word=raw.replace(/[^A-Za-zÀ-ÿæœÆŒáéíóúýǽǼ]/g,"");
   if(!word)continue;
   if(!accented && !(word.toLowerCase() in lexicon)) throw new Error(`unknown Latin word: ${word}`);
-  const ov=OVERRIDES[word.toLowerCase()]; if(ov){{out.push(ov);continue}} let w=word.toLowerCase().replace(/á/g,"ˈa").replace(/é/g,"ˈe").replace(/í/g,"ˈi").replace(/ó/g,"ˈo").replace(/ú/g,"ˈu");
+  const ov=OVERRIDES[word.toLowerCase()]; if(ov){{out.push(ov);continue}} let w=word.toLowerCase().replace(/ǽ/g,"ˈæ").replace(/á/g,"ˈa").replace(/é/g,"ˈe").replace(/í/g,"ˈi").replace(/ó/g,"ˈo").replace(/ú/g,"ˈu");
   if(w==="mihi")w="miki"; if(w==="nihil")w="nikil"; if(w==="iesum")w="jesum"; if(w==="eius")w="ejus";
   w=w.replace(/y/g,"i").replace(/æ/g,"ɛ").replace(/œ/g,"ɛ").replace(/ae/g,"ɛ").replace(/oe/g,"ɛ")
    .replace(/ch/g,"k").replace(/ph/g,"f").replace(/th/g,"t").replace(/h/g,"")
-   .replace(/xc(?=[eiɛy])/g,"kʃ").replace(/sc(?=[eiɛy])/g,"ʃ")
-   .replace(/cc(?=[eiɛy])/g,"ttʃ").replace(/c(?=[eiɛy])/g,"tʃ").replace(/g(?=[eiɛy])/g,"dʒ")
-   .replace(/gn/g,"ɲ").replace(/(?<![stx])ti(?=[aeiouɛ])/g,"tsi")
-   .replace(/c/g,"k").replace(/x/g,"ks").replace(/ngu(?=[aeiou])/g,"ŋgw").replace(/qu/g,"kw").replace(/z/g,"dz").replace(/^i(?=[aeiou])/,"j").replace(/j/g,"j");
+   .replace(/xc(?=ˈ?[eiɛy])/g,"kʃ").replace(/sc(?=ˈ?[eiɛy])/g,"ʃ")
+   .replace(/cc(?=ˈ?[eiɛy])/g,"ttʃ").replace(/c(?=ˈ?[eiɛy])/g,"tʃ").replace(/g(?=ˈ?[eiɛy])/g,"dʒ")
+   .replace(/gn/g,"ɲ").replace(/(?<![stx])ti(?=ˈ?[aeiouɛ])/g,"tsi")
+   .replace(/c/g,"k").replace(/x/g,"ks").replace(/ngu(?=ˈ?[aeiou])/g,"ŋgw").replace(/qu/g,"kw").replace(/z/g,"dz").replace(/^i(?=ˈ?[aeiou])/,"j").replace(/j/g,"j");
   out.push(w);
  }
  const ipa=out.join("");
