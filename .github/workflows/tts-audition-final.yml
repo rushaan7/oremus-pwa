@@ -58,28 +58,33 @@ jobs:
 
       - name: Record resolved versions
         run: |
+          mkdir -p scripts/tts/.out/audition-final
           {
-            python --version
+            date -u +%FT%TZ
+            git rev-parse HEAD
             node --version
+            python --version
             ffmpeg -version | head -1
-            python -m pip freeze | grep -iE '^(torch|kokoro|misaki|soundfile)=='
-          } | tee RESOLVED.txt
+            python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
+            python -m pip freeze | grep -Ei '^(kokoro|misaki|torch|soundfile|numpy)==' || true
+          } | tee scripts/tts/.out/audition-final/RESOLVED.txt
+          cp scripts/tts/.out/audition-final/RESOLVED.txt RESOLVED.txt
 
       - name: Build speech units
-        run: node scripts/tts/build-units.mjs
+        run: npx --yes tsx scripts/tts/build-units.ts
 
       - name: Synthesize audition (dry run)
-        run: node scripts/tts/synthesize.mjs --dry-run --audition-final
+        run: python scripts/tts/synthesize.py --dry-run --audition-final
 
       - name: Synthesize audition
-        run: node scripts/tts/synthesize.mjs --audition-final
+        run: python scripts/tts/synthesize.py --audition-final
 
       - name: Upload audition-final
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: audition-final
-          path: tts_out/audition-final
+          path: scripts/tts/.out/audition-final
           if-no-files-found: error
 
       - name: Upload resolved versions
