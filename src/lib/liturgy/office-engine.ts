@@ -73,11 +73,14 @@ function seasonKey(day: LiturgicalDayInfo): string {
   switch (day.season) {
     case "ADVENT":
       return "advent";
+    case "CHRISTMAS_TIME":
     case "CHRISTMASTIDE":
       return "christmas";
     case "LENT":
+    case "PASCHAL_TRIDUUM":
     case "HOLY_WEEK":
       return "lent";
+    case "EASTER_TIME":
     case "EASTERTIDE":
       return "easter";
     default:
