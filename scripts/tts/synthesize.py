@@ -18,15 +18,6 @@ KOKORO_REPO = "hexgrad/Kokoro-82M"
 KOKORO_REV = "f3ff3571791e39611d31c381e3a41a3af07b4987"
 KOKORO_VOICES = {"if_sara": "6c0b253b", "im_nicola": "234ed066"}  # SHA256 prefixes, VOICES.md
 
-# pocket-tts pins its own HF revisions; these are asserted against the installed package.
-POCKET_VERSION = "4.0.1"
-POCKET_PINS = {
-    "kyutai/pocket-tts (gated weights)": "3e82814a68665eec246ff649b14c71331f955c06",
-    "kyutai/pocket-tts-without-voice-cloning (weights)": "1e08e6a23401048648a9fdcfde2f89348215c2a7",
-    "kyutai/pocket-tts-without-voice-cloning (tokenizer)": "4e1e0a3e611c51c0b4ed8174fc10f32a54644303",
-    "kyutai/pocket-tts-without-voice-cloning (giovanni)": "a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
-}
-
 PRAYERS = {  # blind-test slug -> id in core-prayers.json
     "pater-noster": "our-father",
     "ave-maria": "hail-mary",
@@ -34,7 +25,7 @@ PRAYERS = {  # blind-test slug -> id in core-prayers.json
     "credo": "apostles-creed",
     "salve-regina": "hail-holy-queen",
 }
-VOICES = [*KOKORO_VOICES, "giovanni"]
+VOICES = list(KOKORO_VOICES)
 
 CORE = Path("public/data/starter/core-prayers.json")
 UNITS = Path("scripts/tts/.out/units.json")
@@ -72,24 +63,6 @@ def kokoro_phonemes(text: str, ipa: str) -> str:
     return result
 
 
-def italianate(text: str) -> str:
-    """Respell ecclesiastical Latin so an Italian text front end reads it correctly."""
-    s = unicodedata.normalize("NFD", text)
-    s = unicodedata.normalize("NFC", "".join(c for c in s if not unicodedata.combining(c)))
-    for pattern, repl in (
-        (r"ae|oe|æ|œ", "e"), (r"ph", "f"), (r"th", "t"), (r"y", "i"),
-        (r"\bmihi\b", "miki"), (r"\bnihil\b", "nikil"),
-        (r"xc(?=[ei])", "csc"), (r"(?<![stx])ti(?=[aeiou])", "zi"),
-    ):
-        s = re.sub(
-            pattern,
-            lambda m, r=repl: r[0].upper() + r[1:] if m.group()[0].isupper() else r,
-            s,
-            flags=re.IGNORECASE,
-        )
-    return s
-
-
 def load_lines():
     """Prayer order comes from core-prayers.json; units.json is deduped, so join on text hash."""
     require(UNITS.exists(), f"missing {UNITS}: run build-units first")
@@ -106,7 +79,7 @@ def load_lines():
             lines.append({
                 "text": line["la"],
                 "ipa": kokoro_phonemes(line["la"], unit["ipa"]),
-                "respelled": italianate(line["la"]),
+                
             })
         require(lines, f"no lines for {pid}")
         result[slug] = lines
@@ -153,38 +126,13 @@ def kokoro_engine():
         require(sha256(path.read_bytes()).startswith(prefix), f"{voice}.pt hash mismatch")
         packs[voice] = torch.load(path, map_location="cpu", weights_only=True)
 
-    def speak(voice, line):
+    def speak(voice, line, speed=speed):
         ps = line["ipa"]
         # KModel.forward silently drops unknown symbols, so check first.
         require(not set(ps) - set(model.vocab), f"OOV in {ps!r}")
-        return model(ps, packs[voice][len(ps) - 1], speed=1.0)
+        return model(ps, packs[voice][len(ps) - 1], speed=speed)
 
     return speak
-
-
-def pocket_engine():
-    from importlib.metadata import version
-    from importlib.resources import files
-    import torch
-    from pocket_tts import TTSModel
-    from pocket_tts.utils.utils import get_predefined_voice
-
-    require(version("pocket-tts") == POCKET_VERSION, f"pocket-tts {version('pocket-tts')} != {POCKET_VERSION}")
-    declared = files("pocket_tts").joinpath("config/italian.yaml").read_text("utf-8")
-    declared += get_predefined_voice("italian", "giovanni")
-    for name, rev in POCKET_PINS.items():
-        require(rev in declared, f"pin drift: {name} {rev}")
-
-    model = TTSModel.load_model(language="italian")
-    require(model.sample_rate == RATE, f"pocket sample rate {model.sample_rate}")
-    state = model.get_state_for_audio_prompt("giovanni")
-
-    def speak(_voice, line):
-        torch.manual_seed(0)
-        # Large max_tokens: each prayer line goes through as one chunk, no sentence splitting.
-        return model.generate_audio(state, line["respelled"], max_tokens=10_000)
-
-    return speak, model.has_voice_cloning
 
 
 def blind_test(lines_by_prayer):
@@ -193,7 +141,7 @@ def blind_test(lines_by_prayer):
 
     require(shutil.which("ffmpeg"), "ffmpeg not on PATH")
     kokoro = kokoro_engine()
-    pocket, cloning = pocket_engine()
+    cloning=False
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
     silence = np.zeros(RATE, dtype="<f4")
@@ -201,7 +149,7 @@ def blind_test(lines_by_prayer):
     for slug, lines in lines_by_prayer.items():
         order = sorted(VOICES, key=lambda v: sha256(f"oremus-blind:{slug}:{v}".encode()))
         for label, voice in zip("ABC", order):
-            speak = pocket if voice == "giovanni" else kokoro
+            speak = kokoro
             parts = []
             for index, line in enumerate(lines):
                 audio = np.asarray(speak(voice, line).detach().cpu().numpy(), dtype="<f4").reshape(-1)
@@ -213,16 +161,14 @@ def blind_test(lines_by_prayer):
             out = OUT / f"{slug}__{label}.mp3"
             subprocess.run(ffmpeg_command(out), input=np.concatenate(parts).tobytes(), check=True)
             files_meta.append({"file": out.name, "prayer": slug, "label": label, "voice": voice,
-                               "engine": "pocket-tts" if voice == "giovanni" else "kokoro",
+                               "engine": "kokoro",
                                **inspect_mp3(out)})
             print(f"wrote {out} ({files_meta[-1]['duration_s']} s)", flush=True)
 
     require(len(files_meta) == len(PRAYERS) * len(VOICES), "incomplete output")
     meta = {
         "kokoro": {"repo": KOKORO_REPO, "revision": KOKORO_REV, "license": "Apache-2.0"},
-        "pocket_tts": {"revisions": POCKET_PINS, "weights_license": "CC-BY-4.0",
-                       "loaded_voice_cloning_weights": cloning},
-        "versions": {p: version(p) for p in ("kokoro", "misaki", "pocket-tts", "torch", "numpy")},
+                "versions": {p: version(p) for p in ("kokoro", "misaki", "torch", "numpy")},
         "inputs": lines_by_prayer,
         "files": files_meta,
     }
@@ -238,15 +184,48 @@ def main():
     lines = load_lines()
     if args.dry_run:
         print(f"kokoro {KOKORO_REPO}@{KOKORO_REV}")
-        print(f"pocket-tts=={POCKET_VERSION}")
-        for name, rev in POCKET_PINS.items():
-            print(f"  {name}@{rev}")
-        for slug, rows in lines.items():
+                for slug, rows in lines.items():
             print(f"{slug}: {len(rows)} lines x {len(VOICES)} voices")
         print(" ".join(ffmpeg_command(OUT / "example.mp3")))
         return
-    blind_test(lines)
+    blind_test(lines) if args.blind_test else audition_final(lines,args) if args.audition_final else build_pack(lines,args)
 
 
 if __name__ == "__main__":
     sys.exit(main())
+
+def render(lines,voice,speed,out,speak):
+    import numpy as np
+    parts=[];silence=np.zeros(RATE,dtype="<f4")
+    for line in lines:
+        audio=np.asarray(speak(voice,line,speed).detach().cpu().numpy(),dtype="<f4").reshape(-1)
+        if parts: parts.append(silence)
+        parts.append(np.clip(audio,-1,1))
+    out.parent.mkdir(parents=True,exist_ok=True)
+    subprocess.run(ffmpeg_command(out),input=np.concatenate(parts).tobytes(),check=True)
+    return inspect_mp3(out)
+def audition_final(lines_by_prayer,args):
+    kokoro=kokoro_engine();outdir=Path("scripts/tts/.out/audition-final");meta=[]
+    for slug in ("credo","salve-regina"):
+        for speed in (0.85,0.90,0.95):
+            out=outdir/f"{slug}__im_nicola__{speed}.mp3";meta.append({"file":out.name,"voice":"im_nicola","speed":speed,**render(lines_by_prayer[slug],"im_nicola",speed,out,kokoro)})
+    out=outdir/"pater-noster__im_nicola__0.9.mp3";meta.append({"file":out.name,"voice":"im_nicola","speed":0.9,**render(lines_by_prayer["pater-noster"],"im_nicola",0.9,out,kokoro)})
+    # English via KPipeline only
+    from kokoro import KPipeline
+    voices=[v for v in args.en_voices.split(",") if v] or ["af_heart","am_michael","bf_emma","bm_george"]
+    core=json.loads(CORE.read_text("utf-8"))["prayers"];by_id={p["id"]:p for p in core.values()}
+    for voice in voices:
+        pipe=KPipeline(lang_code=voice[0],repo_id=KOKORO_REPO)
+        for pid in ("our-father","hail-mary"):
+            text=" ".join(l["en"] for l in by_id[pid]["lines"])
+            import numpy as np
+            audio=np.concatenate([a.numpy() for _,_,a in pipe(text,voice=voice,speed=0.92)])
+            out=outdir/f"{pid}__{voice}.mp3";out.parent.mkdir(parents=True,exist_ok=True)
+            subprocess.run(ffmpeg_command(out),input=audio.astype("<f4").tobytes(),check=True)
+            meta.append({"file":out.name,"voice":voice,"speed":0.92,**inspect_mp3(out)})
+    (outdir/"audition-meta.json").write_text(json.dumps({"kokoro_rev":KOKORO_REV,"files":meta},indent=1))
+def build_pack(lines_by_prayer,args):
+    kokoro=kokoro_engine();outdir=Path("scripts/tts/.out/pack");meta=[]
+    for slug,lines in lines_by_prayer.items():
+        out=outdir/f"{slug}.mp3";info=render(lines,args.la_voice,args.la_speed,out,kokoro);meta.append({"file":out.name,**info})
+    (outdir/"manifest.generated.json").write_text(json.dumps({"status":"pending_review","clips":meta},indent=1))
