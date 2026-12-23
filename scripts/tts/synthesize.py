@@ -184,7 +184,7 @@ def main():
     lines = load_lines()
     if args.dry_run:
         print(f"kokoro {KOKORO_REPO}@{KOKORO_REV}")
-                for slug, rows in lines.items():
+        for slug, rows in lines.items():
             print(f"{slug}: {len(rows)} lines x {len(VOICES)} voices")
         print(" ".join(ffmpeg_command(OUT / "example.mp3")))
         return
