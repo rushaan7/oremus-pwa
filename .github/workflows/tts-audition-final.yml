@@ -13,10 +13,14 @@ on:
 permissions:
   contents: read
 
+env:
+  SPACY_MODEL_VERSION: '3.8.0'
+  SPACY_MODEL_SHA256: '1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85'
+
 jobs:
   audition:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,11 +36,34 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install system dependencies
-        timeout-minutes: 5
+      - name: Point apt at archive.ubuntu.com
+        timeout-minutes: 8
+        shell: bash
         run: |
+          shopt -s nullglob
+          files=(/etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources)
+          for f in "${files[@]}"; do
+            if [[ -f "$f" ]]; then
+              sudo sed -i 's#azure\.archive\.ubuntu\.com#archive.ubuntu.com#g' "$f"
+            fi
+          done
+          if grep -rs 'azure\.archive\.ubuntu\.com' /etc/apt/; then
+            echo "::error::Azure Ubuntu mirror still referenced"
+            exit 1
+          fi
           sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y ffmpeg espeak-ng
+
+      - name: Ensure ffmpeg
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y ffmpeg
+          fi
+          command -v ffmpeg
+          command -v ffprobe
+          ffmpeg -version | sed -n 1p
+          ffmpeg -hide_banner -encoders | grep libmp3lame
 
       - name: Install Node dependencies
         run: npm ci
@@ -44,53 +71,112 @@ jobs:
       - name: Install CPU-only PyTorch
         run: python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
 
-      - name: Install Kokoro
-        run: python -m pip install "kokoro==0.9.4" "misaki[en]==0.9.4" soundfile
-
-      - name: Assert CPU-only PyTorch
+      - name: Install pinned Python dependencies
+        shell: bash
         run: |
+          # torch is repeated so this resolve cannot replace the CPU build.
+          # click is explicit: spacy imports it, and newer typer releases no longer pull it in.
+          python -m pip install \
+            "torch==2.9.1" \
+            "kokoro==0.9.4" \
+            "misaki[en]==0.9.4" \
+            "transformers==4.57.1" \
+            "huggingface_hub==0.36.0" \
+            "spacy==3.8.7" \
+            "click==8.1.8" \
+            "numpy==2.2.6"
+
+      - name: Ensure en_core_web_sm
+        shell: bash
+        run: |
+          check() {
+            python -c "import os, sys; from importlib.metadata import version; sys.exit(version('en_core_web_sm') != os.environ['SPACY_MODEL_VERSION'])" 2>/dev/null
+          }
+          if ! check; then
+            name="en_core_web_sm-${SPACY_MODEL_VERSION}"
+            wheel="${RUNNER_TEMP}/${name}-py3-none-any.whl"
+            curl -fsSL --retry 3 -o "$wheel" "https://github.com/explosion/spacy-models/releases/download/${name}/${name}-py3-none-any.whl"
+            echo "${SPACY_MODEL_SHA256}  ${wheel}" | sha256sum -c -
+            python -m pip install "$wheel"
+          fi
+          check
+          python -c "import spacy; spacy.load('en_core_web_sm')"
+
+      - name: Verify CPU torch and imports
+        shell: bash
+        run: |
+          python -m pip check
           python - <<'PY'
           import torch
-          print(torch.__version__)
-          assert '+cpu' in torch.__version__, torch.__version__
+          import kokoro
+          assert torch.__version__.endswith('+cpu'), torch.__version__
           assert not torch.cuda.is_available()
           PY
-
-      - name: Record resolved versions
-        run: |
-          mkdir -p scripts/tts/.out/audition-final
-          {
-            date -u +%FT%TZ
-            git rev-parse HEAD
-            node --version
-            python --version
-            ffmpeg -version | head -1
-            python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
-            python -m pip freeze | grep -Ei '^(kokoro|misaki|torch|soundfile|numpy)==' || true
-          } | tee scripts/tts/.out/audition-final/RESOLVED.txt
-          cp scripts/tts/.out/audition-final/RESOLVED.txt RESOLVED.txt
 
       - name: Build speech units
         run: npx --yes tsx scripts/tts/build-units.ts
 
-      - name: Synthesize audition (dry run)
-        run: python scripts/tts/synthesize.py --dry-run --audition-final
+      - name: Dry run
+        run: python scripts/tts/synthesize.py --dry-run
+
+      - name: RESOLVED
+        shell: bash
+        run: |
+          mkdir -p scripts/tts/.out
+          {
+            echo "date: $(date -u +%FT%TZ)"
+            echo "commit: $(git rev-parse HEAD)"
+            echo "node: $(node --version)"
+            python --version
+            python - <<'PY'
+          from importlib.metadata import version
+          for name in ('torch', 'kokoro', 'misaki', 'transformers', 'huggingface_hub',
+                       'spacy', 'en_core_web_sm', 'espeakng-loader', 'numpy'):
+              print(f'{name}: {version(name)}')
+          PY
+            ffmpeg -version | sed -n 1p
+            echo "--- pinned Kokoro revision, model and voice hashes"
+            python scripts/tts/synthesize.py --dry-run
+            echo "--- apt mirror list"
+            if [[ -f /etc/apt/apt-mirrors.txt ]]; then cat /etc/apt/apt-mirrors.txt; else echo "no apt-mirrors.txt"; fi
+            echo "--- apt source URIs"
+            grep -rhsE '^(URIs:|deb )' /etc/apt/sources.list /etc/apt/sources.list.d/ || true
+            echo "--- ffmpeg package source"
+            apt-cache policy ffmpeg
+            echo "--- pip freeze"
+            python -m pip freeze
+          } | tee scripts/tts/.out/RESOLVED.txt
 
       - name: Synthesize audition
         run: python scripts/tts/synthesize.py --audition-final
 
-      - name: Upload audition-final
-        if: success()
+      - name: Upload audition
         uses: actions/upload-artifact@v4
         with:
-          name: audition-final
-          path: scripts/tts/.out/audition-final
+          name: tts-audition-final
+          path: scripts/tts/.out/audition-final/
+          include-hidden-files: true
+          if-no-files-found: error
+
+      - name: Build pack
+        run: python scripts/tts/synthesize.py --build-pack --en-voice af_heart
+
+      - name: Upload pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: tts-pack
+          path: |
+            public/audio/tts/
+            src/lib/tts/manifest.json
+            scripts/tts/.out/pack/
+          include-hidden-files: true
           if-no-files-found: error
 
       - name: Upload resolved versions
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: resolved-versions
-          path: RESOLVED.txt
+          name: tts-resolved
+          path: scripts/tts/.out/RESOLVED.txt
+          include-hidden-files: true
           if-no-files-found: ignore
