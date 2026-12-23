@@ -9,10 +9,10 @@ import type { LiturgicalColor } from "@/types";
 
 export type SeasonId =
   | "ADVENT"
-  | "CHRISTMASTIDE"
+  | "CHRISTMAS_TIME" | "CHRISTMASTIDE"
   | "LENT"
-  | "HOLY_WEEK"
-  | "EASTERTIDE"
+  | "PASCHAL_TRIDUUM" | "HOLY_WEEK"
+  | "EASTER_TIME" | "EASTERTIDE"
   | "ORDINARY_TIME"
   | string;
 
@@ -133,6 +133,7 @@ export function marianAntiphonForSeason(season: SeasonId): {
 } {
   switch (season) {
     case "ADVENT":
+    case "CHRISTMAS_TIME":
     case "CHRISTMASTIDE":
       return {
         id: "alma-redemptoris",
@@ -140,12 +141,14 @@ export function marianAntiphonForSeason(season: SeasonId): {
         titleLa: "Alma Redemptoris Mater",
       };
     case "LENT":
+    case "PASCHAL_TRIDUUM":
     case "HOLY_WEEK":
       return {
         id: "ave-regina-caelorum",
         titleEn: "Ave Regina Caelorum",
         titleLa: "Ave Regina Caelorum",
       };
+    case "EASTER_TIME":
     case "EASTERTIDE":
       return {
         id: "regina-caeli",
