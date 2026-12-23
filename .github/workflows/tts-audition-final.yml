@@ -61,7 +61,7 @@ jobs:
           } | tee RESOLVED.txt
 
       - name: Build units
-        run: npm run tts:build-units
+        run: npx tsx scripts/tts/build-units.ts
 
       - name: Dry run
         run: |
