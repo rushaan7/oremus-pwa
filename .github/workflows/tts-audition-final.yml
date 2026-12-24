@@ -4,13 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'full = audition + pack build; smoke = zero-synthesis @v7 action check'
+        description: 'full = audition + pack build; smoke = zero-synthesis check; audition-list = latin-audition-list.md only, artifact upload, no pack'
         required: true
         default: full
         type: choice
         options:
           - full
           - smoke
+          - audition-list
   push:
     branches:
       - v1.3.0-tts
@@ -121,7 +122,7 @@ jobs:
           if-no-files-found: error
 
   audition:
-    if: github.event_name != 'workflow_dispatch' || inputs.mode == 'full'
+    if: github.event_name != 'workflow_dispatch' || inputs.mode == 'full' || inputs.mode == 'audition-list'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
@@ -251,9 +252,11 @@ jobs:
           } | tee scripts/tts/.out/RESOLVED.txt
 
       - name: Synthesize audition
+        if: inputs.mode != 'audition-list'
         run: python scripts/tts/synthesize.py --audition-final
 
       - name: Upload audition
+        if: inputs.mode != 'audition-list'
         uses: actions/upload-artifact@v7
         with:
           name: tts-audition-final
@@ -261,10 +264,27 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
+      - name: Synthesize audition list
+        if: inputs.mode == 'audition-list'
+        run: |
+          npx --yes tsx scripts/tts/build-audition-units.ts
+          python scripts/tts/synthesize.py --audition-list
+
+      - name: Upload audition list
+        if: inputs.mode == 'audition-list'
+        uses: actions/upload-artifact@v7
+        with:
+          name: tts-audition-loreto-essential
+          path: scripts/tts/.out/audition-list/
+          include-hidden-files: true
+          if-no-files-found: error
+
       - name: Build pack
+        if: inputs.mode != 'audition-list'
         run: python scripts/tts/synthesize.py --build-pack --en-voice bm_george
 
       - name: Upload pack
+        if: inputs.mode != 'audition-list'
         uses: actions/upload-artifact@v7
         with:
           name: tts-pack

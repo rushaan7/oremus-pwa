@@ -37,5 +37,8 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Python chunking tests
+        run: python3 -m unittest discover -s tests/python -v
+
       - name: Production build
         run: npm run build
