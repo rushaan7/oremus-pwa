@@ -86,3 +86,6 @@ Ingestion tooling (`scripts/ingest-bibles.ts`, Phase 5) pulls exclusively from o
 No copyrighted translations (NABRE, RSV-2CE, NRSV, NIV, ESV, Nova Vulgata)
 are bundled, fetched or offered. Starter subset (Gospels + Psalms, DRC &
 Vulgate) ships offline; full packs download book-by-book into IndexedDB.
+
+## TTS v1.3.0 attribution
+Kokoro-82M Apache 2.0 planned CI default; if_sara/im_nicola pending blind approval. Pocket TTS MIT/CC-BY-4.0, giovanni CC0 challenger. Phonon 31M Apache 2.0 English only comparison; larger multilingual non-commercial excluded. eSpeak NG GPL and Piper GPL-3.0-or-later NOT shipped or used for Ecclesiastical Latin. Zero user prayer text leaves device. Final voice + pinned model SHA: pending listening review.

@@ -1,0 +1,935 @@
+{
+  "schemaVersion": 1,
+  "status": "approved",
+  "cacheName": "oremus-tts-v1",
+  "packs": {
+    "la-im_nicola": {
+      "clips": [
+        {
+          "id": "sign-of-cross:la:0",
+          "textHash": "4f207947566024438b5ee554117a1abfb75c9190f253e79ab391b96b1814109e",
+          "file": "la-im_nicola/4f20794756602443-4508dad6e34a.mp3",
+          "sha256": "4508dad6e34ae73996ab2049bfe0bf6e15e6f1cbf575fe7a28b2dcc4b88d46ee",
+          "bytes": 26352,
+          "byteLength": 26352,
+          "frameCount": 183,
+          "durationSec": 4.392
+        },
+        {
+          "id": "apostles-creed:la:0",
+          "textHash": "5d3e0f5c3ee821cc05851ec5069ad6b0cc6a0e02bdf4182507a7bea2eeb96ffb",
+          "file": "la-im_nicola/5d3e0f5c3ee821cc-41b69c4e84b7.mp3",
+          "sha256": "41b69c4e84b7eca84c056099169a4943fe38f7a51b09b64abbadb9fc21564eb7",
+          "bytes": 152496,
+          "byteLength": 152496,
+          "frameCount": 1059,
+          "durationSec": 25.416
+        },
+        {
+          "id": "apostles-creed:la:1",
+          "textHash": "6219a2b916f49192a8f25be4ed490b68cc9680751ee3dc5a45499a0d850ecc11",
+          "file": "la-im_nicola/6219a2b916f49192-8e7cb219d62a.mp3",
+          "sha256": "8e7cb219d62aba72423d45acdcefc2535df33c8de766a9db0b81ee14501f7469",
+          "bytes": 64080,
+          "byteLength": 64080,
+          "frameCount": 445,
+          "durationSec": 10.68
+        },
+        {
+          "id": "our-father:la:0",
+          "textHash": "2472eb40716a51b7ccfaf32626acc478c53b20ca84be11617b5f673ba6f54b9f",
+          "file": "la-im_nicola/2472eb40716a51b7-cc3785e32ed1.mp3",
+          "sha256": "cc3785e32ed1b270fe02fedfe81362c74a0c10f7f1053975d6a6b251ec8b1862",
+          "bytes": 27360,
+          "byteLength": 27360,
+          "frameCount": 190,
+          "durationSec": 4.56
+        },
+        {
+          "id": "our-father:la:1",
+          "textHash": "25cadfbfc0390e927f18a054856aec41d2e7c633c2745367dc479e0e5721a502",
+          "file": "la-im_nicola/25cadfbfc0390e92-e3a39b94179b.mp3",
+          "sha256": "e3a39b94179bdc957b4067af6974e5a03e397fd96ffb4ac6219912096ec1c9f3",
+          "bytes": 31536,
+          "byteLength": 31536,
+          "frameCount": 219,
+          "durationSec": 5.256
+        },
+        {
+          "id": "our-father:la:2",
+          "textHash": "dbe83df66cceb62a5e3c31f6e2d08f28973976cc5c8ac37399a0ac9fb3e8b96d",
+          "file": "la-im_nicola/dbe83df66cceb62a-b5596de7e8b1.mp3",
+          "sha256": "b5596de7e8b1cd00298f2bdec96b17c8ab522ad312010998ad3bdf7131278e7d",
+          "bytes": 52848,
+          "byteLength": 52848,
+          "frameCount": 367,
+          "durationSec": 8.808
+        },
+        {
+          "id": "our-father:la:3",
+          "textHash": "658211430f7d5aecd50b2c59ba675971e6d4919c9ec8a5bb54a309d6149e9617",
+          "file": "la-im_nicola/658211430f7d5aec-13abc3eb22c5.mp3",
+          "sha256": "13abc3eb22c59f070dcee3d0cefab34fe2e0ca1d25679cea063804882a8e2ae4",
+          "bytes": 30240,
+          "byteLength": 30240,
+          "frameCount": 210,
+          "durationSec": 5.04
+        },
+        {
+          "id": "hail-mary:la:0",
+          "textHash": "f143bd0c278ab7f61e8d2d7c29c056c52bc1c3f67f4a70dd403d67329e867ae6",
+          "file": "la-im_nicola/f143bd0c278ab7f6-66a69a239e6c.mp3",
+          "sha256": "66a69a239e6cd753158d8544e5da029ee36c3490da747a9403f6b2cfbdc19a34",
+          "bytes": 47520,
+          "byteLength": 47520,
+          "frameCount": 330,
+          "durationSec": 7.92
+        },
+        {
+          "id": "hail-mary:la:1",
+          "textHash": "aaf989ce6c6f09a35ee40e0a741d65241a5c5be4b51b19faf3518919f10ab227",
+          "file": "la-im_nicola/aaf989ce6c6f09a3-d650840bc6a2.mp3",
+          "sha256": "d650840bc6a2e90eb70d2b02b4fec3a110bc92da3f82b465f202720a839a7368",
+          "bytes": 39456,
+          "byteLength": 39456,
+          "frameCount": 274,
+          "durationSec": 6.576
+        },
+        {
+          "id": "glory-be:la:0",
+          "textHash": "f550ed23ac1b2155eef59764857e5b8f4812a76234ee541e68d280575d9d379c",
+          "file": "la-im_nicola/f550ed23ac1b2155-9ecd6a55cef2.mp3",
+          "sha256": "9ecd6a55cef2d6a39d715c44770039b1f2793f46ed16ef112fc899b33c8a87b8",
+          "bytes": 22176,
+          "byteLength": 22176,
+          "frameCount": 154,
+          "durationSec": 3.696
+        },
+        {
+          "id": "glory-be:la:1",
+          "textHash": "364fbb80f52a3b2e1d3201131de0048cbcd7d1fdb51a26007010e88cfe787a02",
+          "file": "la-im_nicola/364fbb80f52a3b2e-805eb549bdda.mp3",
+          "sha256": "805eb549bdda0316c45852c914378a6f5d911781e9f0dc2ded8c2a7a424a0ae1",
+          "bytes": 33552,
+          "byteLength": 33552,
+          "frameCount": 233,
+          "durationSec": 5.592
+        },
+        {
+          "id": "fatima-prayer:la:0",
+          "textHash": "86130b3024cd0579f80dae54065b8661458ba345dc80444b5cda169dba86330e",
+          "file": "la-im_nicola/86130b3024cd0579-278124dd4c88.mp3",
+          "sha256": "278124dd4c88a1a8b6ad370ac2cb2a45f268206818fc5cb0812722c6be0f57f7",
+          "bytes": 67536,
+          "byteLength": 67536,
+          "frameCount": 469,
+          "durationSec": 11.256
+        },
+        {
+          "id": "hail-holy-queen:la:0",
+          "textHash": "2cd566061cacce8bba4ab96ea3d4f930e08d58823e76e9f83956bbfc8297a1bb",
+          "file": "la-im_nicola/2cd566061cacce8b-a7081c348ca7.mp3",
+          "sha256": "a7081c348ca714df8552473a9f3cb87cf4c3e3780a1ba4c4e3c0e2ec7fdc21e8",
+          "bytes": 75456,
+          "byteLength": 75456,
+          "frameCount": 524,
+          "durationSec": 12.576
+        },
+        {
+          "id": "hail-holy-queen:la:1",
+          "textHash": "4da0f280d828dac9cffcc5169210f74cd344e0c34e325b47e14a6bfb5e0aff5e",
+          "file": "la-im_nicola/4da0f280d828dac9-f01ba220a6de.mp3",
+          "sha256": "f01ba220a6dea954d5699b557d602323695f4178b827724b053a252a372e3ca5",
+          "bytes": 83808,
+          "byteLength": 83808,
+          "frameCount": 582,
+          "durationSec": 13.968
+        },
+        {
+          "id": "hail-holy-queen:la:2",
+          "textHash": "bbc442f1f5b9c86dccf59bc940d71e7dae1e02208b45666b5149ab2260bd7dd6",
+          "file": "la-im_nicola/bbc442f1f5b9c86d-187d32bc04cb.mp3",
+          "sha256": "187d32bc04cb237cc50e1fc598b325085465eb83b853e65bae022fe5292cb8fe",
+          "bytes": 19440,
+          "byteLength": 19440,
+          "frameCount": 135,
+          "durationSec": 3.24
+        },
+        {
+          "id": "hail-holy-queen:la:3",
+          "textHash": "1eaca3c033922b6b15102a6f5ec1739713e675f2578b9bbb51ce9e64bf90c4fa",
+          "file": "la-im_nicola/1eaca3c033922b6b-569189c4e0c1.mp3",
+          "sha256": "569189c4e0c18b404193816b08e509a9da58581e9bfd2ca9149cf34f2e586bd0",
+          "bytes": 21168,
+          "byteLength": 21168,
+          "frameCount": 147,
+          "durationSec": 3.528
+        },
+        {
+          "id": "rosary-collect:la:0",
+          "textHash": "e5868d3483bedc280fc8ae64e098c657ee9a21d92c895b4005a5c9970e7845a7",
+          "file": "la-im_nicola/e5868d3483bedc28-71baa3d3507e.mp3",
+          "sha256": "71baa3d3507e149a868c53e813bae6b02e25919754f7557406baa2009bb5427c",
+          "bytes": 126000,
+          "byteLength": 126000,
+          "frameCount": 875,
+          "durationSec": 21.0
+        },
+        {
+          "id": "sub-tuum-praesidium:la:0",
+          "textHash": "9938a742e8b0c030229d462a6b1e58bdce8ad4f3e15dc2e2288b44797cf11bc9",
+          "file": "la-im_nicola/9938a742e8b0c030-978a714473c4.mp3",
+          "sha256": "978a714473c493fed364128b984864b10e0398e495dc7a263c3f5cfa3b2e9b0e",
+          "bytes": 79776,
+          "byteLength": 79776,
+          "frameCount": 554,
+          "durationSec": 13.296
+        },
+        {
+          "id": "st-michael:la:0",
+          "textHash": "cbe5a010cecaa66b5da21d618ca9d3ca960ed9c072430ce76f6b5b743f15062a",
+          "file": "la-im_nicola/cbe5a010cecaa66b-233a6e79e517.mp3",
+          "sha256": "233a6e79e51700f78f4921369df71dcd201bc5381f6ef8b9c8a7ffc43d8020c6",
+          "bytes": 125136,
+          "byteLength": 125136,
+          "frameCount": 869,
+          "durationSec": 20.856
+        },
+        {
+          "id": "eternal-father:la:0",
+          "textHash": "f411cb89ee528cc838c9a606ef7a769c1ac7685be960dc1b057518328d25bcf6",
+          "file": "la-im_nicola/f411cb89ee528cc8-d47995b83bc7.mp3",
+          "sha256": "d47995b83bc75c05e40c092b65888e60bfadd9ab05c0e5cf0715cc6a31a3c4d1",
+          "bytes": 77760,
+          "byteLength": 77760,
+          "frameCount": 540,
+          "durationSec": 12.96
+        },
+        {
+          "id": "sorrowful-passion:la:0",
+          "textHash": "13079ed75fef248c32e0e37cee666765202f0057d965a0fe492e60521015ab2b",
+          "file": "la-im_nicola/13079ed75fef248c-d78e244d4cdc.mp3",
+          "sha256": "d78e244d4cdc972327fc1d4a635e8f38a3deaf8c1b3642a988fabbb6b2ca03a8",
+          "bytes": 28656,
+          "byteLength": 28656,
+          "frameCount": 199,
+          "durationSec": 4.776
+        },
+        {
+          "id": "holy-god-trisagion:la:0",
+          "textHash": "b04ff45adae46481fdc0d5a9ca8bc702ce75ba6279cab6edecc02512bdf40202",
+          "file": "la-im_nicola/b04ff45adae46481-93484e83a5e0.mp3",
+          "sha256": "93484e83a5e028c35f95d33037d4223627587a5cd2f0eeebf731194e983aa0b6",
+          "bytes": 37728,
+          "byteLength": 37728,
+          "frameCount": 262,
+          "durationSec": 6.288
+        },
+        {
+          "id": "divine-mercy-closing:la:0",
+          "textHash": "f734ee1d0b536becabf617d3fdb79a1ee4435a648b9286020f5596f8a12a29ba",
+          "file": "la-im_nicola/f734ee1d0b536bec-3cd70a91a4c1.mp3",
+          "sha256": "3cd70a91a4c1671d3263458528bed03973fb85716ca9f5fbf824a784ca988e29",
+          "bytes": 43200,
+          "byteLength": 43200,
+          "frameCount": 300,
+          "durationSec": 7.2
+        },
+        {
+          "id": "act-of-contrition:la:0",
+          "textHash": "69f7281b62fe52a93f264af70b8aba7f7a67c083729ecebf23c0eeb0d5fb3142",
+          "file": "la-im_nicola/69f7281b62fe52a9-da1a88f6c8c9.mp3",
+          "sha256": "da1a88f6c8c9903c3bdbfb54a755a9e81111394e69b7c2a6ab991baa58c00917",
+          "bytes": 139680,
+          "byteLength": 139680,
+          "frameCount": 970,
+          "durationSec": 23.28
+        },
+        {
+          "id": "seven-sorrows-versicle:la:0",
+          "textHash": "6d1adfc4102e0c1f2f4b8acfbcac135e88fbc23307b0e7e2bb93f56451495fea",
+          "file": "la-im_nicola/6d1adfc4102e0c1f-a795819ddf2e.mp3",
+          "sha256": "a795819ddf2ee748aad59dbaa80d64b4afe24c6b24819ad5b56d584d80f67402",
+          "bytes": 19728,
+          "byteLength": 19728,
+          "frameCount": 137,
+          "durationSec": 3.288
+        },
+        {
+          "id": "seven-sorrows-collect:la:0",
+          "textHash": "586678a97c4027d13c4d18f058dc6489f9f3f18e4b3a250bc3a1310184228d85",
+          "file": "la-im_nicola/586678a97c4027d1-510143f14612.mp3",
+          "sha256": "510143f146127afb9f3d3e72dbda2a81439b7a0a2ca27fe8adc95df44d70b1fc",
+          "bytes": 135360,
+          "byteLength": 135360,
+          "frameCount": 940,
+          "durationSec": 22.56
+        },
+        {
+          "id": "mystery:joyful-1:la",
+          "textHash": "5e3df1a9fc36c31e1383ae0764bad1a93b3f1b720e3e7428415d293abd8c9d05",
+          "file": "la-im_nicola/5e3df1a9fc36c31e-c110f71041b6.mp3",
+          "sha256": "c110f71041b6525d7e8afd3b4d003a045bb9ec4b15f7c541b780f3e080c4bd3e",
+          "bytes": 19008,
+          "byteLength": 19008,
+          "frameCount": 132,
+          "durationSec": 3.168
+        },
+        {
+          "id": "mystery:joyful-2:la",
+          "textHash": "ea1ca82eacad0581bf78ab7828c23e896940db7c5752d289dc234adff16ea189",
+          "file": "la-im_nicola/ea1ca82eacad0581-2a8a47d46a38.mp3",
+          "sha256": "2a8a47d46a381d6bafbeb13ec5d506586aff943359851c37d2df3c6520fa6107",
+          "bytes": 18720,
+          "byteLength": 18720,
+          "frameCount": 130,
+          "durationSec": 3.12
+        },
+        {
+          "id": "mystery:joyful-3:la",
+          "textHash": "95b014ce744fbe7b4a2df1165fca108d04aa4429a58e3dc23b18213e00e92d55",
+          "file": "la-im_nicola/95b014ce744fbe7b-f6259f8b148b.mp3",
+          "sha256": "f6259f8b148b5cad985741c71e849f02374e383e88325139d07cac91fdbad455",
+          "bytes": 19584,
+          "byteLength": 19584,
+          "frameCount": 136,
+          "durationSec": 3.264
+        },
+        {
+          "id": "mystery:joyful-4:la",
+          "textHash": "dd2498f007d886a6abc001f9488af12936aec7e510ace7e511fc91d41264c529",
+          "file": "la-im_nicola/dd2498f007d886a6-8f13acd90305.mp3",
+          "sha256": "8f13acd90305f6aef16076cbde92afc0e9940ccb87241d94720871d999af05f2",
+          "bytes": 15984,
+          "byteLength": 15984,
+          "frameCount": 111,
+          "durationSec": 2.664
+        },
+        {
+          "id": "mystery:joyful-5:la",
+          "textHash": "281db15eee4b400cbcdf016b1199ce4a45848de6df85cdf5fa366fa2d1f49433",
+          "file": "la-im_nicola/281db15eee4b400c-16fc9af718f7.mp3",
+          "sha256": "16fc9af718f7d5a0eef4093e3448f884e6880e8a9546904daa8636207fba03f2",
+          "bytes": 16416,
+          "byteLength": 16416,
+          "frameCount": 114,
+          "durationSec": 2.736
+        },
+        {
+          "id": "mystery:sorrowful-1:la",
+          "textHash": "ef8b4b83952071ea4c6738b2aae575c5fb5720e2296846aae45e088a7d474d80",
+          "file": "la-im_nicola/ef8b4b83952071ea-f0e2bbdfe071.mp3",
+          "sha256": "f0e2bbdfe071efc6f2f4fc5e85e3041ac13eb20e63cbe848022ca4c570b05a97",
+          "bytes": 14688,
+          "byteLength": 14688,
+          "frameCount": 102,
+          "durationSec": 2.448
+        },
+        {
+          "id": "mystery:sorrowful-2:la",
+          "textHash": "d63888aacdf48ddf126fd5252c293ca5cdcee3ef1b30d3a336e4afcdb8371be3",
+          "file": "la-im_nicola/d63888aacdf48ddf-fec5d1a56b7d.mp3",
+          "sha256": "fec5d1a56b7df35ad6ccb91ed5880dc2ba4855371d17b8e285a7f6be4c6d36fb",
+          "bytes": 16992,
+          "byteLength": 16992,
+          "frameCount": 118,
+          "durationSec": 2.832
+        },
+        {
+          "id": "mystery:sorrowful-3:la",
+          "textHash": "d42933f2fd3b98bdf442fd027d76dca39600a9a1c23b5e866a306de8b52c49c8",
+          "file": "la-im_nicola/d42933f2fd3b98bd-254a1a635e71.mp3",
+          "sha256": "254a1a635e715e020aef9c9af41b9f1d78a8cd9b3ca20d33f5da91c6aaa8bc52",
+          "bytes": 10656,
+          "byteLength": 10656,
+          "frameCount": 74,
+          "durationSec": 1.776
+        },
+        {
+          "id": "mystery:sorrowful-4:la",
+          "textHash": "71b139b85f0976bca486b8947bbb9325f82c86f932d1845f74225697c924d7bc",
+          "file": "la-im_nicola/71b139b85f0976bc-0671a7165563.mp3",
+          "sha256": "0671a71655635494f3416a411214a9b3189dc683a696202f52abc29c4a2c4494",
+          "bytes": 10800,
+          "byteLength": 10800,
+          "frameCount": 75,
+          "durationSec": 1.8
+        },
+        {
+          "id": "mystery:sorrowful-5:la",
+          "textHash": "b83e128f5b5dfd23f843dd091b8e45c3ceaf9ea0ac12ebf5d2d7ec868915e741",
+          "file": "la-im_nicola/b83e128f5b5dfd23-a4328c0a8a7e.mp3",
+          "sha256": "a4328c0a8a7e6973ba0c8c5a19e92b746d224ffa26a6868e1a504224e7f1a3e1",
+          "bytes": 15264,
+          "byteLength": 15264,
+          "frameCount": 106,
+          "durationSec": 2.544
+        },
+        {
+          "id": "mystery:glorious-1:la",
+          "textHash": "59792f063f1be55cce3d43c95b9fc3e86f570db10a993678478ab01b6da6a044",
+          "file": "la-im_nicola/59792f063f1be55c-e545481284fd.mp3",
+          "sha256": "e545481284fd96ac14d865727dcb011b343c3aab326cece57e541034108e6b99",
+          "bytes": 12816,
+          "byteLength": 12816,
+          "frameCount": 89,
+          "durationSec": 2.136
+        },
+        {
+          "id": "mystery:glorious-2:la",
+          "textHash": "81c169806f053a5bc5af7e0aef4da298a7bec41c41db036c5d0d8b770de86e51",
+          "file": "la-im_nicola/81c169806f053a5b-d61cb687f6fe.mp3",
+          "sha256": "d61cb687f6fe3a9a2a2def66fdc12957975a6bb14e1a72d2ad95be4708d4c519",
+          "bytes": 15696,
+          "byteLength": 15696,
+          "frameCount": 109,
+          "durationSec": 2.616
+        },
+        {
+          "id": "mystery:glorious-3:la",
+          "textHash": "71418fec15a9d84e6924b054d21ba9240d19813df1c3d7f18c4b79500811c257",
+          "file": "la-im_nicola/71418fec15a9d84e-865efd32bcec.mp3",
+          "sha256": "865efd32bcecd4d4966dcfccd89fd38a3f4cd3306a0d99d53172586f9198dc7f",
+          "bytes": 14688,
+          "byteLength": 14688,
+          "frameCount": 102,
+          "durationSec": 2.448
+        },
+        {
+          "id": "mystery:glorious-4:la",
+          "textHash": "cb8f7d0a41dfb4b56b4c98892d434e747586f7a4f26ea2216689f735965713f6",
+          "file": "la-im_nicola/cb8f7d0a41dfb4b5-659c01dc1abe.mp3",
+          "sha256": "659c01dc1abe8534671c8bffa4925b4b3656c4d7d468a9dbc79508aa091e8888",
+          "bytes": 18000,
+          "byteLength": 18000,
+          "frameCount": 125,
+          "durationSec": 3.0
+        },
+        {
+          "id": "mystery:glorious-5:la",
+          "textHash": "5156310414a5ebe63764acc8f54ae4fbcfbdaa5a3eacfcc6daa577c925841342",
+          "file": "la-im_nicola/5156310414a5ebe6-42d9963625c4.mp3",
+          "sha256": "42d9963625c4fb38316ba26af46d1badc6b7ac1aac381a567879f08a811e8f1e",
+          "bytes": 18144,
+          "byteLength": 18144,
+          "frameCount": 126,
+          "durationSec": 3.024
+        },
+        {
+          "id": "mystery:luminous-1:la",
+          "textHash": "a5d986e5178f2fc0a31ffc245b522a2e538f24c957b816cba780705b82f9b207",
+          "file": "la-im_nicola/a5d986e5178f2fc0-585e5b2e7a77.mp3",
+          "sha256": "585e5b2e7a772e97c6ac4081e94f968b49214aa8915ecef960c1b18e9aabdd26",
+          "bytes": 15552,
+          "byteLength": 15552,
+          "frameCount": 108,
+          "durationSec": 2.592
+        },
+        {
+          "id": "mystery:luminous-2:la",
+          "textHash": "e86926a6d0a7a48bc02a09cfcad3d9cf83894aff124af301ab562079d7412026",
+          "file": "la-im_nicola/e86926a6d0a7a48b-e604cbf6f0db.mp3",
+          "sha256": "e604cbf6f0dbd91cc5efc0799e4e216c98a15219e9182174c252b49952075c05",
+          "bytes": 13824,
+          "byteLength": 13824,
+          "frameCount": 96,
+          "durationSec": 2.304
+        },
+        {
+          "id": "mystery:luminous-3:la",
+          "textHash": "88d173abce8459322e8eb17a4e6bf019bcc4a2ed256e212c58157d0198048087",
+          "file": "la-im_nicola/88d173abce845932-799dc91d9743.mp3",
+          "sha256": "799dc91d97437b314ab627bc2f4e020f7d4ca8bd1a6038a58eb257eddc27ed63",
+          "bytes": 13680,
+          "byteLength": 13680,
+          "frameCount": 95,
+          "durationSec": 2.28
+        },
+        {
+          "id": "mystery:luminous-4:la",
+          "textHash": "dc302d7290a688f98ef763d35a376ac760aec471806c00c74b37027d9f746620",
+          "file": "la-im_nicola/dc302d7290a688f9-8645e3e9fa4b.mp3",
+          "sha256": "8645e3e9fa4b29fc799850134122b5df286eda9559c69d09d8e8fc93a99a28c8",
+          "bytes": 13824,
+          "byteLength": 13824,
+          "frameCount": 96,
+          "durationSec": 2.304
+        },
+        {
+          "id": "mystery:luminous-5:la",
+          "textHash": "897f5f603c87dffb8a0f8820319e8550d76da5d74e3a6c088c53521ea26be763",
+          "file": "la-im_nicola/897f5f603c87dffb-34375aeb2f23.mp3",
+          "sha256": "34375aeb2f237c32e27ef48de464114214baaaa7de8e702733ce3eaac1b0bf5d",
+          "bytes": 19152,
+          "byteLength": 19152,
+          "frameCount": 133,
+          "durationSec": 3.192
+        }
+      ]
+    },
+    "en-bm_george": {
+      "clips": [
+        {
+          "id": "sign-of-cross:en:0",
+          "textHash": "9423b0d88e5582dd7de8e145a3e553a2bd989b9a41aaad2cc0936ea42531cc93",
+          "file": "en-bm_george/9423b0d88e5582dd-3373be9880ff.mp3",
+          "sha256": "3373be9880ff9f52da7b8cbe04a3d8c9e1ef480fade7b5e7ab7a585d46575072",
+          "bytes": 34416,
+          "byteLength": 34416,
+          "frameCount": 239,
+          "durationSec": 5.736
+        },
+        {
+          "id": "apostles-creed:en:0",
+          "textHash": "02899fff7164e5e036521618ad652b683e769d0c88e2f9c762b47d8c1190b649",
+          "file": "en-bm_george/02899fff7164e5e0-8db3f4f29944.mp3",
+          "sha256": "8db3f4f29944e390748bb8efa7d3cd86f4c3ce954708e5f74769130a9520efc8",
+          "bytes": 161856,
+          "byteLength": 161856,
+          "frameCount": 1124,
+          "durationSec": 26.976
+        },
+        {
+          "id": "apostles-creed:en:1",
+          "textHash": "e6a480c081a5d884fb0ec31c79517891e69eb1a6b54fa3e70b07c3b6be815c9c",
+          "file": "en-bm_george/e6a480c081a5d884-4db6cd94d3c7.mp3",
+          "sha256": "4db6cd94d3c7d391363cdd50d3b0531ebc3717a86d1b949301e5d8b57fd6f0f3",
+          "bytes": 71712,
+          "byteLength": 71712,
+          "frameCount": 498,
+          "durationSec": 11.952
+        },
+        {
+          "id": "our-father:en:0",
+          "textHash": "753c34a11d8a2792241eec103305e663f6b807e77a94f4f3babd7e954238c7ba",
+          "file": "en-bm_george/753c34a11d8a2792-63aa2a7eb32b.mp3",
+          "sha256": "63aa2a7eb32bb6006019e069cf93ae88b87ff419389a5e62848337cad08d896d",
+          "bytes": 26064,
+          "byteLength": 26064,
+          "frameCount": 181,
+          "durationSec": 4.344
+        },
+        {
+          "id": "our-father:en:1",
+          "textHash": "e10922a1edf3c60b33dd4f1fb131779a79b226edc3dcb27c540d09a6b058619e",
+          "file": "en-bm_george/e10922a1edf3c60b-6efc2c485c02.mp3",
+          "sha256": "6efc2c485c027318f6148ebf7e47240d0eac35806153d1b7acec879b74e1c0c5",
+          "bytes": 30096,
+          "byteLength": 30096,
+          "frameCount": 209,
+          "durationSec": 5.016
+        },
+        {
+          "id": "our-father:en:2",
+          "textHash": "c559e5b3ae8b15b77e74111a7fcc45b7bcc1114a676a3b63aef208b616c81d02",
+          "file": "en-bm_george/c559e5b3ae8b15b7-b27d400152b4.mp3",
+          "sha256": "b27d400152b41bbf49e9baf61c71a5b179221e817eb2d459b1081192c11a5da8",
+          "bytes": 48816,
+          "byteLength": 48816,
+          "frameCount": 339,
+          "durationSec": 8.136
+        },
+        {
+          "id": "our-father:en:3",
+          "textHash": "ccf2259d4914080e8f4ab4c1e183363098985e2dc223dba9df5d4191136031cb",
+          "file": "en-bm_george/ccf2259d4914080e-ed133b34bbef.mp3",
+          "sha256": "ed133b34bbef2f3836e59a1f228047e249005c869577f1cd1b612f579ae3d206",
+          "bytes": 33840,
+          "byteLength": 33840,
+          "frameCount": 235,
+          "durationSec": 5.64
+        },
+        {
+          "id": "hail-mary:en:0",
+          "textHash": "052381e18e91b5c3d987943299f17e9667faa7c1b3a5bc8abd71bc315c739ebd",
+          "file": "en-bm_george/052381e18e91b5c3-5d3324ff417a.mp3",
+          "sha256": "5d3324ff417ab7ffce52d454e6d31c1f5a75b42404ae6d508b7f47e9e8f2c576",
+          "bytes": 54000,
+          "byteLength": 54000,
+          "frameCount": 375,
+          "durationSec": 9.0
+        },
+        {
+          "id": "hail-mary:en:1",
+          "textHash": "c6c6b578e7edb9cab0fea8cf36393382a71950e5912ed8e37cd4247b151a5716",
+          "file": "en-bm_george/c6c6b578e7edb9ca-addfe1a2a00e.mp3",
+          "sha256": "addfe1a2a00ede03cf5bad269b0e5fd76944eb4818fb9b3eae02bcb0e9bba246",
+          "bytes": 41904,
+          "byteLength": 41904,
+          "frameCount": 291,
+          "durationSec": 6.984
+        },
+        {
+          "id": "glory-be:en:0",
+          "textHash": "b8035325a13fe5af8ee41fde0a7183032fbc9cd11198af8ccc10881fc8a0746c",
+          "file": "en-bm_george/b8035325a13fe5af-f0848b2deede.mp3",
+          "sha256": "f0848b2deede8ebdd292ab65f8b20ef6ad579193739673e44808c601812b5ce9",
+          "bytes": 31680,
+          "byteLength": 31680,
+          "frameCount": 220,
+          "durationSec": 5.28
+        },
+        {
+          "id": "glory-be:en:1",
+          "textHash": "b2b9ab0030ea1a589964d43c189c4b55b4059842ad9e54c9ee3d63eb9297b5de",
+          "file": "en-bm_george/b2b9ab0030ea1a58-886ccd834361.mp3",
+          "sha256": "886ccd8343611fb8ba046d7b9ad5b3561622acf7148dc5f48184ff9c73dbd24e",
+          "bytes": 38880,
+          "byteLength": 38880,
+          "frameCount": 270,
+          "durationSec": 6.48
+        },
+        {
+          "id": "fatima-prayer:en:0",
+          "textHash": "833e86270b57a4a9f02db6804c6b293d002508500e3b9fbf6bea86615717a4d1",
+          "file": "en-bm_george/833e86270b57a4a9-d9796ec82335.mp3",
+          "sha256": "d9796ec8233581f50713bfac8b89e26de363aa6454f498f64281633dc64b2710",
+          "bytes": 63648,
+          "byteLength": 63648,
+          "frameCount": 442,
+          "durationSec": 10.608
+        },
+        {
+          "id": "hail-holy-queen:en:0",
+          "textHash": "8b06578f7ea5f4c9367e75339059198964b6d03cd9ece4f9fb7a0937039d0609",
+          "file": "en-bm_george/8b06578f7ea5f4c9-84eb5cb79e01.mp3",
+          "sha256": "84eb5cb79e017b8e08da2156abd49c4f853006818075771a79ea51fc20c22e51",
+          "bytes": 85824,
+          "byteLength": 85824,
+          "frameCount": 596,
+          "durationSec": 14.304
+        },
+        {
+          "id": "hail-holy-queen:en:1",
+          "textHash": "944ac71d261fc87d99abc7ff463f0f15931f5d410b095677725c5956fd0bb903",
+          "file": "en-bm_george/944ac71d261fc87d-9b96e1bdb843.mp3",
+          "sha256": "9b96e1bdb843aa5be77767a031d0900fe973262ca0e2536f51d7da58e0cdd737",
+          "bytes": 84672,
+          "byteLength": 84672,
+          "frameCount": 588,
+          "durationSec": 14.112
+        },
+        {
+          "id": "hail-holy-queen:en:2",
+          "textHash": "ca1ead6378ebf319e27141713cee745b69bd60f35220849c1439d79d91e6d7ee",
+          "file": "en-bm_george/ca1ead6378ebf319-9626f3e4acec.mp3",
+          "sha256": "9626f3e4acec062ae5356fd79b1cbdf355d9a71262e3141de2aa82fdec01b8d6",
+          "bytes": 21168,
+          "byteLength": 21168,
+          "frameCount": 147,
+          "durationSec": 3.528
+        },
+        {
+          "id": "hail-holy-queen:en:3",
+          "textHash": "67c7db160905e57f7d9f0db4dacce7d8bbf776a9b685a0964726c102fd12b42f",
+          "file": "en-bm_george/67c7db160905e57f-cb4b259cd577.mp3",
+          "sha256": "cb4b259cd577117b1d189dcd2a1e572e5b59c284907193fb76ecb6be5d4b149b",
+          "bytes": 25344,
+          "byteLength": 25344,
+          "frameCount": 176,
+          "durationSec": 4.224
+        },
+        {
+          "id": "rosary-collect:en:0",
+          "textHash": "40f8c254024570e1cbdc2b1e0f98b0f906fd24513cf13373f050729376a8068b",
+          "file": "en-bm_george/40f8c254024570e1-aaeb7ebafac5.mp3",
+          "sha256": "aaeb7ebafac559358a97c6c3a67ff49547c3ec3d71590bcb39a45f965cbc8422",
+          "bytes": 137376,
+          "byteLength": 137376,
+          "frameCount": 954,
+          "durationSec": 22.896
+        },
+        {
+          "id": "sub-tuum-praesidium:en:0",
+          "textHash": "5be2d6cc27f88f35f6217dbe20772639c2a1ededdb815e0383fd747b25b60073",
+          "file": "en-bm_george/5be2d6cc27f88f35-9a4b4e641eb5.mp3",
+          "sha256": "9a4b4e641eb5b205565eb82a4f8b953d36309bc93089ec474b760d4237410440",
+          "bytes": 74880,
+          "byteLength": 74880,
+          "frameCount": 520,
+          "durationSec": 12.48
+        },
+        {
+          "id": "st-michael:en:0",
+          "textHash": "6a3c43cc101286f0ab74e65a5402a57196e5d6b43b9e66d96e85cb7f76bb612b",
+          "file": "en-bm_george/6a3c43cc101286f0-1b2d7db3f244.mp3",
+          "sha256": "1b2d7db3f2449368feb8b9bbb0d29b54d781ae3cdfc8964a9cf108a37ea80cb1",
+          "bytes": 130176,
+          "byteLength": 130176,
+          "frameCount": 904,
+          "durationSec": 21.696
+        },
+        {
+          "id": "eternal-father:en:0",
+          "textHash": "6a9d92e6fd4532b2127eafebf3d1faa8fa6efa5193626cafc35a70424bb3bb3e",
+          "file": "en-bm_george/6a9d92e6fd4532b2-0f86061f172a.mp3",
+          "sha256": "0f86061f172a405d4f72a6ddd13f232b2a4f73bec565ba2cd0b3f82fcc609436",
+          "bytes": 77760,
+          "byteLength": 77760,
+          "frameCount": 540,
+          "durationSec": 12.96
+        },
+        {
+          "id": "sorrowful-passion:en:0",
+          "textHash": "f6b08b6b515159f54d9e006149ff881ad74a4358d67598df8eee60f711ace3f2",
+          "file": "en-bm_george/f6b08b6b515159f5-503420e88fa5.mp3",
+          "sha256": "503420e88fa5da192fd8975c4ae835eb76e215a1c1b39b4240ab54b8e1882aba",
+          "bytes": 34848,
+          "byteLength": 34848,
+          "frameCount": 242,
+          "durationSec": 5.808
+        },
+        {
+          "id": "holy-god-trisagion:en:0",
+          "textHash": "1996ccb5bf3f631540974cf33077dc714153aa03a3578263313e47d94c5b31a4",
+          "file": "en-bm_george/1996ccb5bf3f6315-00109c3a6b2a.mp3",
+          "sha256": "00109c3a6b2a94ce84a9af44f1efa4b2748130dff1f06b4b176444e4183d1634",
+          "bytes": 42768,
+          "byteLength": 42768,
+          "frameCount": 297,
+          "durationSec": 7.128
+        },
+        {
+          "id": "divine-mercy-closing:en:0",
+          "textHash": "45a90159524c1a475783266210a7148ae4bc6e6172934405cdc7d99cfc602f0f",
+          "file": "en-bm_george/45a90159524c1a47-236949673a7d.mp3",
+          "sha256": "236949673a7d44bf9835a0057a0a2cd181be89de8f3380bdd6245d351208d505",
+          "bytes": 50976,
+          "byteLength": 50976,
+          "frameCount": 354,
+          "durationSec": 8.496
+        },
+        {
+          "id": "act-of-contrition:en:0",
+          "textHash": "7134e8c4e2fa4bb3b86b556389b298ffcbb3caaf4009e80ee4238b32b37df668",
+          "file": "en-bm_george/7134e8c4e2fa4bb3-20edfe83cd8a.mp3",
+          "sha256": "20edfe83cd8a4e07e1ef1becfec66a010f14ac18d515e6f96242235d831a53a5",
+          "bytes": 141696,
+          "byteLength": 141696,
+          "frameCount": 984,
+          "durationSec": 23.616
+        },
+        {
+          "id": "seven-sorrows-versicle:en:0",
+          "textHash": "b08ba7c254243ac051df00bc676ca9e91306bd8e4dd571beaa35ea08696b0c63",
+          "file": "en-bm_george/b08ba7c254243ac0-395d5ee99a4f.mp3",
+          "sha256": "395d5ee99a4f248dc8c45db5c6702746b1906b9cbc2e54c21a5aea79a2557222",
+          "bytes": 21600,
+          "byteLength": 21600,
+          "frameCount": 150,
+          "durationSec": 3.6
+        },
+        {
+          "id": "seven-sorrows-collect:en:0",
+          "textHash": "75d927cffd8a2aa567db64e17d6059aa2d8f5f9f26142e1e82460341b8f14653",
+          "file": "en-bm_george/75d927cffd8a2aa5-653ab6a6401f.mp3",
+          "sha256": "653ab6a6401fe62f505ffa59bdd3b6dc81df0b5242620809feed2aee2627fb35",
+          "bytes": 139104,
+          "byteLength": 139104,
+          "frameCount": 966,
+          "durationSec": 23.184
+        },
+        {
+          "id": "mystery:joyful-1:en",
+          "textHash": "16a3905013de08ff2889ae550b4e665eb353ea387dab2a981294f3d6e89c3183",
+          "file": "en-bm_george/16a3905013de08ff-dfb8017fc01b.mp3",
+          "sha256": "dfb8017fc01bfda154572632a80ccb35aaae14bd58f4871220d6c8bd4abd32b8",
+          "bytes": 13536,
+          "byteLength": 13536,
+          "frameCount": 94,
+          "durationSec": 2.256
+        },
+        {
+          "id": "mystery:joyful-2:en",
+          "textHash": "bb614e8eeb45c4ae0b62a9f4cc534aba450c11b8ea74c39b08f9e5b522251ff4",
+          "file": "en-bm_george/bb614e8eeb45c4ae-5392de85ee3b.mp3",
+          "sha256": "5392de85ee3b482d59fdeaa1b200ffb7064bc6dae7f3dc8802961b79f9924993",
+          "bytes": 12528,
+          "byteLength": 12528,
+          "frameCount": 87,
+          "durationSec": 2.088
+        },
+        {
+          "id": "mystery:joyful-3:en",
+          "textHash": "e75098c7bbe53c4cb5577586310529d27da3ad5f6cd46c66bf3dbc20338a5e5a",
+          "file": "en-bm_george/e75098c7bbe53c4c-e4eef4334425.mp3",
+          "sha256": "e4eef4334425fcd45131e944e58549ed6613f567ed7de5cee0d300e93a163c9b",
+          "bytes": 11664,
+          "byteLength": 11664,
+          "frameCount": 81,
+          "durationSec": 1.944
+        },
+        {
+          "id": "mystery:joyful-4:en",
+          "textHash": "83576c154e6dcbb75a49f072863c7f51ca91612600f6ca5fd6309c0abf8983af",
+          "file": "en-bm_george/83576c154e6dcbb7-ff73e78a3844.mp3",
+          "sha256": "ff73e78a38445f7d160814a5f3e7c823a516c1c368c55f62eaf4c1214f0aa835",
+          "bytes": 18864,
+          "byteLength": 18864,
+          "frameCount": 131,
+          "durationSec": 3.144
+        },
+        {
+          "id": "mystery:joyful-5:en",
+          "textHash": "767d5bfd3e17d5f28402929f3897a0fa3e0f053653b28766baa5c616602a87eb",
+          "file": "en-bm_george/767d5bfd3e17d5f2-ee8119743192.mp3",
+          "sha256": "ee811974319276aa84055b61d1f789682ead1acd2bc522d9cd1d999fac40dbe7",
+          "bytes": 16560,
+          "byteLength": 16560,
+          "frameCount": 115,
+          "durationSec": 2.76
+        },
+        {
+          "id": "mystery:sorrowful-1:en",
+          "textHash": "9a6ddeb729de1b2a4f046067a3e71a1f7d6d1f0ec0226777c27acafd1e7ad592",
+          "file": "en-bm_george/9a6ddeb729de1b2a-cfd5d402044f.mp3",
+          "sha256": "cfd5d402044f157079c8840ef6d7aea05920f8eccc072d8193692699427c4add",
+          "bytes": 16704,
+          "byteLength": 16704,
+          "frameCount": 116,
+          "durationSec": 2.784
+        },
+        {
+          "id": "mystery:sorrowful-2:en",
+          "textHash": "fdcf121dbb52df6770e7cc9933fbe409b892650497c56323df73919c1f943748",
+          "file": "en-bm_george/fdcf121dbb52df67-08bb62647562.mp3",
+          "sha256": "08bb626475629a9cc263b08f91d7345c0af68f6009e120470bf5b10808deff5f",
+          "bytes": 16560,
+          "byteLength": 16560,
+          "frameCount": 115,
+          "durationSec": 2.76
+        },
+        {
+          "id": "mystery:sorrowful-3:en",
+          "textHash": "be80da9f6cdaa87a94b3ea6c7460241ef7390ef24049c20013ad14d8576e6b8f",
+          "file": "en-bm_george/be80da9f6cdaa87a-195290cdc99d.mp3",
+          "sha256": "195290cdc99d273999ebac631f100caf88ebe6992612487e617b988590ba8791",
+          "bytes": 16416,
+          "byteLength": 16416,
+          "frameCount": 114,
+          "durationSec": 2.736
+        },
+        {
+          "id": "mystery:sorrowful-4:en",
+          "textHash": "c73f402a2041681f1fc59e65fd01e8dcda904de9fbdde94f3454afe4016f3ae7",
+          "file": "en-bm_george/c73f402a2041681f-8807fbee8a10.mp3",
+          "sha256": "8807fbee8a10b019213d0d08441e476981b0bf6eb00dab9aa6c1efe8f4aa071a",
+          "bytes": 16704,
+          "byteLength": 16704,
+          "frameCount": 116,
+          "durationSec": 2.784
+        },
+        {
+          "id": "mystery:sorrowful-5:en",
+          "textHash": "482849eb105991be1c145fc48b674db996ea088229f50b6d8138dfedcef87276",
+          "file": "en-bm_george/482849eb105991be-e5977a3bfe46.mp3",
+          "sha256": "e5977a3bfe46cec4420556c2e8865209355d61c3445e02cd9a1bd3376f27df28",
+          "bytes": 16704,
+          "byteLength": 16704,
+          "frameCount": 116,
+          "durationSec": 2.784
+        },
+        {
+          "id": "mystery:glorious-1:en",
+          "textHash": "9b309cf48f5ecd6e4401062bd29b569c33d6654fc9abc36f3516aa00d46091dc",
+          "file": "en-bm_george/9b309cf48f5ecd6e-899c9bea93d9.mp3",
+          "sha256": "899c9bea93d988c1bda52b8289b082ffca158a25ee3efb69fb8cc4c9e1538b46",
+          "bytes": 12096,
+          "byteLength": 12096,
+          "frameCount": 84,
+          "durationSec": 2.016
+        },
+        {
+          "id": "mystery:glorious-2:en",
+          "textHash": "2c4441c11aa23731017b749bef2d1d7d5a4ccb3c52d78efbfcec1b0e62eecf71",
+          "file": "en-bm_george/2c4441c11aa23731-be8ba652d7d4.mp3",
+          "sha256": "be8ba652d7d408e6311bef3312e42c3e6e1c862bc94364c28d37b79da4a70240",
+          "bytes": 11952,
+          "byteLength": 11952,
+          "frameCount": 83,
+          "durationSec": 1.992
+        },
+        {
+          "id": "mystery:glorious-3:en",
+          "textHash": "c148f8070b3307f1cdd6731c3aa952ee5eb26a5c6543a1acc67e06b4b6f1271c",
+          "file": "en-bm_george/c148f8070b3307f1-511d3d57d244.mp3",
+          "sha256": "511d3d57d244debf507f98c98da28e9366132de54ce26dd4edb47654d52dc015",
+          "bytes": 18864,
+          "byteLength": 18864,
+          "frameCount": 131,
+          "durationSec": 3.144
+        },
+        {
+          "id": "mystery:glorious-4:en",
+          "textHash": "e090442f1bf57c1552d66531de7a0a51cb866056f7a9e48efc7e229437e9dc32",
+          "file": "en-bm_george/e090442f1bf57c15-a2803d96f6cd.mp3",
+          "sha256": "a2803d96f6cd9819135a373f8eb8ffb44b61cc5ed33884e687fcd7b1c398dd60",
+          "bytes": 16560,
+          "byteLength": 16560,
+          "frameCount": 115,
+          "durationSec": 2.76
+        },
+        {
+          "id": "mystery:glorious-5:en",
+          "textHash": "18ab55ae497f74e7c59069093a9ba23762f9f82ad99ee937f5d03aff7d17cb1c",
+          "file": "en-bm_george/18ab55ae497f74e7-294a86c16cee.mp3",
+          "sha256": "294a86c16ceebfff3d02885c05c9ae139c3e703919d7614a9646ebad29f89c7f",
+          "bytes": 17712,
+          "byteLength": 17712,
+          "frameCount": 123,
+          "durationSec": 2.952
+        },
+        {
+          "id": "mystery:luminous-1:en",
+          "textHash": "5385840af7e0dd1f58c55f37fbfd30ee46492e0ed96561dec2bb7f614ea25526",
+          "file": "en-bm_george/5385840af7e0dd1f-6198171cd02d.mp3",
+          "sha256": "6198171cd02d0ffbeca0faa5e91d94d27f41b3a67c9d3d0990a360a28f34fc17",
+          "bytes": 22608,
+          "byteLength": 22608,
+          "frameCount": 157,
+          "durationSec": 3.768
+        },
+        {
+          "id": "mystery:luminous-2:en",
+          "textHash": "98b8a878c95b7ddfed51fbd4b5b8827f9f1f0897c224e6a7bdf11b63b66258f1",
+          "file": "en-bm_george/98b8a878c95b7ddf-5116b8ac7c4f.mp3",
+          "sha256": "5116b8ac7c4f8a9c5cacfad182e2abb29b9b73aa81ae36f21dade1891030bd47",
+          "bytes": 16416,
+          "byteLength": 16416,
+          "frameCount": 114,
+          "durationSec": 2.736
+        },
+        {
+          "id": "mystery:luminous-3:en",
+          "textHash": "c791152a7bfa3a3d06d9b408d47019b3238e27c317cd22c76a7b246dc3416f44",
+          "file": "en-bm_george/c791152a7bfa3a3d-2edaba5c97fd.mp3",
+          "sha256": "2edaba5c97fd142b6374991341715d422b534bbc685da5a6ddd9085aead7a797",
+          "bytes": 19008,
+          "byteLength": 19008,
+          "frameCount": 132,
+          "durationSec": 3.168
+        },
+        {
+          "id": "mystery:luminous-4:en",
+          "textHash": "955b8aa618c0a8c3a1790eb8662d511287a88f3a7f4cba96c019e3cbbff1fe17",
+          "file": "en-bm_george/955b8aa618c0a8c3-e52e7769030a.mp3",
+          "sha256": "e52e7769030ab3e892ccfef9c5682bebb588f73e97a57efe31fdadc059f4fbae",
+          "bytes": 14976,
+          "byteLength": 14976,
+          "frameCount": 104,
+          "durationSec": 2.496
+        },
+        {
+          "id": "mystery:luminous-5:en",
+          "textHash": "429ec6a8e7fb6f0df285042aef8a1d0936d0b5d0c1b321915e10bb922ee3d430",
+          "file": "en-bm_george/429ec6a8e7fb6f0d-5b473e34dc6b.mp3",
+          "sha256": "5b473e34dc6ba35937971af6c2a52635ca03d6367dd30d3072b46f2a71112aef",
+          "bytes": 20448,
+          "byteLength": 20448,
+          "frameCount": 142,
+          "durationSec": 3.408
+        }
+      ]
+    }
+  }
+}

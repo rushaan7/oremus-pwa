@@ -49,6 +49,19 @@ export function PocketMode({
 
   const swipedRef = useRef(false);
   useEffect(()=>{document.body.dataset.overlay="pocket";return ()=>{delete document.body.dataset.overlay;};},[]);useEffect(()=>{const h=(e:KeyboardEvent)=>{if(e.key==="Escape")onExit();if(e.key==="Tab"){const els=[...document.querySelectorAll<HTMLElement>('[role="dialog"] button,[role="dialog"] input,[role="dialog"] a[href]')].filter(el=>el.offsetParent!==null);if(els.length){const f=els[0]!,l=els[els.length-1]!;if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus();}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus();}}}};window.addEventListener("keydown",h);return ()=>window.removeEventListener("keydown",h);},[onExit]);
+  const [audioState, setAudioState] = useState<{
+    status: string;
+    prepared: boolean;
+    packState: string;
+  }>({ status: "idle", prepared: false, packState: "unknown" });
+  useEffect(() => {
+    const onAudioState = (event: Event) => {
+      const detail = (event as CustomEvent<typeof audioState>).detail;
+      if (detail) setAudioState(detail);
+    };
+    window.addEventListener("oremus:tts-state", onAudioState);
+    return () => window.removeEventListener("oremus:tts-state", onAudioState);
+  }, []);
   const [rippleKey, setRippleKey] = useState(0);
   const [rewindKey, setRewindKey] = useState(0);
   const lastRippleAt = useRef(0);
@@ -236,7 +249,24 @@ onClick={() => { fireRipple(); onAdvance(); }}
       </div>
 
       {/* Bottom Rewind & Step Footer */}
-      <footer
+      <button
+        type="button"
+        data-testid="pocket-audio-button"
+        disabled={!audioState.prepared}
+        onClick={(event) => {
+          event.stopPropagation();
+          window.dispatchEvent(new Event("oremus:tts-toggle"));
+        }}
+        className="min-h-[44px] w-full text-xs text-muted disabled:opacity-70"
+      >
+        {audioState.prepared
+          ? audioState.status === "playing"
+            ? "Pause audio"
+            : "Play audio"
+          : audioState.status === "preparing"
+            ? "Preparing audio…"
+            : "Download audio in Aa — exit Pocket Mode to install or change voice"}
+      </button><footer
         onClick={(e) => e.stopPropagation()}
         className="flex items-center gap-3 border-t border-hairline px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6"
       >

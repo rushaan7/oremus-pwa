@@ -5,6 +5,7 @@ import {
   CacheFirst,
   ExpirationPlugin,
   Serwist,
+  NetworkOnly,
   StaleWhileRevalidate,
 } from "serwist";
 
@@ -28,6 +29,7 @@ const precacheEntries: (PrecacheEntry | string)[] = hasOfflineRoute
   : [...rawManifest, { url: "/~offline", revision: buildRevision }];
 
 const oremusRuntimeCaching: RuntimeCaching[] = [
+  { matcher: ({sameOrigin,url:{pathname}})=>sameOrigin&&(pathname.startsWith("/audio/spike/")||pathname.startsWith("/audio/tts/")), handler: new NetworkOnly() },
   {
     matcher: /^https:\/\/fonts\.(?:gstatic|googleapis)\.com\/.*/i,
     handler: new CacheFirst({

@@ -18,7 +18,8 @@
     "test:e2e": "playwright test",
     "prebuild": "tsx scripts/generate-icons.ts",
     "audit:scripture": "tsx scripts/audit-scripture.ts",
-    "bundle:check": "for f in .next/static/chunks/*.js; do gzip -c $f | wc -c; done | awk '{s+=$1} END {print s/1024 \" KB gzipped total chunks\"}'"
+    "bundle:check": "node scripts/bundle-check.mjs",
+    "tts:build": "tsx scripts/tts/build-units.ts && python3 scripts/tts/synthesize.py --dry-run"
   },
   "dependencies": {
     "@romcal/calendar.general-roman": "^3.0.0-dev.148",

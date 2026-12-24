@@ -63,3 +63,6 @@ Thumbs.db
 *~
 .vscode/
 .idea/
+public/audio/spike/*.mp3
+scripts/tts/.out/
+__pycache__/
