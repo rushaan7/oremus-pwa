@@ -469,6 +469,34 @@ def audition_final(prayers, en_voices, en_speed):
     print(f"audition: {len(files)} files in {outdir}")
 
 
+def audition_list():
+    """Non-committing audition of latin-audition-list.md (artifact only)."""
+    path = OUT / "audition-units.json"
+    require(path.exists(), f"missing {path}: run build-audition-units first")
+    units = json.loads(path.read_text("utf-8"))
+    kokoro = Kokoro()
+    outdir = OUT / "audition-list"
+    clean_files(outdir, "*.mp3")
+    files = []
+    for unit in units:
+        if unit["lang"] == "la":
+            unit = {**unit, "phonemes": kokoro_phonemes(unit["text"], unit["ipa"])}
+            audio = kokoro.latin(unit, DEFAULT_LA_VOICE, DEFAULT_LA_SPEED)
+            voice, speed = DEFAULT_LA_VOICE, DEFAULT_LA_SPEED
+        else:
+            audio = kokoro.english(unit, DEFAULT_PACK_EN_VOICE, DEFAULT_EN_SPEED)
+            voice, speed = DEFAULT_PACK_EN_VOICE, DEFAULT_EN_SPEED
+        name = f"{unit['id']}__{voice}__{speed:.2f}.mp3"
+        info = write_mp3([audio], outdir / name)
+        files.append({"file": name, "lang": unit["lang"], "text": unit["text"],
+                      "voice": voice, "speed": speed, **info})
+        print(f"wrote {name} ({info['duration_s']} s, {info['bytes']} bytes)", flush=True)
+    require(len(files) == len(units), "incomplete audition list")
+    write_json(outdir / "audition-list-meta.json",
+               {**provenance({DEFAULT_LA_VOICE, DEFAULT_PACK_EN_VOICE}), "files": files})
+    print(f"audition list: {len(files)} files in {outdir}")
+
+
 def build_pack(units, la_voice, la_speed, en_voices, en_speed):
     if MANIFEST.exists():
         require(json.loads(MANIFEST.read_text("utf-8")).get("status") != "approved",
@@ -523,7 +551,7 @@ def voice_list(raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group(required=True)
-    for flag in ("--dry-run", "--blind-test", "--audition-final", "--build-pack"):
+    for flag in ("--dry-run", "--blind-test", "--audition-final", "--audition-list", "--build-pack"):
         mode.add_argument(flag, action="store_true")
     english = parser.add_mutually_exclusive_group()
     english.add_argument("--en-voice", choices=EN_VOICES, help="one English voice")
@@ -554,6 +582,8 @@ def main():
         blind_test(prayers, args.speed or DEFAULT_BLIND_SPEED)
     elif args.audition_final:
         audition_final(prayers, audition_voices, en_speed)
+    elif args.audition_list:
+        audition_list()
     elif args.build_pack:
         build_pack(units, la_voice, la_speed, pack_voices, en_speed)
     else:
