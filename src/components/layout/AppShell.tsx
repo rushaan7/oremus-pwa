@@ -78,8 +78,8 @@ export function AppShell({ children }: AppShellProps) {
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
   // Mounted-only: navigator.vibrate differs server vs iOS/WebKit client and
   // would hydration-mismatch (React #418) if read during first render.
-  const [noVibrate, setNoVibrate] = useState(false);
-  useEffect(() => { setNoVibrate(typeof navigator.vibrate !== "function"); }, []);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
+  const noVibrate = mounted && typeof navigator.vibrate !== "function";
   const iosHaptics = hapticsEnabled && noVibrate;
   const theme = useSettingsStore((s) => s.theme);
   const languageMode = useSettingsStore((s) => s.languageMode);
