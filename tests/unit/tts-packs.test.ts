@@ -1,10 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import {
   downloadPack,
   getPackStatus,
   readClipBytes,
+  removePack,
+  validateTtsManifest,
+  type TtsClip,
   type TtsManifest,
 } from "../../src/lib/tts/packs";
+import { TTS_MANIFEST } from "../../src/lib/tts/controller";
 
 const store = new Map<string, Response>();
 
@@ -32,12 +38,41 @@ async function sha(buffer: ArrayBuffer): Promise<string> {
     .join("");
 }
 
-function manifest(clips: TtsManifest["packs"][string]["clips"]): TtsManifest {
+function manifest(clips: TtsClip[]): TtsManifest {
+  const entries = Object.fromEntries(
+    clips.map((clip, index) => [`clip:test:${index}`, clip]),
+  );
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     status: "approved",
     cacheName: "oremus-tts-v1",
-    packs: { p: { clips } },
+    packs: {
+      p: {
+        revision: "rev:test",
+        clips: entries,
+        cues: { "cue:prayer:test:en:abc": Object.keys(entries) },
+      },
+    },
+  };
+}
+
+function twoPackManifest(shared: TtsClip, aOnly: TtsClip, bOnly: TtsClip): TtsManifest {
+  return {
+    schemaVersion: 2,
+    status: "approved",
+    cacheName: "oremus-tts-v1",
+    packs: {
+      a: {
+        revision: "rev:a",
+        clips: { "clip:shared": shared, "clip:a": aOnly },
+        cues: { "cue:prayer:a:en:1": ["clip:shared", "clip:a"] },
+      },
+      b: {
+        revision: "rev:b",
+        clips: { "clip:shared": shared, "clip:b": bOnly },
+        cues: { "cue:prayer:b:en:1": ["clip:shared", "clip:b"] },
+      },
+    },
   };
 }
 
@@ -45,10 +80,8 @@ describe("packs", () => {
   it("rejects pending", async () => {
     await expect(
       downloadPack("p", {
-        schemaVersion: 1,
+        ...manifest([{ file: "a.mp3", sha256: "x" }]),
         status: "pending_review",
-        cacheName: "oremus-tts-v1",
-        packs: { p: { clips: [{ file: "a.mp3", sha256: "x" }] } },
       }),
     ).rejects.toThrow();
   });
@@ -115,5 +148,88 @@ describe("packs", () => {
       downloadPack("p", manifest([{ file: "a.mp3", sha256: "0".repeat(64) }])),
     ).rejects.toThrow("download failed (404)");
     expect(store.size).toBe(0);
+  });
+});
+
+describe("schema v2 ref-counting and upgrade", () => {
+  it("deleting pack A preserves shared clips for installed pack B, then B cleans up", async () => {
+    const buffer = new TextEncoder().encode("hi").buffer;
+    const good = await sha(buffer);
+    const shared = { file: "shared.mp3", sha256: good, bytes: 2 };
+    const pack = twoPackManifest(
+      shared,
+      { file: "a.mp3", sha256: good, bytes: 2 },
+      { file: "b.mp3", sha256: good, bytes: 2 },
+    );
+    for (const file of ["shared.mp3", "a.mp3", "b.mp3"]) {
+      store.set(`/audio/tts/${file}`, new Response(buffer));
+    }
+    await removePack("a", pack);
+    expect(store.has("/audio/tts/a.mp3")).toBe(false);
+    expect(store.has("/audio/tts/shared.mp3")).toBe(true);
+    await expect(getPackStatus("b", pack)).resolves.toMatchObject({
+      state: "installed",
+      verified: 2,
+    });
+    await removePack("b", pack);
+    expect(store.has("/audio/tts/shared.mp3")).toBe(false);
+    expect(store.has("/audio/tts/b.mp3")).toBe(false);
+  });
+
+  it("v1.3.2 cache upgrades to rosary-core with zero refetches", async () => {
+    // Populate the cache exactly as v1.3.2 did: same oremus-tts-v1 bucket,
+    // same /audio/tts/<legacy-pack>/<file> paths with the real committed
+    // bytes. Schema v2 must report installed with no network fetch at all.
+    for (const pack of Object.values(TTS_MANIFEST.packs)) {
+      for (const clip of Object.values(pack.clips)) {
+        const bytes = readFileSync(
+          path.join(process.cwd(), "public/audio/tts", clip.file),
+        );
+        store.set(`/audio/tts/${clip.file}`, new Response(bytes));
+      }
+    }
+    const fetchMock = vi.fn(async () => new Response("nope"));
+    (globalThis as unknown as Record<string, unknown>).fetch = fetchMock;
+    expect(TTS_MANIFEST.schemaVersion).toBe(2);
+    expect(TTS_MANIFEST.cacheName).toBe("oremus-tts-v1");
+    expect(Object.keys(TTS_MANIFEST.packs).sort()).toEqual([
+      "rosary-core-en",
+      "rosary-core-la",
+    ]);
+    for (const packId of ["rosary-core-en", "rosary-core-la"]) {
+      await expect(getPackStatus(packId, TTS_MANIFEST)).resolves.toMatchObject({
+        state: "installed",
+        verified: 46,
+        total: 46,
+      });
+      await expect(downloadPack(packId, TTS_MANIFEST)).resolves.toMatchObject({
+        state: "installed",
+        verified: 46,
+      });
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("zero-fetch download when every clip is already SHA-verified in cache", async () => {
+    const buffer = new TextEncoder().encode("hi").buffer;
+    const good = await sha(buffer);
+    const pack = manifest([{ file: "a.mp3", sha256: good, bytes: 2 }]);
+    store.set("/audio/tts/a.mp3", new Response(buffer));
+    const fetchMock = vi.fn(async () => new Response("nope"));
+    (globalThis as unknown as Record<string, unknown>).fetch = fetchMock;
+    await expect(downloadPack("p", pack)).resolves.toMatchObject({
+      state: "installed",
+      verified: 1,
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("collision gate rejects one text mapping to different synthesis inputs", () => {
+    const pack = manifest([
+      { file: "a.mp3", sha256: "a", textHash: "t", inputHash: "stress-1" },
+      { file: "b.mp3", sha256: "b", textHash: "t", inputHash: "stress-2" },
+    ]);
+    expect(() => validateTtsManifest(pack)).toThrow(/different synthesis inputs/);
+    expect(() => validateTtsManifest(TTS_MANIFEST)).not.toThrow();
   });
 });

@@ -1,18 +1,36 @@
 export interface TtsClip {
-  id?: string;
   file: string;
   sha256: string;
   bytes?: number;
   byteLength?: number;
   frameCount?: number;
   durationSec?: number;
+  /** SHA-256 of the canonical visible/spoken text. */
+  textHash?: string;
+  /**
+   * SHA-256 of the exact synthesis input (language, voice, speed and the
+   * accented/punctuated text actually sent to Kokoro). Two clips may share a
+   * textHash only when this also matches; see validateTtsManifest.
+   */
+  inputHash?: string;
+}
+
+export interface TtsPack {
+  language?: string;
+  voice?: string;
+  legacyPackId?: string;
+  revision?: string;
+  /** Content-addressed clips keyed by stable clip ID. */
+  clips: Record<string, TtsClip>;
+  /** Canonical cue key -> ordered clip IDs (call + response may be 2+). */
+  cues: Record<string, string[]>;
 }
 
 export interface TtsManifest {
   schemaVersion: number;
   status: string;
   cacheName: string;
-  packs: Record<string, { clips: TtsClip[] }>;
+  packs: Record<string, TtsPack>;
 }
 
 export interface PackStatus {
@@ -24,6 +42,75 @@ export interface PackStatus {
 }
 
 const CACHE = "oremus-tts-v1";
+
+export function packClipEntries(
+  pack: TtsPack | undefined,
+): [string, TtsClip][] {
+  return pack ? Object.entries(pack.clips) : [];
+}
+
+export function packClips(pack: TtsPack | undefined): TtsClip[] {
+  return packClipEntries(pack).map(([, clip]) => clip);
+}
+
+/**
+ * Build-time collision gate (run from unit tests/CI and at controller load):
+ * a canonical text key must never map to materially different synthesis
+ * inputs (e.g. different Latin stress or question punctuation), every cue
+ * must resolve to clips in its own pack, and clip IDs must be unique.
+ */
+export function validateTtsManifest(manifest: TtsManifest): void {
+  if (manifest.schemaVersion !== 2) {
+    throw new Error(`unsupported TTS manifest schema ${manifest.schemaVersion}`);
+  }
+  if (manifest.cacheName !== CACHE) {
+    throw new Error(`unexpected TTS cache name ${manifest.cacheName}`);
+  }
+  const clipOwners = new Map<string, string>();
+  for (const [packId, pack] of Object.entries(manifest.packs)) {
+    if (!pack.revision) throw new Error(`pack ${packId} has no revision`);
+    const byText = new Map<string, string>();
+    for (const [clipId, clip] of packClipEntries(pack)) {
+      const owner = clipOwners.get(clipId);
+      if (owner && owner !== packId) {
+        throw new Error(`clip ${clipId} in both ${owner} and ${packId}`);
+      }
+      clipOwners.set(clipId, packId);
+      if (clip.textHash && clip.inputHash) {
+        const previous = byText.get(clip.textHash);
+        if (previous && previous !== clip.inputHash) {
+          throw new Error(
+            `text ${clip.textHash} maps to different synthesis inputs in ${packId}`,
+          );
+        }
+        byText.set(clip.textHash, clip.inputHash);
+      }
+    }
+    for (const [cueKey, clipIds] of Object.entries(pack.cues)) {
+      if (!clipIds.length) throw new Error(`cue ${cueKey} has no clips`);
+      for (const clipId of clipIds) {
+        if (!pack.clips[clipId]) {
+          throw new Error(`cue ${cueKey} references missing clip ${clipId}`);
+        }
+      }
+    }
+  }
+}
+
+/** Resolve a cue by its stable prefix; exactly one cue may match. */
+export function resolveCueClipIds(
+  pack: TtsPack | undefined,
+  cuePrefix: string,
+): string[] {
+  if (!pack) return [];
+  const matches = Object.entries(pack.cues).filter(([key]) =>
+    key.startsWith(cuePrefix),
+  );
+  if (matches.length > 1) {
+    throw new Error(`ambiguous TTS cue prefix ${cuePrefix}`);
+  }
+  return matches[0]?.[1] ?? [];
+}
 
 async function sha(buf: ArrayBuffer): Promise<string> {
   const hash = await crypto.subtle.digest("SHA-256", buf);
@@ -55,7 +142,7 @@ export async function getPackStatus(
   packId: string,
   manifest: TtsManifest,
 ): Promise<PackStatus> {
-  const clips = manifest.packs[packId]?.clips ?? [];
+  const clips = packClips(manifest.packs[packId]);
   const totalBytes = clips.reduce((sum, clip) => sum + clipBytes(clip), 0);
   if (typeof caches === "undefined") {
     return { state: "missing", verified: 0, total: clips.length, bytes: 0, totalBytes };
@@ -93,17 +180,17 @@ export async function downloadPack(
   },
 ): Promise<PackStatus> {
   if (manifest.status !== "approved") throw new Error("manifest not approved");
-  const clips = manifest.packs[packId]?.clips;
-  if (!clips?.length) throw new Error("pack missing/empty");
+  const clips = packClips(manifest.packs[packId]);
+  if (!clips.length) throw new Error("pack missing/empty");
   if (typeof caches === "undefined") throw new Error("Cache API unavailable");
 
-  await navigator.storage?.persist?.().catch(() => false);
   const cache = await caches.open(CACHE);
   let completed = 0;
 
   for (const clip of clips) {
     // Resume cleanly after an interrupted download without refetching clips
-    // that are already present and SHA-verified.
+    // that are already present and SHA-verified. This is also the v1.3.2 ->
+    // schema v2 zero-refetch path: same cache, same file paths and hashes.
     if (!(await readClipBytes(clip))) {
       const response = await fetch(`/audio/tts/${clip.file}`, {
         signal: opts?.signal,
@@ -133,7 +220,31 @@ export async function downloadPack(
     opts?.onProgress?.(completed, clips.length);
   }
 
-  return getPackStatus(packId, manifest);
+  const status = await getPackStatus(packId, manifest);
+  if (status.state === "installed") {
+    // Best-effort only: denial/unsupported must never surface as an error.
+    try {
+      await navigator.storage?.persist?.();
+    } catch {
+      // Ignore: persistence is a hint, not a requirement.
+    }
+  }
+  return status;
+}
+
+/** File paths still referenced by other *installed* packs. */
+async function installedReferencePaths(
+  manifest: TtsManifest,
+  exceptPackId?: string,
+): Promise<Set<string>> {
+  const keep = new Set<string>();
+  for (const [packId, pack] of Object.entries(manifest.packs)) {
+    if (packId === exceptPackId) continue;
+    const status = await getPackStatus(packId, manifest);
+    if (status.state !== "installed") continue;
+    for (const clip of packClips(pack)) keep.add(`/audio/tts/${clip.file}`);
+  }
+  return keep;
 }
 
 export async function removePack(
@@ -141,9 +252,13 @@ export async function removePack(
   manifest: TtsManifest,
 ): Promise<PackStatus> {
   if (typeof caches !== "undefined") {
+    // Ref-counted removal: never delete a clip path another installed pack
+    // still references. Once that pack is removed too, its clips clean up.
+    const keep = await installedReferencePaths(manifest, packId);
     const cache = await caches.open(CACHE);
-    for (const clip of manifest.packs[packId]?.clips ?? []) {
-      await cache.delete(`/audio/tts/${clip.file}`);
+    for (const clip of packClips(manifest.packs[packId])) {
+      const path = `/audio/tts/${clip.file}`;
+      if (!keep.has(path)) await cache.delete(path);
     }
   }
   return getPackStatus(packId, manifest);
@@ -151,11 +266,7 @@ export async function removePack(
 
 export async function pruneOrphanClips(manifest: TtsManifest): Promise<void> {
   if (typeof caches === "undefined") return;
-  const keep = new Set(
-    Object.values(manifest.packs).flatMap((pack) =>
-      pack.clips.map((clip) => `/audio/tts/${clip.file}`),
-    ),
-  );
+  const keep = await installedReferencePaths(manifest);
   const cache = await caches.open(CACHE);
   for (const request of await cache.keys()) {
     const path = new URL(request.url).pathname;

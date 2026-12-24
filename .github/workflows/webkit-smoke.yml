@@ -22,7 +22,7 @@ jobs:
     # Regression signal only: Linux WebKit is not iOS Safari, so do not block merges.
     continue-on-error: true
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 8
     steps:
       - name: Checkout
         uses: actions/checkout@v7

@@ -10,6 +10,7 @@ import {
   TTS_MANIFEST,
   type TtsLanguage,
 } from "@/lib/tts/controller";
+import { packClipEntries, resolveCueClipIds } from "@/lib/tts/packs";
 import { buildTimeline, type ClipMeta } from "@/lib/tts/timeline";
 
 function planFor(chapletId: "rosary" | "seven-sorrows") {
@@ -31,14 +32,18 @@ describe("TTS versicle/response clip mapping", () => {
     );
     expect(step).toBeDefined();
 
-    expect(getClipIdsForStep(plan, step!, "la")).toEqual([
-      "seven-sorrows-versicle:la:0",
-      "hail-holy-queen:la:3",
-    ]);
-    expect(getClipIdsForStep(plan, step!, "en")).toEqual([
-      "seven-sorrows-versicle:en:0",
-      "hail-holy-queen:en:3",
-    ]);
+    for (const language of ["la", "en"] as TtsLanguage[]) {
+      const ids = getClipIdsForStep(plan, step!, language);
+      expect(ids).toHaveLength(2);
+      expect(ids[0]).toMatch(new RegExp(`^clip:${language}:`));
+      // Second clip is the shared response, resolved via the cue map and
+      // identical to the Hail Holy Queen cue's final clip. No hardcoded alias.
+      const hail = resolveCueClipIds(
+        TTS_MANIFEST.packs[packIdForLanguage(language)],
+        `cue:prayer:hail-holy-queen:${language}:`,
+      );
+      expect(ids[1]).toBe(hail.at(-1));
+    }
   });
 
   it("binds both shared-response cues to the Seven Sorrows step", () => {
@@ -54,9 +59,10 @@ describe("TTS versicle/response clip mapping", () => {
 
     for (const language of ["la", "en"] as TtsLanguage[]) {
       const clipsById: Record<string, ClipMeta> = {};
-      for (const clip of TTS_MANIFEST.packs[packIdForLanguage(language)]?.clips ?? []) {
-        if (!clip.id) continue;
-        clipsById[clip.id] = {
+      for (const [clipId, clip] of packClipEntries(
+        TTS_MANIFEST.packs[packIdForLanguage(language)],
+      )) {
+        clipsById[clipId] = {
           file: clip.file,
           sha256: clip.sha256,
           byteLength: clip.byteLength ?? clip.bytes ?? 0,
@@ -79,10 +85,14 @@ describe("TTS versicle/response clip mapping", () => {
       );
 
       expect(missing).toEqual([]);
-      expect(timeline!.cues.map((cue) => [cue.clipId, cue.stepIndex])).toEqual([
-        [`seven-sorrows-versicle:${language}:0`, step!.index],
-        [`hail-holy-queen:${language}:3`, step!.index],
-        [`seven-sorrows-collect:${language}:0`, collect!.index],
+      expect(timeline!.cues.map((cue) => cue.stepIndex)).toEqual([
+        step!.index,
+        step!.index,
+        collect!.index,
+      ]);
+      expect(timeline!.cues.map((cue) => cue.clipId)).toEqual([
+        ...getClipIdsForStep(plan, step!, language),
+        ...getClipIdsForStep(plan, collect!, language),
       ]);
     }
   });
@@ -94,17 +104,11 @@ describe("TTS versicle/response clip mapping", () => {
     );
     expect(step).toBeDefined();
 
-    expect(getClipIdsForStep(plan, step!, "la")).toEqual([
-      "hail-holy-queen:la:0",
-      "hail-holy-queen:la:1",
-      "hail-holy-queen:la:2",
-      "hail-holy-queen:la:3",
-    ]);
-    expect(getClipIdsForStep(plan, step!, "en")).toEqual([
-      "hail-holy-queen:en:0",
-      "hail-holy-queen:en:1",
-      "hail-holy-queen:en:2",
-      "hail-holy-queen:en:3",
-    ]);
+    for (const language of ["la", "en"] as TtsLanguage[]) {
+      const ids = getClipIdsForStep(plan, step!, language);
+      expect(ids).toHaveLength(4);
+      expect(new Set(ids).size).toBe(4);
+      expect(ids.every((id) => id.startsWith(`clip:${language}:`))).toBe(true);
+    }
   });
 });
