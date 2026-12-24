@@ -12,6 +12,7 @@ on:
           - full
           - smoke
           - audition-list
+          - build-new-packs
   push:
     branches:
       - v1.3.0-tts
@@ -122,9 +123,11 @@ jobs:
           if-no-files-found: error
 
   audition:
-    if: github.event_name != 'workflow_dispatch' || inputs.mode == 'full' || inputs.mode == 'audition-list'
+    if: github.event_name != 'workflow_dispatch' || inputs.mode == 'full' || inputs.mode == 'audition-list' || inputs.mode == 'build-new-packs'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -252,11 +255,11 @@ jobs:
           } | tee scripts/tts/.out/RESOLVED.txt
 
       - name: Synthesize audition
-        if: inputs.mode != 'audition-list'
+        if: inputs.mode != 'audition-list' && inputs.mode != 'build-new-packs'
         run: python scripts/tts/synthesize.py --audition-final
 
       - name: Upload audition
-        if: inputs.mode != 'audition-list'
+        if: inputs.mode != 'audition-list' && inputs.mode != 'build-new-packs'
         uses: actions/upload-artifact@v7
         with:
           name: tts-audition-final
@@ -279,12 +282,27 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
+      - name: Synthesize new packs
+        if: inputs.mode == 'build-new-packs'
+        run: |
+          npx --yes tsx scripts/tts/build-new-pack-units.ts
+          python scripts/tts/synthesize.py --build-new-packs
+
+      - name: Commit new pack clips to branch
+        if: inputs.mode == 'build-new-packs'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio/tts/rosary-extras-en public/audio/tts/rosary-extras-la public/audio/tts/prayers-essential-en public/audio/tts/prayers-essential-la scripts/tts/.out/new-packs-meta.json
+          git commit -m "feat: synthesize rosary-extras and prayers-essential clips"
+          git push origin HEAD:feat/tts-loreto-essential
+
       - name: Build pack
-        if: inputs.mode != 'audition-list'
+        if: inputs.mode != 'audition-list' && inputs.mode != 'build-new-packs'
         run: python scripts/tts/synthesize.py --build-pack --en-voice bm_george
 
       - name: Upload pack
-        if: inputs.mode != 'audition-list'
+        if: inputs.mode != 'audition-list' && inputs.mode != 'build-new-packs'
         uses: actions/upload-artifact@v7
         with:
           name: tts-pack
