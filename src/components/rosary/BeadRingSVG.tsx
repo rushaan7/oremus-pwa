@@ -58,8 +58,10 @@ function computeBeadLayout(steps: readonly ChapletStep[]): BeadPosition[] {
     groupSteps.forEach((step, idx) => {
       const angleDeg = startDeg + (idx / denom) * sweepDeg;
       const rad = (angleDeg * Math.PI) / 180;
-      const cx = centerX + ringRadius * Math.cos(rad);
-      const cy = ringCenterY + ringRadius * Math.sin(rad);
+      // Round: trig precision differs between server (V8) and WebKit,
+      // which otherwise hydration-mismatches cx/cy attributes (React #418).
+      const cx = Math.round((centerX + ringRadius * Math.cos(rad)) * 1000) / 1000;
+      const cy = Math.round((ringCenterY + ringRadius * Math.sin(rad)) * 1000) / 1000;
 
       const isAnnouncement = step.beadKind === "announcement";
       const isLarge = step.beadKind === "large";
