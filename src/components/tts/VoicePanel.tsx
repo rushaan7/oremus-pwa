@@ -98,6 +98,11 @@ export default function VoicePanel() {
     };
   }, []);
 
+  const orderedLanguages = useMemo<TtsLanguage[]>(
+    () => [audioLanguage, audioLanguage === "en" ? "la" : "en"],
+    [audioLanguage],
+  );
+
   const totalInstalledBytes = useMemo(
     () => LANGUAGES.reduce((sum, language) => sum + (statuses[language]?.bytes ?? 0), 0),
     [statuses],
@@ -163,7 +168,7 @@ export default function VoicePanel() {
 
   if (TTS_MANIFEST.status !== "approved") {
     return (
-      <div className="space-y-3">
+      <div className="space-y-2 border-t border-hairline pt-4">
         <p className="text-sm text-muted">Audio</p>
         <p className="text-sm">Voice packs pending review</p>
       </div>
@@ -171,19 +176,22 @@ export default function VoicePanel() {
   }
 
   return (
-    <div className="space-y-4" data-testid="voice-panel">
+    <div
+      className="space-y-3 border-t border-hairline pt-4"
+      data-testid="voice-panel"
+    >
       <div>
         <p className="text-sm text-muted">Audio</p>
-        <p className="mt-1 text-xs text-muted">
-          Download a voice pack once, then prayers play offline from this device.
+        <p className="mt-0.5 text-xs text-muted">
+          Download a voice pack once for offline playback.
           {totalInstalledBytes > 0
-            ? ` Installed audio uses ${formatMiB(totalInstalledBytes)}.`
+            ? ` Installed: ${formatMiB(totalInstalledBytes)}.`
             : ""}
         </p>
       </div>
 
       <div>
-        <p className="mb-2 text-xs text-muted">Spoken language / voice</p>
+        <p className="mb-1.5 text-xs text-muted">Spoken language / voice</p>
         <div className="flex gap-2">
           {LANGUAGES.map((language) => (
             <button
@@ -193,8 +201,8 @@ export default function VoicePanel() {
               onClick={() => selectLanguage(language)}
               className={`min-h-[44px] flex-1 rounded-md border px-2 text-sm ${
                 audioLanguage === language
-                  ? "border-liturgical bg-card font-medium text-ink"
-                  : "border-hairline text-muted"
+                  ? "border-liturgical bg-elevated font-semibold text-ink shadow-[inset_0_0_0_1px_var(--liturgical-active)]"
+                  : "border-hairline bg-page/40 text-muted"
               }`}
             >
               {TTS_PACKS[language].label}
@@ -212,7 +220,7 @@ export default function VoicePanel() {
       </div>
 
       <div>
-        <p className="mb-2 text-xs text-muted">Playback speed</p>
+        <p className="mb-1.5 text-xs text-muted">Playback speed</p>
         <div className="flex gap-2">
           {RATES.map((rate) => (
             <button
@@ -222,8 +230,8 @@ export default function VoicePanel() {
               onClick={() => selectRate(rate)}
               className={`min-h-[44px] flex-1 rounded-md border text-sm ${
                 ttsSpeed === rate
-                  ? "border-liturgical bg-card font-medium text-ink"
-                  : "border-hairline text-muted"
+                  ? "border-liturgical bg-elevated font-semibold text-ink shadow-[inset_0_0_0_1px_var(--liturgical-active)]"
+                  : "border-hairline bg-page/40 text-muted"
               }`}
             >
               {rate}×
@@ -232,8 +240,8 @@ export default function VoicePanel() {
         </div>
       </div>
 
-      <div className="space-y-3">
-        {LANGUAGES.map((language) => {
+      <div className="space-y-2.5">
+        {orderedLanguages.map((language) => {
           const status = statuses[language];
           const pack = TTS_PACKS[language];
           const isBusy = busy === language;
@@ -251,12 +259,12 @@ export default function VoicePanel() {
               data-testid={`voice-pack-${language}`}
               className="rounded-md border border-hairline p-3"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-ink">
                     {pack.label} · {pack.voice}
                   </p>
-                  <p className="text-xs text-muted" role="status">
+                  <p className="text-xs leading-snug text-muted" role="status">
                     {!status
                       ? "Checking installed audio…"
                       : status.state === "installed"
@@ -272,7 +280,7 @@ export default function VoicePanel() {
                     data-testid={`remove-pack-${language}`}
                     disabled={isBusy}
                     onClick={() => void remove(language)}
-                    className="min-h-[44px] shrink-0 rounded-md border border-hairline px-3 text-sm text-muted disabled:opacity-45"
+                    className="min-h-[44px] min-w-[104px] shrink-0 rounded-md border border-hairline px-4 text-sm text-muted disabled:opacity-45"
                   >
                     Remove
                   </button>
@@ -282,7 +290,7 @@ export default function VoicePanel() {
                     data-testid={`download-pack-${language}`}
                     disabled={!status || isBusy}
                     onClick={() => void download(language)}
-                    className="min-h-[44px] shrink-0 rounded-md border border-liturgical px-3 text-sm font-medium text-ink disabled:opacity-45"
+                    className="min-h-[44px] min-w-[104px] shrink-0 rounded-md border border-liturgical px-4 text-sm font-medium text-ink disabled:opacity-45"
                   >
                     {isDownloading
                       ? "Downloading…"
