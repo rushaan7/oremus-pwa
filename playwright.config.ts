@@ -33,7 +33,11 @@ export default defineConfig({
       use: {
         ...devices["iPhone 13"],
         browserName: "webkit",
-        viewport: { width: 390, height: 664 },
+        // The Reading test sets 390x664 itself. Keep the bead-seek test at
+        // full height and allow mouse-wheel scrolling in Linux WebKit.
+        viewport: { width: 390, height: 844 },
+        isMobile: false,
+        hasTouch: false,
       },
     },
   ],
