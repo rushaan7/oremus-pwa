@@ -2,6 +2,15 @@ name: tts-audition-final
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full = audition + pack build; smoke = zero-synthesis @v7 action check'
+        required: true
+        default: full
+        type: choice
+        options:
+          - full
+          - smoke
   push:
     branches:
       - v1.3.0-tts
@@ -18,7 +27,101 @@ env:
   SPACY_MODEL_SHA256: '1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85'
 
 jobs:
+  smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'smoke'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Validate one Latin and one English clip (zero synthesis)
+        shell: bash
+        run: |
+          mkdir -p "${RUNNER_TEMP}/tts-smoke"
+          node <<'NODE'
+          const crypto = require('node:crypto');
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const manifest = JSON.parse(fs.readFileSync('src/lib/tts/manifest.json', 'utf8'));
+          const wanted = [
+            ['la-im_nicola', 'sign-of-cross:la:0'],
+            ['en-bm_george', 'sign-of-cross:en:0'],
+          ];
+          const clips = wanted.map(([packId, clipId]) => {
+            const clip = manifest.packs[packId]?.clips.find((entry) => entry.id === clipId);
+            if (!clip) throw new Error(`missing ${packId} ${clipId}`);
+            const file = path.join('public/audio/tts', clip.file);
+            const data = fs.readFileSync(file);
+            const sha256 = crypto.createHash('sha256').update(data).digest('hex');
+            if (data.length !== clip.bytes || data.length % 144 !== 0) {
+              throw new Error(`${clipId}: bad byte length ${data.length}`);
+            }
+            if (sha256 !== clip.sha256) throw new Error(`${clipId}: SHA-256 mismatch`);
+            for (let offset = 0; offset < data.length; offset += 144) {
+              const ok = data[offset] === 0xff && data[offset + 1] === 0xf3 &&
+                (data[offset + 2] & 0xfe) === 0x64 && (data[offset + 3] >> 6) === 3;
+              if (!ok) throw new Error(`${clipId}: bad MP3 frame at byte ${offset}`);
+            }
+            return {
+              packId,
+              clipId,
+              file: clip.file,
+              bytes: data.length,
+              frames: data.length / 144,
+              sha256,
+            };
+          });
+          const report = {
+            mode: 'smoke',
+            commit: process.env.GITHUB_SHA,
+            node: process.version,
+            clips,
+          };
+          fs.writeFileSync(
+            path.join(process.env.RUNNER_TEMP, 'tts-smoke', 'report.json'),
+            `${JSON.stringify(report, null, 2)}\n`,
+          );
+          console.log(JSON.stringify(report, null, 2));
+          NODE
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          report_path = Path(os.environ["RUNNER_TEMP"]) / "tts-smoke" / "report.json"
+          report = json.loads(report_path.read_text("utf-8"))
+          assert report["mode"] == "smoke"
+          assert len(report["clips"]) == 2
+          for clip in report["clips"]:
+              data = (Path("public/audio/tts") / clip["file"]).read_bytes()
+              assert len(data) == clip["bytes"] == clip["frames"] * 144
+              assert hashlib.sha256(data).hexdigest() == clip["sha256"]
+          print("tts smoke: Node and Python verified 1 LA + 1 EN clip; no synthesis, no pack/manifest writes")
+          PY
+
+      - name: Upload smoke report
+        uses: actions/upload-artifact@v7
+        with:
+          name: tts-smoke
+          path: ${{ runner.temp }}/tts-smoke/report.json
+          if-no-files-found: error
+
   audition:
+    if: github.event_name != 'workflow_dispatch' || inputs.mode == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
