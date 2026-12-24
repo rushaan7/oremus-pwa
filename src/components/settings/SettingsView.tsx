@@ -487,7 +487,7 @@ export function SettingsView() {
       </PaperCard></Accordion>
 
       {/* 5. Local Storage & Reset */}
-      <Accordion title="Backup & Privacy" preview="Export, import, privacy lock"><PaperCard padding="md" className="space-y-4">
+      <Accordion title="Backup & Privacy" preview="Export, import, local storage"><PaperCard padding="md" className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <h2 className="font-serif text-xl font-normal text-ink">
