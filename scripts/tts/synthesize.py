@@ -510,6 +510,7 @@ def build_new_packs():
     kokoro = Kokoro()
     clips = []
     for unit in units:
+        unit = {**unit, "id": f"{unit['pack']}-{unit['lang']}:{unit['hash'][:16]}"}
         pack_id = f"{unit['pack']}-{unit['lang']}"
         if unit["lang"] == "la":
             unit = {**unit, "phonemes": kokoro_phonemes(unit["text"], unit["ipa"])}
