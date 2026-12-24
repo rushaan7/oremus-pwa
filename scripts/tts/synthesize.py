@@ -104,8 +104,92 @@ def kokoro_phonemes(text: str, ipa: str) -> str:
     result = " ".join(out)
     require(result, f"empty phonemes for {text!r}")
     require(not set(result) - EXPECTED, f"unexpected phonemes {set(result) - EXPECTED} in {result!r}")
-    require(len(result) <= 510, f"phoneme string over 510 ({len(result)}): {text[:40]!r}")
     return result
+
+
+MAX_PHONEME_TOKENS = 508  # 510-token model cap minus BOS/EOS padding
+
+
+def phoneme_token_count(phonemes: str) -> int:
+    """Kokoro tokens are single characters after REMAP (spaces included)."""
+    return len(phonemes)
+
+
+def split_clauses(text: str) -> list:
+    """Deterministic sentence/clause split, punctuation kept with its clause."""
+    parts = re.split(r"(?<=[.;:!?])\s+", text.strip())
+    clauses = []
+    for part in parts:
+        if not part:
+            continue
+        if len(part) > 240:
+            clauses.extend(
+                piece for piece in re.split(r"(?<=,)\s+", part) if piece
+            )
+        else:
+            clauses.append(part)
+    return clauses
+
+
+def chunk_text(text: str, phonemes_for, cap: int = MAX_PHONEME_TOKENS) -> list:
+    """Greedy clause packing under the phoneme-token cap.
+
+    phonemes_for(chunk_text) -> phoneme string. Short inputs stay
+    single-pass: one chunk, unchanged.
+    """
+    if phoneme_token_count(phonemes_for(text)) <= cap:
+        return [text]
+    chunks, current = [], ""
+    for clause in split_clauses(text):
+        candidate = f"{current} {clause}".strip()
+        if current and phoneme_token_count(phonemes_for(candidate)) > cap:
+            chunks.append(current)
+            current = clause
+        else:
+            current = candidate
+        while phoneme_token_count(phonemes_for(current)) > cap:
+            words = current.split()
+            require(len(words) > 1, f"single clause over token cap: {current[:40]!r}")
+            head = ""
+            for word in words:
+                trial = f"{head} {word}".strip()
+                if head and phoneme_token_count(phonemes_for(trial)) > cap:
+                    break
+                head = trial
+            chunks.append(head)
+            current = current[len(head):].strip()
+    if current:
+        chunks.append(current)
+    for chunk in chunks:
+        require(
+            phoneme_token_count(phonemes_for(chunk)) <= cap,
+            f"chunk over {cap} phoneme tokens: {chunk[:40]!r}",
+        )
+    return chunks
+
+
+# Linear speaking-rate fits from the 92 committed clips (sec vs chars).
+RATE_FIT = {"en": (1.421, 0.062098), "la": (0.988, 0.064302)}
+
+
+def check_duration(lang: str, text: str, duration_sec: float) -> None:
+    """Fail loudly on silent truncation / runaway synthesis."""
+    intercept, slope = RATE_FIT[lang]
+    expected = intercept + slope * len(text)
+    ratio = duration_sec / expected if expected else 0
+    require(
+        0.5 <= ratio <= 1.8,
+        f"duration outlier {lang}: {duration_sec:.2f}s vs expected "
+        f"{expected:.2f}s (ratio {ratio:.2f}) for {text[:40]!r}",
+    )
+
+
+def stitch_mp3_frames(parts: list) -> bytes:
+    """Join encoded chunks on exact 144-byte frame boundaries, no ID3."""
+    for part in parts:
+        require(part and len(part) % FRAME_BYTES == 0, "chunk not whole frames")
+        require(part[:3] != b"ID3", "chunk carries an ID3 header")
+    return b"".join(parts)
 
 
 def load_inputs():
@@ -254,8 +338,21 @@ class Kokoro:
         # KModel.forward silently drops unknown symbols, so check first.
         require(not set(phonemes) - set(self.model.vocab), f"OOV in {phonemes!r}")
         _, pack = self.voice(voice)
-        audio = self.model(phonemes, pack[len(phonemes) - 1], speed=speed)
-        return audio.detach().cpu().numpy().reshape(-1)
+        chunks = chunk_text(
+            phonemes, lambda chunk: chunk, cap=MAX_PHONEME_TOKENS
+        ) if phoneme_token_count(phonemes) > MAX_PHONEME_TOKENS else [phonemes]
+        import numpy as np
+        parts = []
+        for chunk in chunks:
+            require(
+                phoneme_token_count(chunk) <= MAX_PHONEME_TOKENS,
+                f"Latin chunk over token cap ({len(chunk)})",
+            )
+            audio = self.model(chunk, pack[len(chunk) - 1], speed=speed)
+            parts.append(audio.detach().cpu().numpy().reshape(-1))
+        joined = np.concatenate(parts) if len(parts) > 1 else parts[0]
+        check_duration("la", unit["text"], joined.size / RATE)
+        return joined
 
     def _pipeline(self, lang):
         if lang not in self._pipelines:
@@ -273,11 +370,28 @@ class Kokoro:
 
     def english(self, unit, voice, speed):
         path, _ = self.voice(voice)  # verified .pt path: KPipeline loads it, no download
-        results = list(self._pipeline(voice[0])(unit["text"], voice=path, speed=speed, split_pattern=None))
-        require(len(results) == 1, f"{unit['id']}: KPipeline split the text into {len(results)} chunks")
-        dropped = [t.text for t in results[0].tokens if any(c.isalnum() for c in t.text) and not t.phonemes]
-        require(not dropped, f"{unit['id']}: no phonemes for {dropped}")
-        return results[0].audio.detach().cpu().numpy().reshape(-1)
+        pipeline = self._pipeline(voice[0])
+
+        def phonemes_for(text):
+            phonemes, _tokens = pipeline.g2p(text)
+            return phonemes or ""
+
+        chunks = chunk_text(unit["text"], phonemes_for)
+        import numpy as np
+        parts = []
+        for chunk in chunks:
+            require(
+                phoneme_token_count(phonemes_for(chunk)) <= MAX_PHONEME_TOKENS,
+                f"{unit['id']}: English chunk over token cap",
+            )
+            results = list(pipeline(chunk, voice=path, speed=speed, split_pattern=None))
+            require(len(results) == 1, f"{unit['id']}: KPipeline split the text into {len(results)} chunks")
+            dropped = [t.text for t in results[0].tokens if any(c.isalnum() for c in t.text) and not t.phonemes]
+            require(not dropped, f"{unit['id']}: no phonemes for {dropped}")
+            parts.append(results[0].audio.detach().cpu().numpy().reshape(-1))
+        joined = np.concatenate(parts) if len(parts) > 1 else parts[0]
+        check_duration("en", unit["text"], joined.size / RATE)
+        return joined
 
 
 # ---------------------------------------------------------------- metadata
