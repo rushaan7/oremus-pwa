@@ -216,6 +216,22 @@ export async function removeTtsPack(language: TtsLanguage): Promise<PackStatus> 
   return status;
 }
 
+/**
+ * build-units deduplicates identical spoken lines by language + text hash.
+ * The Seven Sorrows response is therefore stored once as the standard
+ * Rosary closing response (hail-holy-queen line 3), not as a second
+ * seven-sorrows-versicle line 1 clip. Reuse that committed clip in sequence
+ * after the Seven Sorrows versicle instead of synthesizing a duplicate.
+ */
+const SHARED_RESPONSE_CLIP_IDS: Partial<
+  Record<string, Partial<Record<TtsLanguage, string[]>>>
+> = {
+  "seven-sorrows-versicle": {
+    en: ["hail-holy-queen:en:3"],
+    la: ["hail-holy-queen:la:3"],
+  },
+};
+
 export function getClipIdsForStep(
   plan: ChapletPlan,
   step: ChapletStep,
@@ -225,7 +241,7 @@ export function getClipIdsForStep(
   const clips = pack?.clips ?? [];
 
   if (step.prayerId) {
-    return clips
+    const ownClipIds = clips
       .filter((clip) => clip.id?.startsWith(`${step.prayerId}:${language}:`))
       .sort((a, b) => {
         const aIndex = Number(a.id?.split(":").at(-1) ?? 0);
@@ -234,6 +250,13 @@ export function getClipIdsForStep(
       })
       .map((clip) => clip.id!)
       .filter(Boolean);
+    const sharedClipIds = (
+      SHARED_RESPONSE_CLIP_IDS[step.prayerId]?.[language] ?? []
+    ).filter(
+      (id) =>
+        clips.some((clip) => clip.id === id) && !ownClipIds.includes(id),
+    );
+    return [...ownClipIds, ...sharedClipIds];
   }
 
   if (
