@@ -18,7 +18,7 @@ test("fresh state prompts download in Aa and offline request errors cleanly", as
 
   await page.goto("/rosary");
   const audioButton = page.getByTestId("rosary-audio-button");
-  await expect(audioButton).toHaveText("Download English audio in Aa to play");
+  await expect(audioButton).toHaveText("Download English audio to play");
   await expect(page.getByText(/Audio pending review/)).toHaveCount(0);
   expect(audioRequests).toEqual([]);
 
@@ -26,18 +26,19 @@ test("fresh state prompts download in Aa and offline request errors cleanly", as
     await navigator.serviceWorker.ready;
   });
   await page.reload();
-  await expect(audioButton).toHaveText("Download English audio in Aa to play");
+  await expect(audioButton).toHaveText("Download English audio to play");
 
   await context.setOffline(true);
   await page.reload();
-  await expect(audioButton).toHaveText("Download English audio in Aa to play");
-  await audioButton.click();
-  await expect(page.getByTestId("voice-panel")).toContainText(/You’re offline/);
+  await expect(audioButton).toHaveText("Download English audio to play");
+  await page.getByRole("link", { name: "Open Offline Audio" }).click();
+  await expect(page).toHaveURL(/\/settings\/audio/);
+  await expect(page.getByTestId("offline-audio-panel")).toBeVisible();
   await page.getByTestId("download-pack-en").click();
-  await expect(page.getByTestId("voice-panel")).toContainText(
+  await expect(page.getByTestId("offline-audio-panel")).toContainText(
     "You’re offline. Connect to the internet to download this audio pack.",
   );
-  await closeSheet(page);
+  await page.goto("/rosary");
   await expect(
     page.getByRole("button", { name: /Next Bead|Begin Decade|Complete Chaplet/ }),
   ).toBeEnabled();
@@ -54,9 +55,14 @@ test("opt-in packs download, play, persist offline, and remove", async ({
 
   await page.goto("/rosary");
   const audioButton = page.getByTestId("rosary-audio-button");
-  await expect(audioButton).toHaveText("Download English audio in Aa to play");
-  await audioButton.click();
-  await expect(page.getByTestId("voice-panel")).toBeVisible();
+  await expect(audioButton).toHaveText("Download English audio to play");
+  await expect(page.getByTestId("listen-bar")).toBeVisible();
+  await page.getByLabel("Aa reading sheet").click();
+  await expect(page.getByTestId("voice-panel")).toContainText("Not downloaded");
+  await expect(page.getByTestId("voice-panel")).toContainText("bm_george");
+  await page.getByTestId("voice-panel").getByRole("link", { name: /Offline Audio/ }).click();
+  await expect(page).toHaveURL(/\/settings\/audio/);
+  await expect(page.getByTestId("offline-audio-panel")).toBeVisible();
 
   await page.route("**/audio/tts/**", async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 15));
@@ -76,7 +82,10 @@ test("opt-in packs download, play, persist offline, and remove", async ({
     { timeout: 60_000 },
   );
   await page.unroute("**/audio/tts/**");
-  await closeSheet(page);
+  await expect(page.getByTestId("offline-audio-panel")).toContainText(
+    "Total installed audio:",
+  );
+  await page.goto("/rosary");
 
   await expect(audioButton).toHaveText("Play");
   await audioButton.click();
@@ -126,21 +135,26 @@ test("opt-in packs download, play, persist offline, and remove", async ({
     .getByRole("button", { name: /English\s+bm_george/ })
     .click();
   await page.waitForTimeout(1000);
+  await page.getByTestId("voice-panel").getByRole("link", { name: /Offline Audio/ }).click();
+  await expect(page).toHaveURL(/\/settings\/audio/);
   await page.getByTestId("remove-pack-en").click();
   await expect(page.getByTestId("voice-pack-en")).toContainText(
     "Not downloaded · 1.94 MiB",
   );
-  await closeSheet(page);
-  await expect(audioButton).toHaveText("Download English audio in Aa to play");
+  // Ref-counted remove: Latin pack remains installed.
+  await expect(page.getByTestId("voice-pack-la")).toContainText(
+    "Installed and verified · 46/46 clips",
+  );
+  await page.goto("/rosary");
+  await expect(audioButton).toHaveText("Download English audio to play");
 
   await context.setOffline(true);
-  await audioButton.click();
-  await expect(page.getByTestId("voice-panel")).toContainText(/You’re offline/);
+  await page.getByRole("link", { name: "Open Offline Audio" }).click();
   await page.getByTestId("download-pack-en").click();
-  await expect(page.getByTestId("voice-panel")).toContainText(
+  await expect(page.getByTestId("offline-audio-panel")).toContainText(
     "You’re offline. Connect to the internet to download this audio pack.",
   );
-  await closeSheet(page);
+  await page.goto("/rosary");
   await expect(
     page.getByRole("button", { name: /Next Bead|Begin Decade|Complete Chaplet/ }),
   ).toBeEnabled();
@@ -297,7 +311,7 @@ async function expectAudioAdvances(page: Page, totalDuration: number) {
 
 test("concurrent downloads stay monotonic and bead seeks move audio", async ({
   page,
-}) => {
+}, testInfo) => {
   test.setTimeout(120_000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
@@ -305,9 +319,10 @@ test("concurrent downloads stay monotonic and bead seeks move audio", async ({
 
   await page.goto("/rosary");
   const audioButton = page.getByTestId("rosary-audio-button");
-  await expect(audioButton).toHaveText("Download English audio in Aa to play");
-  await audioButton.click();
-  await expect(page.getByTestId("voice-panel")).toBeVisible();
+  await expect(audioButton).toHaveText("Download English audio to play");
+  await page.getByRole("link", { name: "Open Offline Audio" }).click();
+  await expect(page).toHaveURL(/\/settings\/audio/);
+  await expect(page.getByTestId("offline-audio-panel")).toBeVisible();
 
   let englishRequests = 0;
   let latinRequests = 0;
@@ -399,7 +414,34 @@ test("concurrent downloads stay monotonic and bead seeks move audio", async ({
     expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1);
   }
 
-  await closeSheet(page);
+  if (testInfo.project.name === "webkit-smoke") {
+    // PR #10 diagnostic: headless Linux WebKit caches all 92 MP3s cleanly
+    // (cacheCount: 92) but has no MP3 decode pipeline — play() rejects
+    // NotSupportedError / MEDIA_ERR_SRC_NOT_SUPPORTED (error code 4,
+    // readyState 0, networkState 3). Keep download monotonicity + Cache API
+    // install/remove here; full playback/bead-seek assertions run on Chromium.
+    const cacheCount = await page.evaluate(async () => {
+      const cache = await caches.open("oremus-tts-v1");
+      return (await cache.keys()).length;
+    });
+    expect(cacheCount).toBe(92);
+    await page.getByTestId("remove-pack-en").click();
+    await expect(page.getByTestId("voice-pack-en")).toContainText(
+      "Not downloaded · 1.94 MiB",
+    );
+    await expect(page.getByTestId("voice-pack-la")).toContainText(
+      "Installed and verified · 46/46 clips",
+    );
+    const remaining = await page.evaluate(async () => {
+      const cache = await caches.open("oremus-tts-v1");
+      return (await cache.keys()).length;
+    });
+    expect(remaining).toBe(46);
+    expect(errors).toEqual([]);
+    return;
+  }
+
+  await page.goto("/rosary");
   await expect(audioButton).toHaveText("Play");
   await audioButton.click();
   try {
@@ -424,7 +466,7 @@ test("concurrent downloads stay monotonic and bead seeks move audio", async ({
   const totalDuration = initial.duration;
 
   const nextButton = page.getByRole("button", { name: /Next Bead/ });
-  const previousButton = page.getByRole("button", { name: /Previous/ });
+  const previousButton = page.getByRole("button", { name: "Previous", exact: true });
 
   await nextButton.click();
   await expect(page.getByText(/Step 2 \//)).toBeVisible();

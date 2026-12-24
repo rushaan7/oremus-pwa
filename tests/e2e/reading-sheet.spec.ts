@@ -121,13 +121,12 @@ for (const viewport of [
     );
     expect(await styleSnapshot(english)).not.toEqual(await styleSnapshot(latin));
 
-    // Selected spoken pack is ordered first.
-    const packOrder = await page
-      .locator('[data-testid^="voice-pack-"]')
-      .evaluateAll((elements) =>
-        elements.map((element) => element.getAttribute("data-testid")),
-      );
-    expect(packOrder).toEqual(["voice-pack-en", "voice-pack-la"]);
+    // Slim Aa panel: readiness badge + link to Offline Audio, no pack cards.
+    await expect(page.getByTestId("voice-panel")).toContainText("Not downloaded");
+    await expect(
+      page.getByTestId("voice-panel").getByRole("link", { name: /Offline Audio/ }),
+    ).toBeVisible();
+    await expect(page.locator('[data-testid^="voice-pack-"]')).toHaveCount(0);
 
     await body.evaluate((element) => {
       element.scrollTop = element.scrollHeight;
@@ -136,12 +135,10 @@ for (const viewport of [
       "opacity",
       "0",
     );
-    await expectInsideViewport(page, page.getByTestId("voice-pack-en"));
-    await expectInsideViewport(page, page.getByTestId("download-pack-en"));
-    await expectInsideViewport(page, page.getByTestId("voice-pack-la"));
-    await expectInsideViewport(page, page.getByTestId("download-pack-la"));
-    await expect(page.getByTestId("download-pack-en")).toBeEnabled();
-    await expect(page.getByTestId("download-pack-la")).toBeEnabled();
+    await expectInsideViewport(
+      page,
+      page.getByTestId("voice-panel").getByRole("link", { name: /Offline Audio/ }),
+    );
 
     await testInfo.attach(`reading-sheet-${viewport.width}x${viewport.height}`, {
       body: await page.screenshot(),
