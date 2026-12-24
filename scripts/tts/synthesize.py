@@ -497,6 +497,46 @@ def audition_list():
     print(f"audition list: {len(files)} files in {outdir}")
 
 
+def build_new_packs():
+    """Synthesize rosary-extras + prayers-essential new clips only.
+
+    Writes MP3s under public/audio/tts/<pack>-<lang>/ and a meta JSON with
+    per-clip SHA-256/bytes/frames/duration for manifest emission. Existing
+    rosary-core files are never touched.
+    """
+    path = OUT / "new-pack-units.json"
+    require(path.exists(), f"missing {path}: run build-new-pack-units first")
+    units = json.loads(path.read_text("utf-8"))
+    kokoro = Kokoro()
+    clips = []
+    for unit in units:
+        pack_id = f"{unit['pack']}-{unit['lang']}"
+        if unit["lang"] == "la":
+            unit = {**unit, "phonemes": kokoro_phonemes(unit["text"], unit["ipa"])}
+            audio = kokoro.latin(unit, DEFAULT_LA_VOICE, DEFAULT_LA_SPEED)
+            voice, speed = DEFAULT_LA_VOICE, DEFAULT_LA_SPEED
+        else:
+            audio = kokoro.english(unit, DEFAULT_PACK_EN_VOICE, DEFAULT_EN_SPEED)
+            voice, speed = DEFAULT_PACK_EN_VOICE, DEFAULT_EN_SPEED
+        outdir = PACK_AUDIO / pack_id
+        temp = outdir / f"{unit['hash'][:16]}.mp3"
+        info = write_mp3([audio], temp)
+        name = f"{unit['hash'][:16]}-{info['sha256'][:12]}.mp3"
+        temp.rename(temp.with_name(name))
+        clips.append({
+            "pack": pack_id, "lang": unit["lang"], "voice": voice, "speed": speed,
+            "text": unit["text"], "textHash": unit["hash"],
+            "file": f"{pack_id}/{name}", "sha256": info["sha256"],
+            "bytes": info["bytes"], "byteLength": info["bytes"],
+            "frameCount": info["frames"], "durationSec": info["duration_s"],
+        })
+        print(f"wrote {pack_id}/{name} ({info['duration_s']} s, {info['bytes']} bytes)", flush=True)
+    require(len(clips) == len(units), "incomplete new packs")
+    write_json(OUT / "new-packs-meta.json",
+               {**provenance({DEFAULT_LA_VOICE, DEFAULT_PACK_EN_VOICE}), "clips": clips})
+    print(f"new packs: {len(clips)} clips")
+
+
 def build_pack(units, la_voice, la_speed, en_voices, en_speed):
     if MANIFEST.exists():
         require(json.loads(MANIFEST.read_text("utf-8")).get("status") != "approved",
@@ -551,7 +591,7 @@ def voice_list(raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group(required=True)
-    for flag in ("--dry-run", "--blind-test", "--audition-final", "--audition-list", "--build-pack"):
+    for flag in ("--dry-run", "--blind-test", "--audition-final", "--audition-list", "--build-new-packs", "--build-pack"):
         mode.add_argument(flag, action="store_true")
     english = parser.add_mutually_exclusive_group()
     english.add_argument("--en-voice", choices=EN_VOICES, help="one English voice")
@@ -584,6 +624,8 @@ def main():
         audition_final(prayers, audition_voices, en_speed)
     elif args.audition_list:
         audition_list()
+    elif args.build_new_packs:
+        build_new_packs()
     elif args.build_pack:
         build_pack(units, la_voice, la_speed, pack_voices, en_speed)
     else:
