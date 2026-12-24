@@ -76,7 +76,11 @@ export function AppShell({ children }: AppShellProps) {
   useEffect(() => { const onScroll = () => { const p = Math.min(1, Math.max(0, (document.querySelector("main")?.scrollTop ?? 0) / 96)); document.documentElement.style.setProperty("--hdr", String(p)); setCondensed(p > 0.75); }; onScroll(); const m=document.querySelector("main"); m?.addEventListener("scroll", onScroll, { passive: true }); return () => m?.removeEventListener("scroll", onScroll); }, []);
   const router = useRouter();
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
-  const noVibrate = useSyncExternalStore(()=>()=>{}, ()=>typeof navigator.vibrate!=="function", ()=>false); const iosHaptics = hapticsEnabled && noVibrate;
+  // Mounted-only: navigator.vibrate differs server vs iOS/WebKit client and
+  // would hydration-mismatch (React #418) if read during first render.
+  const [noVibrate, setNoVibrate] = useState(false);
+  useEffect(() => { setNoVibrate(typeof navigator.vibrate !== "function"); }, []);
+  const iosHaptics = hapticsEnabled && noVibrate;
   const theme = useSettingsStore((s) => s.theme);
   const languageMode = useSettingsStore((s) => s.languageMode);
 
