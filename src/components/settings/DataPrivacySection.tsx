@@ -1,31 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Bell, Download, Eye, EyeOff, Lock, Upload } from "lucide-react";
+import { Download, Upload } from "lucide-react";
 import { downloadBackup, exportBackup, importBackup } from "@/lib/backup";
 import { PaperCard } from "@/components/ui/PaperCard";
 
-const PIN_KEY = "oremus_privacy_pin_hash";
-
-async function hashPin(pin: string, salt: string): Promise<string> {
-  const data = new TextEncoder().encode(`${salt}:${pin}`);
-  const digest = await crypto.subtle.digest("SHA-256", data);
-  return [...new Uint8Array(digest)]
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-const REMINDER_KEY = "oremus_reminders";
-
 export function DataPrivacySection() {
   const [status, setStatus] = useState("");
-  const [pin, setPin] = useState("");
-  const [locked, setLocked] = useState(false);
-  const [hasPin, setHasPin] = useState(
-    () => typeof window !== "undefined" && Boolean(localStorage.getItem(PIN_KEY)),
-  );
-  const [reminders, setReminders] = useState(
-    () => typeof window !== "undefined" && localStorage.getItem(REMINDER_KEY) === "on",
-  );
   const fileRef = useRef<HTMLInputElement>(null);
 
   return (

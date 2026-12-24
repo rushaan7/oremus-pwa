@@ -33,7 +33,7 @@ export default function MorePage() {
           <div className="space-y-1">
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-rubric">Settings</p>
             <h2 className="font-serif text-2xl font-normal text-ink">Appearance, Language, Backup &amp; Privacy</h2>
-            <p className="text-sm text-muted">Themes, typography, install, reminders, export/import and privacy lock.</p>
+            <p className="text-sm text-muted">Themes, typography, install, export/import and local storage.</p>
           </div>
           <Link href="/settings" className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-4 py-2 text-sm font-medium text-ink hover:bg-elevated">
             <Settings className="h-4 w-4" strokeWidth={1.5} /><span>Open Settings</span><ArrowRight className="h-4 w-4" strokeWidth={1.5} />

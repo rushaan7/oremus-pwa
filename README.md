@@ -35,8 +35,8 @@ exports a backup or a deployer enables optional Supabase sync.
   Bible citations, with æ/œ and accent normalisation (`caelis`, `Ps 50`)
 - **PWA** — Serwist service worker, install prompt (Chromium + iOS
   Share → Add to Home Screen), update toast, offline shell
-- **Backup/privacy** — validated `.oremus.json` export/import, local PIN
-  privacy lock, opt-in reminders (iOS 16.4+ Home Screen required for push)
+- **Backup/privacy** — validated `.oremus.json` export/import; personal data
+  stays in IndexedDB on the device by default
 
 ## Legal / corpus policy
 
@@ -105,7 +105,6 @@ MiniSearch · romcal · Vitest · Playwright
 
 - Typography: UI sans is Inter (static weights, normal tracking);
   EB Garamond serif for prayer text.
-- Privacy PIN is stored only as a salted SHA-256 hash, never in backups.
 - Open Graph image, robots, sitemap, security headers included.
 - Vercel: Framework **Next.js**, Build Command `npm run build`
   (`next build --webpack` for Serwist), **no env vars required**.
