@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   BookOpen,
   ChevronLeft,
@@ -83,6 +84,22 @@ import { IntentionsPanel } from "./IntentionsPanel";
 import { PocketMode } from "./PocketMode";
 
 type WorkspaceTab = "pray" | "intentions" | "history";
+
+const RosaryAudioControls = dynamic(
+  () => import("@/components/tts/RosaryAudioControls"),
+  {
+    ssr: false,
+    loading: () => (
+      <button
+        type="button"
+        disabled
+        className="min-h-[44px] w-full rounded-md border border-hairline text-sm text-muted"
+      >
+        Checking audio pack…
+      </button>
+    ),
+  },
+);
 
 const CHAPLET_OPTIONS: readonly SegmentedOption<ChapletId>[] = [
   { value: "rosary", label: "Rosary" },
@@ -1340,7 +1357,11 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                     </p>
                   )}
 
-                  <button type="button" disabled title="Audio pending review" onClick={()=>window.dispatchEvent(new Event("oremus:open-audio-panel"))} className="min-h-[44px] w-full rounded-md border border-hairline text-sm text-muted">Play · Audio pending review</button>
+                  <RosaryAudioControls
+                    plan={plan}
+                    currentIndex={safeIndex}
+                    onStepChange={(step) => setStepIndex(step)}
+                  />
                   {/* Primary Step Controls (44px+ touch targets) */}
                   <div className="flex items-center justify-between gap-3 border-t border-hairline pt-4">
                     <HapticTrigger

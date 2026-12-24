@@ -1,14 +1,105 @@
-export interface ClipMeta{file:string;sha256:string;byteLength:number;frameCount:number;durationSec:number}
-export interface StepInput{stepIndex:number;clipIds:string[];pauseRepeats?:number}
-export interface Cue{startSec:number;endSec:number;stepIndex:number;clipId:string}
-export interface Timeline{cues:Cue[];clips:string[];totalDurationSec:number}
-export function buildTimeline(steps:StepInput[],clips:Record<string,ClipMeta>,silenceClip:string):{timeline?:Timeline;missing:string[]}{
- const missing:string[]=[];const cues:Cue[]=[];const flat:string[]=[];let t=0;
- const push=(stepIndex:number,id:string)=>{const c=clips[id];if(!c||c.frameCount<=0||c.durationSec<=0){missing.push(id);return}cues.push({startSec:t,endSec:t+c.durationSec,stepIndex,clipId:id});flat.push(id);t+=c.durationSec};
- for(const s of steps){for(const id of s.clipIds)push(s.stepIndex,id);for(let i=0;i<(s.pauseRepeats??0);i++)push(s.stepIndex,silenceClip)}
- if(missing.length)return{missing};
- return{missing,timeline:{cues,clips:flat,totalDurationSec:t}};
+export interface ClipMeta {
+  file: string;
+  sha256: string;
+  byteLength: number;
+  frameCount: number;
+  durationSec: number;
 }
-export function findCueAtTime(tl:Timeline,time:number){const t=Math.max(0,Math.min(time,tl.totalDurationSec));return tl.cues.find(c=>t>=c.startSec&&t<c.endSec)??tl.cues[tl.cues.length-1]}
-export function getStepStartTime(tl:Timeline,stepIndex:number){return tl.cues.find(c=>c.stepIndex===stepIndex)?.startSec}
-export function getUniqueClipRefs(tl:Timeline){return [...new Set(tl.clips)]}
+
+export interface StepInput {
+  stepIndex: number;
+  clipIds: string[];
+  pauseRepeats?: number;
+}
+
+export interface Cue {
+  startSec: number;
+  endSec: number;
+  stepIndex: number;
+  clipId: string;
+}
+
+export interface TimelinePart {
+  clipId: string;
+  silenceFramesAfter: number;
+}
+
+export interface Timeline {
+  cues: Cue[];
+  clips: string[];
+  parts: TimelinePart[];
+  totalDurationSec: number;
+}
+
+export const MP3_FRAME_DURATION_SEC = 0.024;
+
+export function buildTimeline(
+  steps: StepInput[],
+  clips: Record<string, ClipMeta>,
+  options: { segmentGapFrames?: number; silenceClip?: string } = {},
+): { timeline?: Timeline; missing: string[] } {
+  const missing: string[] = [];
+  const cues: Cue[] = [];
+  const flat: string[] = [];
+  const parts: TimelinePart[] = [];
+  const segmentGapFrames = Math.max(0, Math.floor(options.segmentGapFrames ?? 0));
+  let time = 0;
+
+  const push = (stepIndex: number, id: string, silenceFramesAfter = 0) => {
+    const clip = clips[id];
+    if (!clip || clip.frameCount <= 0 || clip.durationSec <= 0) {
+      missing.push(id);
+      return;
+    }
+    const gapSec = silenceFramesAfter * MP3_FRAME_DURATION_SEC;
+    cues.push({
+      startSec: time,
+      endSec: time + clip.durationSec + gapSec,
+      stepIndex,
+      clipId: id,
+    });
+    flat.push(id);
+    parts.push({ clipId: id, silenceFramesAfter });
+    time += clip.durationSec + gapSec;
+  };
+
+  for (const step of steps) {
+    step.clipIds.forEach((id, index) => {
+      push(
+        step.stepIndex,
+        id,
+        index < step.clipIds.length - 1 ? segmentGapFrames : 0,
+      );
+    });
+    if (options.silenceClip) {
+      for (let i = 0; i < (step.pauseRepeats ?? 0); i += 1) {
+        push(step.stepIndex, options.silenceClip);
+      }
+    }
+  }
+
+  if (missing.length) return { missing };
+  return {
+    missing,
+    timeline: { cues, clips: flat, parts, totalDurationSec: time },
+  };
+}
+
+export function findCueAtTime(timeline: Timeline, time: number): Cue | undefined {
+  const clamped = Math.max(0, Math.min(time, timeline.totalDurationSec));
+  return (
+    timeline.cues.find((cue) => clamped >= cue.startSec && clamped < cue.endSec) ??
+    timeline.cues[timeline.cues.length - 1]
+  );
+}
+
+export function getStepStartTime(
+  timeline: Timeline,
+  stepIndex: number,
+): number | undefined {
+  return timeline.cues.find((cue) => cue.stepIndex >= stepIndex)?.startSec;
+}
+
+export function getUniqueClipRefs(timeline: Timeline): string[] {
+  return [...new Set(timeline.clips)];
+}

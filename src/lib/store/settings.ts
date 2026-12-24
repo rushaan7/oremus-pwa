@@ -24,6 +24,9 @@ export interface SettingsStoreState extends AppSettingsPreferences {
   setFontFamily: (fontFamily: FontFamilyPreset) => void;
   setPrimaryBibleVersion: (code: string) => void;
   setMotionPreference: (m: "full" | "subtle" | "off") => void;
+  setTtsSpeed: (speed: 0.85 | 1 | 1.25) => void;
+  setTtsParallelLanguage: (language: "en" | "la") => void;
+  setTtsVoiceId: (voiceId: string) => void;
   setBooleanPreference: (key: BooleanSettingKey, value: boolean) => void;
   toggleBooleanPreference: (key: BooleanSettingKey) => void;
   resetPreferences: () => void;
@@ -72,6 +75,9 @@ export const useSettingsStore = create<SettingsStoreState>()(
       setFontFamily: (fontFamily) => set({ fontFamily }),
       setPrimaryBibleVersion: (primaryBibleVersion) => set({ primaryBibleVersion }),
       setMotionPreference: (motionPreference) => set({ motionPreference }),
+      setTtsSpeed: (ttsSpeed) => set({ ttsSpeed }),
+      setTtsParallelLanguage: (ttsParallelLanguage) => set({ ttsParallelLanguage }),
+      setTtsVoiceId: (ttsVoiceId) => set({ ttsVoiceId }),
       setBooleanPreference: (key, value) => set({ [key]: value }),
       toggleBooleanPreference: (key) =>
         set((state) => ({ [key]: !state[key] })),
@@ -94,6 +100,9 @@ export const useSettingsStore = create<SettingsStoreState>()(
         keepScreenAwake: state.keepScreenAwake,
         hapticsEnabled: state.hapticsEnabled,
         motionPreference: state.motionPreference,
+        ttsVoiceId: state.ttsVoiceId,
+        ttsSpeed: state.ttsSpeed,
+        ttsParallelLanguage: state.ttsParallelLanguage,
         audioChimeEnabled: state.audioChimeEnabled,
         readingFocusMode: state.readingFocusMode,
         highContrast: state.highContrast,
@@ -106,6 +115,9 @@ export const useSettingsStore = create<SettingsStoreState>()(
           theme: ok(p.theme, ["parchment","vellum","nocturne"] as const, current.theme),
           languageMode: ok(p.languageMode, ["en","la","parallel"] as const, current.languageMode),
           motionPreference: ok(p.motionPreference, ["full","subtle","off"] as const, current.motionPreference),
+          ttsSpeed: ok(p.ttsSpeed, [0.85,1,1.25] as const, current.ttsSpeed ?? 1),
+          ttsParallelLanguage: ok(p.ttsParallelLanguage, ["en","la"] as const, current.ttsParallelLanguage ?? "en"),
+          ttsVoiceId: typeof p.ttsVoiceId === "string" ? p.ttsVoiceId : current.ttsVoiceId,
         };
       },
       onRehydrateStorage: () => (state) => {
