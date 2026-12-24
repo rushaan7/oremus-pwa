@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSettingsStore } from "@/lib/store/settings";
 import type { PackStatus } from "@/lib/tts/packs";
 import {
@@ -47,26 +47,34 @@ export default function VoicePanel() {
 
   const audioLanguage: TtsLanguage =
     languageMode === "parallel" ? ttsParallelLanguage : languageMode;
+  const audioLanguageRef = useRef(audioLanguage);
+  useEffect(() => {
+    audioLanguageRef.current = audioLanguage;
+  }, [audioLanguage]);
 
   const [statuses, setStatuses] = useState<Partial<Record<TtsLanguage, PackStatus>>>({});
-  const [busy, setBusy] = useState<TtsLanguage | null>(null);
-  const [progress, setProgress] = useState<{ language: TtsLanguage; done: number; total: number } | null>(null);
-  const [error, setError] = useState<string | null>(() =>
-    typeof window === "undefined"
-      ? null
-      : sessionStorage.getItem("oremus:tts-download-error"),
+  const [busy, setBusy] = useState<Partial<Record<TtsLanguage, boolean>>>({});
+  const busyRef = useRef<Partial<Record<TtsLanguage, boolean>>>({});
+  const [progress, setProgress] = useState<
+    Partial<Record<TtsLanguage, { done: number; total: number }>>
+  >({});
+  const [errors, setErrors] = useState<Partial<Record<TtsLanguage, string>>>(
+    () => {
+      if (typeof window === "undefined") return {};
+      const initialError = sessionStorage.getItem("oremus:tts-download-error");
+      return initialError ? { [audioLanguage]: initialError } : {};
+    },
   );
-  const [message, setMessage] = useState<string | null>(null);
+  const [messages, setMessages] = useState<Partial<Record<TtsLanguage, string>>>({});
 
-  const refresh = useCallback(async (force = false) => {
-    const entries = await Promise.all(
-      LANGUAGES.map(async (language) => [
-        language,
-        await getCachedPackStatus(language, force),
-      ] as const),
-    );
-    setStatuses(Object.fromEntries(entries));
-  }, []);
+  const refreshLanguage = useCallback(
+    async (language: TtsLanguage, force = false) => {
+      const status = await getCachedPackStatus(language, force);
+      setStatuses((prev) => ({ ...prev, [language]: status }));
+      return status;
+    },
+    [],
+  );
 
   useEffect(() => {
     sessionStorage.removeItem("oremus:tts-download-error");
@@ -77,7 +85,9 @@ export default function VoicePanel() {
         await getCachedPackStatus(language),
       ] as const),
     ).then((entries) => {
-      if (active) setStatuses(Object.fromEntries(entries));
+      if (active) {
+        setStatuses((prev) => ({ ...prev, ...Object.fromEntries(entries) }));
+      }
     });
     const onPackStatus = (event: Event) => {
       const detail = (event as CustomEvent<{ language: TtsLanguage; status: PackStatus }>).detail;
@@ -87,7 +97,10 @@ export default function VoicePanel() {
     };
     const onDownloadError = (event: Event) => {
       const detail = (event as CustomEvent<string>).detail;
-      if (detail) setError(detail);
+      if (detail) {
+        const language = audioLanguageRef.current;
+        setErrors((prev) => ({ ...prev, [language]: detail }));
+      }
     };
     window.addEventListener("oremus:tts-pack-status", onPackStatus);
     window.addEventListener("oremus:tts-download-error", onDownloadError);
@@ -98,10 +111,18 @@ export default function VoicePanel() {
     };
   }, []);
 
-  const orderedLanguages = useMemo<TtsLanguage[]>(
+  const desiredOrder = useMemo<TtsLanguage[]>(
     () => [audioLanguage, audioLanguage === "en" ? "la" : "en"],
     [audioLanguage],
   );
+  const [orderedLanguages, setOrderedLanguages] =
+    useState<TtsLanguage[]>(desiredOrder);
+  const anyBusy = LANGUAGES.some((language) => busy[language]);
+  useEffect(() => {
+    // Do not move/remount a pack row while either download is active. The
+    // selected pack can move first again after both operations settle.
+    if (!anyBusy) setOrderedLanguages(desiredOrder);
+  }, [anyBusy, desiredOrder]);
 
   const totalInstalledBytes = useMemo(
     () => LANGUAGES.reduce((sum, language) => sum + (statuses[language]?.bytes ?? 0), 0),
@@ -112,8 +133,11 @@ export default function VoicePanel() {
     setTtsParallelLanguage(language);
     setTtsVoiceId(packIdForLanguage(language));
     if (languageMode !== "parallel") setLanguageMode(language);
-    setError(null);
-    setMessage(`${TTS_PACKS[language].label} audio selected (${TTS_PACKS[language].voice}).`);
+    setErrors((prev) => ({ ...prev, [language]: undefined }));
+    setMessages((prev) => ({
+      ...prev,
+      [language]: `${TTS_PACKS[language].label} audio selected (${TTS_PACKS[language].voice}).`,
+    }));
   };
 
   const selectRate = (rate: TtsRate) => {
@@ -122,47 +146,90 @@ export default function VoicePanel() {
   };
 
   const download = async (language: TtsLanguage) => {
-    setError(null);
-    setMessage(null);
+    if (busyRef.current[language]) return;
+    setErrors((prev) => ({ ...prev, [language]: undefined }));
+    setMessages((prev) => ({ ...prev, [language]: undefined }));
     if (!navigator.onLine) {
-      setError("You’re offline. Connect to the internet to download this audio pack.");
+      setErrors((prev) => ({
+        ...prev,
+        [language]:
+          "You’re offline. Connect to the internet to download this audio pack.",
+      }));
       return;
     }
-    setBusy(language);
-    setProgress({ language, done: 0, total: statuses[language]?.total ?? 46 });
+
+    busyRef.current[language] = true;
+    setBusy((prev) => ({ ...prev, [language]: true }));
+    const initialDone = statuses[language]?.verified ?? 0;
+    const initialTotal = statuses[language]?.total ?? 46;
+    setProgress((prev) => ({
+      ...prev,
+      [language]: {
+        done: Math.max(prev[language]?.done ?? 0, initialDone),
+        total: initialTotal,
+      },
+    }));
+
     try {
-      const status = await downloadTtsPack(language, (done, total) =>
-        setProgress({ language, done, total }),
-      );
+      const status = await downloadTtsPack(language, (done, total) => {
+        setProgress((prev) => {
+          const previous = prev[language];
+          return {
+            ...prev,
+            [language]: {
+              // Resume callbacks recount already-verified clips from 1.
+              // Keep this pack's bar monotonic and never let the other
+              // pack's callback or a lagging status read move it backward.
+              done: Math.max(previous?.done ?? initialDone, done),
+              total: previous?.total ?? total,
+            },
+          };
+        });
+      });
       setStatuses((prev) => ({ ...prev, [language]: status }));
-      setMessage(
-        `${TTS_PACKS[language].label} audio installed and verified (${status.verified}/${status.total} clips, ${formatMiB(status.bytes)}).`,
-      );
+      setMessages((prev) => ({
+        ...prev,
+        [language]: `${TTS_PACKS[language].label} audio installed and verified (${status.verified}/${status.total} clips, ${formatMiB(status.bytes)}).`,
+      }));
     } catch (downloadError) {
-      setError(friendlyDownloadError(downloadError));
-      await refresh(true);
+      setErrors((prev) => ({
+        ...prev,
+        [language]: friendlyDownloadError(downloadError),
+      }));
+      // Sync only the failed pack. Refreshing both here could overwrite the
+      // other pack's live state with a lagging Cache API status read.
+      await refreshLanguage(language, true);
     } finally {
-      setBusy(null);
-      setProgress(null);
+      busyRef.current[language] = false;
+      setBusy((prev) => ({ ...prev, [language]: false }));
+      setProgress((prev) => ({ ...prev, [language]: undefined }));
     }
   };
 
   const remove = async (language: TtsLanguage) => {
-    setError(null);
-    setMessage(null);
-    setBusy(language);
+    if (busyRef.current[language]) return;
+    busyRef.current[language] = true;
+    setErrors((prev) => ({ ...prev, [language]: undefined }));
+    setMessages((prev) => ({ ...prev, [language]: undefined }));
+    setBusy((prev) => ({ ...prev, [language]: true }));
     try {
       const status = await removeTtsPack(language);
       setStatuses((prev) => ({ ...prev, [language]: status }));
-      setMessage(`${TTS_PACKS[language].label} audio removed from this device.`);
+      setMessages((prev) => ({
+        ...prev,
+        [language]: `${TTS_PACKS[language].label} audio removed from this device.`,
+      }));
     } catch (removeError) {
-      setError(
-        removeError instanceof Error
-          ? `Could not remove audio pack: ${removeError.message}`
-          : "Could not remove audio pack.",
-      );
+      setErrors((prev) => ({
+        ...prev,
+        [language]:
+          removeError instanceof Error
+            ? `Could not remove audio pack: ${removeError.message}`
+            : "Could not remove audio pack.",
+      }));
     } finally {
-      setBusy(null);
+      busyRef.current[language] = false;
+      setBusy((prev) => ({ ...prev, [language]: false }));
     }
   };
 
@@ -244,14 +311,17 @@ export default function VoicePanel() {
         {orderedLanguages.map((language) => {
           const status = statuses[language];
           const pack = TTS_PACKS[language];
-          const isBusy = busy === language;
-          const isDownloading = isBusy && progress?.language === language;
+          const isBusy = Boolean(busy[language]);
+          const packProgress = progress[language];
+          const isDownloading = isBusy && Boolean(packProgress);
           const percent =
-            isDownloading && progress.total > 0
-              ? Math.round((progress.done / progress.total) * 100)
+            isDownloading && packProgress && packProgress.total > 0
+              ? Math.round((packProgress.done / packProgress.total) * 100)
               : status && status.total > 0
                 ? Math.round((status.verified / status.total) * 100)
                 : 0;
+          const error = errors[language];
+          const message = messages[language];
 
           return (
             <section
@@ -265,13 +335,15 @@ export default function VoicePanel() {
                     {pack.label} · {pack.voice}
                   </p>
                   <p className="text-xs leading-snug text-muted" role="status">
-                    {!status
-                      ? "Checking installed audio…"
-                      : status.state === "installed"
-                        ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
-                        : status.state === "partial"
-                          ? `Partially downloaded · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
-                          : `Not downloaded · ${formatMiB(status.totalBytes)}`}
+                    {isDownloading && packProgress
+                      ? `Downloading and verifying · ${packProgress.done}/${packProgress.total} clips`
+                      : !status
+                        ? "Checking installed audio…"
+                        : status.state === "installed"
+                          ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
+                          : status.state === "partial"
+                            ? `Partially downloaded · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
+                            : `Not downloaded · ${formatMiB(status.totalBytes)}`}
                   </p>
                 </div>
                 {status?.state === "installed" ? (
@@ -282,7 +354,7 @@ export default function VoicePanel() {
                     onClick={() => void remove(language)}
                     className="min-h-[44px] min-w-[104px] shrink-0 rounded-md border border-hairline px-4 text-sm text-muted disabled:opacity-45"
                   >
-                    Remove
+                    {isBusy ? "Removing…" : "Remove"}
                   </button>
                 ) : (
                   <button
@@ -301,34 +373,38 @@ export default function VoicePanel() {
                 )}
               </div>
 
-              {isDownloading ? (
+              {isDownloading && packProgress ? (
                 <div className="mt-3">
                   <progress
+                    data-testid={`download-progress-${language}`}
                     aria-label={`${pack.label} audio download progress`}
-                    value={progress.done}
-                    max={progress.total}
+                    value={packProgress.done}
+                    max={packProgress.total}
                     className="w-full"
                   />
                   <p className="mt-1 text-xs text-muted" role="status">
-                    Downloading and verifying {progress.done}/{progress.total} clips ({percent}%)
+                    Downloading and verifying {packProgress.done}/{packProgress.total} clips ({percent}%)
                   </p>
                 </div>
+              ) : null}
+
+              {error ? (
+                <p
+                  role="alert"
+                  className="mt-3 rounded-md border border-rubric/50 p-3 text-sm text-rubric"
+                >
+                  {error}
+                </p>
+              ) : null}
+              {message ? (
+                <p role="status" className="mt-3 text-sm text-muted">
+                  {message}
+                </p>
               ) : null}
             </section>
           );
         })}
       </div>
-
-      {error ? (
-        <p role="alert" className="rounded-md border border-rubric/50 p-3 text-sm text-rubric">
-          {error}
-        </p>
-      ) : null}
-      {message ? (
-        <p role="status" className="text-sm text-muted">
-          {message}
-        </p>
-      ) : null}
     </div>
   );
 }

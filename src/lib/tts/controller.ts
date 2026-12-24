@@ -45,6 +45,16 @@ export interface TtsPlaybackState {
 const player = new TtsPlayer();
 const listeners = new Set<() => void>();
 const packStatusCache = new Map<string, Promise<PackStatus>>();
+const packStatusTokens = new Map<string, number>();
+const packDownloads = new Map<TtsLanguage, Promise<PackStatus>>();
+const packDownloadListeners = new Map<
+  TtsLanguage,
+  Set<(completed: number, total: number) => void>
+>();
+const packDownloadProgress = new Map<
+  TtsLanguage,
+  { completed: number; total: number }
+>();
 
 let state: TtsPlaybackState = {
   status: "idle",
@@ -112,11 +122,23 @@ export function getCachedPackStatus(
   force = false,
 ): Promise<PackStatus> {
   const packId = packIdForLanguage(language);
-  if (force) packStatusCache.delete(packId);
+  if (force) {
+    packStatusCache.delete(packId);
+    packStatusTokens.set(packId, (packStatusTokens.get(packId) ?? 0) + 1);
+  }
   let pending = packStatusCache.get(packId);
   if (!pending) {
+    const token = (packStatusTokens.get(packId) ?? 0) + 1;
+    packStatusTokens.set(packId, token);
     pending = getPackStatus(packId, TTS_MANIFEST).then((status) => {
-      if (state.language === language) emit({ packState: status.state });
+      // A lagging Cache API read must not overwrite a newer status for the
+      // same pack, especially while the other pack is still downloading.
+      if (
+        packStatusTokens.get(packId) === token &&
+        state.language === language
+      ) {
+        emit({ packState: status.state });
+      }
       return status;
     });
     packStatusCache.set(packId, pending);
@@ -125,7 +147,9 @@ export function getCachedPackStatus(
 }
 
 function notifyPackChanged(language: TtsLanguage, status: PackStatus): void {
-  packStatusCache.set(packIdForLanguage(language), Promise.resolve(status));
+  const packId = packIdForLanguage(language);
+  packStatusTokens.set(packId, (packStatusTokens.get(packId) ?? 0) + 1);
+  packStatusCache.set(packId, Promise.resolve(status));
   if (state.language === language) emit({ packState: status.state });
   if (typeof window !== "undefined") {
     window.dispatchEvent(
@@ -136,15 +160,53 @@ function notifyPackChanged(language: TtsLanguage, status: PackStatus): void {
   }
 }
 
-export async function downloadTtsPack(
+export function downloadTtsPack(
   language: TtsLanguage,
   onProgress?: (completed: number, total: number) => void,
 ): Promise<PackStatus> {
-  const status = await downloadPack(packIdForLanguage(language), TTS_MANIFEST, {
-    onProgress,
-  });
-  notifyPackChanged(language, status);
-  return status;
+  const existing = packDownloads.get(language);
+  if (existing) {
+    if (onProgress) {
+      packDownloadListeners.get(language)?.add(onProgress);
+      const lastProgress = packDownloadProgress.get(language);
+      if (lastProgress) {
+        onProgress(lastProgress.completed, lastProgress.total);
+      }
+      void existing.then(
+        () => packDownloadListeners.get(language)?.delete(onProgress),
+        () => packDownloadListeners.get(language)?.delete(onProgress),
+      );
+    }
+    return existing;
+  }
+
+  const listeners = new Set<
+    (completed: number, total: number) => void
+  >();
+  if (onProgress) listeners.add(onProgress);
+  packDownloadListeners.set(language, listeners);
+  packDownloadProgress.delete(language);
+
+  const download = (async () => {
+    const status = await downloadPack(packIdForLanguage(language), TTS_MANIFEST, {
+      onProgress: (completed, total) => {
+        packDownloadProgress.set(language, { completed, total });
+        listeners.forEach((listener) => listener(completed, total));
+      },
+    });
+    notifyPackChanged(language, status);
+    return status;
+  })();
+  packDownloads.set(language, download);
+  const cleanup = () => {
+    if (packDownloads.get(language) === download) {
+      packDownloads.delete(language);
+      packDownloadListeners.delete(language);
+      packDownloadProgress.delete(language);
+    }
+  };
+  void download.then(cleanup, cleanup);
+  return download;
 }
 
 export async function removeTtsPack(language: TtsLanguage): Promise<PackStatus> {

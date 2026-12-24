@@ -101,6 +101,15 @@ const RosaryAudioControls = dynamic(
   },
 );
 
+function dispatchTtsSeek(step: number) {
+  // Keep the TTS controller in its lazy chunk, but make bead navigation an
+  // explicit seek in the tap handler rather than relying only on a later
+  // React effect noticing that the UI and playback step indexes differ.
+  window.dispatchEvent(
+    new CustomEvent("oremus:tts-seek", { detail: { step } }),
+  );
+}
+
 const CHAPLET_OPTIONS: readonly SegmentedOption<ChapletId>[] = [
   { value: "rosary", label: "Rosary" },
   { value: "divine-mercy", label: "Mercy" },
@@ -510,6 +519,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
     playRosaryChime(audioChimeEnabled, kind);
     triggerRosaryHaptic(hapticsEnabled, kind);
     setStepIndex(nextIndex);
+    dispatchTtsSeek(nextIndex);
   }, [
     completedSummary,
     safeIndex,
@@ -526,6 +536,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
       playRosaryChime(audioChimeEnabled, "bead");
       triggerRosaryHaptic(hapticsEnabled, "bead");
       setStepIndex(prev);
+      dispatchTtsSeek(prev);
     }
   }, [completedSummary, safeIndex, audioChimeEnabled, hapticsEnabled]);
 
@@ -537,6 +548,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
       playRosaryChime(audioChimeEnabled, kind);
       triggerRosaryHaptic(hapticsEnabled, kind);
       setStepIndex(clamped);
+      dispatchTtsSeek(clamped);
       setCompletedSummary(null);
     },
     [plan, audioChimeEnabled, hapticsEnabled],
@@ -557,6 +569,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
         return merged;
       });
       setStepIndex(0);
+      dispatchTtsSeek(0);
       setElapsedSeconds(0);
       setCompletedSummary(null);
       setSessionId(createNewRosarySessionId());
