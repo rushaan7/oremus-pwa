@@ -40,7 +40,7 @@ PACKAGES = ("torch", "kokoro", "misaki", "transformers", "huggingface_hub", "spa
             SPACY_MODEL, "espeakng-loader", "phonemizer-fork", "numpy")
 
 DEFAULT_LA_VOICE, DEFAULT_LA_SPEED = "im_nicola", 0.90
-DEFAULT_EN_SPEED, DEFAULT_PACK_EN_VOICE = 0.92, "af_heart"
+DEFAULT_EN_SPEED, DEFAULT_PACK_EN_VOICE = 0.92, "bm_george"
 DEFAULT_BLIND_SPEED = 1.0
 
 PRAYERS = {  # slug -> id in core-prayers.json
