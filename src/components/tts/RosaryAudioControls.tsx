@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import type { ChapletPlan } from "@/lib/rosary/engine";
 import { useSettingsStore } from "@/lib/store/settings";
 import type { PackStatus } from "@/lib/tts/packs";
+import ListenBar from "./ListenBar";
 import {
   ensureTtsPrepared,
   getCachedPackStatus,
@@ -13,6 +14,7 @@ import {
   seekTtsToStep,
   setTtsPlaybackRate,
   setTtsStepChangeHandler,
+  packIdForLanguage,
   subscribeTtsPlayback,
   TTS_PACKS,
   type TtsLanguage,
@@ -23,13 +25,21 @@ interface RosaryAudioControlsProps {
   plan: ChapletPlan;
   currentIndex: number;
   onStepChange: (step: number) => void;
+  onPrevious?: () => void;
+  onNext?: () => void;
 }
 
 export default function RosaryAudioControls({
   plan,
   currentIndex,
   onStepChange,
+  onPrevious,
+  onNext,
 }: RosaryAudioControlsProps) {
+  const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
+  const setTtsParallelLanguage = useSettingsStore((s) => s.setTtsParallelLanguage);
+  const setTtsVoiceId = useSettingsStore((s) => s.setTtsVoiceId);
+  const setTtsSpeed = useSettingsStore((s) => s.setTtsSpeed);
   const languageMode = useSettingsStore((s) => s.languageMode);
   const ttsParallelLanguage = useSettingsStore((s) => s.ttsParallelLanguage ?? "en");
   const ttsSpeed = useSettingsStore((s) => s.ttsSpeed ?? 1) as TtsRate;
@@ -110,15 +120,10 @@ export default function RosaryAudioControls({
 
   const openAudioPanel = useCallback(() => {
     if (!navigator.onLine && packStatus?.state !== "installed") {
-      const message =
-        "You’re offline and this audio pack isn’t downloaded yet. Connect to the internet, then download it in Aa.";
-      setLocalError(message);
-      sessionStorage.setItem("oremus:tts-download-error", message);
-      window.dispatchEvent(
-        new CustomEvent("oremus:tts-download-error", { detail: message }),
+      setLocalError(
+        "You’re offline and this audio pack isn’t downloaded yet. Connect to the internet, then download it from Offline Audio.",
       );
     }
-    window.dispatchEvent(new Event("oremus:open-audio-panel"));
   }, [packStatus?.state]);
 
   const togglePlayback = useCallback(async () => {
@@ -164,9 +169,9 @@ export default function RosaryAudioControls({
   const buttonText = !packStatus
     ? "Checking audio pack…"
     : packStatus.state === "missing"
-      ? `Download ${label} audio in Aa to play`
+      ? `Download ${label} audio to play`
       : packStatus.state === "partial"
-        ? `Resume ${label} audio download in Aa to play`
+        ? `Resume ${label} audio download to play`
         : isPreparing
           ? "Preparing audio…"
           : isPlaying
@@ -180,31 +185,33 @@ export default function RosaryAudioControls({
   const error = localError ?? (playback.status === "error" ? playback.error : null);
 
   return (
-    <div className="space-y-2">
-      <button
-        type="button"
-        data-testid="rosary-audio-button"
-        aria-pressed={isPlaying}
-        disabled={!packStatus || isPreparing}
-        onClick={() => void togglePlayback()}
-        className="min-h-[44px] w-full rounded-md border border-hairline text-sm text-ink disabled:cursor-not-allowed disabled:opacity-55"
-      >
-        {buttonText}
-      </button>
-      {packStatus?.state === "installed" ? (
-        <p className="text-center text-[11px] text-muted" role="status">
-          {label} audio installed and verified · {packStatus.verified}/{packStatus.total} clips
-        </p>
-      ) : packStatus ? (
-        <p className="text-center text-[11px] text-muted" role="status">
-          {label} audio is not installed yet. Download it in Aa for offline playback.
-        </p>
-      ) : null}
-      {error ? (
-        <p role="alert" className="rounded-md border border-rubric/50 p-3 text-sm text-rubric">
-          {error}
-        </p>
-      ) : null}
-    </div>
+    <ListenBar
+      toggleTestId="rosary-audio-button"
+      session={{
+        toggleLabel: buttonText,
+        isPlaying,
+        isPreparing: !packStatus || isPreparing,
+        installed: packStatus?.state === "installed",
+        statusText:
+          packStatus?.state === "installed"
+            ? `${label} audio installed and verified · ${packStatus.verified}/${packStatus.total} clips`
+            : null,
+        error,
+        language,
+        rate: ttsSpeed,
+        onToggle: () => void togglePlayback(),
+        onPrevious,
+        onNext,
+        onLanguageChange: (next) => {
+          setTtsParallelLanguage(next);
+          setTtsVoiceId(packIdForLanguage(next));
+          if (languageMode !== "parallel") setLanguageMode(next);
+        },
+        onRateChange: (rate) => {
+          setTtsSpeed(rate);
+          setTtsPlaybackRate(rate);
+        },
+      }}
+    />
   );
 }

@@ -1374,6 +1374,8 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                     plan={plan}
                     currentIndex={safeIndex}
                     onStepChange={(step) => setStepIndex(step)}
+                    onPrevious={handleRewind}
+                    onNext={handleAdvance}
                   />
                   {/* Primary Step Controls (44px+ touch targets) */}
                   <div className="flex items-center justify-between gap-3 border-t border-hairline pt-4">

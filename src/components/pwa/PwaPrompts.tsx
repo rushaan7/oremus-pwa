@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Download, RefreshCw, Share, X } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -9,6 +9,9 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export function InstallPrompt() {
+  // Mounted-only: iOS/standalone detection differs server vs client and
+  // hydration-mismatches (React #418) if rendered during first paint.
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [dismissed, setDismissed] = useState(false);
   const [isIos] = useState(
@@ -31,7 +34,7 @@ export function InstallPrompt() {
     return () => window.removeEventListener("beforeinstallprompt", onPrompt);
   }, []);
 
-  if (dismissed || standalone || (!deferred && !isIos)) return null;
+  if (!mounted || dismissed || standalone || (!deferred && !isIos)) return null;
   return (
     <div className="mx-auto my-4 max-w-md rounded-lg border border-hairline bg-card p-4 shadow-xl lg:bottom-6" role="dialog" aria-label="Install Oremus">
       <div className="flex items-start justify-between gap-3">

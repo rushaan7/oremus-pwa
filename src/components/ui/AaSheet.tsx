@@ -113,7 +113,7 @@ export function AaButton() {
             </div>
           </div>
 
-          <VoicePanel />
+          <VoicePanel onNavigate={() => setOpen(false)} />
         </div>
       </BottomSheet>
     </>

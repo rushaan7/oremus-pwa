@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { Check, Minus, Plus, RotateCcw } from "lucide-react";
 import { APP_CONFIG } from "@/config/app";
 import {
@@ -428,6 +429,9 @@ export function SettingsView() {
 
       {/* 4. Prayer Ergonomics (Wake Lock, Haptics, Audio) */}
       <Accordion title="Offline & Storage" preview="Local database & packs"><PaperCard padding="md" className="space-y-3">
+        <Link href="/settings/audio" className="flex min-h-[44px] items-center justify-between rounded-md border border-hairline px-3 text-sm font-medium text-ink">
+          <span>Offline Audio</span><span aria-hidden="true">→</span>
+        </Link>
         <div className="space-y-1">
           <h2 className="font-serif text-xl font-normal text-ink">
             Prayer Ergonomics &amp; Sensory Cues

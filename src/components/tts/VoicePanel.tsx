@@ -1,15 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useSettingsStore } from "@/lib/store/settings";
 import type { PackStatus } from "@/lib/tts/packs";
 import {
-  downloadTtsPack,
   getCachedPackStatus,
   packIdForLanguage,
-  removeTtsPack,
   setTtsPlaybackRate,
-  TTS_MANIFEST,
   TTS_PACKS,
   type TtsLanguage,
   type TtsRate,
@@ -18,25 +16,11 @@ import {
 const RATES: TtsRate[] = [0.85, 1, 1.25];
 const LANGUAGES: TtsLanguage[] = ["en", "la"];
 
-function formatMiB(bytes: number): string {
-  return `${(bytes / 1024 / 1024).toFixed(2)} MiB`;
-}
-
-function friendlyDownloadError(error: unknown): string {
-  if (typeof navigator !== "undefined" && !navigator.onLine) {
-    return "You’re offline. Connect to the internet to download this audio pack.";
-  }
-  const message = error instanceof Error ? error.message : String(error);
-  if (/hash mismatch/i.test(message)) {
-    return "Download failed verification. Nothing unverified was installed; try again.";
-  }
-  if (/failed to fetch|network/i.test(message)) {
-    return "Download failed. Check your connection and try again; verified clips already downloaded will be kept.";
-  }
-  return `Download failed: ${message}`;
-}
-
-export default function VoicePanel() {
+/**
+ * Slim Aa-sheet playback settings only. Pack install/remove lives on the
+ * dedicated Offline Audio screen (/settings/audio).
+ */
+export default function VoicePanel({ onNavigate }: { onNavigate?: () => void }) {
   const languageMode = useSettingsStore((s) => s.languageMode);
   const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
   const ttsParallelLanguage = useSettingsStore((s) => s.ttsParallelLanguage ?? "en");
@@ -44,261 +28,50 @@ export default function VoicePanel() {
   const setTtsVoiceId = useSettingsStore((s) => s.setTtsVoiceId);
   const ttsSpeed = useSettingsStore((s) => s.ttsSpeed ?? 1);
   const setTtsSpeed = useSettingsStore((s) => s.setTtsSpeed);
-
   const audioLanguage: TtsLanguage =
     languageMode === "parallel" ? ttsParallelLanguage : languageMode;
-  const audioLanguageRef = useRef(audioLanguage);
-  useEffect(() => {
-    audioLanguageRef.current = audioLanguage;
-  }, [audioLanguage]);
-
-  const [statuses, setStatuses] = useState<Partial<Record<TtsLanguage, PackStatus>>>({});
-  const [busy, setBusy] = useState<Partial<Record<TtsLanguage, boolean>>>({});
-  const busyRef = useRef<Partial<Record<TtsLanguage, boolean>>>({});
-  const [progress, setProgress] = useState<
-    Partial<Record<TtsLanguage, { done: number; total: number }>>
-  >({});
-  const [errors, setErrors] = useState<Partial<Record<TtsLanguage, string>>>(
-    () => {
-      if (typeof window === "undefined") return {};
-      const initialError = sessionStorage.getItem("oremus:tts-download-error");
-      return initialError ? { [audioLanguage]: initialError } : {};
-    },
-  );
-  const [messages, setMessages] = useState<Partial<Record<TtsLanguage, string>>>({});
-  const [showIosTip, setShowIosTip] = useState(false);
+  const [status, setStatus] = useState<PackStatus | null>(null);
 
   useEffect(() => {
-    try {
-      if (localStorage.getItem("oremus:ios-audio-tip-dismissed")) return;
-      const ua = navigator.userAgent;
-      const isIos = /iPhone|iPad|iPod/.test(ua);
-      const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
-      const standalone =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        Boolean((navigator as { standalone?: boolean }).standalone);
-      setShowIosTip(isIos && isSafari && !standalone);
-    } catch {
-      setShowIosTip(false);
-    }
-  }, []);
-
-  const dismissIosTip = () => {
-    setShowIosTip(false);
-    try {
-      localStorage.setItem("oremus:ios-audio-tip-dismissed", "1");
-    } catch {
-      // Dismissal persistence is best-effort.
-    }
-  };
-
-  const refreshLanguage = useCallback(
-    async (language: TtsLanguage, force = false) => {
-      const status = await getCachedPackStatus(language, force);
-      setStatuses((prev) => ({ ...prev, [language]: status }));
-      return status;
-    },
-    [],
-  );
-
-  useEffect(() => {
-    sessionStorage.removeItem("oremus:tts-download-error");
     let active = true;
-    void Promise.all(
-      LANGUAGES.map(async (language) => [
-        language,
-        await getCachedPackStatus(language),
-      ] as const),
-    ).then((entries) => {
-      if (active) {
-        setStatuses((prev) => ({ ...prev, ...Object.fromEntries(entries) }));
-      }
+    void getCachedPackStatus(audioLanguage).then((next) => {
+      if (active) setStatus(next);
     });
     const onPackStatus = (event: Event) => {
       const detail = (event as CustomEvent<{ language: TtsLanguage; status: PackStatus }>).detail;
-      if (detail?.language && detail?.status) {
-        setStatuses((prev) => ({ ...prev, [detail.language]: detail.status }));
-      }
-    };
-    const onDownloadError = (event: Event) => {
-      const detail = (event as CustomEvent<string>).detail;
-      if (detail) {
-        const language = audioLanguageRef.current;
-        setErrors((prev) => ({ ...prev, [language]: detail }));
-      }
+      if (detail?.language === audioLanguage) setStatus(detail.status);
     };
     window.addEventListener("oremus:tts-pack-status", onPackStatus);
-    window.addEventListener("oremus:tts-download-error", onDownloadError);
     return () => {
       active = false;
       window.removeEventListener("oremus:tts-pack-status", onPackStatus);
-      window.removeEventListener("oremus:tts-download-error", onDownloadError);
     };
-  }, []);
-
-  const desiredOrder = useMemo<TtsLanguage[]>(
-    () => [audioLanguage, audioLanguage === "en" ? "la" : "en"],
-    [audioLanguage],
-  );
-  const [orderedLanguages, setOrderedLanguages] =
-    useState<TtsLanguage[]>(desiredOrder);
-  const anyBusy = LANGUAGES.some((language) => busy[language]);
-  useEffect(() => {
-    // Do not move/remount a pack row while either download is active. The
-    // selected pack can move first again after both operations settle.
-    if (!anyBusy) setOrderedLanguages(desiredOrder);
-  }, [anyBusy, desiredOrder]);
-
-  const totalInstalledBytes = useMemo(
-    () => LANGUAGES.reduce((sum, language) => sum + (statuses[language]?.bytes ?? 0), 0),
-    [statuses],
-  );
+  }, [audioLanguage]);
 
   const selectLanguage = (language: TtsLanguage) => {
     setTtsParallelLanguage(language);
     setTtsVoiceId(packIdForLanguage(language));
     if (languageMode !== "parallel") setLanguageMode(language);
-    setErrors((prev) => ({ ...prev, [language]: undefined }));
-    setMessages((prev) => ({
-      ...prev,
-      [language]: `${TTS_PACKS[language].label} audio selected (${TTS_PACKS[language].voice}).`,
-    }));
   };
-
   const selectRate = (rate: TtsRate) => {
     setTtsSpeed(rate);
     setTtsPlaybackRate(rate);
   };
-
-  const download = async (language: TtsLanguage) => {
-    if (busyRef.current[language]) return;
-    setErrors((prev) => ({ ...prev, [language]: undefined }));
-    setMessages((prev) => ({ ...prev, [language]: undefined }));
-    if (!navigator.onLine) {
-      setErrors((prev) => ({
-        ...prev,
-        [language]:
-          "You’re offline. Connect to the internet to download this audio pack.",
-      }));
-      return;
-    }
-
-    busyRef.current[language] = true;
-    setBusy((prev) => ({ ...prev, [language]: true }));
-    const initialDone = statuses[language]?.verified ?? 0;
-    const initialTotal = statuses[language]?.total ?? 46;
-    setProgress((prev) => ({
-      ...prev,
-      [language]: {
-        done: Math.max(prev[language]?.done ?? 0, initialDone),
-        total: initialTotal,
-      },
-    }));
-
-    try {
-      const status = await downloadTtsPack(language, (done, total) => {
-        setProgress((prev) => {
-          const previous = prev[language];
-          return {
-            ...prev,
-            [language]: {
-              // Resume callbacks recount already-verified clips from 1.
-              // Keep this pack's bar monotonic and never let the other
-              // pack's callback or a lagging status read move it backward.
-              done: Math.max(previous?.done ?? initialDone, done),
-              total: previous?.total ?? total,
-            },
-          };
-        });
-      });
-      setStatuses((prev) => ({ ...prev, [language]: status }));
-      setMessages((prev) => ({
-        ...prev,
-        [language]: `${TTS_PACKS[language].label} audio installed and verified (${status.verified}/${status.total} clips, ${formatMiB(status.bytes)}).`,
-      }));
-    } catch (downloadError) {
-      setErrors((prev) => ({
-        ...prev,
-        [language]: friendlyDownloadError(downloadError),
-      }));
-      // Sync only the failed pack. Refreshing both here could overwrite the
-      // other pack's live state with a lagging Cache API status read.
-      await refreshLanguage(language, true);
-    } finally {
-      busyRef.current[language] = false;
-      setBusy((prev) => ({ ...prev, [language]: false }));
-      setProgress((prev) => ({ ...prev, [language]: undefined }));
-    }
-  };
-
-  const remove = async (language: TtsLanguage) => {
-    if (busyRef.current[language]) return;
-    busyRef.current[language] = true;
-    setErrors((prev) => ({ ...prev, [language]: undefined }));
-    setMessages((prev) => ({ ...prev, [language]: undefined }));
-    setBusy((prev) => ({ ...prev, [language]: true }));
-    try {
-      const status = await removeTtsPack(language);
-      setStatuses((prev) => ({ ...prev, [language]: status }));
-      setMessages((prev) => ({
-        ...prev,
-        [language]: `${TTS_PACKS[language].label} audio removed from this device.`,
-      }));
-    } catch (removeError) {
-      setErrors((prev) => ({
-        ...prev,
-        [language]:
-          removeError instanceof Error
-            ? `Could not remove audio pack: ${removeError.message}`
-            : "Could not remove audio pack.",
-      }));
-    } finally {
-      busyRef.current[language] = false;
-      setBusy((prev) => ({ ...prev, [language]: false }));
-    }
-  };
-
-  if (TTS_MANIFEST.status !== "approved") {
-    return (
-      <div className="space-y-2 border-t border-hairline pt-4">
-        <p className="text-sm text-muted">Audio</p>
-        <p className="text-sm">Voice packs pending review</p>
-      </div>
-    );
-  }
+  const ready = status?.state === "installed";
 
   return (
-    <div
-      className="space-y-3 border-t border-hairline pt-4"
-      data-testid="voice-panel"
-    >
-      <div>
-        <p className="text-sm text-muted">Audio</p>
-        <p className="mt-0.5 text-xs text-muted">
-          Download a voice pack once for offline playback.
-          {totalInstalledBytes > 0
-            ? ` Installed: ${formatMiB(totalInstalledBytes)}.`
-            : ""}
-        </p>
+    <div className="space-y-3 border-t border-hairline pt-4" data-testid="voice-panel">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <p className="text-sm text-muted">Audio</p>
+          <p className="mt-0.5 text-xs text-muted">
+            {TTS_PACKS[audioLanguage].label} · {TTS_PACKS[audioLanguage].voice}
+          </p>
+        </div>
+        <span role="status" className="rounded-full border border-hairline px-2.5 py-1 text-[11px] text-muted">
+          {!status ? "Checking…" : ready ? "Offline ready" : "Not downloaded"}
+        </span>
       </div>
-
-      {showIosTip ? (
-        <p className="flex items-start gap-2 rounded-md border border-hairline bg-page/40 p-2.5 text-xs leading-snug text-muted">
-          <span className="flex-1">
-            Tip: adding Oremus to your Home Screen helps keep downloaded audio
-            offline past Safari’s 7-day cap.
-          </span>
-          <button
-            type="button"
-            aria-label="Dismiss tip"
-            onClick={dismissIosTip}
-            className="min-h-[44px] shrink-0 px-2 text-muted"
-          >
-            Dismiss
-          </button>
-        </p>
-      ) : null}
-
       <div>
         <p className="mb-1.5 text-xs text-muted">Spoken language / voice</p>
         <div className="flex gap-2">
@@ -321,13 +94,7 @@ export default function VoicePanel() {
             </button>
           ))}
         </div>
-        {languageMode === "parallel" ? (
-          <p className="mt-1 text-[11px] text-muted">
-            Parallel reading stays bilingual; this chooses the spoken language.
-          </p>
-        ) : null}
       </div>
-
       <div>
         <p className="mb-1.5 text-xs text-muted">Playback speed</p>
         <div className="flex gap-2">
@@ -348,105 +115,14 @@ export default function VoicePanel() {
           ))}
         </div>
       </div>
-
-      <div className="space-y-2.5">
-        {orderedLanguages.map((language) => {
-          const status = statuses[language];
-          const pack = TTS_PACKS[language];
-          const isBusy = Boolean(busy[language]);
-          const packProgress = progress[language];
-          const isDownloading = isBusy && Boolean(packProgress);
-          const percent =
-            isDownloading && packProgress && packProgress.total > 0
-              ? Math.round((packProgress.done / packProgress.total) * 100)
-              : status && status.total > 0
-                ? Math.round((status.verified / status.total) * 100)
-                : 0;
-          const error = errors[language];
-          const message = messages[language];
-
-          return (
-            <section
-              key={language}
-              data-testid={`voice-pack-${language}`}
-              className="rounded-md border border-hairline p-3"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-ink">
-                    {pack.label} · {pack.voice}
-                  </p>
-                  <p className="text-xs leading-snug text-muted" role="status">
-                    {isDownloading && packProgress
-                      ? `Downloading and verifying · ${packProgress.done}/${packProgress.total} clips`
-                      : !status
-                        ? "Checking installed audio…"
-                        : status.state === "installed"
-                          ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
-                          : status.state === "partial"
-                            ? `Partially downloaded · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
-                            : `Not downloaded · ${formatMiB(status.totalBytes)}`}
-                  </p>
-                </div>
-                {status?.state === "installed" ? (
-                  <button
-                    type="button"
-                    data-testid={`remove-pack-${language}`}
-                    disabled={isBusy}
-                    onClick={() => void remove(language)}
-                    className="min-h-[44px] min-w-[104px] shrink-0 rounded-md border border-hairline px-4 text-sm text-muted disabled:opacity-45"
-                  >
-                    {isBusy ? "Removing…" : "Remove"}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    data-testid={`download-pack-${language}`}
-                    disabled={!status || isBusy}
-                    onClick={() => void download(language)}
-                    className="min-h-[44px] min-w-[104px] shrink-0 rounded-md border border-liturgical px-4 text-sm font-medium text-ink disabled:opacity-45"
-                  >
-                    {isDownloading
-                      ? "Downloading…"
-                      : status?.state === "partial"
-                        ? "Resume"
-                        : "Download"}
-                  </button>
-                )}
-              </div>
-
-              {isDownloading && packProgress ? (
-                <div className="mt-3">
-                  <progress
-                    data-testid={`download-progress-${language}`}
-                    aria-label={`${pack.label} audio download progress`}
-                    value={packProgress.done}
-                    max={packProgress.total}
-                    className="w-full"
-                  />
-                  <p className="mt-1 text-xs text-muted" role="status">
-                    Downloading and verifying {packProgress.done}/{packProgress.total} clips ({percent}%)
-                  </p>
-                </div>
-              ) : null}
-
-              {error ? (
-                <p
-                  role="alert"
-                  className="mt-3 rounded-md border border-rubric/50 p-3 text-sm text-rubric"
-                >
-                  {error}
-                </p>
-              ) : null}
-              {message ? (
-                <p role="status" className="mt-3 text-sm text-muted">
-                  {message}
-                </p>
-              ) : null}
-            </section>
-          );
-        })}
-      </div>
+      <Link
+        href="/settings/audio"
+        onClick={onNavigate}
+        className="flex min-h-[44px] items-center justify-between rounded-md border border-hairline px-3 text-sm font-medium text-ink"
+      >
+        <span>Offline Audio</span>
+        <span aria-hidden="true">→</span>
+      </Link>
     </div>
   );
 }

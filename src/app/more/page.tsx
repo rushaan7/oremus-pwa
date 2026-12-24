@@ -18,6 +18,7 @@ const MODULES = [
   { title: "Liturgical Calendar", href: "/calendar", description: "Feasts, seasons, ranks and Psalter weeks for the year." },
   { title: "Bible Reader", href: "/bible", description: "Douay-Rheims, Clementine Vulgate, WEBC, highlights, notes and pack manager." },
   { title: "Progress & Prayer Log", href: "/progress", description: "Private streaks, completed chaplets, hours and reading plans." },
+  { title: "Offline Audio", href: "/settings/audio", description: "Download voice packs for offline Rosary playback." },
 ] as const;
 
 export default function MorePage() {
