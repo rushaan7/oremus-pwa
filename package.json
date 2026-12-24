@@ -1,10 +1,10 @@
 {
   "name": "oremus-pwa",
-  "version": "1.0.0",
+  "version": "1.3.1",
   "private": true,
   "description": "Offline-first Rosary, Liturgy of the Hours, Rites, and public-domain Catholic Bible in English and Ecclesiastical Latin.",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
