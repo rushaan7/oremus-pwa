@@ -79,6 +79,17 @@ export default function RosaryAudioControls({
   }, []);
 
   useEffect(() => {
+    const onSeek = (event: Event) => {
+      const step = (event as CustomEvent<{ step?: unknown }>).detail?.step;
+      if (typeof step === "number" && Number.isFinite(step)) {
+        seekTtsToStep(step);
+      }
+    };
+    window.addEventListener("oremus:tts-seek", onSeek);
+    return () => window.removeEventListener("oremus:tts-seek", onSeek);
+  }, []);
+
+  useEffect(() => {
     setTtsPlaybackRate(ttsSpeed);
   }, [ttsSpeed]);
 

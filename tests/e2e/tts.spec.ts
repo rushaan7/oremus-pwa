@@ -146,3 +146,282 @@ test("opt-in packs download, play, persist offline, and remove", async ({
   ).toBeEnabled();
   expect(errors).toEqual([]);
 });
+
+interface AudioSnapshot {
+  count: number;
+  currentTime: number;
+  duration: number;
+  paused: boolean;
+  ended: boolean;
+  src: string;
+  readyState: number;
+  seekable: number[];
+}
+
+async function instrumentAudio(page: Page) {
+  await page.addInitScript(() => {
+    const NativeAudio = window.Audio;
+    const instances: HTMLAudioElement[] = [];
+    const InstrumentedAudio = function (src?: string) {
+      const audio = new NativeAudio(src);
+      instances.push(audio);
+      return audio;
+    } as unknown as typeof Audio;
+    Object.defineProperty(window, "Audio", {
+      value: InstrumentedAudio,
+      configurable: true,
+      writable: true,
+    });
+    Object.defineProperty(window, "__oremusAudio", {
+      value: instances,
+      configurable: true,
+    });
+  });
+}
+
+async function audioSnapshot(page: Page): Promise<AudioSnapshot> {
+  return page.evaluate(() => {
+    const instances =
+      (window as unknown as { __oremusAudio?: HTMLAudioElement[] })
+        .__oremusAudio ?? [];
+    const audio = instances.at(-1);
+    if (!audio) throw new Error("TTS audio element was not created");
+    return {
+      count: instances.length,
+      currentTime: audio.currentTime,
+      duration: audio.duration,
+      paused: audio.paused,
+      ended: audio.ended,
+      src: audio.currentSrc || audio.src,
+      readyState: audio.readyState,
+      seekable:
+        audio.seekable.length > 0
+          ? [audio.seekable.start(0), audio.seekable.end(0)]
+          : [],
+    };
+  });
+}
+
+function effectiveAudioTime(totalDuration: number, snapshot: AudioSnapshot) {
+  // Manual bead jumps play a Blob slice from the target cue to the end, so
+  // the element's own currentTime restarts near zero. The remaining
+  // duration identifies the slice offset within the whole Rosary timeline.
+  return totalDuration - snapshot.duration + snapshot.currentTime;
+}
+
+async function expectAudioAt(
+  page: Page,
+  totalDuration: number,
+  expectedOffset: number,
+) {
+  await expect
+    .poll(
+      async () => {
+        const snapshot = await audioSnapshot(page);
+        if (!Number.isFinite(snapshot.duration)) {
+          return Number.POSITIVE_INFINITY;
+        }
+        return Math.abs(
+          effectiveAudioTime(totalDuration, snapshot) - expectedOffset,
+        );
+      },
+      { timeout: 10_000 },
+    )
+    .toBeLessThan(1.5);
+  const snapshot = await audioSnapshot(page);
+  expect(snapshot.paused).toBe(false);
+  expect(snapshot.ended).toBe(false);
+  expect(snapshot.count).toBe(1);
+  return snapshot;
+}
+
+async function expectAudioAdvances(page: Page, totalDuration: number) {
+  const before = effectiveAudioTime(totalDuration, await audioSnapshot(page));
+  await page.waitForTimeout(700);
+  const after = effectiveAudioTime(totalDuration, await audioSnapshot(page));
+  expect(after - before).toBeGreaterThan(0.35);
+  expect(after - before).toBeLessThan(1.2);
+  return after;
+}
+
+test("concurrent downloads stay monotonic and bead seeks move audio", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(String(error)));
+  await instrumentAudio(page);
+
+  await page.goto("/rosary");
+  const audioButton = page.getByTestId("rosary-audio-button");
+  await expect(audioButton).toHaveText("Download English audio in Aa to play");
+  await audioButton.click();
+  await expect(page.getByTestId("voice-panel")).toBeVisible();
+
+  let englishRequests = 0;
+  let latinRequests = 0;
+  await page.route("**/audio/tts/**", async (route) => {
+    const isLatin = route.request().url().includes("la-im_nicola");
+    const index = isLatin ? latinRequests++ : englishRequests++;
+    await new Promise((resolve) =>
+      setTimeout(resolve, (isLatin ? 29 : 17) + (index % 4) * 3),
+    );
+    await route.continue();
+  });
+
+  await page.evaluate(() => {
+    type Sample = { value: number; max: number; width: number };
+    const samples: Record<"en" | "la", Sample[]> = { en: [], la: [] };
+    let bothVisible = 0;
+    const read = (language: "en" | "la"): Sample | null => {
+      const element = document.querySelector<HTMLProgressElement>(
+        `[data-testid="download-progress-${language}"]`,
+      );
+      return element
+        ? {
+            value: element.value,
+            max: element.max,
+            width: element.getBoundingClientRect().width,
+          }
+        : null;
+    };
+    const timer = window.setInterval(() => {
+      const english = read("en");
+      const latin = read("la");
+      if (english) samples.en.push(english);
+      if (latin) samples.la.push(latin);
+      if (english && latin) bothVisible += 1;
+    }, 10);
+    Object.defineProperty(window, "__oremusProgressSampler", {
+      value: {
+        stop: () => {
+          window.clearInterval(timer);
+          return { samples, bothVisible };
+        },
+      },
+      configurable: true,
+    });
+  });
+
+  await page.getByTestId("download-pack-en").click();
+  await page.getByTestId("download-pack-la").click();
+  await expect(page.getByTestId("voice-pack-en")).toContainText(
+    "Installed and verified · 46/46 clips · 1.94 MiB",
+    { timeout: 60_000 },
+  );
+  await expect(page.getByTestId("voice-pack-la")).toContainText(
+    "Installed and verified · 46/46 clips · 1.83 MiB",
+    { timeout: 60_000 },
+  );
+  await page.unroute("**/audio/tts/**");
+
+  const progressResult = await page.evaluate(() => {
+    const sampler = (
+      window as unknown as {
+        __oremusProgressSampler: {
+          stop: () => {
+            samples: Record<
+              "en" | "la",
+              { value: number; max: number; width: number }[]
+            >;
+            bothVisible: number;
+          };
+        };
+      }
+    ).__oremusProgressSampler;
+    return sampler.stop();
+  });
+  expect(progressResult.bothVisible).toBeGreaterThan(5);
+  for (const language of ["en", "la"] as const) {
+    const samples = progressResult.samples[language];
+    expect(samples.length).toBeGreaterThan(10);
+    expect(samples[0]?.value).toBe(0);
+    expect(samples.at(-1)?.value).toBe(46);
+    expect(
+      samples.every(
+        (sample, index) =>
+          sample.max === 46 &&
+          (index === 0 || sample.value >= samples[index - 1]!.value),
+      ),
+    ).toBe(true);
+    const widths = samples.map((sample) => sample.width);
+    expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1);
+  }
+
+  await closeSheet(page);
+  await expect(audioButton).toHaveText("Play");
+  await audioButton.click();
+  await expect(audioButton).toHaveText("Pause");
+
+  // English opening cue starts from the approved manifest:
+  // Sign of the Cross 0, Creed 5.736, Our Father 44.664,
+  // Hail Marys 67.800 / 83.784 / 99.768.
+  await expect
+    .poll(async () => (await audioSnapshot(page)).currentTime, {
+      timeout: 10_000,
+    })
+    .toBeGreaterThan(2);
+  const initial = await audioSnapshot(page);
+  expect(initial.count).toBe(1);
+  expect(initial.paused).toBe(false);
+  expect(Number.isFinite(initial.duration)).toBe(true);
+  const totalDuration = initial.duration;
+
+  const nextButton = page.getByRole("button", { name: /Next Bead/ });
+  const previousButton = page.getByRole("button", { name: /Previous/ });
+
+  await nextButton.click();
+  await expect(page.getByText(/Step 2 \//)).toBeVisible();
+  const creed = await expectAudioAt(page, totalDuration, 5.736);
+  expect(creed.src).not.toBe(initial.src);
+  await expectAudioAdvances(page, totalDuration);
+  await expect(page.getByText(/Step 2 \//)).toBeVisible();
+
+  await previousButton.click();
+  await expect(page.getByText(/Step 1 \//)).toBeVisible();
+  await expectAudioAt(page, totalDuration, 0);
+  await expectAudioAdvances(page, totalDuration);
+
+  await nextButton.click();
+  await nextButton.click();
+  await nextButton.click();
+  await expect(page.getByText(/Step 4 \//)).toBeVisible();
+  await expectAudioAt(page, totalDuration, 67.8);
+  await expectAudioAdvances(page, totalDuration);
+  await expect(page.getByText(/Step 4 \//)).toBeVisible();
+
+  await page.keyboard.press("p");
+  const pocket = page.getByRole("dialog", {
+    name: "Pocket Eyes-Free Prayer Mode",
+  });
+  await expect(pocket).toBeVisible();
+  await expect(pocket.getByText(/Step 4 \//)).toBeVisible();
+
+  await pocket
+    .getByRole("button", { name: /Tap anywhere to advance/ })
+    .click();
+  await expect(pocket.getByText(/Step 5 \//)).toBeVisible();
+  await expectAudioAt(page, totalDuration, 83.784);
+  await expectAudioAdvances(page, totalDuration);
+
+  await pocket.getByRole("button", { name: /Rewind/ }).click();
+  await expect(pocket.getByText(/Step 4 \//)).toBeVisible();
+  await expectAudioAt(page, totalDuration, 67.8);
+
+  const pocketAdvance = pocket.getByRole("button", {
+    name: /Tap anywhere to advance/,
+  });
+  await pocketAdvance.click();
+  await pocketAdvance.click();
+  await pocketAdvance.click();
+  await expect(pocket.getByText(/Step 7 \//)).toBeVisible();
+  await expectAudioAt(page, totalDuration, 115.752);
+  await expectAudioAdvances(page, totalDuration);
+  await expect(pocket.getByText(/Step 7 \//)).toBeVisible();
+
+  await pocket.getByRole("button", { name: /Exit/ }).click();
+  await expect(pocket).toBeHidden();
+  await audioButton.click();
+  await expect(audioButton).toHaveText("Resume");
+  expect(errors).toEqual([]);
+});
