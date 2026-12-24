@@ -159,7 +159,7 @@ jobs:
           if-no-files-found: error
 
       - name: Build pack
-        run: python scripts/tts/synthesize.py --build-pack --en-voice af_heart
+        run: python scripts/tts/synthesize.py --build-pack --en-voice bm_george
 
       - name: Upload pack
         uses: actions/upload-artifact@v4
