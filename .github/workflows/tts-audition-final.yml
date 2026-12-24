@@ -293,7 +293,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/audio/tts/rosary-extras-en public/audio/tts/rosary-extras-la public/audio/tts/prayers-essential-en public/audio/tts/prayers-essential-la scripts/tts/.out/new-packs-meta.json
+          git add -f public/audio/tts/rosary-extras-en public/audio/tts/rosary-extras-la public/audio/tts/prayers-essential-en public/audio/tts/prayers-essential-la scripts/tts/.out/new-packs-meta.json
           git commit -m "feat: synthesize rosary-extras and prayers-essential clips"
           git push origin HEAD:feat/tts-loreto-essential
 
