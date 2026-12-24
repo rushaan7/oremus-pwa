@@ -162,8 +162,26 @@ async function instrumentAudio(page: Page) {
   await page.addInitScript(() => {
     const NativeAudio = window.Audio;
     const instances: HTMLAudioElement[] = [];
+    const playLog: string[] = [];
+    Object.defineProperty(window, "__oremusPlayLog", {
+      value: playLog,
+      configurable: true,
+    });
     const InstrumentedAudio = function (src?: string) {
       const audio = new NativeAudio(src);
+      const nativePlay = audio.play.bind(audio);
+      audio.play = () => {
+        playLog.push("play() called");
+        const result = nativePlay();
+        result.then(
+          () => playLog.push("play() resolved"),
+          (error: unknown) =>
+            playLog.push(
+              `play() rejected ${(error as { name?: string })?.name ?? "Error"}: ${(error as { message?: string })?.message ?? String(error)}`,
+            ),
+        );
+        return result;
+      };
       instances.push(audio);
       return audio;
     } as unknown as typeof Audio;
@@ -177,6 +195,39 @@ async function instrumentAudio(page: Page) {
       configurable: true,
     });
   });
+}
+
+async function printPlayDiagnostic(page: Page) {
+  const diagnostic = await page.evaluate(async () => {
+    const instances =
+      (window as unknown as { __oremusAudio?: HTMLAudioElement[] })
+        .__oremusAudio ?? [];
+    const audio = instances.at(-1);
+    let cacheCount = -1;
+    try {
+      const cache = await caches.open("oremus-tts-v1");
+      cacheCount = (await cache.keys()).length;
+    } catch {
+      cacheCount = -1;
+    }
+    return {
+      packStatus: document
+        .querySelector('[data-testid="voice-pack-en"]')
+        ?.textContent?.trim(),
+      cacheCount,
+      playLog:
+        (window as unknown as { __oremusPlayLog?: string[] })
+          .__oremusPlayLog ?? [],
+      readyState: audio?.readyState,
+      networkState: audio?.networkState,
+      paused: audio?.paused,
+      error: audio?.error
+        ? { code: audio.error.code, message: audio.error.message }
+        : null,
+      currentSrc: audio?.currentSrc,
+    };
+  });
+  console.log(`TTS play diagnostic: ${JSON.stringify(diagnostic)}`);
 }
 
 async function audioSnapshot(page: Page): Promise<AudioSnapshot> {
@@ -351,7 +402,12 @@ test("concurrent downloads stay monotonic and bead seeks move audio", async ({
   await closeSheet(page);
   await expect(audioButton).toHaveText("Play");
   await audioButton.click();
-  await expect(audioButton).toHaveText("Pause");
+  try {
+    await expect(audioButton).toHaveText("Pause", { timeout: 10_000 });
+  } catch (error) {
+    await printPlayDiagnostic(page);
+    throw error;
+  }
 
   // English opening cue starts from the approved manifest:
   // Sign of the Cross 0, Creed 5.736, Our Father 44.664,

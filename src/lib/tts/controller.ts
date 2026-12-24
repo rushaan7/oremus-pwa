@@ -2,7 +2,10 @@ import manifestJson from "./manifest.json";
 import {
   downloadPack,
   getPackStatus,
+  packClipEntries,
   removePack,
+  resolveCueClipIds,
+  validateTtsManifest,
   type PackStatus,
   type TtsClip,
   type TtsManifest,
@@ -14,7 +17,8 @@ import type { ChapletPlan, ChapletStep } from "@/lib/rosary/engine";
 export type TtsLanguage = "en" | "la";
 export type TtsRate = 0.85 | 1 | 1.25;
 
-export const TTS_MANIFEST = manifestJson as TtsManifest;
+export const TTS_MANIFEST = manifestJson as unknown as TtsManifest;
+validateTtsManifest(TTS_MANIFEST);
 
 /**
  * Segment joins are kept exactly as synthesized unless Rushan's listen
@@ -27,8 +31,8 @@ export const TTS_PACKS: Record<
   TtsLanguage,
   { packId: string; label: string; voice: string }
 > = {
-  en: { packId: "en-bm_george", label: "English", voice: "bm_george" },
-  la: { packId: "la-im_nicola", label: "Latin", voice: "im_nicola" },
+  en: { packId: "rosary-core-en", label: "English", voice: "bm_george" },
+  la: { packId: "rosary-core-la", label: "Latin", voice: "im_nicola" },
 };
 
 export interface TtsPlaybackState {
@@ -216,58 +220,28 @@ export async function removeTtsPack(language: TtsLanguage): Promise<PackStatus> 
   return status;
 }
 
-/**
- * build-units deduplicates identical spoken lines by language + text hash.
- * The Seven Sorrows response is therefore stored once as the standard
- * Rosary closing response (hail-holy-queen line 3), not as a second
- * seven-sorrows-versicle line 1 clip. Reuse that committed clip in sequence
- * after the Seven Sorrows versicle instead of synthesizing a duplicate.
- */
-const SHARED_RESPONSE_CLIP_IDS: Partial<
-  Record<string, Partial<Record<TtsLanguage, string[]>>>
-> = {
-  "seven-sorrows-versicle": {
-    en: ["hail-holy-queen:en:3"],
-    la: ["hail-holy-queen:la:3"],
-  },
-};
-
 export function getClipIdsForStep(
   plan: ChapletPlan,
   step: ChapletStep,
   language: TtsLanguage,
 ): string[] {
   const pack = TTS_MANIFEST.packs[packIdForLanguage(language)];
-  const clips = pack?.clips ?? [];
-
   if (step.prayerId) {
-    const ownClipIds = clips
-      .filter((clip) => clip.id?.startsWith(`${step.prayerId}:${language}:`))
-      .sort((a, b) => {
-        const aIndex = Number(a.id?.split(":").at(-1) ?? 0);
-        const bIndex = Number(b.id?.split(":").at(-1) ?? 0);
-        return aIndex - bIndex;
-      })
-      .map((clip) => clip.id!)
-      .filter(Boolean);
-    const sharedClipIds = (
-      SHARED_RESPONSE_CLIP_IDS[step.prayerId]?.[language] ?? []
-    ).filter(
-      (id) =>
-        clips.some((clip) => clip.id === id) && !ownClipIds.includes(id),
-    );
-    return [...ownClipIds, ...sharedClipIds];
+    // Canonical cue map: cue:prayer:<prayerId>:<lang>:<content-hash> ->
+    // ordered clip IDs. Shared responses (Seven Sorrows) resolve through
+    // the same map; there is no hardcoded alias or prefix clip scan.
+    return resolveCueClipIds(pack, `cue:prayer:${step.prayerId}:${language}:`);
   }
-
   if (
     plan.chapletId === "rosary" &&
     step.beadKind === "announcement" &&
     step.groupNumber
   ) {
-    const id = `mystery:${plan.mysterySet}-${step.groupNumber}:${language}`;
-    return clips.some((clip) => clip.id === id) ? [id] : [];
+    return resolveCueClipIds(
+      pack,
+      `cue:announcement:rosary:${plan.mysterySet}-${step.groupNumber}:${language}:`,
+    );
   }
-
   return [];
 }
 
@@ -316,11 +290,11 @@ export async function ensureTtsPrepared(
       return false;
     }
 
-    const packClips = TTS_MANIFEST.packs[packIdForLanguage(language)]?.clips ?? [];
     const clipsById: Record<string, TtsClip & ClipMeta> = {};
-    for (const clip of packClips) {
-      if (!clip.id) continue;
-      clipsById[clip.id] = {
+    for (const [clipId, clip] of packClipEntries(
+      TTS_MANIFEST.packs[packIdForLanguage(language)],
+    )) {
+      clipsById[clipId] = {
         ...clip,
         byteLength: clip.byteLength ?? clip.bytes ?? 0,
         frameCount: clip.frameCount ?? 0,

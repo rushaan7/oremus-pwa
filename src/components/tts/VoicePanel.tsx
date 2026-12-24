@@ -66,6 +66,31 @@ export default function VoicePanel() {
     },
   );
   const [messages, setMessages] = useState<Partial<Record<TtsLanguage, string>>>({});
+  const [showIosTip, setShowIosTip] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("oremus:ios-audio-tip-dismissed")) return;
+      const ua = navigator.userAgent;
+      const isIos = /iPhone|iPad|iPod/.test(ua);
+      const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+      const standalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        Boolean((navigator as { standalone?: boolean }).standalone);
+      setShowIosTip(isIos && isSafari && !standalone);
+    } catch {
+      setShowIosTip(false);
+    }
+  }, []);
+
+  const dismissIosTip = () => {
+    setShowIosTip(false);
+    try {
+      localStorage.setItem("oremus:ios-audio-tip-dismissed", "1");
+    } catch {
+      // Dismissal persistence is best-effort.
+    }
+  };
 
   const refreshLanguage = useCallback(
     async (language: TtsLanguage, force = false) => {
@@ -256,6 +281,23 @@ export default function VoicePanel() {
             : ""}
         </p>
       </div>
+
+      {showIosTip ? (
+        <p className="flex items-start gap-2 rounded-md border border-hairline bg-page/40 p-2.5 text-xs leading-snug text-muted">
+          <span className="flex-1">
+            Tip: adding Oremus to your Home Screen helps keep downloaded audio
+            offline past Safari’s 7-day cap.
+          </span>
+          <button
+            type="button"
+            aria-label="Dismiss tip"
+            onClick={dismissIosTip}
+            className="min-h-[44px] shrink-0 px-2 text-muted"
+          >
+            Dismiss
+          </button>
+        </p>
+      ) : null}
 
       <div>
         <p className="mb-1.5 text-xs text-muted">Spoken language / voice</p>
