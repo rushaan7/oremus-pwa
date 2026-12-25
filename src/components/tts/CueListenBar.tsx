@@ -42,6 +42,7 @@ export default function CueListenBar({
   const [preparing, setPreparing] = useState(false);
   const [prepared, setPrepared] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [stepCount, setStepCount] = useState<number | null>(null);
   const playerRef = useRef<TtsPlayer | null>(null);
   const stepRef = useRef(0);
 
@@ -80,6 +81,7 @@ export default function CueListenBar({
         mode === "lines"
           ? matching[0]![1].map((clipId) => [clipId])
           : matching.map(([, clipIds]) => clipIds);
+      setStepCount(steps.length);
       const clipsById: Record<string, TtsClip & ClipMeta> = {};
       for (const [clipId, clip] of packClipEntries(pack)) {
         clipsById[clipId] = {
@@ -159,6 +161,7 @@ export default function CueListenBar({
         language,
         rate,
         onToggle: () => void toggle(),
+        prevNextDisabled: stepCount === 1,
         onPrevious: () =>
           playerRef.current?.seekToStep(Math.max(0, stepRef.current - 1)),
         onNext: () => playerRef.current?.seekToStep(stepRef.current + 1),

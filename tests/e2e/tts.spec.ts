@@ -563,6 +563,10 @@ test("multi-pack offline audio progress, essential playback highlight, ref-count
     { timeout: 90_000 },
   );
 
+  await expect(page.getByTestId("offline-audio-panel")).toContainText(
+    "Total installed audio:",
+  );
+
   // Essential Prayer ListenBar playback + active-line highlight.
   await page.goto("/prayers/nicene-creed");
   const cueButton = page.getByTestId("cue-listen-button");

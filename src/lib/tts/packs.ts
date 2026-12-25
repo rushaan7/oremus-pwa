@@ -282,3 +282,24 @@ export async function pruneOrphanClips(manifest: TtsManifest): Promise<void> {
     }
   }
 }
+
+/** Unique cached clip bytes across every pack (shared clips counted once). */
+export async function uniqueCachedClipBytes(
+  manifest: TtsManifest,
+): Promise<{ clips: number; bytes: number }> {
+  const byPath = new Map<string, number>();
+  for (const pack of Object.values(manifest.packs))
+    for (const clip of packClips(pack))
+      byPath.set(`/audio/tts/${clip.file}`, clipBytes(clip));
+  if (typeof caches === "undefined") return { clips: 0, bytes: 0 };
+  const cache = await caches.open(CACHE);
+  let clips = 0;
+  let bytes = 0;
+  for (const [path, size] of byPath) {
+    if (await cache.match(path)) {
+      clips += 1;
+      bytes += size;
+    }
+  }
+  return { clips, bytes };
+}

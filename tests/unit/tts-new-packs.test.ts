@@ -118,3 +118,30 @@ describe("three-pack ref-counted removal", () => {
     expect(coreStatus.verified).toBe(46);
   });
 });
+
+describe("unique cached bytes readout", () => {
+  it("dedupes shared clips across packs", async () => {
+    const { uniqueCachedClipBytes } = await import("@/lib/tts/packs");
+    const store = new Map<string, ArrayBuffer>();
+    vi.stubGlobal("caches", {
+      open: async () => ({
+        match: async (path: string) =>
+          store.has(path) ? new Response(store.get(path)) : undefined,
+        put: async (path: string, res: Response) =>
+          void store.set(path, await res.arrayBuffer()),
+        delete: async (path: string) => store.delete(path),
+        keys: async () => [...store.keys()].map((url) => ({ url: `https://x${url}` })),
+      }),
+    });
+    vi.stubGlobal("fetch", async (path: string) => {
+      const buf = readFileSync(`public${path}`);
+      return new Response(new Uint8Array(buf));
+    });
+    vi.stubGlobal("navigator", { storage: { persist: async () => true } });
+    for (const packId of ["rosary-core-en", "rosary-core-la", "rosary-extras-en", "prayers-essential-en"])
+      await downloadPack(packId, merged);
+    expect(await uniqueCachedClipBytes(merged)).toEqual({ clips: 189, bytes: 7335504 });
+    await removePack("prayers-essential-en", merged);
+    expect(await uniqueCachedClipBytes(merged)).toEqual({ clips: 160, bytes: 5074416 });
+  });
+});

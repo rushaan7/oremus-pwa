@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSettingsStore } from "@/lib/store/settings";
-import type { PackStatus } from "@/lib/tts/packs";
+import { uniqueCachedClipBytes, type PackStatus } from "@/lib/tts/packs";
+import { loadTtsManifest } from "@/lib/tts/manifests";
 import {
   downloadPackById,
   downloadTtsPack,
@@ -168,10 +169,21 @@ export default function OfflineAudioPanel() {
     if (!anyBusy) setOrderedLanguages(desiredOrder);
   }, [anyBusy, desiredOrder]);
 
-  const totalInstalledBytes = useMemo(
-    () => LANGUAGES.reduce((sum, language) => sum + (statuses[language]?.bytes ?? 0), 0),
-    [statuses],
-  );
+  const [totalInstalledBytes, setTotalInstalledBytes] = useState(0);
+  useEffect(() => {
+    let active = true;
+    const refreshTotal = async () => {
+      const manifest = await loadTtsManifest();
+      const { bytes } = await uniqueCachedClipBytes(manifest);
+      if (active) setTotalInstalledBytes(bytes);
+    };
+    void refreshTotal();
+    const timer = setInterval(() => void refreshTotal(), 1500);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [statuses]);
 
   const selectLanguage = (language: TtsLanguage) => {
     setTtsParallelLanguage(language);

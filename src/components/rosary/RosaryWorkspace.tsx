@@ -1370,6 +1370,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                     </p>
                   )}
 
+                  {currentStep.entry?.kind === "litany" ? null : (
                   <RosaryAudioControls
                     plan={plan}
                     currentIndex={safeIndex}
@@ -1377,6 +1378,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                     onPrevious={handleRewind}
                     onNext={handleAdvance}
                   />
+                  )}
                   {/* Primary Step Controls (44px+ touch targets) */}
                   <div className="flex items-center justify-between gap-3 border-t border-hairline pt-4">
                     <HapticTrigger
