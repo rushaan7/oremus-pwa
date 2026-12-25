@@ -88,12 +88,15 @@ for (const lang of ["en", "la"] as const) {
   lines.push({ texts: [litany.concludingVersicle[lang]] });
   lines.push({ texts: [litany.concludingResponse[lang]] });
   for (const line of litany.concludingCollect.lines) lines.push({ texts: [line[lang]] });
-  for (const line of lines) {
+  lines.forEach((line, index) => {
     const hashes = line.texts.map((t) => textHashOf(sanitizeSpeakable(t) ?? t));
-    cues[cueKeyOf("litany", "litany-of-loreto", lang, hashes)] = line.texts.map((t) =>
-      clipFor(lang, t, clips),
-    );
-  }
+    // Occurrence index in the cue ID: identical repeated petitions
+    // (Kyrie, eleison. at rows 0 and 2) must not collapse into one
+    // content-hash cue, which shifted every later row by one.
+    cues[
+      cueKeyOf("litany", `litany-of-loreto-${index}`, lang, hashes)
+    ] = line.texts.map((t) => clipFor(lang, t, clips));
+  });
   extrasPacks[`rosary-extras-${lang}`] = makePack(`rosary-extras-${lang}`, lang, cues, clips);
 }
 writeFileSync(

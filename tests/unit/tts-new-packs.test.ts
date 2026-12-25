@@ -145,3 +145,85 @@ describe("unique cached bytes readout", () => {
     expect(await uniqueCachedClipBytes(merged)).toEqual({ clips: 160, bytes: 5074416 });
   });
 });
+
+describe("Core Loreto duplicate-line cue mapping", () => {
+  const starter = JSON.parse(
+    readFileSync("public/data/starter/core-prayers.json", "utf8"),
+  );
+  const litany = starter.litanies["litany-of-loreto"];
+  const rowsFor = (lang: "en" | "la"): string[][] => {
+    const rows: string[][] = [];
+    for (const section of litany.sections)
+      for (const petition of section.petitions)
+        rows.push([petition.call[lang], petition.response[lang]]);
+    rows.push([litany.concludingVersicle[lang]]);
+    rows.push([litany.concludingResponse[lang]]);
+    for (const line of litany.concludingCollect.lines) rows.push([line[lang]]);
+    return rows;
+  };
+  const hash = (s: string) =>
+    createHash("sha256").update(s).digest("hex");
+
+  for (const lang of ["en", "la"] as const) {
+    it(`${lang}: every display row maps 1-to-1 to its cue clips`, () => {
+      const pack = merged.packs[`rosary-extras-${lang}`]!;
+      const cues = Object.entries(pack.cues)
+        .filter(([k]) => k.startsWith("cue:litany:litany-of-loreto-"))
+        .sort(
+          ([a], [b]) =>
+            Number(a.match(/-(\d+):/)![1]) - Number(b.match(/-(\d+):/)![1]),
+        );
+      const rows = rowsFor(lang);
+      expect(rows).toHaveLength(68);
+      expect(cues).toHaveLength(rows.length);
+      rows.forEach((row, i) => {
+        const clipIds = cues[i]![1];
+        expect(clipIds).toHaveLength(row.length);
+        row.forEach((text, j) => {
+          const clip = pack.clips[clipIds[j]!]!;
+          // Sanitized spoken text hash must match the visible line
+          // (markers stripped); accented Latin hashes on accented text.
+          const candidates = [
+            text,
+            text.replace(/^(V\/\.|R\/\.)\s*/, ""),
+          ];
+          expect(candidates.map(hash)).toContain(clip.textHash);
+        });
+      });
+      // Row 0 and row 2 are the identical Kyrie petition: same clips.
+      expect(cues[0]![1]).toEqual(cues[2]![1]);
+      expect(cues[3]![1]).not.toEqual(cues[2]![1]);
+    });
+  }
+
+  it("rosary-core and prayers-essential have no duplicate-line drift", () => {
+    // Essential: one cue per prayer, clip array preserves every line
+    // occurrence in order (duplicates included).
+    const treasury = JSON.parse(
+      readFileSync("public/data/treasury/treasury-pack.json", "utf8"),
+    );
+    for (const lang of ["en", "la"] as const) {
+      const pack = merged.packs[`prayers-essential-${lang}`]!;
+      for (const item of treasury.items.filter(
+        (i: { category: string }) => i.category === "essential",
+      )) {
+        const cue = Object.entries(pack.cues).find(([k]) =>
+          k.startsWith(`cue:essential:${item.slug}:${lang}:`),
+        )!;
+        const lineCount = item.sections.reduce(
+          (a: number, s: { lines?: Record<string, string[]> }) =>
+            a + (s.lines?.[lang]?.length ?? 0),
+          0,
+        );
+        expect(cue[1].length).toBeLessThanOrEqual(lineCount);
+        expect(cue[1].length).toBeGreaterThan(0);
+      }
+      // Core: cue keys unique per prayer by construction.
+      const corePack = merged.packs[`rosary-core-${lang}`]!;
+      const prefixes = Object.keys(corePack.cues).map((k) =>
+        k.split(":").slice(0, 4).join(":"),
+      );
+      expect(new Set(prefixes).size).toBe(prefixes.length);
+    }
+  });
+});

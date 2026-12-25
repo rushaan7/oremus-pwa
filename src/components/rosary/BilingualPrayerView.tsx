@@ -160,7 +160,7 @@ function LitanyView({
     <div className="space-y-6">
       <CueListenBar
         packIds={{ en: "rosary-extras-en", la: "rosary-extras-la" }}
-        cuePrefix={(language) => `cue:litany:litany-of-loreto:${language}:`}
+        cuePrefix={() => `cue:litany:litany-of-loreto-`}
         mode="steps"
         title="Litany of Loreto"
         onActiveStep={setActivePetition}

@@ -710,273 +710,277 @@
     }
    },
    "cues": {
-    "cue:litany:litany-of-loreto:en:6d6494e0a65cb17b": [
+    "cue:litany:litany-of-loreto-0:en:6d6494e0a65cb17b": [
      "clip:en:bm_george:e6a14105183a6bbf-713d7a6def20",
      "clip:en:bm_george:e6a14105183a6bbf-713d7a6def20"
     ],
-    "cue:litany:litany-of-loreto:en:a82d321176f30455": [
+    "cue:litany:litany-of-loreto-1:en:a82d321176f30455": [
      "clip:en:bm_george:fbe9c50a71d908d0-ea36e9f42a63",
      "clip:en:bm_george:fbe9c50a71d908d0-ea36e9f42a63"
     ],
-    "cue:litany:litany-of-loreto:en:5853e3f591732eea": [
+    "cue:litany:litany-of-loreto-2:en:6d6494e0a65cb17b": [
+     "clip:en:bm_george:e6a14105183a6bbf-713d7a6def20",
+     "clip:en:bm_george:e6a14105183a6bbf-713d7a6def20"
+    ],
+    "cue:litany:litany-of-loreto-3:en:5853e3f591732eea": [
      "clip:en:bm_george:e53397ec0d8d9e06-133390c34772",
      "clip:en:bm_george:d76758b4979aa950-2fd74fa43f7a"
     ],
-    "cue:litany:litany-of-loreto:en:11f0ad311ad4ea28": [
+    "cue:litany:litany-of-loreto-4:en:11f0ad311ad4ea28": [
      "clip:en:bm_george:35b3bfa6e95e1657-539a35683791",
      "clip:en:bm_george:5c87dccd204e5f80-1705b13070da"
     ],
-    "cue:litany:litany-of-loreto:en:3275ac2f38b5f2f2": [
+    "cue:litany:litany-of-loreto-5:en:3275ac2f38b5f2f2": [
      "clip:en:bm_george:f3be40a163f2d2fd-dfbbf94edb0b",
      "clip:en:bm_george:5c87dccd204e5f80-1705b13070da"
     ],
-    "cue:litany:litany-of-loreto:en:ba58c80b87e6ab3a": [
+    "cue:litany:litany-of-loreto-6:en:ba58c80b87e6ab3a": [
      "clip:en:bm_george:9262b02d35800879-abcb5dfead0b",
      "clip:en:bm_george:5c87dccd204e5f80-1705b13070da"
     ],
-    "cue:litany:litany-of-loreto:en:3a543267efd5edfc": [
+    "cue:litany:litany-of-loreto-7:en:3a543267efd5edfc": [
      "clip:en:bm_george:ae6c22a123fdebf8-0086d1a7677f",
      "clip:en:bm_george:5c87dccd204e5f80-1705b13070da"
     ],
-    "cue:litany:litany-of-loreto:en:e400eb14555ce71a": [
+    "cue:litany:litany-of-loreto-8:en:e400eb14555ce71a": [
      "clip:en:bm_george:2d44d539a7095a7a-17a9f727ea6d",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:9683292811e8d0a8": [
+    "cue:litany:litany-of-loreto-9:en:9683292811e8d0a8": [
      "clip:en:bm_george:aa5553085510f79a-883d8f1db000",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:de379670605cb718": [
+    "cue:litany:litany-of-loreto-10:en:de379670605cb718": [
      "clip:en:bm_george:132ea5df8b66b46b-badb63d80d7f",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:98fe5e5617705788": [
+    "cue:litany:litany-of-loreto-11:en:98fe5e5617705788": [
      "clip:en:bm_george:82dcdbd51997a3f5-9449775cbee7",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:efc707276d0f6c83": [
+    "cue:litany:litany-of-loreto-12:en:efc707276d0f6c83": [
      "clip:en:bm_george:0c75e0699ef54840-36173fca6d8a",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:5e3ffce0d8a781d9": [
+    "cue:litany:litany-of-loreto-13:en:5e3ffce0d8a781d9": [
      "clip:en:bm_george:7a727ea2b0f0db1d-b7fe6dcdc5ae",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:ffba142a823bacfc": [
+    "cue:litany:litany-of-loreto-14:en:ffba142a823bacfc": [
      "clip:en:bm_george:5608f79184122ba4-6a307b7c3693",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:7c40c34401cbd7a8": [
+    "cue:litany:litany-of-loreto-15:en:7c40c34401cbd7a8": [
      "clip:en:bm_george:782cfa57ae82d046-1bb0bd69c05a",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:f81aac82c2b5d078": [
+    "cue:litany:litany-of-loreto-16:en:f81aac82c2b5d078": [
      "clip:en:bm_george:02dc223df58de885-bc2731e0f44c",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:fcd56ee579dc1527": [
+    "cue:litany:litany-of-loreto-17:en:fcd56ee579dc1527": [
      "clip:en:bm_george:69afa405f1797810-52279ab7ef95",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:54f69ebd8fa5659c": [
+    "cue:litany:litany-of-loreto-18:en:54f69ebd8fa5659c": [
      "clip:en:bm_george:616fc8448fca8de7-efda2e0cae48",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:496dd89fa4804b36": [
+    "cue:litany:litany-of-loreto-19:en:496dd89fa4804b36": [
      "clip:en:bm_george:abefa1b19a6fa095-63989a955862",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:6ee7ddd84b48713f": [
+    "cue:litany:litany-of-loreto-20:en:6ee7ddd84b48713f": [
      "clip:en:bm_george:fe6be29092cf05eb-5f32a770144f",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:000461fe201ed939": [
+    "cue:litany:litany-of-loreto-21:en:000461fe201ed939": [
      "clip:en:bm_george:3c5a67465f8e01d4-5cfc4bd9bbb9",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:4b90f42531a05278": [
+    "cue:litany:litany-of-loreto-22:en:4b90f42531a05278": [
      "clip:en:bm_george:ac6e9fe4ccf50d4d-87d7a8161dd4",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:6fff9edb8af7a99f": [
+    "cue:litany:litany-of-loreto-23:en:6fff9edb8af7a99f": [
      "clip:en:bm_george:8b62d2cda15ec48e-403838a1ab54",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:a17bc7cd284418a1": [
+    "cue:litany:litany-of-loreto-24:en:a17bc7cd284418a1": [
      "clip:en:bm_george:5f382d7c3c6638fc-4af7218b0ba2",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:f2a638c63f0a35b8": [
+    "cue:litany:litany-of-loreto-25:en:f2a638c63f0a35b8": [
      "clip:en:bm_george:987fab29683f34da-5f08ea0e5456",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:c2221638559c1021": [
+    "cue:litany:litany-of-loreto-26:en:c2221638559c1021": [
      "clip:en:bm_george:c9405ac7ca60fcab-125b2b93d8f6",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:58b49002b85d1208": [
+    "cue:litany:litany-of-loreto-27:en:58b49002b85d1208": [
      "clip:en:bm_george:46491924f54b92aa-599e23cbaec7",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:11afc6d195ae4f7d": [
+    "cue:litany:litany-of-loreto-28:en:11afc6d195ae4f7d": [
      "clip:en:bm_george:f12a5a0ddb922f21-0849fd761397",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:fb551686567a937a": [
+    "cue:litany:litany-of-loreto-29:en:fb551686567a937a": [
      "clip:en:bm_george:cdb001de84cfa68d-6178899be48a",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:76b886379c47a7d3": [
+    "cue:litany:litany-of-loreto-30:en:76b886379c47a7d3": [
      "clip:en:bm_george:2befabef929e14a9-70059f15b368",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:e35f443024399c18": [
+    "cue:litany:litany-of-loreto-31:en:e35f443024399c18": [
      "clip:en:bm_george:2c661c70b0e5be9d-38b215a1c779",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:ca3ea1c81c32da9c": [
+    "cue:litany:litany-of-loreto-32:en:ca3ea1c81c32da9c": [
      "clip:en:bm_george:3240ff6c8e846277-31e1bed4d832",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:4ce7cd7c4037fc57": [
+    "cue:litany:litany-of-loreto-33:en:4ce7cd7c4037fc57": [
      "clip:en:bm_george:1300cf3a8aa883a8-6f56e7acfd37",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:fb28ffd4209db538": [
+    "cue:litany:litany-of-loreto-34:en:fb28ffd4209db538": [
      "clip:en:bm_george:c0d7e1b1e55528c9-cf345a7e8d6d",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:64fd8d314d0ba329": [
+    "cue:litany:litany-of-loreto-35:en:64fd8d314d0ba329": [
      "clip:en:bm_george:13569486994d89ea-162d52837d23",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:7f6c3d0a89f9d3ae": [
+    "cue:litany:litany-of-loreto-36:en:7f6c3d0a89f9d3ae": [
      "clip:en:bm_george:294e36b510434b19-d86948768a23",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:af679a9856aa4b60": [
+    "cue:litany:litany-of-loreto-37:en:af679a9856aa4b60": [
      "clip:en:bm_george:30cafbec9f87b3a6-087ed7b241d2",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:b9ee2fbdaa079bba": [
+    "cue:litany:litany-of-loreto-38:en:b9ee2fbdaa079bba": [
      "clip:en:bm_george:4f5083252e4fea2e-7689d78ccb51",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:34a31017829c537b": [
+    "cue:litany:litany-of-loreto-39:en:34a31017829c537b": [
      "clip:en:bm_george:7607f829b93dd195-3569e7f8910d",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:de53cf9d9190123e": [
+    "cue:litany:litany-of-loreto-40:en:de53cf9d9190123e": [
      "clip:en:bm_george:0583dac350fdcfe1-4f6c49952106",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:74c4328c09e45ef1": [
+    "cue:litany:litany-of-loreto-41:en:74c4328c09e45ef1": [
      "clip:en:bm_george:fbd15470a91c92f8-0ccd0e8b854f",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:baad778ec7e4b3c8": [
+    "cue:litany:litany-of-loreto-42:en:baad778ec7e4b3c8": [
      "clip:en:bm_george:3c6696cfda3daccf-da53b34c7255",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:676366514d442b0f": [
+    "cue:litany:litany-of-loreto-43:en:676366514d442b0f": [
      "clip:en:bm_george:1000fa534c912dcc-be13d561e5d8",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:4df67bc766f0d392": [
+    "cue:litany:litany-of-loreto-44:en:4df67bc766f0d392": [
      "clip:en:bm_george:ef622cc970a781ca-ea3d496fac44",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:9128376e7e2c7320": [
+    "cue:litany:litany-of-loreto-45:en:9128376e7e2c7320": [
      "clip:en:bm_george:255a982999ac2cf0-93fd99fe5dc9",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:1e7a886b482ae39b": [
+    "cue:litany:litany-of-loreto-46:en:1e7a886b482ae39b": [
      "clip:en:bm_george:929bad1eb43e530b-02c80029b883",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:b86dcbb73cc4f44d": [
+    "cue:litany:litany-of-loreto-47:en:b86dcbb73cc4f44d": [
      "clip:en:bm_george:b148d226136189cb-68f6dedcdfbb",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:b106a76d942a5e0d": [
+    "cue:litany:litany-of-loreto-48:en:b106a76d942a5e0d": [
      "clip:en:bm_george:62dba3b48f69e00c-38d0d1534c9a",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:0b07b516f0250402": [
+    "cue:litany:litany-of-loreto-49:en:0b07b516f0250402": [
      "clip:en:bm_george:51f4494edb5d3d4e-51fcbbd517b6",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:de7e8d9199a5f48e": [
+    "cue:litany:litany-of-loreto-50:en:de7e8d9199a5f48e": [
      "clip:en:bm_george:0ddb773d8e504a08-4b2b1efe9b88",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:f0ab78bc2a1fdd23": [
+    "cue:litany:litany-of-loreto-51:en:f0ab78bc2a1fdd23": [
      "clip:en:bm_george:44dd9acff08638c3-e8c7c3bfc0d1",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:6b66045ec7a9fc06": [
+    "cue:litany:litany-of-loreto-52:en:6b66045ec7a9fc06": [
      "clip:en:bm_george:bbb3c6690c4fb204-b882f1c45fe3",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:0d85ae9feacde779": [
+    "cue:litany:litany-of-loreto-53:en:0d85ae9feacde779": [
      "clip:en:bm_george:456225e1d611bcd5-73a0223c75a2",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:a8c056c8f328b4df": [
+    "cue:litany:litany-of-loreto-54:en:a8c056c8f328b4df": [
      "clip:en:bm_george:8bd7c68bd58c874d-eeb12d66ae1a",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:ea700555d4e09c65": [
+    "cue:litany:litany-of-loreto-55:en:ea700555d4e09c65": [
      "clip:en:bm_george:7767a8f36b29a2a0-0ed788a9e3e7",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:6624fdb410162e2d": [
+    "cue:litany:litany-of-loreto-56:en:6624fdb410162e2d": [
      "clip:en:bm_george:a83f8dd43151516c-e7a54bd87250",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:8e9961164d0ef46e": [
+    "cue:litany:litany-of-loreto-57:en:8e9961164d0ef46e": [
      "clip:en:bm_george:feeb1c5d7a684514-3712e605095c",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:08bc82b96319753f": [
+    "cue:litany:litany-of-loreto-58:en:08bc82b96319753f": [
      "clip:en:bm_george:f2e4ca2da0aa92e5-011220c1b1e5",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:51ba9080c0467eef": [
+    "cue:litany:litany-of-loreto-59:en:51ba9080c0467eef": [
      "clip:en:bm_george:e1b3fe179f8af37b-6d5302c4c8f6",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:0c0210197f0392cf": [
+    "cue:litany:litany-of-loreto-60:en:0c0210197f0392cf": [
      "clip:en:bm_george:76ff54c6d905af5e-1fc6ff8c5776",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:c286b424f4e08dee": [
+    "cue:litany:litany-of-loreto-61:en:c286b424f4e08dee": [
      "clip:en:bm_george:7947515d4ace13f7-bea3569587f6",
      "clip:en:bm_george:36784271e1556eb2-22a1a362b7a4"
     ],
-    "cue:litany:litany-of-loreto:en:59035b2a482876bf": [
+    "cue:litany:litany-of-loreto-62:en:59035b2a482876bf": [
      "clip:en:bm_george:90190d850ab3595d-d526dd138fa9",
      "clip:en:bm_george:ac2f7739d5ca5f7a-3365aa729ad4"
     ],
-    "cue:litany:litany-of-loreto:en:edababc7dcbf06e9": [
+    "cue:litany:litany-of-loreto-63:en:edababc7dcbf06e9": [
      "clip:en:bm_george:90190d850ab3595d-d526dd138fa9",
      "clip:en:bm_george:980e48e75922343a-51ea80273d8f"
     ],
-    "cue:litany:litany-of-loreto:en:2143ceaa401403a6": [
+    "cue:litany:litany-of-loreto-64:en:2143ceaa401403a6": [
      "clip:en:bm_george:90190d850ab3595d-d526dd138fa9",
      "clip:en:bm_george:5c87dccd204e5f80-1705b13070da"
     ],
-    "cue:litany:litany-of-loreto:en:f753d7657e45c790": [
+    "cue:litany:litany-of-loreto-65:en:f753d7657e45c790": [
      "clip:en:bm_george:ca1ead6378ebf319-9626f3e4acec"
     ],
-    "cue:litany:litany-of-loreto:en:f18ae210125d2b49": [
+    "cue:litany:litany-of-loreto-66:en:f18ae210125d2b49": [
      "clip:en:bm_george:67c7db160905e57f-cb4b259cd577"
     ],
-    "cue:litany:litany-of-loreto:en:c5ff00c731357dd5": [
+    "cue:litany:litany-of-loreto-67:en:c5ff00c731357dd5": [
      "clip:en:bm_george:283a4beef218b6e6-d432133df101"
     ]
    },
-   "revision": "rev:38071696e14e32f8"
+   "revision": "rev:dcbd136dd627e631"
   },
   "rosary-extras-la": {
    "language": "la",
@@ -1685,273 +1689,277 @@
     }
    },
    "cues": {
-    "cue:litany:litany-of-loreto:la:e43415350d83cf36": [
+    "cue:litany:litany-of-loreto-0:la:e43415350d83cf36": [
      "clip:la:im_nicola:189850970cd5e694-ceb0aec534a5",
      "clip:la:im_nicola:189850970cd5e694-ceb0aec534a5"
     ],
-    "cue:litany:litany-of-loreto:la:d116193c621cf80c": [
+    "cue:litany:litany-of-loreto-1:la:d116193c621cf80c": [
      "clip:la:im_nicola:f7646396cf8874ee-244b4e55569e",
      "clip:la:im_nicola:f7646396cf8874ee-244b4e55569e"
     ],
-    "cue:litany:litany-of-loreto:la:34c1a010fffa5650": [
+    "cue:litany:litany-of-loreto-2:la:e43415350d83cf36": [
+     "clip:la:im_nicola:189850970cd5e694-ceb0aec534a5",
+     "clip:la:im_nicola:189850970cd5e694-ceb0aec534a5"
+    ],
+    "cue:litany:litany-of-loreto-3:la:34c1a010fffa5650": [
      "clip:la:im_nicola:ab0e92f8c2a922f3-b7b6027cd068",
      "clip:la:im_nicola:fa2637b9d9d4e9c4-1bfbdea94ef2"
     ],
-    "cue:litany:litany-of-loreto:la:d46f1c9b5a680216": [
+    "cue:litany:litany-of-loreto-4:la:d46f1c9b5a680216": [
      "clip:la:im_nicola:c46b7d7dc9a5ec96-650c0521a826",
      "clip:la:im_nicola:a725d3686f9e70e5-515f0800ce34"
     ],
-    "cue:litany:litany-of-loreto:la:119b7b3f96cde4b1": [
+    "cue:litany:litany-of-loreto-5:la:119b7b3f96cde4b1": [
      "clip:la:im_nicola:7c47462baa43c236-95c7b434c70a",
      "clip:la:im_nicola:a725d3686f9e70e5-515f0800ce34"
     ],
-    "cue:litany:litany-of-loreto:la:644203218b5ffb3e": [
+    "cue:litany:litany-of-loreto-6:la:644203218b5ffb3e": [
      "clip:la:im_nicola:e34e408e8998401f-65e3919b89e8",
      "clip:la:im_nicola:a725d3686f9e70e5-515f0800ce34"
     ],
-    "cue:litany:litany-of-loreto:la:3dcff9acfc964995": [
+    "cue:litany:litany-of-loreto-7:la:3dcff9acfc964995": [
      "clip:la:im_nicola:5f4442f4abf9e3fa-b0e85ee5f85d",
      "clip:la:im_nicola:a725d3686f9e70e5-515f0800ce34"
     ],
-    "cue:litany:litany-of-loreto:la:d824e7322aafa1f8": [
+    "cue:litany:litany-of-loreto-8:la:d824e7322aafa1f8": [
      "clip:la:im_nicola:abc3a20d6b0c7779-2649ab5ad780",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:4a63525cd4e8800a": [
+    "cue:litany:litany-of-loreto-9:la:4a63525cd4e8800a": [
      "clip:la:im_nicola:151128a38a0d7e0a-156d38dabb56",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:922b0350ac00b017": [
+    "cue:litany:litany-of-loreto-10:la:922b0350ac00b017": [
      "clip:la:im_nicola:3c36db0d6db29353-006206acc344",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:1719638127129d04": [
+    "cue:litany:litany-of-loreto-11:la:1719638127129d04": [
      "clip:la:im_nicola:6065e34d7ad5345e-cdb704b9f0c8",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:11cd6f5a9c303d57": [
+    "cue:litany:litany-of-loreto-12:la:11cd6f5a9c303d57": [
      "clip:la:im_nicola:9822429785269331-52d581f581ae",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:a5bcf739eeeeb977": [
+    "cue:litany:litany-of-loreto-13:la:a5bcf739eeeeb977": [
      "clip:la:im_nicola:5ba8e8ed8ea7be57-cb6b7637e885",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:7ccc122dbb68002b": [
+    "cue:litany:litany-of-loreto-14:la:7ccc122dbb68002b": [
      "clip:la:im_nicola:3e93032d66cfe7f7-64a1bfbef2ff",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:2d5dcb5aa1191487": [
+    "cue:litany:litany-of-loreto-15:la:2d5dcb5aa1191487": [
      "clip:la:im_nicola:336c6caaaa92f2b1-3556f0c486b3",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:498a0c16900b820c": [
+    "cue:litany:litany-of-loreto-16:la:498a0c16900b820c": [
      "clip:la:im_nicola:ae1e8b41bb851abf-0bc7f162558d",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:c2c1735f60cd4ba9": [
+    "cue:litany:litany-of-loreto-17:la:c2c1735f60cd4ba9": [
      "clip:la:im_nicola:642e69dbd997a08a-539a0f5f9522",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:6d41fd1a7d11ecd5": [
+    "cue:litany:litany-of-loreto-18:la:6d41fd1a7d11ecd5": [
      "clip:la:im_nicola:eb71fef43199ace4-82be1f00b761",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:1cd1d8189172a932": [
+    "cue:litany:litany-of-loreto-19:la:1cd1d8189172a932": [
      "clip:la:im_nicola:4eb8df0301a42222-b8f749178bf9",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:db9a8cce92ae0ebb": [
+    "cue:litany:litany-of-loreto-20:la:db9a8cce92ae0ebb": [
      "clip:la:im_nicola:d4d5bf1872847a0d-851419298b5a",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:77927ccaacc42755": [
+    "cue:litany:litany-of-loreto-21:la:77927ccaacc42755": [
      "clip:la:im_nicola:30f3df8bd1b31e0d-623fbaf2e701",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:bab6b3e03eef3d5f": [
+    "cue:litany:litany-of-loreto-22:la:bab6b3e03eef3d5f": [
      "clip:la:im_nicola:6366738f586082e0-8955d021f6c5",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:745639da9fa27503": [
+    "cue:litany:litany-of-loreto-23:la:745639da9fa27503": [
      "clip:la:im_nicola:5ab268b6601b09fe-c86b1971be00",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:e0a646d41a840659": [
+    "cue:litany:litany-of-loreto-24:la:e0a646d41a840659": [
      "clip:la:im_nicola:52e12ab14f55c894-95c2b99b6c30",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:2ce234a694679aa1": [
+    "cue:litany:litany-of-loreto-25:la:2ce234a694679aa1": [
      "clip:la:im_nicola:da814bfd2184a4f6-4137bb8edac0",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:374847c88fb5734e": [
+    "cue:litany:litany-of-loreto-26:la:374847c88fb5734e": [
      "clip:la:im_nicola:0148e6ef2996e719-63a8f5c56342",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:05f0bb83078bada8": [
+    "cue:litany:litany-of-loreto-27:la:05f0bb83078bada8": [
      "clip:la:im_nicola:7719392669bdf8c9-bedc385b4d3e",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:9a2f683b90478385": [
+    "cue:litany:litany-of-loreto-28:la:9a2f683b90478385": [
      "clip:la:im_nicola:0b8a0faf432dfafb-9d9ad54b5b33",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:4b68cd53477a4ae0": [
+    "cue:litany:litany-of-loreto-29:la:4b68cd53477a4ae0": [
      "clip:la:im_nicola:92351c99bf0788ad-0acf9d9ebda9",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:0c30a4ac1b0ec3c0": [
+    "cue:litany:litany-of-loreto-30:la:0c30a4ac1b0ec3c0": [
      "clip:la:im_nicola:0f4935827d5307b5-e7f1706c316f",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:fc9b7bb7c71a9445": [
+    "cue:litany:litany-of-loreto-31:la:fc9b7bb7c71a9445": [
      "clip:la:im_nicola:f267f799c7adb817-9cab8dec273e",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:59d3231920af1409": [
+    "cue:litany:litany-of-loreto-32:la:59d3231920af1409": [
      "clip:la:im_nicola:704595ac8eecf5a6-b5b7a1f2752f",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:9cea30da71cc67c0": [
+    "cue:litany:litany-of-loreto-33:la:9cea30da71cc67c0": [
      "clip:la:im_nicola:082e4acf05500f2f-fa98bda4a322",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:ed2f6a590880fb67": [
+    "cue:litany:litany-of-loreto-34:la:ed2f6a590880fb67": [
      "clip:la:im_nicola:784538940129a1ab-fbdb78386452",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:ffe83f491c2231f7": [
+    "cue:litany:litany-of-loreto-35:la:ffe83f491c2231f7": [
      "clip:la:im_nicola:67c438f394075e58-2aee20cffaac",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:4f26f3c36f80d1fc": [
+    "cue:litany:litany-of-loreto-36:la:4f26f3c36f80d1fc": [
      "clip:la:im_nicola:43b148fcb110853e-404fb6ff3f54",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:3751fcf3a481fc79": [
+    "cue:litany:litany-of-loreto-37:la:3751fcf3a481fc79": [
      "clip:la:im_nicola:61440b3bd5fb01af-ae3714823003",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:b333de25a8685fbe": [
+    "cue:litany:litany-of-loreto-38:la:b333de25a8685fbe": [
      "clip:la:im_nicola:a89ee8c562aa4f54-29c7ae30bdea",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:a9e5b81d850f8b90": [
+    "cue:litany:litany-of-loreto-39:la:a9e5b81d850f8b90": [
      "clip:la:im_nicola:c0be1a7f398821ca-2d0243177bdc",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:ddd543a46ceb3dbf": [
+    "cue:litany:litany-of-loreto-40:la:ddd543a46ceb3dbf": [
      "clip:la:im_nicola:fbdea0c27ae5be79-c4508578b269",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:a5168fcb05241bd2": [
+    "cue:litany:litany-of-loreto-41:la:a5168fcb05241bd2": [
      "clip:la:im_nicola:e2c84b9e0a872e92-aca3b5af2c2e",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:eaa58fa62d4e6384": [
+    "cue:litany:litany-of-loreto-42:la:eaa58fa62d4e6384": [
      "clip:la:im_nicola:c00e53608773bbc1-4d28d78a2827",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:b6b7f08b08e7fc96": [
+    "cue:litany:litany-of-loreto-43:la:b6b7f08b08e7fc96": [
      "clip:la:im_nicola:ad5e558ea1e1e9df-773597f7140f",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:115f3011e29f4798": [
+    "cue:litany:litany-of-loreto-44:la:115f3011e29f4798": [
      "clip:la:im_nicola:5097d434c015426d-7c6f6b6f7913",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:5b10e5d599150381": [
+    "cue:litany:litany-of-loreto-45:la:5b10e5d599150381": [
      "clip:la:im_nicola:2c2465173c95005f-6ce8cda784ac",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:6370b176ca215e03": [
+    "cue:litany:litany-of-loreto-46:la:6370b176ca215e03": [
      "clip:la:im_nicola:e82519cb4393459e-a4a3d3cc8ccd",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:70a93593a3311c6e": [
+    "cue:litany:litany-of-loreto-47:la:70a93593a3311c6e": [
      "clip:la:im_nicola:684f1be4e2fa96f3-348d5a6fe376",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:742f81d8610eb377": [
+    "cue:litany:litany-of-loreto-48:la:742f81d8610eb377": [
      "clip:la:im_nicola:916c0c266f0639fc-0793912d88e4",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:8e4c8b26114a1185": [
+    "cue:litany:litany-of-loreto-49:la:8e4c8b26114a1185": [
      "clip:la:im_nicola:62283c5d1f56766e-1cad9e133322",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:b0af301e9fa573e9": [
+    "cue:litany:litany-of-loreto-50:la:b0af301e9fa573e9": [
      "clip:la:im_nicola:c104fcfdf0dc3745-5dd41f2de160",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:a8ba6bb03e068276": [
+    "cue:litany:litany-of-loreto-51:la:a8ba6bb03e068276": [
      "clip:la:im_nicola:608342bb9a59125d-8ee26073b544",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:af5dcea010f3722c": [
+    "cue:litany:litany-of-loreto-52:la:af5dcea010f3722c": [
      "clip:la:im_nicola:ec79c47b1e0434ce-0c1644a91c79",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:e3efc41c12fb18e6": [
+    "cue:litany:litany-of-loreto-53:la:e3efc41c12fb18e6": [
      "clip:la:im_nicola:447dea9ddd4f8d58-b8f72ab7aac7",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:e2b60dda9cdc991c": [
+    "cue:litany:litany-of-loreto-54:la:e2b60dda9cdc991c": [
      "clip:la:im_nicola:fdf524d81c0469b2-028b9100cc27",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:a0724290f2252bb0": [
+    "cue:litany:litany-of-loreto-55:la:a0724290f2252bb0": [
      "clip:la:im_nicola:2de23496987ae48c-7b6db6f10e4a",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:bbf7e7cdc13f5639": [
+    "cue:litany:litany-of-loreto-56:la:bbf7e7cdc13f5639": [
      "clip:la:im_nicola:9032359097df6931-33510192f615",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:fb8363b8af69e497": [
+    "cue:litany:litany-of-loreto-57:la:fb8363b8af69e497": [
      "clip:la:im_nicola:8e11ce270ac07d67-41ae43a7d042",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:c49f5342adc32161": [
+    "cue:litany:litany-of-loreto-58:la:c49f5342adc32161": [
      "clip:la:im_nicola:22028c49877f05d8-a55d7c0d4565",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:93af8ffc52b38198": [
+    "cue:litany:litany-of-loreto-59:la:93af8ffc52b38198": [
      "clip:la:im_nicola:3a949899dd661b98-f7bb1f98cc41",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:22e669f0b605563b": [
+    "cue:litany:litany-of-loreto-60:la:22e669f0b605563b": [
      "clip:la:im_nicola:f7d7000f82dfeb91-51d454d64a2e",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:e03a7edb1ea2ba1c": [
+    "cue:litany:litany-of-loreto-61:la:e03a7edb1ea2ba1c": [
      "clip:la:im_nicola:0df40fa7197fb639-1395514703c8",
      "clip:la:im_nicola:77f36ed238454d2d-e5949b4a1488"
     ],
-    "cue:litany:litany-of-loreto:la:270ed3a83136a262": [
+    "cue:litany:litany-of-loreto-62:la:270ed3a83136a262": [
      "clip:la:im_nicola:1d22197edc978be9-03ea6018c0ba",
      "clip:la:im_nicola:f69d33eccb09fc4e-1ea666c3eab8"
     ],
-    "cue:litany:litany-of-loreto:la:9fb4fcb1627770a4": [
+    "cue:litany:litany-of-loreto-63:la:9fb4fcb1627770a4": [
      "clip:la:im_nicola:1d22197edc978be9-03ea6018c0ba",
      "clip:la:im_nicola:03610772bc7075c7-e44049c7927e"
     ],
-    "cue:litany:litany-of-loreto:la:d36d58736d42a054": [
+    "cue:litany:litany-of-loreto-64:la:d36d58736d42a054": [
      "clip:la:im_nicola:1d22197edc978be9-03ea6018c0ba",
      "clip:la:im_nicola:a725d3686f9e70e5-515f0800ce34"
     ],
-    "cue:litany:litany-of-loreto:la:44ea683ab3107616": [
+    "cue:litany:litany-of-loreto-65:la:44ea683ab3107616": [
      "clip:la:im_nicola:bbc442f1f5b9c86d-187d32bc04cb"
     ],
-    "cue:litany:litany-of-loreto:la:fdeb26bba0c6624d": [
+    "cue:litany:litany-of-loreto-66:la:fdeb26bba0c6624d": [
      "clip:la:im_nicola:1eaca3c033922b6b-569189c4e0c1"
     ],
-    "cue:litany:litany-of-loreto:la:0bdb04b28b60a577": [
+    "cue:litany:litany-of-loreto-67:la:0bdb04b28b60a577": [
      "clip:la:im_nicola:cc804df7d6003efa-5eaf6c58dd53"
     ]
    },
-   "revision": "rev:bdb4696d06e381cc"
+   "revision": "rev:231bd76398dc52a7"
   }
  }
 }

@@ -73,9 +73,16 @@ export default function CueListenBar({
       const pack = manifest.packs[packIds[language]];
       if (!pack) throw new Error("audio pack missing");
       const prefix = cuePrefix(language);
-      const matching = Object.entries(pack.cues).filter(([key]) =>
-        key.startsWith(prefix),
-      );
+      const matching = Object.entries(pack.cues)
+        .filter(
+          ([key]) =>
+            key.startsWith(prefix) && key.includes(`:${language}:`),
+        )
+        .sort(([a], [b]) => {
+          const indexOf = (key: string) =>
+            Number(key.match(/-(\d+):/)?.[1] ?? 0);
+          return indexOf(a) - indexOf(b);
+        });
       if (!matching.length) throw new Error("no audio cue for this prayer");
       const steps =
         mode === "lines"
