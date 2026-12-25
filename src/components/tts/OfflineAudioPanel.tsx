@@ -2,9 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSettingsStore } from "@/lib/store/settings";
-import type { PackStatus } from "@/lib/tts/packs";
+import { uniqueCachedClipBytes, type PackStatus } from "@/lib/tts/packs";
+import { loadTtsManifest } from "@/lib/tts/manifests";
 import {
+  downloadPackById,
   downloadTtsPack,
+  getPackStatusById,
+  removePackById,
   getCachedPackStatus,
   packIdForLanguage,
   removeTtsPack,
@@ -165,10 +169,21 @@ export default function OfflineAudioPanel() {
     if (!anyBusy) setOrderedLanguages(desiredOrder);
   }, [anyBusy, desiredOrder]);
 
-  const totalInstalledBytes = useMemo(
-    () => LANGUAGES.reduce((sum, language) => sum + (statuses[language]?.bytes ?? 0), 0),
-    [statuses],
-  );
+  const [totalInstalledBytes, setTotalInstalledBytes] = useState(0);
+  useEffect(() => {
+    let active = true;
+    const refreshTotal = async () => {
+      const manifest = await loadTtsManifest();
+      const { bytes } = await uniqueCachedClipBytes(manifest);
+      if (active) setTotalInstalledBytes(bytes);
+    };
+    void refreshTotal();
+    const timer = setInterval(() => void refreshTotal(), 1500);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [statuses]);
 
   const selectLanguage = (language: TtsLanguage) => {
     setTtsParallelLanguage(language);
@@ -468,6 +483,154 @@ export default function OfflineAudioPanel() {
           );
         })}
       </div>
+
+      <PackGroup
+        label="Rosary Extras (Litany of Loreto)"
+        packIds={{ en: "rosary-extras-en", la: "rosary-extras-la" }}
+      />
+      <PackGroup
+        label="Essential Prayers"
+        packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }}
+      />
+    </div>
+  );
+}
+
+function PackGroup({
+  label,
+  packIds,
+}: {
+  label: string;
+  packIds: Record<TtsLanguage, string>;
+}) {
+  const [statuses, setStatuses] = useState<Partial<Record<TtsLanguage, PackStatus>>>({});
+  const [busy, setBusy] = useState<Partial<Record<TtsLanguage, boolean>>>({});
+  const [progress, setProgress] = useState<
+    Partial<Record<TtsLanguage, { done: number; total: number }>>
+  >({});
+  const [error, setError] = useState<string | null>(null);
+
+  const refresh = useCallback(async () => {
+    const entries = await Promise.all(
+      LANGUAGES.map(async (language) => [
+        language,
+        await getPackStatusById(packIds[language]),
+      ] as const),
+    );
+    setStatuses(Object.fromEntries(entries));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [packIds.en, packIds.la]);
+
+  useEffect(() => {
+    void Promise.resolve().then(refresh);
+  }, [refresh]);
+
+  const download = async (language: TtsLanguage) => {
+    setBusy((prev) => ({ ...prev, [language]: true }));
+    setError(null);
+    try {
+      const status = await downloadPackById(packIds[language], (done, total) =>
+        setProgress((prev) => ({
+          ...prev,
+          [language]: {
+            done: Math.max(prev[language]?.done ?? 0, done),
+            total,
+          },
+        })),
+      );
+      setStatuses((prev) => ({ ...prev, [language]: status }));
+    } catch (err) {
+      setError(friendlyDownloadError(err));
+      await refresh();
+    } finally {
+      setBusy((prev) => ({ ...prev, [language]: false }));
+      setProgress((prev) => ({ ...prev, [language]: undefined }));
+    }
+  };
+
+  const remove = async (language: TtsLanguage) => {
+    setBusy((prev) => ({ ...prev, [language]: true }));
+    try {
+      const status = await removePackById(packIds[language]);
+      setStatuses((prev) => ({ ...prev, [language]: status }));
+    } finally {
+      setBusy((prev) => ({ ...prev, [language]: false }));
+    }
+  };
+
+  return (
+    <div className="space-y-2.5 border-t border-hairline pt-4">
+      <p className="text-sm font-medium text-ink">{label}</p>
+      {LANGUAGES.map((language) => {
+        const status = statuses[language];
+        const packProgress = progress[language];
+        const isBusy = Boolean(busy[language]);
+        return (
+          <section
+            key={language}
+            data-testid={`voice-pack-${packIds[language]}`}
+            className="rounded-md border border-hairline p-3"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-ink">
+                  {TTS_PACKS[language].label} · {TTS_PACKS[language].voice}
+                </p>
+                <p className="text-xs leading-snug text-muted" role="status">
+                  {packProgress
+                    ? `Downloading and verifying · ${packProgress.done}/${packProgress.total} clips`
+                    : !status
+                      ? "Checking installed audio…"
+                      : status.state === "installed"
+                        ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
+                        : status.state === "partial"
+                          ? `Partially downloaded · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
+                          : `Not downloaded · ${formatMiB(status.totalBytes)}`}
+                </p>
+              </div>
+              {status?.state === "installed" ? (
+                <button
+                  type="button"
+                  data-testid={`remove-pack-${packIds[language]}`}
+                  disabled={isBusy}
+                  onClick={() => void remove(language)}
+                  className="min-h-[44px] min-w-[104px] shrink-0 rounded-md border border-hairline px-4 text-sm text-muted disabled:opacity-45"
+                >
+                  {isBusy ? "Removing…" : "Remove"}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  data-testid={`download-pack-${packIds[language]}`}
+                  disabled={!status || isBusy}
+                  onClick={() => void download(language)}
+                  className="min-h-[44px] min-w-[104px] shrink-0 rounded-md border border-liturgical px-4 text-sm font-medium text-ink disabled:opacity-45"
+                >
+                  {packProgress
+                    ? "Downloading…"
+                    : status?.state === "partial"
+                      ? "Resume"
+                      : "Download"}
+                </button>
+              )}
+            </div>
+            {packProgress ? (
+              <progress
+                data-testid={`download-progress-${packIds[language]}`}
+                aria-label={`${label} ${language} download progress`}
+                value={packProgress.done}
+                max={packProgress.total}
+                className="mt-3 w-full"
+              />
+            ) : null}
+          </section>
+        );
+      })}
+      {error ? (
+        <p role="alert" className="rounded-md border border-rubric/50 p-3 text-sm text-rubric">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

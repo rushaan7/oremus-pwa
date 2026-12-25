@@ -16,6 +16,7 @@ export interface ListenBarSession {
   onToggle: () => void;
   onPrevious?: () => void;
   onNext?: () => void;
+  prevNextDisabled?: boolean;
   onLanguageChange: (language: TtsLanguage) => void;
   onRateChange: (rate: TtsRate) => void;
 }
@@ -43,6 +44,7 @@ export default function ListenBar({
     onToggle,
     onPrevious,
     onNext,
+    prevNextDisabled,
     onLanguageChange,
     onRateChange,
   } = session;
@@ -57,8 +59,10 @@ export default function ListenBar({
           <button
             type="button"
             aria-label="Previous cue"
+            aria-disabled={prevNextDisabled || undefined}
+            disabled={prevNextDisabled}
             onClick={onPrevious}
-            className="min-h-[44px] shrink-0 rounded-md border border-hairline px-3 text-sm text-ink"
+            className="min-h-[44px] shrink-0 rounded-md border border-hairline px-3 text-sm text-ink disabled:cursor-not-allowed disabled:opacity-45"
           >
             Previous
           </button>
@@ -77,8 +81,10 @@ export default function ListenBar({
           <button
             type="button"
             aria-label="Next cue"
+            aria-disabled={prevNextDisabled || undefined}
+            disabled={prevNextDisabled}
             onClick={onNext}
-            className="min-h-[44px] shrink-0 rounded-md border border-hairline px-3 text-sm text-ink"
+            className="min-h-[44px] shrink-0 rounded-md border border-hairline px-3 text-sm text-ink disabled:cursor-not-allowed disabled:opacity-45"
           >
             Next
           </button>

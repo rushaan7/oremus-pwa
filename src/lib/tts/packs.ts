@@ -66,16 +66,23 @@ export function validateTtsManifest(manifest: TtsManifest): void {
   if (manifest.cacheName !== CACHE) {
     throw new Error(`unexpected TTS cache name ${manifest.cacheName}`);
   }
-  const clipOwners = new Map<string, string>();
+  const clipOwners = new Map<string, { packId: string; clip: TtsClip }>();
   for (const [packId, pack] of Object.entries(manifest.packs)) {
     if (!pack.revision) throw new Error(`pack ${packId} has no revision`);
     const byText = new Map<string, string>();
     for (const [clipId, clip] of packClipEntries(pack)) {
       const owner = clipOwners.get(clipId);
-      if (owner && owner !== packId) {
-        throw new Error(`clip ${clipId} in both ${owner} and ${packId}`);
+      if (owner && owner.packId !== packId) {
+        // Shared clips (e.g. rosary-core lines reused by prayers-essential)
+        // may appear in several packs only with identical metadata.
+        if (JSON.stringify(owner.clip) !== JSON.stringify(clip)) {
+          throw new Error(
+            `clip ${clipId} differs between ${owner.packId} and ${packId}`,
+          );
+        }
+      } else {
+        clipOwners.set(clipId, { packId, clip });
       }
-      clipOwners.set(clipId, packId);
       if (clip.textHash && clip.inputHash) {
         const previous = byText.get(clip.textHash);
         if (previous && previous !== clip.inputHash) {
@@ -274,4 +281,25 @@ export async function pruneOrphanClips(manifest: TtsManifest): Promise<void> {
       await cache.delete(request);
     }
   }
+}
+
+/** Unique cached clip bytes across every pack (shared clips counted once). */
+export async function uniqueCachedClipBytes(
+  manifest: TtsManifest,
+): Promise<{ clips: number; bytes: number }> {
+  const byPath = new Map<string, number>();
+  for (const pack of Object.values(manifest.packs))
+    for (const clip of packClips(pack))
+      byPath.set(`/audio/tts/${clip.file}`, clipBytes(clip));
+  if (typeof caches === "undefined") return { clips: 0, bytes: 0 };
+  const cache = await caches.open(CACHE);
+  let clips = 0;
+  let bytes = 0;
+  for (const [path, size] of byPath) {
+    if (await cache.match(path)) {
+      clips += 1;
+      bytes += size;
+    }
+  }
+  return { clips, bytes };
 }
