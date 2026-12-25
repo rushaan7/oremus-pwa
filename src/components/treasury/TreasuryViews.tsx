@@ -16,6 +16,15 @@ import {
 } from "@/components/ui/SegmentedToggle";
 import type { LanguageMode } from "@/types";
 import { BilingualBlock } from "./BilingualBlock";
+import CueListenBar from "@/components/tts/CueListenBar";
+
+const CORE_PRAYER_SLUGS = new Set([
+  "sign-of-cross", "apostles-creed", "our-father", "hail-mary", "glory-be",
+  "fatima-prayer", "hail-holy-queen", "rosary-collect", "sub-tuum-praesidium",
+  "st-michael", "eternal-father", "sorrowful-passion", "holy-god-trisagion",
+  "divine-mercy-closing", "act-of-contrition", "seven-sorrows-versicle",
+  "seven-sorrows-collect",
+]);
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";
 import { hebrewToVulgate } from "@/lib/bible/psalm-bridge";
 import { getMissalReadingKey } from "@/lib/treasury/readings";
@@ -231,6 +240,7 @@ export function TreasuryIndex({
 }
 
 export function TreasuryDetail({ slug }: { slug: string }) {
+  const [activeLine, setActiveLine] = useState(-1);
   const pack = useTreasury();
   const item = pack?.items.find((i) => i.slug === slug);
   return (
@@ -266,6 +276,25 @@ export function TreasuryDetail({ slug }: { slug: string }) {
         </PaperCard>
       ) : (
         <div className="space-y-4">
+          {item.category === "essential" ? (
+            CORE_PRAYER_SLUGS.has(item.slug) ? (
+              <CueListenBar
+                packIds={{ en: "rosary-core-en", la: "rosary-core-la" }}
+                cuePrefix={(language) => `cue:prayer:${item.slug}:${language}:`}
+                mode="lines"
+                title={item.titleEn}
+                onActiveStep={setActiveLine}
+              />
+            ) : (
+              <CueListenBar
+                packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }}
+                cuePrefix={(language) => `cue:essential:${item.slug}:${language}:`}
+                mode="lines"
+                title={item.titleEn}
+                onActiveStep={setActiveLine}
+              />
+            )
+          ) : null}
           {item.sections.map((section, i) => (
             <PaperCard key={i} padding="lg" className="space-y-4">
               <div className="border-b border-hairline pb-3">
@@ -281,7 +310,7 @@ export function TreasuryDetail({ slug }: { slug: string }) {
                   <RubricText className="mt-2 block">{section.rubricEn}</RubricText>
                 ) : null}
               </div>
-              <BilingualBlock lines={section.lines} />
+              <BilingualBlock lines={section.lines} activeLine={i === 0 ? activeLine : -1} />
             </PaperCard>
           ))}
         </div>

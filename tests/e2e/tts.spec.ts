@@ -531,3 +531,57 @@ test("concurrent downloads stay monotonic and bead seeks move audio", async ({
   await expect(audioButton).toHaveText("Resume");
   expect(errors).toEqual([]);
 });
+
+test("multi-pack offline audio progress, essential playback highlight, ref-counted remove", async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(String(error)));
+
+  await page.goto("/settings/audio");
+  await expect(page.getByTestId("offline-audio-panel")).toContainText(
+    "Rosary Extras (Litany of Loreto)",
+  );
+  await expect(page.getByTestId("offline-audio-panel")).toContainText(
+    "Essential Prayers",
+  );
+
+  await page.getByTestId("download-pack-en").click();
+  await expect(page.getByTestId("voice-pack-en")).toContainText(
+    "Installed and verified · 46/46 clips",
+    { timeout: 60_000 },
+  );
+  await page.getByTestId("download-pack-prayers-essential-en").click();
+  await expect(page.getByTestId("voice-pack-prayers-essential-en")).toContainText(
+    /Installed and verified · \d+\/\d+ clips/,
+    { timeout: 90_000 },
+  );
+  await page.getByTestId("download-pack-rosary-extras-en").click();
+  await expect(page.getByTestId("voice-pack-rosary-extras-en")).toContainText(
+    /Installed and verified · \d+\/\d+ clips/,
+    { timeout: 90_000 },
+  );
+
+  // Essential Prayer ListenBar playback + active-line highlight.
+  await page.goto("/prayers/nicene-creed");
+  const cueButton = page.getByTestId("cue-listen-button");
+  await expect(cueButton).toContainText("Listen");
+  await cueButton.click();
+  await expect(cueButton).toHaveText("Pause", { timeout: 30_000 });
+  await expect(page.locator("[data-active-line]")).toHaveCount(1);
+  await cueButton.click();
+  await expect(cueButton).toHaveText("Resume");
+
+  // Ref-counted remove: essential/extras removal keeps rosary-core installed.
+  await page.goto("/settings/audio");
+  await page.getByTestId("remove-pack-prayers-essential-en").click();
+  await expect(page.getByTestId("voice-pack-en")).toContainText(
+    "Installed and verified · 46/46 clips",
+  );
+  await page.getByTestId("remove-pack-rosary-extras-en").click();
+  await expect(page.getByTestId("voice-pack-en")).toContainText(
+    "Installed and verified · 46/46 clips",
+  );
+  expect(errors).toEqual([]);
+});

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import CueListenBar from "@/components/tts/CueListenBar";
 import { HelpCircle } from "lucide-react";
 import { pickLatinText, type ResolvedPrayerEntry } from "@/lib/rosary/packs";
 import type {
@@ -151,8 +152,19 @@ function LitanyView({
   showLatinAccents: boolean;
   showChantMarkers: boolean;
 }) {
+  const [activePetition, setActivePetition] = useState(-1);
+  const petitionOffsets = litany.sections.map((_, i) =>
+    litany.sections.slice(0, i).reduce((a, sec) => a + sec.petitions.length, 0),
+  );
   return (
     <div className="space-y-6">
+      <CueListenBar
+        packIds={{ en: "rosary-extras-en", la: "rosary-extras-la" }}
+        cuePrefix={(language) => `cue:litany:litany-of-loreto:${language}:`}
+        mode="steps"
+        title="Litany of Loreto"
+        onActiveStep={setActivePetition}
+      />
       {litany.rubric ? (
         <p className="text-sm">
           <RubricText>
@@ -173,11 +185,15 @@ function LitanyView({
           ) : null}
 
           <div className="space-y-2">
-            {section.petitions.map((petition, idx) => (
+            {section.petitions.map((petition, idx) => {
+              const globalIdx = petitionOffsets[sectionIdx]! + idx;
+              return (
               <div
                 key={`${litany.id}-sec-${sectionIdx}-p-${idx}`}
+                data-active-line={globalIdx === activePetition || undefined}
                 className={cn(
                   "border-b border-hairline/50 pb-2 last:border-b-0 last:pb-0",
+                  globalIdx === activePetition && "rounded bg-elevated px-1 -mx-1",
                   languageMode === "parallel"
                     ? "grid gap-2 md:grid-cols-2 md:gap-6"
                     : "flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4",
@@ -219,7 +235,8 @@ function LitanyView({
                   </>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       ))}

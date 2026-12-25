@@ -365,3 +365,23 @@ export function stopTtsPlayback(): void {
   player.stop();
   emit({ status: "idle", prepared: false, error: null, hasPlayed: false });
 }
+
+/** Generic pack operations over the merged lazy manifests (all groups). */
+export async function getPackStatusById(packId: string): Promise<PackStatus> {
+  const { loadTtsManifest } = await import("./manifests");
+  return getPackStatus(packId, await loadTtsManifest());
+}
+
+export async function downloadPackById(
+  packId: string,
+  onProgress?: (completed: number, total: number) => void,
+): Promise<PackStatus> {
+  const { loadTtsManifest } = await import("./manifests");
+  return downloadPack(packId, await loadTtsManifest(), { onProgress });
+}
+
+export async function removePackById(packId: string): Promise<PackStatus> {
+  const { loadTtsManifest } = await import("./manifests");
+  stopTtsPlayback();
+  return removePack(packId, await loadTtsManifest());
+}
