@@ -14,6 +14,7 @@ Latin goes to KModel as IPA; no eSpeak phonemization. English goes through KPipe
 import argparse
 import hashlib
 import json
+import os
 import platform
 import re
 import shutil
@@ -542,6 +543,9 @@ def build_pack(units, la_voice, la_speed, en_voices, en_speed):
     if MANIFEST.exists():
         require(json.loads(MANIFEST.read_text("utf-8")).get("status") != "approved",
                 f"{MANIFEST} is approved: refusing to overwrite it")
+    require(os.environ.get("OREMUS_TTS_SANDBOX") == "1",
+            "legacy build_pack refuses to wipe public/audio/tts; "
+            "set OREMUS_TTS_SANDBOX=1 only in a throwaway sandbox")
     kokoro = Kokoro()
     shutil.rmtree(PACK_AUDIO, ignore_errors=True)
     plan = [("la", la_voice, la_speed, kokoro.latin)]

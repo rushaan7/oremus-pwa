@@ -31,8 +31,8 @@ export const TTS_PACKS: Record<
   TtsLanguage,
   { packId: string; label: string; voice: string }
 > = {
-  en: { packId: "rosary-core-en", label: "English", voice: "bm_george" },
-  la: { packId: "rosary-core-la", label: "Latin", voice: "im_nicola" },
+  en: { packId: "rosary-core-en", label: "English", voice: "George (British English)" },
+  la: { packId: "rosary-core-la", label: "Latin", voice: "Nicola (Latin)" },
 };
 
 export interface TtsPlaybackState {
