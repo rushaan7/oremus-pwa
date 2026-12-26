@@ -30,9 +30,9 @@ for (const pack of packs) {
     (item.sections ?? []).forEach((section, si) => {
       addOccurrence('en', section.titleEn, `${item.slug}-s${si}-heading`, headers);
       addOccurrence('la', section.titleLa, `${item.slug}-s${si}-heading`, headers);
-      (section.lines ?? []).forEach((line, li) => {
-        addOccurrence('la', line.la, `${item.slug}-s${si}-l${li}`, occurrences);
-        addOccurrence('en', line.en, `${item.slug}-s${si}-l${li}`, occurrences);
+      (section.lines?.la ?? []).forEach((line, li) => {
+        addOccurrence('la', line, `${item.slug}-s${si}-l${li}`, occurrences);
+        }); (section.lines?.en ?? []).forEach((line, li) => { addOccurrence('en', line, `${item.slug}-s${si}-l${li}`, occurrences);
       });
     });
   }
