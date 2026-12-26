@@ -1077,7 +1077,7 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                   {[1, 2, 3, 4, 5].map((d) => (
                     <HapticTrigger key={d} kind="transition" ariaLabel={`Decade ${d}`}
                       onAction={() => handleJumpToStep(getGroupStartIndex(plan.steps, d))}
-                      className="relative min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-hairline bg-page px-2 text-xs text-ink transition-colors">
+                      className="relative min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page px-2 text-xs text-ink transition-colors">
                       {currentStep.groupContext?.number === d ? <motion.span layoutId="decade-pill" transition={SPRING_PILL} className="absolute inset-0 rounded-full border border-liturgical bg-card" /> : null}
                       <span className="relative">{d}</span>
                     </HapticTrigger>
