@@ -1,6 +1,6 @@
 import { execSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { cueKeyOf, normalizeText, textHashOf } from './manifest-builder.ts';
+import { cueKeyOf, textHashOf } from './manifest-builder.ts'; import { sanitizeSpeakable } from './sanitize.ts';
 
 const packs = (process.env.PACKS || process.argv[2] || '').split(',').map((s) => s.trim()).filter(Boolean);
 if (!packs.length) throw new Error('PACKS is required');
@@ -18,7 +18,7 @@ for (const pack of packs) {
   const occurrences = [];
   const headers = [];
   const addOccurrence = (lang, raw, id, list) => {
-    const text = normalizeText(raw);
+    const text = sanitizeSpeakable(raw);
     if (!text) return;
     if (bad(id)) throw new Error(`${pack}: invalid occurrence id ${id}`);
     list.push({ id, lang, hash: textHashOf(text) });
