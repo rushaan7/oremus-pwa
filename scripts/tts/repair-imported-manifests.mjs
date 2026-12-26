@@ -65,7 +65,7 @@ for (const pack of packs) {
   totalRepaired += repaired;
   const clips = Object.values(manifest.clips ?? {});
   let undefinedNull = 0;
-  for (const clip of clips) for (const f of ['clipId', 'file', 'sha256', 'lang', 'textHash']) if (bad(clip[f])) undefinedNull += 1;
+  for (const clip of clips) for (const f of ['clipId', 'file', 'lang', 'textHash', 'sha256']) if (bad(clip[f])) { undefinedNull++; console.error('bad clip', pack, f, JSON.stringify(clip)); }
   for (const entry of reused) for (const f of ['unitId', 'cue', 'lang', 'textHash', 'clipId']) if (bad(entry[f])) { undefinedNull++; console.error('bad reused', pack, f, JSON.stringify(entry)); }
   if (undefinedNull) throw new Error(`${pack}: ${undefinedNull} undefined/null fields after repair`);
   const cues = new Set();
