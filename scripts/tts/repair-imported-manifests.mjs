@@ -24,7 +24,7 @@ for (const pack of packs) {
     list.push({ id, lang, hash: textHashOf(text) });
   };
   for (const item of treasury.items ?? []) {
-    if (item.category !== pack) continue;
+    if (item.category !== ({ litanies: 'litany', rites: 'rite' }[pack] ?? pack)) continue;
     addOccurrence('en', item.titleEn, `${item.slug}-title`, headers);
     addOccurrence('la', item.titleLa, `${item.slug}-title`, headers);
     (item.sections ?? []).forEach((section, si) => {
