@@ -92,14 +92,14 @@ for (const pack of packs) {
 
 let shipped = 0;
 let shippedChanged = 0;
-for (const path of ['src/lib/tts/manifest.json', 'src/lib/tts/manifest-essential.json', 'src/lib/tts/manifest-extras.json']) {
-  const collect = (m) => Object.values(m.packs ?? {}).flatMap((p) => p.clips ?? []);
+for (const path of ['src/lib/tts/manifest.json']) {
+  const collect = (m) => [...Object.values(m.clips ?? {}), ...Object.values(m.packs ?? {}).flatMap((p) => Object.values(p.clips ?? {}))];
   
   
   
-  const current = JSON.parse(readFileSync(path, 'utf8'));
+  const current = { clips: collect(JSON.parse(readFileSync(path, 'utf8'))) };
   let head = null;
-  try { head = JSON.parse(execSync(`git show HEAD:${path}`, { encoding: 'utf8' })); } catch { head = null; }
+  try { head = { clips: collect(JSON.parse(execSync(`git show HEAD:${path}`, { encoding: 'utf8' }))) }; } catch { head = null; }
   for (const clip of Object.values(current.clips ?? {})) {
     shipped += 1;
     const before = head ? Object.values(head.clips ?? {}).find((c) => c.id === clip.id) : null;
