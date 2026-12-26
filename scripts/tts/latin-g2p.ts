@@ -9,7 +9,9 @@ export function latinToIpa(input:string, accented?:string):string{
   const word=raw.replace(/[^A-Za-zÀ-ÿæœÆŒáéíóúýǽǼ]/g,"");
   if(!word)continue;
   if(!accented && !(word.toLowerCase() in lexicon)) throw new Error(`unknown Latin word: ${word}`);
-  const ov=OVERRIDES[word.toLowerCase()]; if(ov){{out.push(ov);continue}} let w=word.toLowerCase().replace(/ǽ/g,"ˈæ").replace(/á/g,"ˈa").replace(/é/g,"ˈe").replace(/í/g,"ˈi").replace(/ó/g,"ˈo").replace(/ú/g,"ˈu");
+  const lex=(lexicon as Record<string,string>)[word.toLowerCase()];
+  const effective=(!accented && lex && /[áéíóúý]/.test(lex)) ? lex : word;
+  const ov=OVERRIDES[word.toLowerCase()]; if(ov){{out.push(ov);continue}} let w=effective.toLowerCase().replace(/ǽ/g,"ˈæ").replace(/á/g,"ˈa").replace(/é/g,"ˈe").replace(/í/g,"ˈi").replace(/ó/g,"ˈo").replace(/ú/g,"ˈu");
   if(w==="mihi")w="miki"; if(w==="nihil")w="nikil"; if(w==="iesum")w="jesum"; if(w==="eius")w="ejus";
   w=w.replace(/y/g,"i").replace(/æ/g,"ɛ").replace(/œ/g,"ɛ").replace(/ae/g,"ɛ").replace(/oe/g,"ɛ")
    .replace(/ch/g,"k").replace(/ph/g,"f").replace(/th/g,"t").replace(/h/g,"")
