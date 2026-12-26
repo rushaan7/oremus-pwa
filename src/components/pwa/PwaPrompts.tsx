@@ -36,7 +36,7 @@ export function InstallPrompt() {
 
   if (!mounted || dismissed || standalone || (!deferred && !isIos)) return null;
   return (
-    <div className="mx-auto my-4 max-w-md rounded-lg border border-hairline bg-card p-4 shadow-xl lg:bottom-6" role="dialog" aria-label="Install Oremus">
+    <div className="fixed inset-x-4 bottom-24 z-[70] mx-auto max-w-md rounded-lg border border-hairline bg-card p-4 shadow-xl" role="dialog" aria-label="Install Oremus">
       <div className="flex items-start justify-between gap-3">
         <p className="font-serif text-lg text-ink">Install Oremus</p>
         <button type="button" onClick={() => setDismissed(true)} aria-label="Dismiss install prompt" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-muted hover:text-ink">

@@ -303,6 +303,11 @@ export default function OfflineAudioPanel() {
       className="space-y-3 border-t border-hairline pt-4"
       data-testid="offline-audio-panel"
     >
+      <p className="text-xs text-muted" role="status">
+        Total installed audio: {formatMiB(totalInstalledBytes)}
+        {storageEstimate ? ` · Device storage used: ${storageEstimate}` : ""}
+      </p>
+
       <div>
         <p className="text-sm font-medium text-ink">Rosary Core</p>
         <p className="mt-0.5 text-xs text-muted">
@@ -312,11 +317,6 @@ export default function OfflineAudioPanel() {
             : ""}
         </p>
       </div>
-
-      <p className="text-xs text-muted" role="status">
-        Total installed audio: {formatMiB(totalInstalledBytes)}
-        {storageEstimate ? ` · Device storage used: ${storageEstimate}` : ""}
-      </p>
 
       {showIosTip ? (
         <p className="flex items-start gap-2 rounded-md border border-hairline bg-page/40 p-2.5 text-xs leading-snug text-muted">
@@ -420,7 +420,7 @@ export default function OfflineAudioPanel() {
                         : status.state === "installed"
                           ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
                           : status.state === "partial"
-                            ? `Partially downloaded · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
+                            ? `Shared core clips installed · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
                             : `Not downloaded · ${formatMiB(status.totalBytes)}`}
                   </p>
                 </div>
@@ -584,7 +584,7 @@ function PackGroup({
                       : status.state === "installed"
                         ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
                         : status.state === "partial"
-                          ? `Partially downloaded · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
+                          ? `Shared core clips installed · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
                           : `Not downloaded · ${formatMiB(status.totalBytes)}`}
                 </p>
               </div>

@@ -28,7 +28,7 @@ export function CalendarView() {
   return (
     <div className="space-y-6">
       <header className="space-y-2 border-b border-hairline pb-5">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">Ordo · romcal offline</p>
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">Ordo · General Roman Calendar</p>
         <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">Liturgical Calendar</h1>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => move(-1)} className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">← Prev</button>

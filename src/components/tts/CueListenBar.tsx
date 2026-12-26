@@ -45,8 +45,10 @@ export default function CueListenBar({
   const [stepCount, setStepCount] = useState<number | null>(null);
   const playerRef = useRef<TtsPlayer | null>(null);
   const stepRef = useRef(0);
+  const generationRef = useRef(0);
 
   const stop = useCallback(() => {
+    generationRef.current += 1;
     playerRef.current?.stop();
     setPlaying(false);
     setPrepared(false);
@@ -66,10 +68,12 @@ export default function CueListenBar({
   }, [language, packIds]);
 
   const prepare = useCallback(async () => {
+    const generation = ++generationRef.current;
     setPreparing(true);
     setError(null);
     try {
       const manifest = await loadTtsManifest();
+      if (generation !== generationRef.current) return false;
       const pack = manifest.packs[packIds[language]];
       if (!pack) throw new Error("audio pack missing");
       const prefix = cuePrefix(language);

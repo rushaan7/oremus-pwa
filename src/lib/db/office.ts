@@ -102,11 +102,9 @@ export async function importByoOfficePack(
 
 export async function getByoOfficePack(): Promise<ByoOfficePack | null> {
   if (!isIndexedDbAvailable()) return null;
-  const rows = await getDb()
-    .liturgicalPacks.where("isByo")
-    .equals(1)
-    .toArray()
-    .catch(() => []);
+  // IndexedDB cannot index booleans; filter in JS.
+  const rows = (await getDb().liturgicalPacks.toArray().catch(() => []))
+    .filter((r) => r.isByo);
   const row = rows[rows.length - 1];
   if (!row) return null;
   const parsed = ByoOfficePackSchema.safeParse(row.payload);

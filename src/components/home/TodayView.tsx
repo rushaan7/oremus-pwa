@@ -63,11 +63,12 @@ export function TodayView() {
   const [liturgicalDay, setLiturgicalDay] = useState<LiturgicalDayInfo | null>(null);
   const [prayerLogCount, setPrayerLogCount] = useState<number | null>(null);
   const recommendedSetLabel = useMemo(() => {
+    if (clientDateBucket === "ssr") return null;
     const loaded = loadStarterPacks();
     if (!loaded.ok) return null;
     const setId = getRecommendedMysterySet(loaded.packs.rosary);
     return loaded.packs.rosary.sets[setId].title.en;
-  }, []);
+  }, [clientDateBucket]);
 
   useEffect(() => {
     let active = true;
@@ -119,7 +120,7 @@ export function TodayView() {
     {
       href: "/rosary",
       icon: Flame,
-      title: "Prayer Log",
+      title: "History",
       detail:
         prayerLogCount === null
           ? "Private streaks & history on this device"
