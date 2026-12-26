@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { cueKeyOf, normalizeText, textHashOf } from './manifest-builder.ts';
 
 const packs = (process.env.PACKS || process.argv[2] || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -90,20 +90,22 @@ for (const pack of packs) {
   console.log(`${pack}: clips=${clips.length} reused=${reused.length} repaired=${repaired} occurrences=${occurrences.length} headers=${headersResolved}/${headers.length} undefinedNull=0 collisions=0`);
 }
 
+const shippedPaths = ['src/lib/tts/manifest.json', 'src/lib/tts/manifest-essential.json', 'src/lib/tts/manifest-extras.json'];
 let shipped = 0;
 let shippedChanged = 0;
-for (const name of readdirSync('src/lib/tts')) {
-  if (!/^manifest-.*\.json$/.test(name)) continue;
-  const pack = name.replace(/^manifest-/, '').replace(/\.json$/, '');
-  if (packs.includes(pack)) continue;
-  const path = `src/lib/tts/${name}`;
-  const current = JSON.parse(readFileSync(path, 'utf8'));
-  let head = null;
-  try { head = JSON.parse(execSync(`git show HEAD:${path}`, { encoding: 'utf8' })); } catch { head = null; }
-  for (const clip of Object.values(current.clips ?? {})) {
+const collect = (manifest) => {
+  const out = [];
+  for (const pack of Object.values(manifest.packs ?? {})) out.push(...Object.values(pack.clips ?? {}));
+  return out;
+};
+for (const path of shippedPaths) {
+  const current = collect(JSON.parse(readFileSync(path, 'utf8')));
+  let head = [];
+  try { head = collect(JSON.parse(execSync(`git show HEAD:${path}`, { encoding: 'utf8' }))); } catch { head = []; }
+  const headById = new Map(head.map((c) => [c.clipId, c.sha256]));
+  for (const clip of current) {
     shipped += 1;
-    const before = head ? Object.values(head.clips ?? {}).find((c) => c.clipId === clip.clipId) : null;
-    if (!before || before.sha256 !== clip.sha256) shippedChanged += 1;
+    if (headById.get(clip.clipId) !== clip.sha256) shippedChanged += 1;
   }
 }
 console.log(`shipped clips=${shipped} shaChanged=${shippedChanged} totalRepaired=${totalRepaired}`);
