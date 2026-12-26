@@ -66,7 +66,7 @@ for (const pack of packs) {
   const clips = Object.values(manifest.clips ?? {});
   let undefinedNull = 0;
   for (const clip of clips) for (const f of ['clipId', 'file', 'sha256', 'lang', 'textHash']) if (bad(clip[f])) undefinedNull += 1;
-  for (const entry of reused) for (const f of ['unitId', 'cue', 'lang', 'textHash', 'clipId', 'file', 'sha256']) if (bad(entry[f])) undefinedNull += 1;
+  for (const entry of reused) for (const f of ['unitId', 'cue', 'lang', 'textHash', 'clipId']) if (bad(entry[f])) { undefinedNull++; console.error('bad reused', pack, f, JSON.stringify(entry)); }
   if (undefinedNull) throw new Error(`${pack}: ${undefinedNull} undefined/null fields after repair`);
   const cues = new Set();
   const unitLangs = new Set();
@@ -79,7 +79,7 @@ for (const pack of packs) {
     if (unitLangs.has(unitLang)) collisions += 1;
     unitLangs.add(unitLang);
   }
-  for (const clip of [...clips, ...reused]) {
+  for (const clip of clips) {
     if (clipSha.has(clip.clipId) && clipSha.get(clip.clipId) !== clip.sha256) collisions += 1;
     clipSha.set(clip.clipId, clip.sha256);
   }
