@@ -43,7 +43,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install kokoro misaki transformers huggingface_hub spacy espeakng-loader phonemizer-fork numpy
-          pip install "en_core_web_sm==3.8.0"
+          python -m spacy download en_core_web_sm
 
       - name: Record audition items
         run: |
