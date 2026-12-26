@@ -41,8 +41,8 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install kokoro misaki transformers huggingface_hub spacy espeakng-loader phonemizer-fork numpy
+          pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install torch==2.9.1 kokoro==0.9.4 "misaki[en]==0.9.4" transformers==4.57.1 huggingface_hub==0.36.0 spacy==3.8.7 "click==8.1.8" numpy==2.2.6 espeakng-loader phonemizer-fork --extra-index-url https://download.pytorch.org/whl/cpu
           python -m spacy download en_core_web_sm
 
       - name: Record audition items
@@ -55,7 +55,7 @@ jobs:
           - AB (A/B voice comparison)
           - sanitizer
           - chunked rites
-          Generated audio is artifact-only and must not be committed.
+          Generated audio is uploaded only as a short-lived GitHub Actions artifact.
           EOF
 
       - name: Build units and audition units
