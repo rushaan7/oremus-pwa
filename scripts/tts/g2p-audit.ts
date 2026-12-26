@@ -91,7 +91,7 @@ const audition = [
       .sections[0].lines.la[0],
   ]),
 ].slice(0, 30);
-writeFileSync(
+if (process.argv.includes("--write-audition")) writeFileSync(
   "scripts/tts/latin-audition-list.md",
   [
     "# Latin audition list (PR 3a)",
