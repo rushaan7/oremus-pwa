@@ -73,7 +73,7 @@ jobs:
             const units: Unit[] = []; const reused: Reused[] = []; reusedByPack.set(packName, reused);
             const add = (lang: Lang, raw: string, id: string) => {
               const text = sanitizeSpeakable(raw);
-              if (!text) return;
+              if (!text) return;                              if(!id||id.includes("undefined")||id.includes("null"))throw(Error("invalidunitid"+id  ));
               const hash = createHash("sha256").update(text).digest("hex");
               const committed = committedByKey.get(`${lang}:${hash}`); const pendingUnit = pendingByKey.get(`${lang}:${hash}`); const firstSeen = seen.get(`${packName}:${lang}:${hash}`); if (committed || firstSeen || existing[lang].has(hash)) { reused.push({ unitId: id, cue: cueKeyOf(packName, id, lang, [hash]), lang, textHash: hash, clipId: committed?.clipId ?? null, file: committed?.file ?? null, sha256: committed?.sha256 ?? null, source: committed?.source ?? (firstSeen ? `pack:${firstSeen.pack}:${firstSeen.unitId}` : "existing"), sourceCue: committed?.sourceCue ?? null }); return; }
               const key = `${packName}:${lang}:${hash}`;
@@ -85,8 +85,8 @@ jobs:
             for (const item of treasury.items) {
               if (item.category !== category) continue;
               item.sections.forEach((section: any, sectionIndex: number) => {
-                (section.lines.la ?? []).forEach((line: string, lineIndex: number) => add("la", line, `${item.id}-s${sectionIndex}-l${lineIndex}`));
-                (section.lines.en ?? []).forEach((line: string, lineIndex: number) => add("en", line, `${item.id}-s${sectionIndex}-l${lineIndex}`));
+                (section.lines.la ?? []).forEach((line: string, lineIndex: number) => add("la", line, `${item.slug}-s${sectionIndex}-l${lineIndex}`));
+                (section.lines.en ?? []).forEach((line: string, lineIndex: number) => add("en", line, `${item.slug}-s${sectionIndex}-l${lineIndex}`));
               });
             }
             unitsByPack.set(packName, units);
