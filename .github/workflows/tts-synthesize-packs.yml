@@ -91,7 +91,7 @@ jobs:
             }
             unitsByPack.set(packName, units);
             const la = units.filter((u) => u.lang === "la").length; const en = units.filter((u) => u.lang === "en").length; const reusedLa = reused.filter((r) => r.lang === "la").length; const reusedEn = reused.filter((r) => r.lang === "en").length; if (la + en !== units.length || reusedLa + reusedEn !== reused.length) throw new Error(`${packName}: LA/EN counter drift units la=${la} en=${en} total=${units.length} reused la=${reusedLa} en=${reusedEn} total=${reused.length}`);
-            console.log(`${packName} (${category}): la=${la} en=${units.length - la} total=${units.length}`);
+            console.log(`${packName} (${category}): la=${la} en=${en} reusedLa=${reusedLa} reusedEn=${reusedEn} total=${units.length}`);
           }
           const totalNewUnits = [...unitsByPack.values()].reduce((sum, units) => sum + units.length, 0);
           console.log(`total new units across all packs: ${totalNewUnits} (expected ${EXPECTED_TOTAL_NEW_UNITS})`);
