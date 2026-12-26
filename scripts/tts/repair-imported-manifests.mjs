@@ -91,9 +91,9 @@ for (const pack of packs) {
 }
 
 let shipped = 0;
-let shippedChanged = 0;
-for (const path of ['src/lib/tts/manifest.json']) {
-  const collect = (m) => [...Object.values(m.clips ?? {}), ...Object.values(m.packs ?? {}).flatMap((p) => Object.values(p.clips ?? {}))];
+let shippedChanged = 0; const seenShipped = new Set();
+for (const path of ['src/lib/tts/manifest.json', 'src/lib/tts/manifest-essential.json', 'src/lib/tts/manifest-extras.json']) {
+  const collect = (m) => [...Object.entries(m.clips ?? {}).map(([id, c]) => ({ id, ...c })), ...Object.values(m.packs ?? {}).flatMap((p) => Object.entries(p.clips ?? {}).map(([id, c]) => ({ id, ...c })))];
   
   
   
@@ -101,7 +101,7 @@ for (const path of ['src/lib/tts/manifest.json']) {
   let head = null;
   try { head = { clips: collect(JSON.parse(execSync(`git show HEAD:${path}`, { encoding: 'utf8' }))) }; } catch { head = null; }
   for (const clip of Object.values(current.clips ?? {})) {
-    shipped += 1;
+    if (seenShipped.has(clip.id)) continue; seenShipped.add(clip.id); shipped += 1;
     const before = head ? Object.values(head.clips ?? {}).find((c) => c.id === clip.id) : null;
     if (!before || before.sha256 !== clip.sha256) shippedChanged += 1;
   }
