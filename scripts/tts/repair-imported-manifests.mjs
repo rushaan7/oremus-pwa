@@ -65,7 +65,7 @@ for (const pack of packs) {
   totalRepaired += repaired;
   const clips = Object.values(manifest.clips ?? {});
   let undefinedNull = 0;
-  for (const clip of clips) for (const f of ['clipId', 'file', 'lang', 'textHash', 'sha256']) if (bad(clip[f])) { undefinedNull++; console.error('bad clip', pack, f, JSON.stringify(clip)); }
+  for (const clip of clips) for (const f of ['id', 'file', 'lang', 'textHash', 'sha256']) if (bad(clip[f])) { undefinedNull++; console.error('bad clip', pack, f, JSON.stringify(clip)); }
   for (const entry of reused) for (const f of ['unitId', 'cue', 'lang', 'textHash', 'clipId']) if (bad(entry[f])) { undefinedNull++; console.error('bad reused', pack, f, JSON.stringify(entry)); }
   if (undefinedNull) throw new Error(`${pack}: ${undefinedNull} undefined/null fields after repair`);
   const cues = new Set();
@@ -80,8 +80,8 @@ for (const pack of packs) {
     unitLangs.add(unitLang);
   }
   for (const clip of clips) {
-    if (clipSha.has(clip.clipId) && clipSha.get(clip.clipId) !== clip.sha256) collisions += 1;
-    clipSha.set(clip.clipId, clip.sha256);
+    if (clipSha.has(clip.id) && clipSha.get(clip.id) !== clip.sha256) collisions += 1;
+    clipSha.set(clip.id, clip.sha256);
   }
   if (collisions) throw new Error(`${pack}: ${collisions} collisions after repair`);
   const clipHashes = new Set([...clips, ...reused].map((c) => `${c.lang}:${c.textHash}`));
@@ -102,7 +102,7 @@ for (const path of ['src/lib/tts/manifest.json', 'src/lib/tts/manifest-essential
   try { head = JSON.parse(execSync(`git show HEAD:${path}`, { encoding: 'utf8' })); } catch { head = null; }
   for (const clip of Object.values(current.clips ?? {})) {
     shipped += 1;
-    const before = head ? Object.values(head.clips ?? {}).find((c) => c.clipId === clip.clipId) : null;
+    const before = head ? Object.values(head.clips ?? {}).find((c) => c.id === clip.id) : null;
     if (!before || before.sha256 !== clip.sha256) shippedChanged += 1;
   }
 }
