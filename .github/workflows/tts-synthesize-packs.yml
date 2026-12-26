@@ -53,6 +53,7 @@ jobs:
           import { createHash } from "node:crypto";
           import { readFileSync, writeFileSync } from "node:fs";
           import { join } from "node:path";
+          import { committedClipIndex } from "../build-new-pack-units";
           import { latinToIpa } from "../latin-g2p";
           import { sanitizeSpeakable } from "../sanitize";
           const root = join(__dirname, "..", "..", "..");
@@ -61,34 +62,32 @@ jobs:
           const pack = process.env.PACK ?? "";
           if (!(pack in PACK_CATEGORIES)) throw new Error(`unknown pack: ${pack}`);
           type Lang = "la" | "en";
-          type Unit = { pack: string; lang: Lang; text: string; hash: string; ipa?: string };
-          const hashOf = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 16);
-          const seen = new Set<string>();
-          for (const committed of ["rosary-core", "rosary-extras", "prayers-essential"]) {
-            const manifest = JSON.parse(readFileSync(join(root, "public/audio/tts", committed, "manifest.json"), "utf8"));
-            for (const clip of Object.values<any>(manifest.clips)) seen.add(`${clip.lang}:${clip.hash}`);
-          }
-          const pending = JSON.parse(readFileSync(join(root, "scripts/tts/.out/new-pack-units.json"), "utf8"));
-          for (const unit of pending.units) seen.add(`${unit.lang}:${unit.hash}`);
+          type Unit = { id: string; pack: string; lang: Lang; text: string; hash: string; ipa?: string };
+          const existing = committedClipIndex().byLang;
+          const pending = JSON.parse(readFileSync(join(root, "scripts/tts/.out/new-pack-units.json"), "utf8")) as Unit[];
+          for (const unit of pending) existing[unit.lang].add(unit.hash);
           const treasury = JSON.parse(readFileSync(join(root, "public/data/treasury/treasury-pack.json"), "utf8"));
+          const seen = new Set<string>();
           const unitsByPack = new Map<string, Unit[]>();
           for (const [packName, category] of Object.entries(PACK_CATEGORIES)) {
             const units: Unit[] = [];
+            const add = (lang: Lang, raw: string, id: string) => {
+              const text = sanitizeSpeakable(raw);
+              if (!text) return;
+              const hash = createHash("sha256").update(text).digest("hex");
+              if (existing[lang].has(hash)) return;
+              const key = `${lang}:${hash}`;
+              if (seen.has(key)) return;
+              seen.add(key);
+              const accented = /[\u0300-\u036f]/u.test(text.normalize("NFD"));
+              units.push({ id, pack: packName, lang, text, hash, ...(lang === "la" ? { ipa: latinToIpa(text, accented) } : {}) });
+            };
             for (const item of treasury.items) {
               if (item.category !== category) continue;
-              for (const section of item.sections) {
-                for (const lang of ["la", "en"] as Lang[]) {
-                  for (const line of section.lines[lang] ?? []) {
-                    const { speakable, text } = sanitizeSpeakable(line);
-                    if (!speakable || !text) continue;
-                    const hash = hashOf(text);
-                    const key = `${lang}:${hash}`;
-                    if (seen.has(key)) continue;
-                    seen.add(key);
-                    units.push(lang === "la" ? { pack: packName, lang, text, hash, ipa: latinToIpa(text) } : { pack: packName, lang, text, hash });
-                  }
-                }
-              }
+              item.sections.forEach((section: any, sectionIndex: number) => {
+                (section.lines.la ?? []).forEach((line: string, lineIndex: number) => add("la", line, `${item.id}-s${sectionIndex}-l${lineIndex}`));
+                (section.lines.en ?? []).forEach((line: string, lineIndex: number) => add("en", line, `${item.id}-s${sectionIndex}-l${lineIndex}`));
+              });
             }
             unitsByPack.set(packName, units);
             const la = units.filter((u) => u.lang === "la").length;
@@ -106,11 +105,12 @@ jobs:
       - name: Synthesize selected pack to scripts/tts/.out/<pack>
         run: |
           cat > scripts/tts/.out/synthesize-pack.py <<'EOF'
-          import hashlib, json, os, subprocess, sys
+          import json, os, sys
           from pathlib import Path
           sys.path.insert(0, "scripts/tts")
           import synthesize as synth
           SEGMENT_GAP = 0
+          assert os.environ.get("SEGMENT_GAP") == "0"
           VOICES = {"la": ("im_nicola", 0.90), "en": ("bm_george", 0.92)}
           pack = os.environ["PACK"]
           units = json.loads(Path(f"scripts/tts/.out/{pack}-units.json").read_text())["units"]
@@ -118,31 +118,27 @@ jobs:
           assert "public/audio/tts" not in out_dir.as_posix()
           out_dir.mkdir(parents=True, exist_ok=True)
           (out_dir / "units.json").write_text(json.dumps({"pack": pack, "units": units}, indent=2) + "\n")
-          def write_mp3_gap0(path, segments):
-              gap = synth.np.zeros(int(SEGMENT_GAP * synth.SAMPLE_RATE), dtype=synth.np.float32)
-              joined = []
-              for index, segment in enumerate(segments):
-                  if index: joined.append(gap)
-                  joined.append(segment)
-              pcm = synth.np.concatenate(joined) if joined else synth.np.zeros(0, dtype=synth.np.float32)
-              proc = subprocess.run(synth.ffmpeg_command(path), input=pcm.astype("<f4").tobytes(), capture_output=True)
-              if proc.returncode != 0: raise RuntimeError(proc.stderr.decode(errors="replace")[-2000:])
           kokoro = synth.Kokoro()
           clips = {}
           for index, unit in enumerate(units, 1):
               lang = unit["lang"]
               voice, speed = VOICES[lang]
-              phonemes = unit["ipa"] if lang == "la" else synth.kokoro_phonemes(kokoro, unit["text"])
-              segments = kokoro.synthesize(phonemes, voice, speed)
-              for segment in segments: synth.check_pcm(segment, f"{pack} {lang} {unit['hash']}")
-              file_name = f"{unit['hash']}.mp3"
-              write_mp3_gap0(out_dir / file_name, segments)
-              info = synth.inspect_mp3(out_dir / file_name)
-              clips[unit["hash"]] = {"lang": lang, "file": file_name, "text": unit["text"], "voice": voice, "speed": speed, "bytes": info["bytes"], "durationSec": info["duration"], "sha256": hashlib.sha256((out_dir / file_name).read_bytes()).hexdigest()}
+              if lang == "la":
+                  audio = kokoro.latin({**unit, "phonemes": synth.kokoro_phonemes(unit["text"], unit["ipa"])}, voice, speed)
+              else:
+                  audio = kokoro.english(unit, voice, speed)
+              synth.check_pcm(audio, f"{pack} {lang} {unit['hash']}")
+              temporary = out_dir / f"{unit['hash'][:16]}.tmp.mp3"
+              synth.write_mp3(temporary, [audio])
+              info = synth.inspect_mp3(temporary)
+              clip_id = f"{unit['hash'][:16]}-{info['sha256'][:12]}"
+              file_name = f"{clip_id}.mp3"
+              temporary.replace(out_dir / file_name)
+              clips[clip_id] = {"id": clip_id, "textHash": unit["hash"], "lang": lang, "file": file_name, "text": unit["text"], "voice": voice, "speed": speed, "bytes": info["bytes"], "duration_s": info["duration_s"], "frames": info["frames"], "sha256": info["sha256"]}
               if index % 25 == 0 or index == len(units): print(f"{pack}: {index}/{len(units)} synthesized", flush=True)
-          provenance = synth.provenance(kokoro)
-          provenance["segmentGapSec"] = SEGMENT_GAP
-          manifest = {"pack": pack, "segmentGapSec": SEGMENT_GAP, "voices": {lang: {"voice": voice, "speed": speed} for lang, (voice, speed) in VOICES.items()}, "provenance": provenance, "clips": clips}
+          provenance = synth.provenance([voice for voice, _ in VOICES.values()])
+          provenance["segment_gap_s"] = SEGMENT_GAP
+          manifest = {"pack": pack, "segment_gap_s": SEGMENT_GAP, "voices": {lang: {"voice": voice, "speed": speed} for lang, (voice, speed) in VOICES.items()}, "provenance": provenance, "clips": clips}
           synth.write_json(out_dir / "manifest.json", manifest)
           print(f"{pack}: wrote {len(clips)} clips to {out_dir}")
           EOF
