@@ -53,7 +53,7 @@ jobs:
           import { createHash } from "node:crypto";
           import { readFileSync, writeFileSync } from "node:fs";
           import { join } from "node:path";
-          import { committedClipIndex } from "../build-new-pack-units";
+          import { COMMITTED_MANIFESTS, committedClipIndex } from "../build-new-pack-units";        import { cueKeyOf } from "../manifest-builder";
           import { latinToIpa } from "../latin-g2p";
           import { sanitizeSpeakable } from "../sanitize";
           const root = join(__dirname, "..", "..", "..");
@@ -64,23 +64,23 @@ jobs:
           type Lang = "la" | "en";
           type Unit = { id: string; pack: string; lang: Lang; text: string; hash: string; ipa?: string };
           const existing = committedClipIndex().byLang;
-          const pending = JSON.parse(readFileSync(join(root, "scripts/tts/.out/new-pack-units.json"), "utf8")) as Unit[];
+          const pending = JSON.parse(readFileSync(join(root, "scripts/tts/.out/new-pack-units.json"), "utf8")) as Unit[]; type Reused = { unitId: string; cue: string; lang: Lang; textHash: string; clipId: string | null; file: string | null; sha256: string | null; source: string; sourceCue: string | null }; const committedByKey = new Map<string, { clipId: string; file: string | null; sha256: string | null; source: string; sourceCue: string | null }>(); for (const file of COMMITTED_MANIFESTS) { const manifest = JSON.parse(readFileSync(join(root, file), "utf8")) as any; for (const [lang, packData] of Object.entries<any>(manifest.packs ?? {})) { for (const [clipId, clip] of Object.entries<any>(packData.clips ?? {})) { if (!clip.textHash) continue; const sourceCue = Object.entries<any>(packData.cues ?? {}).find(([, ids]) => Array.isArray(ids) && ids.includes(clipId))?.[0] ?? null; committedByKey.set(`${lang}:${clip.textHash}`, { clipId, file: clip.file ?? null, sha256: clip.sha256 ?? null, source: `committed:${file}:${lang}`, sourceCue }); } } } const pendingByKey = new Map(pending.map((unit) => [`${unit.lang}:${unit.hash}`, unit] as const)); const reusedByPack = new Map<string, Reused[]>();
           for (const unit of pending) existing[unit.lang].add(unit.hash);
           const treasury = JSON.parse(readFileSync(join(root, "public/data/treasury/treasury-pack.json"), "utf8"));
-          const seen = new Set<string>();
+          const seen = new Map<string, { pack: string; unitId: string }>();
           const unitsByPack = new Map<string, Unit[]>();
           for (const [packName, category] of Object.entries(PACK_CATEGORIES)) {
-            const units: Unit[] = [];
+            const units: Unit[] = []; const reused: Reused[] = []; reusedByPack.set(packName, reused);
             const add = (lang: Lang, raw: string, id: string) => {
               const text = sanitizeSpeakable(raw);
               if (!text) return;
               const hash = createHash("sha256").update(text).digest("hex");
-              if (existing[lang].has(hash)) return;
+              const committed = committedByKey.get(`${lang}:${hash}`); const pendingUnit = pendingByKey.get(`${lang}:${hash}`); const firstSeen = seen.get(`${lang}:${hash}`); if (committed || pendingUnit || firstSeen || existing[lang].has(hash)) { reused.push({ unitId: id, cue: cueKeyOf(packName, id, lang, [hash]), lang, textHash: hash, clipId: committed?.clipId ?? null, file: committed?.file ?? null, sha256: committed?.sha256 ?? null, source: committed?.source ?? (pendingUnit ? `pending:${pendingUnit.pack}` : firstSeen ? `pack:${firstSeen.pack}:${firstSeen.unitId}` : "existing"), sourceCue: committed?.sourceCue ?? null }); return; }
               const key = `${lang}:${hash}`;
-              if (seen.has(key)) return;
-              seen.add(key);
+              // duplicates recorded as reused above
+              seen.set(key, { pack: packName, unitId: id });
               const accented = /[\u0300-\u036f]/u.test(text.normalize("NFD"));
-              units.push({ id, pack: packName, lang, text, hash, ...(lang === "la" ? { ipa: latinToIpa(text, accented) } : {}) });
+              units.push({ id, pack: packName, lang, text, hash, ...(lang === "la" ? { ipa: latinToIpa(text, accented ? text : undefined) } : {}) });
             };
             for (const item of treasury.items) {
               if (item.category !== category) continue;
@@ -98,7 +98,7 @@ jobs:
           if (totalNewUnits !== EXPECTED_TOTAL_NEW_UNITS) throw new Error(`new-unit drift: expected ${EXPECTED_TOTAL_NEW_UNITS}, got ${totalNewUnits}`);
           const selected = unitsByPack.get(pack) ?? [];
           if (selected.length === 0) throw new Error(`no new units for pack: ${pack}`);
-          writeFileSync(join(root, `scripts/tts/.out/${pack}-units.json`), JSON.stringify({ pack, category: PACK_CATEGORIES[pack], expectedTotalNewUnits: EXPECTED_TOTAL_NEW_UNITS, totalNewUnits, units: selected }, null, 2) + "\n");
+          writeFileSync(join(root, `scripts/tts/.out/${pack}-units.json`), JSON.stringify({ pack, category: PACK_CATEGORIES[pack], expectedTotalNewUnits: EXPECTED_TOTAL_NEW_UNITS, totalNewUnits, units: selected, reused: reusedByPack.get(pack) ?? [] }, null, 2) + "\n");
           console.log(`selected pack ${pack}: ${selected.length} new units`);
           EOF
           npx tsx scripts/tts/.out/build-pack-units.ts
@@ -113,7 +113,7 @@ jobs:
           assert os.environ.get("SEGMENT_GAP") == "0"
           VOICES = {"la": ("im_nicola", 0.90), "en": ("bm_george", 0.92)}
           pack = os.environ["PACK"]
-          units = json.loads(Path(f"scripts/tts/.out/{pack}-units.json").read_text())["units"]
+          payload = json.loads(Path(f"scripts/tts/.out/{pack}-units.json").read_text()); units = payload["units"]; reused = payload.get("reused", [])
           out_dir = Path(f"scripts/tts/.out/{pack}")
           assert "public/audio/tts" not in out_dir.as_posix()
           out_dir.mkdir(parents=True, exist_ok=True)
@@ -129,7 +129,7 @@ jobs:
                   audio = kokoro.english(unit, voice, speed)
               synth.check_pcm(audio, f"{pack} {lang} {unit['hash']}")
               temporary = out_dir / f"{unit['hash'][:16]}.tmp.mp3"
-              synth.write_mp3(temporary, [audio])
+              synth.write_mp3([audio], temporary)
               info = synth.inspect_mp3(temporary)
               clip_id = f"{unit['hash'][:16]}-{info['sha256'][:12]}"
               file_name = f"{clip_id}.mp3"
@@ -138,7 +138,7 @@ jobs:
               if index % 25 == 0 or index == len(units): print(f"{pack}: {index}/{len(units)} synthesized", flush=True)
           provenance = synth.provenance([voice for voice, _ in VOICES.values()])
           provenance["segment_gap_s"] = SEGMENT_GAP
-          manifest = {"pack": pack, "segment_gap_s": SEGMENT_GAP, "voices": {lang: {"voice": voice, "speed": speed} for lang, (voice, speed) in VOICES.items()}, "provenance": provenance, "clips": clips}
+          by_key = {(clip["lang"], clip["textHash"]): clip for clip in clips.values()}; [entry.update({"clipId": by_key[(entry["lang"], entry["textHash"])]["id"], "file": by_key[(entry["lang"], entry["textHash"])]["file"], "sha256": by_key[(entry["lang"], entry["textHash"])]["sha256"]}) for entry in reused if entry.get("clipId") is None and (entry["lang"], entry["textHash"]) in by_key]; manifest = {"pack": pack, "reused": reused, "segment_gap_s": SEGMENT_GAP, "voices": {lang: {"voice": voice, "speed": speed} for lang, (voice, speed) in VOICES.items()}, "provenance": provenance, "clips": clips}
           synth.write_json(out_dir / "manifest.json", manifest)
           print(f"{pack}: wrote {len(clips)} clips to {out_dir}")
           EOF
@@ -150,8 +150,8 @@ jobs:
           from pathlib import Path
           pack = os.environ["PACK"]
           out_dir = Path(f"scripts/tts/.out/{pack}")
-          units = json.loads(Path(f"scripts/tts/.out/{pack}-units.json").read_text())["units"]
-          clips = json.loads((out_dir / "manifest.json").read_text())["clips"]
+          payload = json.loads(Path(f"scripts/tts/.out/{pack}-units.json").read_text()); units = payload["units"]; reused = payload.get("reused", [])
+          manifest_data = json.loads((out_dir / "manifest.json").read_text()); clips = manifest_data["clips"]; reused = manifest_data.get("reused", []); assert isinstance(reused, list) and all(entry.get("unitId") and entry.get("cue") and entry.get("source") and "clipId" in entry and "file" in entry and "sha256" in entry for entry in reused), "reused entries must carry unitId/cue/clipId/file/sha256/source"; print(f"{pack} reused: {len(reused)}")
           mp3s = sorted(out_dir.glob("*.mp3"))
           zero_byte = [path.name for path in mp3s if path.stat().st_size == 0]
           total_bytes = sum(path.stat().st_size for path in mp3s)
