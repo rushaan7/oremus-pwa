@@ -22,7 +22,11 @@ export function sanitizeSpeakable(
   if (options.exclude) return null;
   if (EXCLUDED_PATTERNS.some((pattern) => pattern.test(text))) return null;
   const spoken = text
-    .replace(/^\s*(?:V\/\.|R\/\.|Ant\.|℣\.?|℟\.?)\s*/u, "")
+    .replace(/ë/g, "e")
+    .replace(/Ë/g, "E")
+    .replace(/^\s*(?:Meditatio|Meditation)\s*:\s*/i, "")
+    .replace(/^\s*\d+[a-z]?\s+(?=[A-ZÀ-Þ])/, "")
+    .replace(/^\s*(?:V\.|R\.|V\/\.|R\/\.|Ant\.|℣\.?|℟\.?)\s*/u, "")
     .replace(
       /^\s*(?:Priest|People|All|Leader|Cantor|Choir|Server|Deacon|Bishop|Celebrant|Reader|Meditation)\s*:\s*/i,
       "",
