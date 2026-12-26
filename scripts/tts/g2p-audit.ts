@@ -41,6 +41,7 @@ const categoryMap: Record<string, string> = {
   eucharistic: "Eucharistic",
   confession: "Confession",
   stations: "Stations",
+  rite: "Rites",
 };
 const treasury = JSON.parse(
   readFileSync("public/data/treasury/treasury-pack.json", "utf8"),
