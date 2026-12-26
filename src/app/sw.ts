@@ -105,7 +105,7 @@ const oremusRuntimeCaching: RuntimeCaching[] = [
 
 const serwist = new Serwist({
   precacheEntries,
-  precacheOptions: { ignoreURLParametersMatching: [/^v$/, /^b$/, /^c$/] },
+  precacheOptions: { ignoreURLParametersMatching: [/^v$/, /^b$/, /^c$/, /^slug$/] },
   skipWaiting: false,
   clientsClaim: true,
   navigationPreload: true,

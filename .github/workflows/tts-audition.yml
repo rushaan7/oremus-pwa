@@ -1,0 +1,82 @@
+name: TTS audition
+
+# Manual audition only. Audio is uploaded as a short-lived artifact and is
+# never committed to the repository (permissions below are read-only).
+# Audition items:
+#   - saints
+#   - stress
+#   - AB (A/B voice comparison)
+#   - sanitizer
+#   - chunked rites
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tts-audition-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audition:
+    name: TTS audition
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro misaki transformers huggingface_hub spacy espeakng-loader phonemizer-fork numpy
+          pip install "en_core_web_sm==3.8.0"
+
+      - name: Record audition items
+        run: |
+          mkdir -p scripts/tts/.out
+          cat > scripts/tts/.out/audition-items.md <<'EOF'
+          # TTS audition items
+          - saints
+          - stress
+          - AB (A/B voice comparison)
+          - sanitizer
+          - chunked rites
+          Generated audio is artifact-only and must not be committed.
+          EOF
+
+      - name: Build units and audition units
+        run: |
+          npx tsx scripts/tts/build-units.ts
+          npx tsx scripts/tts/build-audition-units.ts
+
+      - name: Synthesise audition list (saints / stress / sanitizer)
+        run: python scripts/tts/synthesize.py --audition-list
+
+      - name: Synthesise AB blind test
+        run: python scripts/tts/synthesize.py --blind-test
+
+      - name: Synthesise final and chunked rites
+        run: python scripts/tts/synthesize.py --audition-final
+
+      - name: Upload audition audio (artifact only, never committed)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tts-audition-${{ github.run_id }}
+          path: scripts/tts/.out/**
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

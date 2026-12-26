@@ -1,0 +1,10 @@
+export const packIds = {
+  rosaryCore: { en: "rosary-core-en", la: "rosary-core-la" },
+  rosaryExtras: { en: "rosary-extras-en", la: "rosary-extras-la" },
+  prayersEssential: { en: "prayers-essential-en", la: "prayers-essential-la" },
+} as const;
+export type PackId = (typeof packIds)[keyof typeof packIds][keyof (typeof packIds)[keyof typeof packIds]];
+export const allPackIds: readonly PackId[] = Object.values(packIds).flatMap((p) => [p.en, p.la]);
+export function isKnownPackId(id: string): id is PackId {
+  return (allPackIds as readonly string[]).includes(id);
+}

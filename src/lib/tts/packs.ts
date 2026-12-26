@@ -258,6 +258,7 @@ export async function removePack(
   packId: string,
   manifest: TtsManifest,
 ): Promise<PackStatus> {
+  if (!manifest.packs[packId]) return getPackStatus(packId, manifest);
   if (typeof caches !== "undefined") {
     // Ref-counted removal: never delete a clip path another installed pack
     // still references. Once that pack is removed too, its clips clean up.
