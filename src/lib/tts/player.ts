@@ -178,6 +178,18 @@ export class TtsPlayer {
     }
 
     if (cue && cue.stepIndex !== this.lastStep) {
+      const skipped = (this.timeline.cliplessSteps ?? []).find(
+        (st) => st > this.lastStep && st < cue.stepIndex,
+      );
+      if (skipped !== undefined && this.lastStep >= 0 && !this.audio.paused) {
+        // Auto-advance reached a clipless step: pause on it rather
+        // than playing through into the next prayer.
+        this.audio.pause();
+        this.lastStep = skipped;
+        this.onStepChange?.(skipped);
+        this.onStatusChange?.("paused");
+        return;
+      }
       this.lastStep = cue.stepIndex;
       this.onStepChange?.(cue.stepIndex);
     }
@@ -244,9 +256,16 @@ export class TtsPlayer {
     if (!this.audio || !this.timeline || !this.blob) return false;
 
     const cueIndex = this.timeline.cues.findIndex(
-      (cue) => cue.stepIndex >= step,
+      (cue) => cue.stepIndex === step,
     );
-    if (cueIndex < 0) return false;
+    if (cueIndex < 0) {
+      // Clipless step (Sorrows/Divine Mercy announcement, uninstalled
+      // Loreto): pause here instead of silently seeking past it.
+      this.pause();
+      this.lastStep = step;
+      this.onStepChange?.(step);
+      return false;
+    }
     const cue = this.timeline.cues[cueIndex]!;
 
     // The explicit tap handler and the React reconciliation effect can both

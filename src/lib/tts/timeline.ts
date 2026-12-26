@@ -29,6 +29,7 @@ export interface Timeline {
   clips: string[];
   parts: TimelinePart[];
   totalDurationSec: number;
+  cliplessSteps: number[];
 }
 
 export const MP3_FRAME_DURATION_SEC = 0.024;
@@ -81,7 +82,7 @@ export function buildTimeline(
   if (missing.length) return { missing };
   return {
     missing,
-    timeline: { cues, clips: flat, parts, totalDurationSec: time },
+    timeline: { cues, clips: flat, parts, totalDurationSec: time, cliplessSteps: steps.filter((st) => !st.clipIds.length).map((st) => st.stepIndex) },
   };
 }
 
@@ -97,7 +98,7 @@ export function getStepStartTime(
   timeline: Timeline,
   stepIndex: number,
 ): number | undefined {
-  return timeline.cues.find((cue) => cue.stepIndex >= stepIndex)?.startSec;
+  return timeline.cues.find((cue) => cue.stepIndex === stepIndex)?.startSec;
 }
 
 export function getUniqueClipRefs(timeline: Timeline): string[] {

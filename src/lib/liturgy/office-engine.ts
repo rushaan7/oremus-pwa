@@ -88,6 +88,48 @@ function seasonKey(day: LiturgicalDayInfo): string {
   }
 }
 
+
+export function invitatoryAntiphon(
+  day: LiturgicalDayInfo,
+  season: string,
+): { en: string[]; la: string[] } {
+  const isApostles =
+    day.commons.some((c) => /apostle/i.test(c)) ||
+    /\bApostles?\b/.test(day.nameEn);
+  if (isApostles && season === "ordinary")
+    return {
+      en: ["Ant. Come, let us adore the Lord, the King of apostles."],
+      la: ["Ant. Venite, adoremus Dominum, regem apostolorum."],
+    };
+  switch (season) {
+    case "advent":
+      return {
+        en: ["Ant. The King who is to come, O come, let us adore."],
+        la: ["Ant. Regem venturum Dominum, venite, adoremus."],
+      };
+    case "christmas":
+      return {
+        en: ["Ant. Christ is born for us: O come, let us adore."],
+        la: ["Ant. Christus natus est nobis: venite, adoremus."],
+      };
+    case "lent":
+      return {
+        en: ["Ant. Come, let us adore the Lord, who was tempted and suffered for us."],
+        la: ["Ant. Venite, adoremus Dominum, qui pro nobis tentatus est et passus."],
+      };
+    case "easter":
+      return {
+        en: ["Ant. The Lord is risen indeed, alleluia: O come, let us adore."],
+        la: ["Ant. Surrexit Dominus vere, alleluia: venite, adoremus."],
+      };
+    default:
+      return {
+        en: ["Ant. Come, let us adore the Lord."],
+        la: ["Ant. Venite, adoremus Dominum."],
+      };
+  }
+}
+
 function parseRef(ref: string): { id: number; from?: number; to?: number } {
   const m = ref.match(/^(\d+)(?:\((\d+)-(\d+)\))?/);
   if (!m) return { id: 0 };
@@ -243,22 +285,7 @@ export function buildHour(
     case "invitatory": {
       sections.push(
         linesSection("domine-labia", "versicle", "Opening of the Lips", "Domine, Labia Mea Aperies", ordinary["domine-labia"], "Stand · Sign of the Cross on the lips"),
-        linesSection("invitatory-antiphon", "versicle", "Invitatory Antiphon", "Antiphona Invitatoria", {
-          en: [
-            season === "advent"
-              ? "Ant. The King who is to come, O come, let us adore."
-              : season === "easter"
-                ? "Ant. The Lord is risen indeed, alleluia: O come, let us adore."
-                : "Ant. Come, let us adore the Lord, the King of apostles.",
-          ],
-          la: [
-            season === "advent"
-              ? "Ant. Regem venturum Dominum, venite, adoremus."
-              : season === "easter"
-                ? "Ant. Surrexit Dominus vere, alleluia: venite, adoremus."
-                : "Ant. Venite, adoremus Dominum, regem apostolorum.",
-          ],
-        }),
+        linesSection("invitatory-antiphon", "versicle", "Invitatory Antiphon", "Antiphona Invitatoria", invitatoryAntiphon(day, season)),
         psalmSection(pack, { antiphonEn: "", antiphonLa: "", ref: "94" }, 0),
       );
       break;
