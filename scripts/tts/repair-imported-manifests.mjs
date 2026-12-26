@@ -92,11 +92,11 @@ for (const pack of packs) {
 
 let shipped = 0;
 let shippedChanged = 0;
-for (const name of readdirSync('src/lib/tts')) {
-  if (!/^manifest-.*\.json$/.test(name)) continue;
-  const pack = name.replace(/^manifest-/, '').replace(/\.json$/, '');
-  if (packs.includes(pack)) continue;
-  const path = `src/lib/tts/${name}`;
+for (const path of ['src/lib/tts/manifest.json', 'src/lib/tts/manifest-essential.json', 'src/lib/tts/manifest-extras.json']) {
+  const collect = (m) => Object.values(m.packs ?? {}).flatMap((p) => p.clips ?? []);
+  
+  
+  
   const current = JSON.parse(readFileSync(path, 'utf8'));
   let head = null;
   try { head = JSON.parse(execSync(`git show HEAD:${path}`, { encoding: 'utf8' })); } catch { head = null; }
