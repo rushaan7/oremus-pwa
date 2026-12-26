@@ -33,6 +33,7 @@ export class TtsPlayer {
   private cueByteStarts: number[] = [];
   private playbackOffsetSec = 0;
   private lastStep = -1;
+  private prepareGeneration = 0;
   private playbackRate = 1;
   private pendingSeek: { time: number; step: number; token: number } | null = null;
   private resumeAfterSeek = false;
@@ -62,6 +63,7 @@ export class TtsPlayer {
     timeline: Timeline,
     clips: Record<string, TtsClip>,
   ): Promise<void> {
+    const generation = ++this.prepareGeneration;
     this.stop();
     this.timeline = timeline;
     this.lastStep = -1;
@@ -73,6 +75,7 @@ export class TtsPlayer {
       const clipBytes = await readClipBytes(clip);
       if (!clipBytes) throw new Error(`missing clip ${id}`);
       bytes.set(id, clipBytes);
+      if (generation !== this.prepareGeneration) return;
     }
 
     const parts: BlobPart[] = [];

@@ -8,6 +8,7 @@ import type { ChapletPlan, ChapletStep } from "@/lib/rosary/engine";
 import { formatTimerClock } from "@/lib/rosary/history";
 import { useSettingsStore } from "@/lib/store/settings";
 import { cn } from "@/lib/utils/cn";
+import { getTtsPlaybackState } from "@/lib/tts/controller";
 
 interface PocketModeProps {
   plan: ChapletPlan;
@@ -53,7 +54,12 @@ export function PocketMode({
     status: string;
     prepared: boolean;
     packState: string;
-  }>({ status: "idle", prepared: false, packState: "unknown" });
+  }>(() => {
+    try {
+      const s = getTtsPlaybackState();
+      return { status: s.status, prepared: s.prepared, packState: s.packState };
+    } catch { return { status: "idle", prepared: false, packState: "unknown" }; }
+  });
   useEffect(() => {
     const onAudioState = (event: Event) => {
       const detail = (event as CustomEvent<typeof audioState>).detail;
@@ -265,7 +271,7 @@ onClick={() => { fireRipple(); onAdvance(); }}
             : "Play audio"
           : audioState.status === "preparing"
             ? "Preparing audio…"
-            : "Download audio in Aa — exit Pocket Mode to install or change voice"}
+            : "Download audio in Offline Audio — exit Pocket Mode to install"}
       </button><footer
         onClick={(e) => e.stopPropagation()}
         className="flex items-center gap-3 border-t border-hairline px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6"

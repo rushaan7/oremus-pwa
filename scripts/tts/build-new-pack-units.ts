@@ -9,11 +9,33 @@ import { sanitizeSpeakable } from "./sanitize";
  * via cue arrays in the emitted manifests.
  */
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
-const manifest = JSON.parse(readFileSync("src/lib/tts/manifest.json", "utf8"));
-const existing: Record<string, Set<string>> = { en: new Set(), la: new Set() };
-for (const lang of ["en", "la"])
-  for (const clip of Object.values(manifest.packs[`rosary-core-${lang}`].clips) as { textHash: string }[])
-    existing[lang]!.add(clip.textHash);
+// Dedupe against ALL committed manifests, not just rosary-core:
+// re-synthesizing shipped extras/essential clips would change their
+// SHA-256/content-addressed IDs and break the zero-refetch contract.
+export const COMMITTED_MANIFESTS = [
+  "src/lib/tts/manifest.json",
+  "src/lib/tts/manifest-extras.json",
+  "src/lib/tts/manifest-essential.json",
+];
+export function committedClipIndex() {
+  const byLang: Record<string, Set<string>> = { en: new Set(), la: new Set() };
+  const clips = new Map<string, string>();
+  for (const file of COMMITTED_MANIFESTS) {
+    const m = JSON.parse(readFileSync(file, "utf8"));
+    for (const [packId, pack] of Object.entries(m.packs) as [string, { clips: Record<string, { textHash: string; sha256: string }> }][]) {
+      const lang = packId.endsWith("-la") ? "la" : "en";
+      for (const [clipId, clip] of Object.entries(pack.clips)) {
+        byLang[lang]!.add(clip.textHash);
+        const prev = clips.get(clipId);
+        if (prev && prev !== clip.sha256)
+          throw new Error(`committed clip ${clipId} hash drift across manifests`);
+        clips.set(clipId, clip.sha256);
+      }
+    }
+  }
+  return { byLang, clips };
+}
+const existing = committedClipIndex().byLang;
 
 type Unit = { pack: string; lang: string; text: string; hash: string; ipa?: string };
 const units = new Map<string, Unit>();

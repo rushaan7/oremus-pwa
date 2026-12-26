@@ -6,7 +6,7 @@ const EXPECTED_CHAPTERS = (catalogData.books ?? []).reduce((n,b)=>n+(b.chapters|
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bookmark,
   BookOpen,
@@ -381,7 +381,7 @@ export function BibleReader({
   chapter: number;
 }) {
   const router = useRouter();
-  useEffect(()=>{let x=0;const ts=(e:TouchEvent)=>{x=e.touches[0]?.clientX??0;};const te=(e:TouchEvent)=>{const dx=(e.changedTouches[0]?.clientX??0)-x;if(x<=24||Math.abs(dx)<70||document.documentElement.dataset.motion==="off")return;if(dx<0&&chapter<totalChaptersRef.current)router.push(bibleHref(version,bookId,chapter+1));if(dx>0&&chapter>1)router.push(bibleHref(version,bookId,chapter-1));};window.addEventListener("touchstart",ts,{passive:true});window.addEventListener("touchend",te,{passive:true});return ()=>{window.removeEventListener("touchstart",ts);window.removeEventListener("touchend",te);};},[router,version,bookId,chapter]);
+  useEffect(()=>{let x=0,y=0;const ts=(e:TouchEvent)=>{x=e.touches[0]?.clientX??0;y=e.touches[0]?.clientY??0;};const te=(e:TouchEvent)=>{const dx=(e.changedTouches[0]?.clientX??0)-x;const dy=(e.changedTouches[0]?.clientY??0)-y;if(x<=24||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6||document.documentElement.dataset.motion==="off")return;if(dx<0&&chapter<totalChaptersRef.current)router.push(bibleHref(version,bookId,chapter+1));if(dx>0&&chapter>1)router.push(bibleHref(version,bookId,chapter-1));};window.addEventListener("touchstart",ts,{passive:true});window.addEventListener("touchend",te,{passive:true});return ()=>{window.removeEventListener("touchstart",ts);window.removeEventListener("touchend",te);};},[router,version,bookId,chapter]);
   const [slideClass] = useState(() => {
     if (typeof window === "undefined") return "";
     const dir = window.sessionStorage.getItem("oremus_ch_dir");
@@ -389,7 +389,7 @@ export function BibleReader({
     return dir === "next" ? "oremus-slide-r" : dir === "prev" ? "oremus-slide-l" : "";
   });
   const setPreferred = useSettingsStore((s) => s.setPrimaryBibleVersion);
-  const totalChaptersRef={current:150}; const [primary, setPrimary] = useState<ChapterData | null>(null);
+  const totalChaptersRef=useRef((catalogData.books??[]).find((b)=>b.id===bookId)?.chapters ?? chapter); const [primary, setPrimary] = useState<ChapterData | null>(null);
   const [sheet, setSheet] = useState<null | "chapters" | "options">(null);
   const [parallelVersion, setParallelVersion] = useState(
     version === "VulgClementine" ? "DRC" : "VulgClementine",
@@ -416,6 +416,12 @@ export function BibleReader({
   const [noteDraft, setNoteDraft] = useState("");
   const [copied, setCopied] = useState(false);
   const [loadTimedOut, setLoadTimedOut] = useState(false);
+  const chapterKey = `${version}:${bookId}:${chapter}`;
+  const [prevChapterKey, setPrevChapterKey] = useState(chapterKey);
+  if (prevChapterKey !== chapterKey) {
+    setPrevChapterKey(chapterKey);
+    setPrimary(null); setParallel(null); setSelected(null); setNoteDraft("");
+  }
   useEffect(() => { const t=setTimeout(()=>setLoadTimedOut(true),9000); return ()=>clearTimeout(t); }, [version, bookId, chapter]);
   const book = BOOK_BY_ID.get(bookId);
   const versionMeta = VERSION_BY_CODE.get(version);

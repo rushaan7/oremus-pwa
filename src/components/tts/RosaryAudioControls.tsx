@@ -12,6 +12,7 @@ import {
   pauseTtsPlayback,
   playTtsFromStep,
   seekTtsToStep,
+  stopTtsPlayback,
   setTtsPlaybackRate,
   setTtsStepChangeHandler,
   packIdForLanguage,
@@ -85,8 +86,18 @@ export default function RosaryAudioControls({
 
   useEffect(() => {
     setTtsStepChangeHandler((step) => onStepChangeRef.current(step));
-    return () => setTtsStepChangeHandler(null);
+    return () => {
+      setTtsStepChangeHandler(null);
+      stopTtsPlayback();
+    };
   }, []);
+  const prevLanguageRef = useRef(language);
+  useEffect(() => {
+    if (prevLanguageRef.current !== language) {
+      prevLanguageRef.current = language;
+      stopTtsPlayback();
+    }
+  }, [language]);
 
   useEffect(() => {
     const onSeek = (event: Event) => {
