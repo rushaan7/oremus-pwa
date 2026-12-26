@@ -24,7 +24,7 @@ for (const pack of packs) {
     list.push({ id, lang, hash: textHashOf(text) });
   };
   for (const item of treasury.items ?? []) {
-    if (item.category !== pack) continue;
+    if (item.category !== ({ litanies: 'litany', rites: 'rite' }[pack] ?? pack)) continue;
     addOccurrence('en', item.titleEn, `${item.slug}-title`, headers);
     addOccurrence('la', item.titleLa, `${item.slug}-title`, headers);
     (item.sections ?? []).forEach((section, si) => {
@@ -63,9 +63,9 @@ for (const pack of packs) {
     });
   }
   totalRepaired += repaired;
-  const clips = Object.values(manifest.clips ?? {});
+  const clips = Object.entries(manifest.clips ?? {}).map(([id, c]) => ({ id, ...c }));
   let undefinedNull = 0;
-  for (const clip of clips) for (const f of ['clipId', 'file', 'sha256', 'lang', 'textHash']) if (bad(clip[f])) undefinedNull += 1;
+  for (const clip of clips) for (const f of ['id', 'file', 'sha256', 'lang', 'textHash']) if (bad(clip[f])) undefinedNull += 1;
   for (const entry of reused) for (const f of ['unitId', 'cue', 'lang', 'textHash', 'clipId']) if (bad(entry[f])) { undefinedNull++; console.error('bad reused', pack, f, JSON.stringify(entry)); }
   if (undefinedNull) throw new Error(`${pack}: ${undefinedNull} undefined/null fields after repair`);
   const cues = new Set();
@@ -80,8 +80,8 @@ for (const pack of packs) {
     unitLangs.add(unitLang);
   }
   for (const clip of clips) {
-    if (clipSha.has(clip.clipId) && clipSha.get(clip.clipId) !== clip.sha256) collisions += 1;
-    clipSha.set(clip.clipId, clip.sha256);
+    if (clipSha.has(clip.id) && clipSha.get(clip.id) !== clip.sha256) collisions += 1;
+    clipSha.set(clip.id, clip.sha256);
   }
   if (collisions) throw new Error(`${pack}: ${collisions} collisions after repair`);
   const clipHashes = new Set([...clips, ...reused].map((c) => `${c.lang}:${c.textHash}`));
@@ -92,20 +92,20 @@ for (const pack of packs) {
 
 const shippedPaths = ['src/lib/tts/manifest.json', 'src/lib/tts/manifest-essential.json', 'src/lib/tts/manifest-extras.json'];
 let shipped = 0;
-let shippedChanged = 0;
+let shippedChanged = 0; const seenShipped = new Set();
 const collect = (manifest) => {
   const out = [];
-  for (const pack of Object.values(manifest.packs ?? {})) out.push(...Object.values(pack.clips ?? {}));
+  for (const pack of Object.values(manifest.packs ?? {})) out.push(...Object.entries(pack.clips ?? {}).map(([id, c]) => ({ id, ...c })));
   return out;
 };
 for (const path of shippedPaths) {
   const current = collect(JSON.parse(readFileSync(path, 'utf8')));
   let head = [];
   try { head = collect(JSON.parse(execSync(`git show HEAD:${path}`, { encoding: 'utf8' }))); } catch { head = []; }
-  const headById = new Map(head.map((c) => [c.clipId, c.sha256]));
+  const headById = new Map(head.map((c) => [c.id, c.sha256]));
   for (const clip of current) {
-    shipped += 1;
-    if (headById.get(clip.clipId) !== clip.sha256) shippedChanged += 1;
+    if (seenShipped.has(clip.id)) continue; seenShipped.add(clip.id); shipped += 1;
+    if (headById.get(clip.id) !== clip.sha256) shippedChanged += 1;
   }
 }
 console.log(`shipped clips=${shipped} shaChanged=${shippedChanged} totalRepaired=${totalRepaired}`);
