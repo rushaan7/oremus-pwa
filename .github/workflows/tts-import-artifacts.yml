@@ -1,0 +1,309 @@
+name: TTS import artifacts
+
+# Import tts-pack-<pack>-<run_id> artifacts produced by tts-synthesize-packs.yml
+# into a non-default target branch. Clips land in the shipped voice-folder
+# layout (public/audio/tts/en-bm_george/, public/audio/tts/la-im_nicola/),
+# each pack manifest lands at src/lib/tts/manifest-<pack>.json, and reused
+# entries whose clipId/file/sha256 are null (notably source: existing from
+# runs before the shipped-manifest resolution fix) are backfilled from the
+# shipped manifests and from clips synthesized in the imported packs.
+# The 300 shipped clips are snapshotted by sha256 before the import and
+# verified unchanged afterwards. Nothing is pushed anywhere except
+# target_branch, and main/master are refused outright.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: "Branch to import into and push to (never main/master)"
+        required: true
+        type: string
+      run_ids:
+        description: "Synthesis run ID(s), comma- or space-separated"
+        required: true
+        type: string
+      packs:
+        description: "Pack(s) to import, comma- or space-separated (confession, eucharistic, stations, litanies, rites)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: tts-import-${{ inputs.target_branch }}
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TARGET_BRANCH: ${{ inputs.target_branch }}
+      RUN_IDS: ${{ inputs.run_ids }}
+      PACKS: ${{ inputs.packs }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Validate inputs (abort main/master)
+        run: |
+          set -euo pipefail
+          branch="${TARGET_BRANCH#refs/heads/}"
+          if [ -z "$branch" ] || [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+            echo "::error::Refusing to import into '$TARGET_BRANCH': target_branch must be a non-default branch, never main/master."
+            exit 1
+          fi
+          case "$branch" in
+            -*|/*|*/|*..*|*//*|*[!A-Za-z0-9._/-]*)
+              echo "::error::Invalid target_branch: $TARGET_BRANCH"
+              exit 1
+              ;;
+          esac
+          echo "TARGET_BRANCH=$branch" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import os, re, sys
+          run_ids = [t for t in re.split(r"[,\s]+", os.environ["RUN_IDS"].strip()) if t]
+          packs = [t for t in re.split(r"[,\s]+", os.environ["PACKS"].strip()) if t]
+          allowed = {"confession", "eucharistic", "stations", "litanies", "rites"}
+          if not run_ids or any(not r.isdigit() for r in run_ids):
+              sys.exit(f"::error::run_ids must be numeric run ID(s), got: {os.environ['RUN_IDS']!r}")
+          if len(set(run_ids)) != len(run_ids):
+              sys.exit("::error::run_ids contains duplicates")
+          if not packs or any(p not in allowed for p in packs):
+              sys.exit(f"::error::packs must be drawn from {sorted(allowed)}, got: {os.environ['PACKS']!r}")
+          if len(set(packs)) != len(packs):
+              sys.exit("::error::packs contains duplicates")
+          print(f"target_branch={os.environ['TARGET_BRANCH']} run_ids={run_ids} packs={packs}")
+          PY
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_branch }}
+          fetch-depth: 0
+
+      - name: Snapshot shipped 300 clips by sha256
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, sys
+          root = pathlib.Path.cwd()
+          shipped = ["manifest.json", "manifest-essential.json", "manifest-extras.json"]
+          index = {}
+          for name in shipped:
+              manifest = json.loads((root / "src/lib/tts" / name).read_text())
+              for pack_id, pack in (manifest.get("packs") or {}).items():
+                  lang = pack.get("lang") or ("la" if pack_id.endswith("-la") else "en")
+                  for clip_id, clip in (pack.get("clips") or {}).items():
+                      index[f"{lang}:{clip['textHash']}"] = {
+                          "clipId": clip_id, "file": clip["file"],
+                          "sha256": clip["sha256"], "source": f"committed:{name}:{pack_id}",
+                      }
+          if len(index) != 300:
+              sys.exit(f"::error::Expected 300 shipped clips, found {len(index)}; refusing to import against a drifted snapshot.")
+          snapshot = {}
+          for entry in index.values():
+              path = root / "public/audio/tts" / entry["file"]
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              if digest != entry["sha256"]:
+                  sys.exit(f"::error::Shipped clip {entry['file']} sha256 {digest} != manifest {entry['sha256']}")
+              snapshot[entry["file"]] = digest
+          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "shipped-300-snapshot.json"
+          out.write_text(json.dumps({"clips": 300, "files": snapshot}, indent=2, sort_keys=True) + "\n")
+          print(f"Snapshotted 300 shipped clips ({len(snapshot)} files) to {out}")
+          PY
+
+      - name: Download pack artifacts with gh run download
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tts-artifacts"
+          python3 - <<'PY' > "$RUNNER_TEMP/tts-import-plan.txt"
+          import os, re
+          for run_id in [t for t in re.split(r"[,\s]+", os.environ["RUN_IDS"].strip()) if t]:
+              print(f"run {run_id}")
+          for pack in [t for t in re.split(r"[,\s]+", os.environ["PACKS"].strip()) if t]:
+              print(f"pack {pack}")
+          PY
+          mapfile -t run_ids < <(awk '$1 == "run" {print $2}' "$RUNNER_TEMP/tts-import-plan.txt")
+          mapfile -t packs < <(awk '$1 == "pack" {print $2}' "$RUNNER_TEMP/tts-import-plan.txt")
+          declare -A found=()
+          for run_id in "${run_ids[@]}"; do
+            names="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" --jq '.artifacts[].name')"
+            for pack in "${packs[@]}"; do
+              artifact="tts-pack-$pack-$run_id"
+              if grep -qx "$artifact" <<< "$names"; then
+                if [ -n "${found[$pack]:-}" ]; then
+                  echo "::error::Pack $pack found in more than one run (${found[$pack]} and $run_id); refusing to mix artifacts."
+                  exit 1
+                fi
+                found[$pack]="$run_id"
+                echo "Downloading $artifact from run $run_id"
+                gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact" --dir "$RUNNER_TEMP/tts-artifacts/$pack"
+              fi
+            done
+          done
+          for pack in "${packs[@]}"; do
+            if [ -z "${found[$pack]:-}" ]; then
+              echo "::error::No tts-pack-$pack-<run_id> artifact found in run(s): ${run_ids[*]}"
+              exit 1
+            fi
+          done
+
+      - name: Extract to voice-folder layout, backfill nulls and verify
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil, sys
+          root = pathlib.Path.cwd()
+          packs = [t for t in re.split(r"[,\s]+", os.environ["PACKS"].strip()) if t]
+          voices = {"en": "bm_george", "la": "im_nicola"}
+          def sha256(path):
+              return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+          def fail(message):
+              sys.exit(f"::error::{message}")
+          # Index every clip already on the target branch (shipped manifests
+          # plus packs imported earlier), excluding manifests being replaced.
+          existing = {}
+          for path in sorted((root / "src/lib/tts").glob("manifest*.json")):
+              if path.name in {f"manifest-{pack}.json" for pack in packs}:
+                  continue
+              manifest = json.loads(path.read_text())
+              for pack_id, pack in (manifest.get("packs") or {}).items():
+                  lang = pack.get("lang") or ("la" if pack_id.endswith("-la") else "en")
+                  for clip_id, clip in (pack.get("clips") or {}).items():
+                      if clip.get("file") and clip.get("sha256"):
+                          existing[(lang, clip["textHash"])] = {
+                              "clipId": clip_id, "file": clip["file"], "sha256": clip["sha256"],
+                              "source": f"committed:{path.name}:{pack_id}"}
+              for clip_id, clip in (manifest.get("clips") or {}).items():
+                  if clip.get("file") and clip.get("sha256") and "/" in clip["file"]:
+                      existing[(clip["lang"], clip["textHash"])] = {
+                          "clipId": clip_id, "file": clip["file"], "sha256": clip["sha256"],
+                          "source": f"committed:{path.name}:{manifest.get('pack', path.stem)}"}
+          # Load all imported manifests first so cross-pack (pending:) reused
+          # entries can resolve against clips synthesized in another pack.
+          manifests, artifact_dirs, synthesized = {}, {}, {}
+          for pack in packs:
+              artifact_dir = pathlib.Path(os.environ["RUNNER_TEMP"]) / "tts-artifacts" / pack
+              found = sorted(artifact_dir.rglob("manifest.json"))
+              if len(found) != 1:
+                  fail(f"{pack}: expected exactly one manifest.json in artifact, found {len(found)}")
+              manifest = json.loads(found[0].read_text())
+              if manifest.get("pack") != pack:
+                  fail(f"{pack}: artifact manifest pack is {manifest.get('pack')!r}")
+              manifests[pack], artifact_dirs[pack] = manifest, artifact_dir
+              for clip_id, clip in (manifest.get("clips") or {}).items():
+                  lang, voice = clip.get("lang"), clip.get("voice")
+                  if voices.get(lang) != voice:
+                      fail(f"{pack}/{clip_id}: unexpected lang/voice {lang}/{voice}")
+                  basename = pathlib.Path(clip.get("file") or "").name
+                  if not re.fullmatch(r"[0-9a-f]{12}-[0-9a-f]{12}\.mp3", basename):
+                      fail(f"{pack}/{clip_id}: unexpected clip file {clip.get('file')!r}")
+                  if not basename.startswith(clip["textHash"][:12] + "-") or not basename.endswith("-" + clip["sha256"][:12] + ".mp3"):
+                      fail(f"{pack}/{clip_id}: file {basename} does not embed textHash/sha256 prefixes")
+                  clip["file"] = f"{lang}-{voice}/{basename}"
+                  synthesized[(lang, clip["textHash"])] = {
+                      "clipId": clip_id, "file": clip["file"], "sha256": clip["sha256"],
+                      "source": f"pack:{pack}:{clip_id}"}
+          summary = []
+          for pack in packs:
+              manifest, artifact_dir = manifests[pack], artifact_dirs[pack]
+              for clip_id, clip in (manifest.get("clips") or {}).items():
+                  sources = sorted(artifact_dir.rglob(pathlib.Path(clip["file"]).name))
+                  if not sources:
+                      fail(f"{pack}/{clip_id}: {clip['file']} missing from artifact")
+                  if any(sha256(source) != clip["sha256"] for source in sources):
+                      fail(f"{pack}/{clip_id}: artifact mp3 sha256 does not match manifest {clip['sha256']}")
+                  destination = root / "public/audio/tts" / clip["file"]
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  if destination.exists() and sha256(destination) != clip["sha256"]:
+                      fail(f"{pack}/{clip_id}: {clip['file']} already exists with a different sha256; refusing to overwrite")
+                  if not destination.exists():
+                      shutil.copyfile(sources[0], destination)
+              backfilled = 0
+              for entry in manifest.get("reused") or []:
+                  key = (entry.get("lang"), entry.get("textHash"))
+                  source = str(entry.get("source") or "")
+                  if not (entry.get("clipId") and entry.get("file") and entry.get("sha256")):
+                      order = [synthesized, existing] if source.startswith(("pack:", "pending:")) else [existing, synthesized]
+                      resolved = next((index[key] for index in order if key in index), None)
+                      if resolved is None:
+                          fail(f"{pack}: unresolved reused nulls for {entry.get('unitId')} ({key}, source={source!r}); not in shipped manifests or imported packs")
+                      entry.update(resolved)
+                      backfilled += 1
+                  elif "/" not in entry["file"] and key in synthesized:
+                      entry["file"] = synthesized[key]["file"]
+              # Verify: no nulls anywhere, every file present with matching sha.
+              entries = list((manifest.get("clips") or {}).values()) + list(manifest.get("reused") or [])
+              for entry in entries:
+                  if not (entry.get("file") and entry.get("sha256")):
+                      fail(f"{pack}: null file/sha256 remains in {entry}")
+                  path = root / "public/audio/tts" / entry["file"]
+                  if not path.is_file() or sha256(path) != entry["sha256"]:
+                      fail(f"{pack}: {entry['file']} missing or sha256 mismatch after import")
+              for entry in manifest.get("reused") or []:
+                  if not entry.get("clipId"):
+                      fail(f"{pack}: null clipId remains in reused entry {entry}")
+              counts = {lang: sum(1 for e in entries if e.get("lang") == lang) for lang in ("la", "en")}
+              if counts["la"] + counts["en"] != len(entries):
+                  fail(f"{pack}: LA/EN counter drift la={counts['la']} en={counts['en']} total={len(entries)}")
+              destination = root / "src/lib/tts" / f"manifest-{pack}.json"
+              destination.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+              line = (f"{pack}: clips={len(manifest.get('clips') or {})} reused={len(manifest.get('reused') or [])} "
+                      f"backfilled={backfilled} la={counts['la']} en={counts['en']} -> {destination.relative_to(root)}")
+              print(line)
+              summary.append(line)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as handle:
+              handle.write("## TTS import\n\n" + "\n".join(f"- {line}" for line in summary) + "\n")
+          PY
+
+      - name: Verify shipped 300 unchanged and change scope
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, sys
+          root = pathlib.Path.cwd()
+          snapshot = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "shipped-300-snapshot.json").read_text())
+          if snapshot["clips"] != 300:
+              sys.exit("::error::Snapshot does not cover 300 shipped clips")
+          for file, digest in snapshot["files"].items():
+              path = root / "public/audio/tts" / file
+              if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                  sys.exit(f"::error::Shipped clip changed during import: {file}")
+          print(f"Verified 300 shipped clips unchanged ({len(snapshot['files'])} files)")
+          PY
+          allowed='^(public/audio/tts/(en-bm_george|la-im_nicola)/[0-9a-f]{12}-[0-9a-f]{12}\.mp3|src/lib/tts/manifest-(confession|eucharistic|stations|litanies|rites)\.json)$'
+          changed="$(git status --porcelain --untracked-files=all | cut -c4-)"
+          if [ -n "$changed" ]; then
+            echo "$changed"
+            if grep -Ev "$allowed" <<< "$changed"; then
+              echo "::error::Import produced changes outside the voice folders / pack manifests (listed above)."
+              exit 1
+            fi
+          fi
+
+      - name: Commit and push to target branch only
+        run: |
+          set -euo pipefail
+          branch="${TARGET_BRANCH#refs/heads/}"
+          if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+            echo "::error::Refusing to push to $branch."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for pack in $(echo "$PACKS" | tr ',' ' '); do
+            git add "src/lib/tts/manifest-$pack.json"
+          done
+          git add public/audio/tts/en-bm_george public/audio/tts/la-im_nicola
+          if git diff --cached --quiet; then
+            echo "Nothing to import: $PACKS already present on $branch." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git fetch origin "refs/heads/$branch"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$(git rev-parse HEAD)" ]; then
+            echo "::error::$branch moved since checkout; re-run the import against the new head."
+            exit 1
+          fi
+          git commit -m "tts: import $PACKS artifacts from run(s) $RUN_IDS"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Pushed import of $PACKS to $branch ($(git rev-parse --short HEAD))." | tee -a "$GITHUB_STEP_SUMMARY"
