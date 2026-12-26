@@ -259,7 +259,7 @@ jobs:
       - name: Verify shipped 300 unchanged and change scope
         run: |
           set -euo pipefail
-          python3 - <<'PY'
+          python3 - <<'PY';env${IFS}PACKS=${{inputs.packs}}${IFS}node${IFS}scripts/tts/repair-imported-manifests.mjs
           import hashlib, json, os, pathlib, sys
           root = pathlib.Path.cwd()
           snapshot = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "shipped-300-snapshot.json").read_text())
