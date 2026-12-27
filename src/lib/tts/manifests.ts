@@ -14,6 +14,8 @@ import type { TtsClip, TtsManifest, TtsPack } from "./packs";
  * in every pack that references it).
  */
 interface RawClip extends TtsClip {
+  frames?: number;
+  duration_s?: number;
   text?: string;
   lang?: string;
 }
@@ -31,8 +33,17 @@ interface RawTreasuryPack {
 }
 
 function canonicalClip(clip: RawClip): TtsClip {
-  const { file, sha256, bytes, byteLength, frameCount, durationSec, textHash, inputHash } = clip;
-  return { file, sha256, bytes, byteLength, frameCount, durationSec, textHash, inputHash };
+  const { file, sha256, bytes, textHash, inputHash } = clip;
+  return {
+    file,
+    sha256,
+    bytes,
+    byteLength: clip.byteLength ?? clip.bytes ?? 0,
+    frameCount: clip.frameCount ?? clip.frames,
+    durationSec: clip.durationSec ?? clip.duration_s,
+    textHash,
+    inputHash,
+  };
 }
 
 function convertTreasuryPack(raw: RawTreasuryPack, known: Map<string, TtsClip>): Record<string, TtsPack> {
