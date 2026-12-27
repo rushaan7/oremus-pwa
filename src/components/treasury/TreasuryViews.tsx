@@ -18,7 +18,7 @@ import type { LanguageMode } from "@/types";
 import { BilingualBlock } from "./BilingualBlock";
 import CueListenBar from "@/components/tts/CueListenBar";
 
-const CORE_PRAYER_SLUGS = new Set([
+const TREASURY_AUDIO_PACKS: Record<string, string> = { confession: "confession", eucharistic: "eucharistic", stations: "stations", litany: "litanies" }; const CORE_PRAYER_SLUGS = new Set([
   "sign-of-cross", "apostles-creed", "our-father", "hail-mary", "glory-be",
   "fatima-prayer", "hail-holy-queen", "rosary-collect", "sub-tuum-praesidium",
   "st-michael", "eternal-father", "sorrowful-passion", "holy-god-trisagion",
@@ -242,7 +242,7 @@ export function TreasuryIndex({
 export function TreasuryDetail({ slug }: { slug: string }) {
   const [activeLine, setActiveLine] = useState(-1);
   const pack = useTreasury();
-  const item = pack?.items.find((i) => i.slug === slug);
+  const item = pack?.items.find((i) => i.slug === slug); const audioPack = item ? TREASURY_AUDIO_PACKS[item.category] : undefined; const displayRows = useMemo(() => { const build = (lang: "en" | "la") => item?.sections.flatMap((section, sectionIndex) => (section.lines[lang] ?? []).map((text, line) => ({ section: sectionIndex, line, text }))) ?? []; return { en: build("en"), la: build("la") }; }, [item]); const activeRow = displayRows.en[activeLine] ?? displayRows.la[activeLine];
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
@@ -288,13 +288,7 @@ export function TreasuryDetail({ slug }: { slug: string }) {
             ) : (
               <CueListenBar
                 packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }}
-                cuePrefix={(language) => `cue:essential:${item.slug}:${language}:`}
-                mode="lines"
-                title={item.titleEn}
-                onActiveStep={setActiveLine}
-              />
-            )
-          ) : null}
+                cuePrefix={(language) => `cue:essential:${item.slug}:${language}:`} mode="lines" title={item.titleEn} onActiveStep={setActiveLine} /> ) ) : audioPack ? ( <CueListenBar packIds={{ en: `${audioPack}-en`, la: `${audioPack}-la` }} cuePrefix={() => `cue:${audioPack}:${item.slug}-`} mode="occurrence" occurrence={{ pack: audioPack, slug: item.slug, rows: displayRows }} title={item.titleEn} onActiveStep={setActiveLine} /> ) : null}
           {item.sections.map((section, i) => (
             <PaperCard key={i} padding="lg" className="space-y-4">
               <div className="border-b border-hairline pb-3">
@@ -310,7 +304,7 @@ export function TreasuryDetail({ slug }: { slug: string }) {
                   <RubricText className="mt-2 block">{section.rubricEn}</RubricText>
                 ) : null}
               </div>
-              <BilingualBlock lines={section.lines} activeLine={i === 0 ? activeLine : -1} />
+              <BilingualBlock lines={section.lines} activeLine={audioPack ? (activeRow?.section === i ? activeRow.line : -1) : i === 0 ? activeLine : -1} />
             </PaperCard>
           ))}
         </div>
