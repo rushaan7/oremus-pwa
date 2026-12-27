@@ -98,8 +98,12 @@ jobs:
                           "clipId": clip_id, "file": clip["file"],
                           "sha256": clip["sha256"], "source": f"committed:{name}:{pack_id}",
                       })
-          if len(entries) != 1091:
-              sys.exit(f"::error::Expected 1091 committed clips across 7 manifests, found {len(entries)}; refusing to import against a drifted snapshot.")
+          unique_files={clip["file"] for clip in entries}
+          physical_files={str(p.relative_to(root/"public/audio/tts")) for p in (root/"public/audio/tts").rglob("*.mp3")}
+          missing_files=sorted(unique_files-physical_files)
+          orphan_files=sorted(physical_files-unique_files)
+          if len(entries)!=1133 or len(unique_files)!=1091 or len(physical_files)!=1091 or missing_files or orphan_files:
+              sys.exit(f"::error::Expected raw=1133 unique=1091 physical=1091 missing=0 orphan=0 committed clips across 7 manifests, found raw={len(entries)} unique={len(unique_files)} physical={len(physical_files)} missing={len(missing_files)} orphan={len(orphan_files)}; refusing to import against a drifted snapshot.")
           snapshot = {}
           for entry in entries:
               path = root / "public/audio/tts" / entry["file"]
@@ -108,8 +112,8 @@ jobs:
                   sys.exit(f"::error::Shipped clip {entry['file']} sha256 {digest} != manifest {entry['sha256']}")
               snapshot[entry["file"]] = digest
           out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "committed-1091-snapshot.json"
-          out.write_text(json.dumps({"clips": 1091, "files": snapshot}, indent=2, sort_keys=True) + "\n")
-          print(f"Snapshotted 1091 committed clips ({len(snapshot)} files) to {out}")
+          out.write_text(json.dumps({"clips": 1091, "rawEntries": len(entries), "uniqueFiles": len(unique_files), "physicalMp3": len(physical_files), "files": snapshot}, indent=2, sort_keys=True) + "\n")
+          print(f"Snapshotted committed clips rawEntries={len(entries)} uniqueFiles={len(unique_files)} physicalMp3={len(physical_files)} crossSharedExtra={len(entries)-len(unique_files)} missing=0 orphan=0 ({len(snapshot)} files) to {out}")
           PY
 
       - name: Download pack artifacts with gh run download
@@ -263,7 +267,7 @@ jobs:
           import hashlib, json, os, pathlib, sys
           root = pathlib.Path.cwd()
           snapshot = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "committed-1091-snapshot.json").read_text())
-          if snapshot["clips"] != 1091:
+          if snapshot["clips"] != 1091 or snapshot.get("rawEntries") != 1133 or snapshot.get("uniqueFiles") != 1091 or snapshot.get("physicalMp3") != 1091 or len(snapshot["files"]) != 1091:
               sys.exit("::error::Snapshot does not cover 1091 committed clips")
           for file, digest in snapshot["files"].items():
               path = root / "public/audio/tts" / file
