@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { loadTtsManifest, TTS_PACK_GROUPS } from "@/lib/tts/manifests";
 import { allPackIds, isKnownPackId, packIds } from "@/lib/tts/pack-ids";
 import { buildOccurrenceQueue } from "@/lib/tts/occurrence-cues";
+import { buildTimeline } from "@/lib/tts/timeline";
 import {
   downloadPack,
   getPackStatus,
@@ -223,5 +224,30 @@ describe("occurrence cues", () => {
     expect(checked).toBeGreaterThan(0);
     expect(dropped).toBe(0);
     expect(stations).toBe(140);
+  });
+});
+
+describe('treasury manifest timing fields', () => {
+  it('maps frames/duration_s to frameCount/durationSec for every treasury clip', async () => {
+    const manifest = await loadTtsManifest();
+    for (const packName of TREASURY) {
+      for (const lang of ['en', 'la'] as const) {
+        const pack = manifest.packs[packName + '-' + lang]!;
+        expect(pack, packName + '-' + lang).toBeDefined();
+        for (const [clipId, clip] of Object.entries(pack.clips)) {
+          expect(clip.frameCount, clipId).toBeGreaterThan(0);
+          expect(clip.durationSec, clipId).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('keeps stations s0-12 frame counts and builds a complete stations timeline', async () => {
+    const manifest = await loadTtsManifest();
+    for (const [lang, clipId, frameCount] of [['la', 'e30f3d6713ac20e5-2c0205da72d4', 321], ['en', '2498fec52c88551e-afddf7225142', 366]] as const) {
+      const pack = manifest.packs['stations-' + lang]!;
+      expect(pack.clips[clipId]!.frameCount, lang).toBe(frameCount);
+      const stations = manifest.packs['stations-' + lang]!; const steps = Object.values(stations.cues).map((clipIds, stepIndex) => ({ stepIndex, clipIds: clipIds ?? [] })); const result = buildTimeline(steps, Object.fromEntries(Object.entries(stations.clips).map(([id, clip]) => [id, { ...clip, byteLength: clip.byteLength ?? clip.bytes ?? 0, frameCount: clip.frameCount ?? 0, durationSec: clip.durationSec ?? 0 }]))); expect(result.missing, lang).toEqual([]); expect(result.timeline!.cliplessSteps, lang).toEqual([]); expect(result.timeline!.clips, lang).toHaveLength(steps.reduce((n, step) => n + step.clipIds.length, 0));
+    }
   });
 });
