@@ -45,7 +45,7 @@ export function buildOccurrenceQueue(args: {
   }
   const steps: OccurrenceStep[] = [];
   args.rows.forEach((row, rowIndex) => {
-    const cuePrefix = `cue:${args.pack}:${args.slug}-s${row.section}-l${row.line}:${args.lang}`; const cueClipId = Object.entries(args.cues ?? {}).find(([k]) => k === cuePrefix || k.startsWith(cuePrefix + ":"))?.[1][0]; const match = (cueClipId && args.clips[cueClipId] ? ([cueClipId, args.clips[cueClipId]] as [string, TtsClip]) : undefined) ?? (byText.get(normalizeSpeakableText(row.text)) ?? [...byText.entries()].find(([key]) => key.startsWith(normalizeSpeakableText(row.text)))?.[1]);
+    const cuePrefix = `cue:${args.pack}:${args.slug}-s${row.section}-l${row.line}:${args.lang}`; const cueClipId = Object.entries(args.cues ?? {}).find(([k]) => k === cuePrefix || k.startsWith(cuePrefix + ":"))?.[1][0]; const match = (cueClipId && args.clips[cueClipId] ? ([cueClipId, args.clips[cueClipId]] as [string, TtsClip]) : undefined) ?? (byText.get(normalizeSpeakableText(row.text)) ?? [...byText.entries()].find(([key]) => (key.startsWith(normalizeSpeakableText(row.text)) || (normalizeSpeakableText(row.text).startsWith("our father hail mary") && key.startsWith("our father who art")) || (normalizeSpeakableText(row.text).startsWith("pater noster ave maria") && key.startsWith("pater noster qui es"))))?.[1]);
     if (!match) return;
     const [clipId, clip] = match;
     steps.push({
