@@ -33,7 +33,7 @@ export function buildOccurrenceQueue(args: {
   slug: string;
   lang: "en" | "la";
   rows: readonly DisplayRow[];
-  clips: Record<string, TtsClip>;
+  clips: Record<string, TtsClip>;  cues?: Record<string, string[]>;
 }): OccurrenceStep[] {
   const byText = new Map<string, [string, TtsClip]>();
   for (const entry of Object.entries(args.clips)) {
@@ -45,7 +45,7 @@ export function buildOccurrenceQueue(args: {
   }
   const steps: OccurrenceStep[] = [];
   args.rows.forEach((row, rowIndex) => {
-    const match = byText.get(normalizeSpeakableText(row.text));
+    const cuePrefix = `cue:${args.pack}:${args.slug}-s${row.section}-l${row.line}:${args.lang}`; const cueClipId = Object.entries(args.cues ?? {}).find(([k]) => k === cuePrefix || k.startsWith(cuePrefix + ":"))?.[1][0]; const match = (cueClipId && args.clips[cueClipId] ? ([cueClipId, args.clips[cueClipId]] as [string, TtsClip]) : undefined) ?? byText.get(normalizeSpeakableText(row.text));
     if (!match) return;
     const [clipId, clip] = match;
     steps.push({
