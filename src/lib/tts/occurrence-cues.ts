@@ -33,11 +33,11 @@ export function buildOccurrenceQueue(args: {
   slug: string;
   lang: "en" | "la";
   rows: readonly DisplayRow[];
-  clips: Record<string, TtsClip>;  cues?: Record<string, string[]>;
+  clips: Record<string, TtsClip>;  cues?: Record<string, string[]>; texts?: Record<string, string>;
 }): OccurrenceStep[] {
   const byText = new Map<string, [string, TtsClip]>();
   for (const entry of Object.entries(args.clips)) {
-    const text = (entry[1] as TtsClip & { text?: string }).text;
+    const text = args.texts?.[entry[0]];
     if (text) {
       const key = normalizeSpeakableText(text);
       if (!byText.has(key)) byText.set(key, entry);
