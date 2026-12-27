@@ -1,0 +1,213 @@
+import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { loadTtsManifest, TTS_PACK_GROUPS } from "@/lib/tts/manifests";
+import { allPackIds, isKnownPackId, packIds } from "@/lib/tts/pack-ids";
+import { buildOccurrenceQueue } from "@/lib/tts/occurrence-cues";
+import {
+  downloadPack,
+  getPackStatus,
+  removePack,
+  validateTtsManifest,
+} from "@/lib/tts/packs";
+
+const TREASURY = ["confession", "eucharistic", "stations", "litanies"] as const;
+const sha = (buf: Buffer) => createHash("sha256").update(buf).digest("hex");
+const readJson = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+
+describe("treasury packs wiring", () => {
+  it("registers exactly the four treasury pack groups, with no rites row", () => {
+    expect(TTS_PACK_GROUPS.map((g) => g.id)).toEqual([
+      "rosary-core",
+      "rosary-extras",
+      "prayers-essential",
+      "confession",
+      "eucharistic",
+      "stations",
+      "litanies",
+    ]);
+    expect(TTS_PACK_GROUPS.some((g) => g.id.includes("rite"))).toBe(false);
+    expect(allPackIds).toHaveLength(14);
+    for (const pack of TREASURY) {
+      expect(packIds[pack]).toEqual({ en: `${pack}-en`, la: `${pack}-la` });
+      expect(isKnownPackId(`${pack}-en`)).toBe(true);
+      expect(isKnownPackId(`${pack}-la`)).toBe(true);
+    }
+    expect(isKnownPackId("rites-en")).toBe(false);
+  });
+
+  it("merged manifest validates and treasury counts/sizes are exact", async () => {
+    const manifest = await loadTtsManifest();
+    expect(() => validateTtsManifest(manifest)).not.toThrow();
+    // Independent expectation straight from the generator manifests:
+    // unique clip IDs per language across new clips plus reused entries,
+    // with reused byte counts resolved from whichever pack owns the clip.
+    const knownBytes = new Map<string, number>();
+    for (const pack of Object.values(manifest.packs))
+      for (const [clipId, clip] of Object.entries(pack.clips))
+        if (!knownBytes.has(clipId)) knownBytes.set(clipId, clip.bytes ?? clip.byteLength ?? 0);
+    let totalClips = 0;
+    for (const packName of TREASURY) {
+      const raw = readJson(`src/lib/tts/manifest-${packName}.json`);
+      for (const lang of ["en", "la"] as const) {
+        const expectedIds = new Set<string>();
+        for (const [clipId, clip] of Object.entries(raw.clips ?? {}))
+          if ((clip as { lang?: string }).lang === lang) expectedIds.add(clipId);
+        for (const reused of raw.reused ?? [])
+          if (reused.lang === lang) expectedIds.add(reused.clipId);
+        const pack = manifest.packs[`${packName}-${lang}`]!;
+        expect(pack, `${packName}-${lang}`).toBeDefined();
+        expect(new Set(Object.keys(pack.clips))).toEqual(expectedIds);
+        const expectedBytes = [...expectedIds].reduce(
+          (sum, clipId) => sum + (knownBytes.get(clipId) ?? 0),
+          0,
+        );
+        const actualBytes = Object.values(pack.clips).reduce(
+          (sum, clip) => sum + (clip.bytes ?? clip.byteLength ?? 0),
+          0,
+        );
+        expect(actualBytes).toBe(expectedBytes);
+        expect(actualBytes).toBeGreaterThan(0);
+        expect(pack.revision).toBe(
+          `rev:${packName}-${lang}-${expectedIds.size}-${expectedBytes}`,
+        );
+        totalClips += expectedIds.size;
+        for (const clipIds of Object.values(pack.cues))
+          for (const clipId of clipIds) expect(pack.clips[clipId]).toBeDefined();
+      }
+    }
+    // 1,091 MP3 references across the eight treasury packs.
+    expect(totalClips).toBe(1091);
+  });
+
+  it("every treasury MP3 on disk matches its manifest hash and bytes", async () => {
+    const manifest = await loadTtsManifest();
+    const seen = new Set<string>();
+    for (const packName of TREASURY) {
+      for (const lang of ["en", "la"] as const) {
+        for (const clip of Object.values(manifest.packs[`${packName}-${lang}`]!.clips)) {
+          if (seen.has(clip.file)) continue;
+          seen.add(clip.file);
+          const path = `public/audio/tts/${clip.file}`;
+          expect(existsSync(path), path).toBe(true);
+          const buf = readFileSync(path);
+          expect(buf.length, path).toBe(clip.bytes);
+          expect(sha(buf), path).toBe(clip.sha256);
+        }
+      }
+    }
+    expect(seen.size).toBeGreaterThan(0);
+  });
+});
+
+describe("treasury ref-counted removal", () => {
+  const store = new Map<string, ArrayBuffer>();
+  beforeEach(() => {
+    store.clear();
+    vi.stubGlobal("caches", {
+      open: async () => ({
+        match: async (path: string) =>
+          store.has(path) ? new Response(store.get(path)) : undefined,
+        put: async (path: string, res: Response) =>
+          void store.set(path, await res.arrayBuffer()),
+        delete: async (path: string) => store.delete(path),
+        keys: async () =>
+          [...store.keys()].map((url) => ({ url: `https://x${url}` })),
+      }),
+    });
+    vi.stubGlobal("fetch", async (path: string) => {
+      const buf = readFileSync(`public${path}`);
+      return new Response(new Uint8Array(buf));
+    });
+    vi.stubGlobal("navigator", { storage: { persist: async () => true } });
+  });
+
+  it("removing a treasury pack never deletes clips shared with other packs", async () => {
+    const manifest = await loadTtsManifest();
+    // Litanies reuse rosary-extras clips; stations reuse rosary-core clips.
+    for (const packId of ["rosary-extras-la", "litanies-la", "stations-la", "rosary-core-la"]) {
+      const status = await downloadPack(packId, manifest);
+      expect(status.state, packId).toBe("installed");
+    }
+    await removePack("litanies-la", manifest);
+    expect((await getPackStatus("rosary-extras-la", manifest)).state).toBe("installed");
+    await removePack("stations-la", manifest);
+    const core = await getPackStatus("rosary-core-la", manifest);
+    expect(core.state).toBe("installed");
+    expect(core.verified).toBe(core.total);
+  });
+});
+
+describe("occurrence cues", () => {
+  it("repeated lines keep distinct occurrence cues for one shared clip", () => {
+    const rows = [
+      { section: 0, line: 0, text: "Kyrie, eleison." },
+      { section: 0, line: 1, text: "Christe, eleison." },
+      { section: 1, line: 0, text: "Kyrie, eleison." },
+    ];
+    const queue = buildOccurrenceQueue({
+      pack: "litanies",
+      slug: "litany-of-the-saints",
+      lang: "la",
+      rows,
+      clips: {
+        kyrie: { file: "litanies-la/kyrie.mp3", sha256: "a" },
+        christe: { file: "litanies-la/christe.mp3", sha256: "b" },
+      },
+      texts: { kyrie: "Kyrie, eleison.", christe: "Christe, eleison." },
+      cues: {
+        "cue:litanies:litany-of-the-saints-s1-l0:la:deadbeef": ["kyrie"],
+      },
+    });
+    expect(queue).toHaveLength(rows.length);
+    expect(queue.map((s) => s.rowIndex)).toEqual([0, 1, 2]);
+    expect(queue.map((s) => s.cue)).toEqual([
+      "cue:litanies:litany-of-the-saints-s0-l0:la",
+      "cue:litanies:litany-of-the-saints-s0-l1:la",
+      "cue:litanies:litany-of-the-saints-s1-l0:la",
+    ]);
+    expect(queue[0]!.clipId).toBe(queue[2]!.clipId);
+    expect(new Set(queue.map((s) => s.cue)).size).toBe(3);
+  });
+
+  it("every treasury display row resolves to an occurrence step", async () => {
+    const manifest = await loadTtsManifest();
+    const treasury = readJson("public/data/treasury/treasury-pack.json");
+    const categoryToPack: Record<string, string> = {
+      confession: "confession",
+      eucharistic: "eucharistic",
+      stations: "stations",
+      litany: "litanies",
+    };
+    let checked = 0;
+    for (const item of treasury.items) {
+      const packName = categoryToPack[item.category as string];
+      if (!packName) continue;
+      for (const lang of ["en", "la"] as const) {
+        const rows = item.sections.flatMap(
+          (section: { lines?: Record<string, string[]> }, sectionIndex: number) =>
+            (section.lines?.[lang] ?? []).map((text: string, line: number) => ({
+              section: sectionIndex,
+              line,
+              text,
+            })),
+        );
+        if (!rows.length) continue;
+        const pack = manifest.packs[`${packName}-${lang}`]!;
+        const queue = buildOccurrenceQueue({
+          pack: packName,
+          slug: item.slug,
+          lang,
+          rows,
+          clips: pack.clips,
+          cues: pack.cues,
+          texts: pack.texts,
+        });
+        expect(queue.length, `${item.slug}:${lang}`).toBe(rows.length);
+        expect(queue.map((s) => s.rowIndex)).toEqual(rows.map((_: unknown, i: number) => i));
+        checked += 1;
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+});
