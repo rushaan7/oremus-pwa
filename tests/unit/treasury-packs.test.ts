@@ -180,6 +180,8 @@ describe("occurrence cues", () => {
       litany: "litanies",
     };
     let checked = 0;
+    let stations = 0;
+    let dropped = 0;
     for (const item of treasury.items) {
       const packName = categoryToPack[item.category as string];
       if (!packName) continue;
@@ -191,7 +193,7 @@ describe("occurrence cues", () => {
               line,
               text,
             })),
-        ).filter((r: { text: string }) => !r.text.startsWith("Meditat"));
+        );
         if (!rows.length) continue;
         const pack = manifest.packs[`${packName}-${lang}`]!;
         const queue = buildOccurrenceQueue({
@@ -206,8 +208,20 @@ describe("occurrence cues", () => {
         expect(queue.length, `${item.slug}:${lang} cues=${Object.keys(pack.cues ?? {}).length}`).toBe(rows.length);
         expect(queue.map((s) => s.rowIndex)).toEqual(rows.map((_: unknown, i: number) => i));
         checked += 1;
+        dropped += rows.length - queue.length;
+        if (packName === "stations") stations += queue.length;
+        if (item.slug === "stations-of-the-cross") {
+          const s0l2 = queue.find((s) => s.section === 0 && s.line === 2);
+          expect(s0l2?.clipId).toBe(
+            lang === "en"
+              ? "2498fec52c88551e-afddf7225142"
+              : "e30f3d6713ac20e5-2c0205da72d4",
+          );
+        }
       }
     }
     expect(checked).toBeGreaterThan(0);
+    expect(dropped).toBe(0);
+    expect(stations).toBe(140);
   });
 });

@@ -16,6 +16,14 @@ export interface OccurrenceStep extends DisplayRow {
 /** Match display text to the canonical spoken text stored on a clip. */
 export function normalizeSpeakableText(text: string): string {
   return text
+    .replace(/^\s*(?:Meditatio|Meditation)\s*:\s*/i, "")
+    .replace(/^\s*\d+[a-z]?\s+(?=[A-Z\u00c0-\u00de])/, "")
+    .replace(/^\s*(?:V\.|R\.|\u211f\.?|\u2123\.?|Ant\.)\s*/u, "")
+    .replace(
+      /^\s*(?:Priest|People|All|Leader|Cantor|Choir|Server|Deacon|Bishop|Celebrant|Reader|Meditatio|Meditation)\s*:\s*/i,
+      "",
+    )
+    .replace(/^\s*(?:Psalm|Verse|Antiphon)\s+\d+\s*[:.]\s*/i, "")
     .replace(/[\u211f\u2123]/g, " ")
     .replace(/[^\p{L}\p{N} ]/gu, " ")
     .trim()
