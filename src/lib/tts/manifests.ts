@@ -54,7 +54,7 @@ function convertTreasuryPack(raw: RawTreasuryPack, known: Map<string, TtsClip>):
       cues[reused.cue] = [reused.clipId];
     }
     const clipCount = Object.keys(clips).length;
-    const totalBytes = Object.values(clips).reduce((sum, clip) => sum + clip.bytes, 0);
+    const totalBytes = Object.values(clips).reduce((sum, clip) => sum + (clip.bytes ?? clip.byteLength ?? 0), 0);
     packs[`${raw.pack}-${lang}`] = {
       language: lang,
       voice: raw.voices?.[lang] ?? "",
