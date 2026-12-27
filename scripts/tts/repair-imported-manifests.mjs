@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { cueKeyOf, textHashOf } from './manifest-builder.ts'; import { sanitizeSpeakable } from './sanitize.ts';
 
 const packs = (process.env.PACKS || process.argv[2] || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -63,9 +63,9 @@ for (const pack of packs) {
     });
   }
   totalRepaired += repaired;
-  const clips = Object.values(manifest.clips ?? {});
+  const clips = Object.entries(manifest.clips ?? {}).map(([id, c]) => ({ id, ...c }));
   let undefinedNull = 0;
-  for (const clip of clips) for (const f of ['id', 'file', 'lang', 'textHash', 'sha256']) if (bad(clip[f])) { undefinedNull++; console.error('bad clip', pack, f, JSON.stringify(clip)); }
+  for (const clip of clips) for (const f of ['id', 'file', 'sha256', 'lang', 'textHash']) if (bad(clip[f])) undefinedNull += 1;
   for (const entry of reused) for (const f of ['unitId', 'cue', 'lang', 'textHash', 'clipId']) if (bad(entry[f])) { undefinedNull++; console.error('bad reused', pack, f, JSON.stringify(entry)); }
   if (undefinedNull) throw new Error(`${pack}: ${undefinedNull} undefined/null fields after repair`);
   const cues = new Set();
@@ -90,20 +90,22 @@ for (const pack of packs) {
   console.log(`${pack}: clips=${clips.length} reused=${reused.length} repaired=${repaired} occurrences=${occurrences.length} headers=${headersResolved}/${headers.length} undefinedNull=0 collisions=0`);
 }
 
+const shippedPaths = ['src/lib/tts/manifest.json', 'src/lib/tts/manifest-essential.json', 'src/lib/tts/manifest-extras.json'];
 let shipped = 0;
 let shippedChanged = 0; const seenShipped = new Set();
-for (const path of ['src/lib/tts/manifest.json', 'src/lib/tts/manifest-essential.json', 'src/lib/tts/manifest-extras.json']) {
-  const collect = (m) => [...Object.entries(m.clips ?? {}).map(([id, c]) => ({ id, ...c })), ...Object.values(m.packs ?? {}).flatMap((p) => Object.entries(p.clips ?? {}).map(([id, c]) => ({ id, ...c })))];
-  
-  
-  
-  const current = { clips: collect(JSON.parse(readFileSync(path, 'utf8'))) };
-  let head = null;
-  try { head = { clips: collect(JSON.parse(execSync(`git show HEAD:${path}`, { encoding: 'utf8' }))) }; } catch { head = null; }
-  for (const clip of Object.values(current.clips ?? {})) {
+const collect = (manifest) => {
+  const out = [];
+  for (const pack of Object.values(manifest.packs ?? {})) out.push(...Object.entries(pack.clips ?? {}).map(([id, c]) => ({ id, ...c })));
+  return out;
+};
+for (const path of shippedPaths) {
+  const current = collect(JSON.parse(readFileSync(path, 'utf8')));
+  let head = [];
+  try { head = collect(JSON.parse(execSync(`git show HEAD:${path}`, { encoding: 'utf8' }))); } catch { head = []; }
+  const headById = new Map(head.map((c) => [c.id, c.sha256]));
+  for (const clip of current) {
     if (seenShipped.has(clip.id)) continue; seenShipped.add(clip.id); shipped += 1;
-    const before = head ? Object.values(head.clips ?? {}).find((c) => c.id === clip.id) : null;
-    if (!before || before.sha256 !== clip.sha256) shippedChanged += 1;
+    if (headById.get(clip.id) !== clip.sha256) shippedChanged += 1;
   }
 }
 console.log(`shipped clips=${shipped} shaChanged=${shippedChanged} totalRepaired=${totalRepaired}`);
