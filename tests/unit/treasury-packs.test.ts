@@ -76,8 +76,8 @@ describe("treasury packs wiring", () => {
           for (const clipId of clipIds) expect(pack.clips[clipId]).toBeDefined();
       }
     }
-    // 1,091 MP3 references across the eight treasury packs.
-    expect(totalClips).toBe(1091);
+    // 797 unique clips across the eight treasury packs (1,091 occurrence references).
+    expect(totalClips).toB
   });
 
   it("every treasury MP3 on disk matches its manifest hash and bytes", async () => {
