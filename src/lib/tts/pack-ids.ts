@@ -6,6 +6,7 @@ export const packIds = {
   eucharistic: { en: "eucharistic-en", la: "eucharistic-la" },
   stations: { en: "stations-en", la: "stations-la" },
   litanies: { en: "litanies-en", la: "litanies-la" },
+  rites: { en: "rites-en", la: "rites-la" },
 } as const;
 export type PackId = (typeof packIds)[keyof typeof packIds][keyof (typeof packIds)[keyof typeof packIds]];
 export const allPackIds: readonly PackId[] = Object.values(packIds).flatMap((p) => [p.en, p.la]);

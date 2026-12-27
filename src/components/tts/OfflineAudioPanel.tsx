@@ -489,7 +489,7 @@ export default function OfflineAudioPanel() {
         packIds={{ en: "rosary-extras-en", la: "rosary-extras-la" }}
       />
       <PackGroup
-        label="Essential Prayers" packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }} /> <PackGroup label="Confession" packIds={{ en: "confession-en", la: "confession-la" }} /> <PackGroup label="Eucharistic Adoration" packIds={{ en: "eucharistic-en", la: "eucharistic-la" }} /> <PackGroup label="Stations of the Cross" packIds={{ en: "stations-en", la: "stations-la" }} /> <PackGroup label="Litanies" packIds={{ en: "litanies-en", la: "litanies-la" }} />
+        label="Essential Prayers" packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }} /> <PackGroup label="Confession" packIds={{ en: "confession-en", la: "confession-la" }} /> <PackGroup label="Eucharistic Adoration" packIds={{ en: "eucharistic-en", la: "eucharistic-la" }} /> <PackGroup label="Stations of the Cross" packIds={{ en: "stations-en", la: "stations-la" }} /> <PackGroup label="Litanies" packIds={{ en: "litanies-en", la: "litanies-la" }} /> <PackGroup label="Blessings & Rites" packIds={{ en: "rites-en", la: "rites-la" }} />
     </div>
   );
 }

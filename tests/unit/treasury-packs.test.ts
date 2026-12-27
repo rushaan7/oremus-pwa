@@ -12,12 +12,12 @@ import {
   validateTtsManifest,
 } from "@/lib/tts/packs";
 
-const TREASURY = ["confession", "eucharistic", "stations", "litanies"] as const;
+const TREASURY = ["confession", "eucharistic", "stations", "litanies", "rites"] as const;
 const sha = (buf: Buffer) => createHash("sha256").update(buf).digest("hex");
 const readJson = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 
 describe("treasury packs wiring", () => {
-  it("registers exactly the four treasury pack groups, with no rites row", () => {
+  it("registers exactly the eight treasury pack groups, with the rites row", () => {
     expect(TTS_PACK_GROUPS.map((g) => g.id)).toEqual([
       "rosary-core",
       "rosary-extras",
@@ -25,16 +25,16 @@ describe("treasury packs wiring", () => {
       "confession",
       "eucharistic",
       "stations",
-      "litanies",
+      "litanies", "rites",
     ]);
-    expect(TTS_PACK_GROUPS.some((g) => g.id.includes("rite"))).toBe(false);
-    expect(allPackIds).toHaveLength(14);
+    expect(TTS_PACK_GROUPS.some((g) => g.id.includes("rite"))).toBe(true);
+    expect(allPackIds).toHaveLength(16);
     for (const pack of TREASURY) {
       expect(packIds[pack]).toEqual({ en: `${pack}-en`, la: `${pack}-la` });
       expect(isKnownPackId(`${pack}-en`)).toBe(true);
       expect(isKnownPackId(`${pack}-la`)).toBe(true);
     }
-    expect(isKnownPackId("rites-en")).toBe(false);
+    expect(isKnownPackId("rites-en")).toBe(true);
   });
 
   it("merged manifest validates and treasury counts/sizes are exact", async () => {
@@ -77,8 +77,8 @@ describe("treasury packs wiring", () => {
           for (const clipId of clipIds) expect(pack.clips[clipId]).toBeDefined();
       }
     }
-    // 797 unique clips across the eight treasury packs (1,091 occurrence references).
-    expect(totalClips).toBe(797);
+    // 1096 unique clips across the nine treasury packs (1,461 occurrence references).
+    expect(totalClips).toBe(1096);
   });
 
   it("every treasury MP3 on disk matches its manifest hash and bytes", async () => {
