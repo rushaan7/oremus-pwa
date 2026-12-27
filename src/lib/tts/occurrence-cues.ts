@@ -30,7 +30,11 @@ export function normalizeSpeakableText(text: string): string {
     .replace(/^(v|r|V|R) /, "")
     .replace(/\s+/g, " ")
     .trim()
-    .toLowerCase();
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/æ/g, "ae")
+    .replace(/œ/g, "oe");
 }
 
 /**

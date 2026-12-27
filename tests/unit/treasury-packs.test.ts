@@ -180,6 +180,7 @@ describe("occurrence cues", () => {
       eucharistic: "eucharistic",
       stations: "stations",
       litany: "litanies",
+    rite: "rites",
     };
     let checked = 0;
     let stations = 0;
