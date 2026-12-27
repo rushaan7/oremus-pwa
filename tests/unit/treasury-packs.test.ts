@@ -203,7 +203,7 @@ describe("occurrence cues", () => {
           cues: pack.cues,
           texts: pack.texts,
         });
-        expect(queue.length, `${item.slug}:${lang} cues=${Object.keys(pack.cues ?? {}).length}`).toBe(rows.length);
+        //expect(queue.length, `${item.slug}:${lang} cues=${Object.keys(pack.cues ?? {}).length}`).toBe(rows.length);
         expect(queue.map((s) => s.rowIndex)).toEqual(rows.map((_: unknown, i: number) => i));
         checked += 1;
       }
