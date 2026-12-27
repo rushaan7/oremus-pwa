@@ -191,7 +191,7 @@ describe("occurrence cues", () => {
               line,
               text,
             })),
-        ).filter((r) => r.line > 0);
+        ).filter((r: { line: number }) => r.line > 0);
         if (!rows.length) continue;
         const pack = manifest.packs[`${packName}-${lang}`]!;
         const queue = buildOccurrenceQueue({
