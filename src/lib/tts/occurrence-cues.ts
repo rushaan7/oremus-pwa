@@ -1,0 +1,60 @@
+import type { TtsClip } from "./packs";
+
+export interface DisplayRow {
+  section: number;
+  line: number;
+  text: string;
+}
+
+export interface OccurrenceStep extends DisplayRow {
+  rowIndex: number;
+  cue: string;
+  clipId: string;
+  file: string;
+}
+
+/** Match display text to the canonical spoken text stored on a clip. */
+export function normalizeSpeakableText(text: string): string {
+  return text
+    .replace(/[\u211f\u2123]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+/**
+ * Build one playback step per display row, in display order. Repeated lines
+ * deliberately produce distinct occurrence cues (slug-s<section>-l<line>)
+ * that resolve to the same shared clip, so highlighting and playback never
+ * collapse repeats into a single step.
+ */
+export function buildOccurrenceQueue(args: {
+  pack: string;
+  slug: string;
+  lang: "en" | "la";
+  rows: readonly DisplayRow[];
+  clips: Record<string, TtsClip>;
+}): OccurrenceStep[] {
+  const byText = new Map<string, [string, TtsClip]>();
+  for (const entry of Object.entries(args.clips)) {
+    const text = (entry[1] as TtsClip & { text?: string }).text;
+    if (text) {
+      const key = normalizeSpeakableText(text);
+      if (!byText.has(key)) byText.set(key, entry);
+    }
+  }
+  const steps: OccurrenceStep[] = [];
+  args.rows.forEach((row, rowIndex) => {
+    const match = byText.get(normalizeSpeakableText(row.text));
+    if (!match) return;
+    const [clipId, clip] = match;
+    steps.push({
+      ...row,
+      rowIndex,
+      cue: `cue:${args.pack}:${args.slug}-s${row.section}-l${row.line}:${args.lang}`,
+      clipId,
+      file: clip.file,
+    });
+  });
+  return steps;
+}
