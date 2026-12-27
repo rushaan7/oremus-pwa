@@ -23,7 +23,7 @@ export interface TtsPack {
   /** Content-addressed clips keyed by stable clip ID. */
   clips: Record<string, TtsClip>;
   /** Canonical cue key -> ordered clip IDs (call + response may be 2+). */
-  cues: Record<string, string[]>;
+  cues: Record<string, string[]>; /** Spoken text by clip ID (treasury packs), for occurrence-cue matching. */ texts?: Record<string, string>;
 }
 
 export interface TtsManifest {
