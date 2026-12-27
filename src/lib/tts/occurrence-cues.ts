@@ -16,7 +16,7 @@ export interface OccurrenceStep extends DisplayRow {
 /** Match display text to the canonical spoken text stored on a clip. */
 export function normalizeSpeakableText(text: string): string {
   return text
-    .replace(/[\u211f\u2123]/g, " ").replace(/[^\p{L}\p{N} ]/gu, " ").trim().replace(/^(v|r) /, "")
+    .replace(/[\u211f\u2123]/g, " ").replace(/[^\p{L}\p{N} ]/gu, " ").trim().replace(/^(v|r|V|R) /, "")
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
