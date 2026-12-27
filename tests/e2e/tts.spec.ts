@@ -435,7 +435,7 @@ test("concurrent downloads stay monotonic and bead seeks move audio", async ({
     expect(cacheCount).toBe(92);
     await page.getByTestId("remove-pack-en").click();
     await expect(page.getByTestId("voice-pack-en")).toContainText(
-      "Not downloaded · 1.94 MiB",
+      "Not downloaded · 46 clips · 1.94 MiB",
     );
     await expect(page.getByTestId("voice-pack-la")).toContainText(
       "Installed and verified · 46/46 clips",
