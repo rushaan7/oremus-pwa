@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { loadTtsManifest, TTS_PACK_GROUPS } from "@/lib/tts/manifests";
 import { allPackIds, isKnownPackId, packIds } from "@/lib/tts/pack-ids";
 import { buildOccurrenceQueue } from "@/lib/tts/occurrence-cues";
+import { TREASURY_AUDIO_PACKS } from "@/components/treasury/TreasuryViews";
 import { buildTimeline } from "@/lib/tts/timeline";
 import {
   downloadPack,
@@ -249,5 +250,11 @@ describe('treasury manifest timing fields', () => {
       expect(pack.clips[clipId]!.frameCount, lang).toBe(frameCount);
       const stations = manifest.packs['stations-' + lang]!; const steps = Object.values(stations.cues).map((clipIds, stepIndex) => ({ stepIndex, clipIds: clipIds ?? [] })); const result = buildTimeline(steps, Object.fromEntries(Object.entries(stations.clips).map(([id, clip]) => [id, { ...clip, byteLength: clip.byteLength ?? clip.bytes ?? 0, frameCount: clip.frameCount ?? 0, durationSec: clip.durationSec ?? 0 }]))); expect(result.missing, lang).toEqual([]); expect(result.timeline!.cliplessSteps, lang).toEqual([]); expect(result.timeline!.clips, lang).toHaveLength(steps.reduce((n, step) => n + step.clipIds.length, 0));
     }
+  });
+});
+
+describe("rites listen-bar wiring", () => {
+  it("maps the rite category to the rites pack", () => {
+    expect(TREASURY_AUDIO_PACKS.rite).toBe("rites");
   });
 });

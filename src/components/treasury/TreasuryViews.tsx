@@ -18,7 +18,7 @@ import type { LanguageMode } from "@/types";
 import { BilingualBlock } from "./BilingualBlock";
 import CueListenBar from "@/components/tts/CueListenBar";
 
-const TREASURY_AUDIO_PACKS: Record<string, string> = { confession: "confession", eucharistic: "eucharistic", stations: "stations", litany: "litanies" }; const CORE_PRAYER_SLUGS = new Set([
+export const TREASURY_AUDIO_PACKS: Record<string, string> = { confession: "confession", eucharistic: "eucharistic", stations: "stations", litany: "litanies", rite: "rites" }; const CORE_PRAYER_SLUGS = new Set([
   "sign-of-cross", "apostles-creed", "our-father", "hail-mary", "glory-be",
   "fatima-prayer", "hail-holy-queen", "rosary-collect", "sub-tuum-praesidium",
   "st-michael", "eternal-father", "sorrowful-passion", "holy-god-trisagion",
