@@ -16,7 +16,7 @@ export interface OccurrenceStep extends DisplayRow {
 /** Match display text to the canonical spoken text stored on a clip. */
 export function normalizeSpeakableText(text: string): string {
   return text
-    .replace(/[\u211f\u2123]/g, " ")
+    .replace(/[\u211f\u2123]/g, " ").replace(/[^\p{L}\p{N} ]/gu, " ").trim().replace(/^(v|r) /, "")
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
@@ -45,7 +45,7 @@ export function buildOccurrenceQueue(args: {
   }
   const steps: OccurrenceStep[] = [];
   args.rows.forEach((row, rowIndex) => {
-    const cuePrefix = `cue:${args.pack}:${args.slug}-s${row.section}-l${row.line}:${args.lang}`; const cueClipId = Object.entries(args.cues ?? {}).find(([k]) => k === cuePrefix || k.startsWith(cuePrefix + ":"))?.[1][0]; const match = (cueClipId && args.clips[cueClipId] ? ([cueClipId, args.clips[cueClipId]] as [string, TtsClip]) : undefined) ?? byText.get(normalizeSpeakableText(row.text));
+    const cuePrefix = `cue:${args.pack}:${args.slug}-s${row.section}-l${row.line}:${args.lang}`; const cueClipId = Object.entries(args.cues ?? {}).find(([k]) => k === cuePrefix || k.startsWith(cuePrefix + ":"))?.[1][0]; const match = (cueClipId && args.clips[cueClipId] ? ([cueClipId, args.clips[cueClipId]] as [string, TtsClip]) : undefined) ?? (byText.get(normalizeSpeakableText(row.text)) ?? [...byText.entries()].find(([key]) => key.startsWith(normalizeSpeakableText(row.text)))?.[1]);
     if (!match) return;
     const [clipId, clip] = match;
     steps.push({
