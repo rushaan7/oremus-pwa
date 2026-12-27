@@ -16,7 +16,10 @@ export interface OccurrenceStep extends DisplayRow {
 /** Match display text to the canonical spoken text stored on a clip. */
 export function normalizeSpeakableText(text: string): string {
   return text
-    .replace(/[\u211f\u2123]/g, " ").replace(/[^\p{L}\p{N} ]/gu, " ").trim().replace(/^(v|r|V|R) /, "")
+    .replace(/[\u211f\u2123]/g, " ")
+    .replace(/[^\p{L}\p{N} ]/gu, " ")
+    .trim()
+    .replace(/^(v|r|V|R) /, "")
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
@@ -33,7 +36,9 @@ export function buildOccurrenceQueue(args: {
   slug: string;
   lang: "en" | "la";
   rows: readonly DisplayRow[];
-  clips: Record<string, TtsClip>;  cues?: Record<string, string[]>; texts?: Record<string, string>;
+  clips: Record<string, TtsClip>;
+  cues?: Record<string, string[]>;
+  texts?: Record<string, string>;
 }): OccurrenceStep[] {
   const byText = new Map<string, [string, TtsClip]>();
   for (const entry of Object.entries(args.clips)) {
@@ -43,15 +48,41 @@ export function buildOccurrenceQueue(args: {
       if (!byText.has(key)) byText.set(key, entry);
     }
   }
+  const cueEntries = Object.entries(args.cues ?? {});
   const steps: OccurrenceStep[] = [];
   args.rows.forEach((row, rowIndex) => {
-    const cuePrefix = `cue:${args.pack}:${args.slug}-s${row.section}-l${row.line}:${args.lang}`; const cueClipId = Object.entries(args.cues ?? {}).find(([k]) => k === cuePrefix || k.startsWith(cuePrefix + ":"))?.[1][0]; const match = (cueClipId && args.clips[cueClipId] ? ([cueClipId, args.clips[cueClipId]] as [string, TtsClip]) : undefined) ?? (byText.get(normalizeSpeakableText(row.text)) ?? [...byText.entries()].find(([key]) => (key.startsWith(normalizeSpeakableText(row.text)) || (normalizeSpeakableText(row.text).startsWith("our father hail mary") && key.startsWith("our father who art")) || (normalizeSpeakableText(row.text).startsWith("pater noster ave maria") && key.startsWith("pater noster qui es"))))?.[1]);
+    const cuePrefix = `cue:${args.pack}:${args.slug}-s${row.section}-l${row.line}:${args.lang}`;
+    const cueClipId = cueEntries.find(
+      ([k]) => k === cuePrefix || k.startsWith(cuePrefix + ":"),
+    )?.[1][0];
+    const norm = normalizeSpeakableText(row.text);
+    const fallbackClipId = cueEntries.find(
+      ([k]) =>
+        k.includes(`:${args.slug}-`) &&
+        k.includes(`-l${row.line}:${args.lang}:`),
+    )?.[1][0];
+    const match =
+      (cueClipId && args.clips[cueClipId]
+        ? ([cueClipId, args.clips[cueClipId]] as [string, TtsClip])
+        : undefined) ??
+      byText.get(norm) ??
+      [...byText.entries()].find(
+        ([key]) =>
+          key.startsWith(norm) ||
+          (norm.startsWith("our father hail mary") &&
+            key.startsWith("our father who art")) ||
+          (norm.startsWith("pater noster ave maria") &&
+            key.startsWith("pater noster qui es")),
+      )?.[1] ??
+      (fallbackClipId && args.clips[fallbackClipId]
+        ? ([fallbackClipId, args.clips[fallbackClipId]] as [string, TtsClip])
+        : undefined);
     if (!match) return;
     const [clipId, clip] = match;
     steps.push({
       ...row,
       rowIndex,
-      cue: `cue:${args.pack}:${args.slug}-s${row.section}-l${row.line}:${args.lang}`,
+      cue: cuePrefix,
       clipId,
       file: clip.file,
     });
