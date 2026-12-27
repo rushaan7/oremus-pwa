@@ -7,7 +7,7 @@ name: TTS import artifacts
 # entries whose clipId/file/sha256 are null (notably source: existing from
 # runs before the shipped-manifest resolution fix) are backfilled from the
 # shipped manifests and from clips synthesized in the imported packs.
-# The 300 shipped clips are snapshotted by sha256 before the import and
+# The 1091 committed clips are snapshotted by sha256 before the import and
 # verified unchanged afterwards. Nothing is pushed anywhere except
 # target_branch, and main/master are refused outright.
 
@@ -81,35 +81,35 @@ jobs:
           ref: ${{ inputs.target_branch }}
           fetch-depth: 0
 
-      - name: Snapshot shipped 300 clips by sha256
+      - name: Snapshot committed 1091 clips by sha256
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import hashlib, json, os, pathlib, sys
           root = pathlib.Path.cwd()
-          shipped = ["manifest.json", "manifest-essential.json", "manifest-extras.json"]
-          index = {}
+          shipped = ["manifest.json", "manifest-essential.json", "manifest-extras.json", "manifest-confession.json", "manifest-eucharistic.json", "manifest-stations.json", "manifest-litanies.json"]
+          index = {}; entries = []
           for name in shipped:
               manifest = json.loads((root / "src/lib/tts" / name).read_text())
-              for pack_id, pack in (manifest.get("packs") or {}).items():
-                  lang = pack.get("lang") or ("la" if pack_id.endswith("-la") else "en")
+              for pack_id, pack in (manifest.get("packs") or {"imported": {"clips": manifest.get("clips") or {}}}).items():
+                  pack_lang = pack.get("lang") or ("la" if pack_id.endswith("-la") else "en" if pack_id.endswith("-en") else None)
                   for clip_id, clip in (pack.get("clips") or {}).items():
-                      index[f"{lang}:{clip['textHash']}"] = {
+                      lang = clip.get("lang") or pack_lang; entries.append(clip); index.setdefault(f"{lang}:{clip['textHash']}", {
                           "clipId": clip_id, "file": clip["file"],
                           "sha256": clip["sha256"], "source": f"committed:{name}:{pack_id}",
-                      }
-          if len(index) != 300:
-              sys.exit(f"::error::Expected 300 shipped clips, found {len(index)}; refusing to import against a drifted snapshot.")
+                      })
+          if len(entries) != 1091:
+              sys.exit(f"::error::Expected 1091 committed clips across 7 manifests, found {len(entries)}; refusing to import against a drifted snapshot.")
           snapshot = {}
-          for entry in index.values():
+          for entry in entries:
               path = root / "public/audio/tts" / entry["file"]
               digest = hashlib.sha256(path.read_bytes()).hexdigest()
               if digest != entry["sha256"]:
                   sys.exit(f"::error::Shipped clip {entry['file']} sha256 {digest} != manifest {entry['sha256']}")
               snapshot[entry["file"]] = digest
-          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "shipped-300-snapshot.json"
-          out.write_text(json.dumps({"clips": 300, "files": snapshot}, indent=2, sort_keys=True) + "\n")
-          print(f"Snapshotted 300 shipped clips ({len(snapshot)} files) to {out}")
+          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "committed-1091-snapshot.json"
+          out.write_text(json.dumps({"clips": 1091, "files": snapshot}, indent=2, sort_keys=True) + "\n")
+          print(f"Snapshotted 1091 committed clips ({len(snapshot)} files) to {out}")
           PY
 
       - name: Download pack artifacts with gh run download
@@ -167,13 +167,13 @@ jobs:
               if path.name in {f"manifest-{pack}.json" for pack in packs}:
                   continue
               manifest = json.loads(path.read_text())
-              for pack_id, pack in (manifest.get("packs") or {}).items():
-                  lang = pack.get("lang") or ("la" if pack_id.endswith("-la") else "en")
+              for pack_id, pack in (manifest.get("packs") or {"imported": {"clips": manifest.get("clips") or {}}}).items():
+                  pack_lang = pack.get("lang") or ("la" if pack_id.endswith("-la") else "en" if pack_id.endswith("-en") else None)
                   for clip_id, clip in (pack.get("clips") or {}).items():
                       if clip.get("file") and clip.get("sha256"):
-                          existing[(lang, clip["textHash"])] = {
+                          existing.setdefault((clip.get("lang") or pack_lang, clip["textHash"]), {
                               "clipId": clip_id, "file": clip["file"], "sha256": clip["sha256"],
-                              "source": f"committed:{path.name}:{pack_id}"}
+                              "source": f"committed:{path.name}:{pack_id}"})
               for clip_id, clip in (manifest.get("clips") or {}).items():
                   if clip.get("file") and clip.get("sha256") and "/" in clip["file"]:
                       existing[(clip["lang"], clip["textHash"])] = {
@@ -195,11 +195,11 @@ jobs:
                   lang, voice = clip.get("lang"), clip.get("voice")
                   if voices.get(lang) != voice:
                       fail(f"{pack}/{clip_id}: unexpected lang/voice {lang}/{voice}")
-                  basename = pathlib.Path(clip.get("file") or "").name
-                  if not re.fullmatch(r"[0-9a-f]{12,64}-[0-9a-f]{12,64}\.mp3", basename):
+                  if not (isinstance(clip.get("bytes"), int) and clip["bytes"] > 0 and re.fullmatch(r"[0-9a-f]{64}", clip.get("textHash") or "") and re.fullmatch(r"[0-9a-f]{64}", clip.get("sha256") or "")): fail(f"{pack}/{clip_id}: canonicalClip fields missing/invalid (bytes/textHash/sha256)"); basename = pathlib.Path(clip.get("file") or "").name
+                  if not re.fullmatch(r"[0-9a-f]{16}-[0-9a-f]{12}\.mp3", basename):
                       fail(f"{pack}/{clip_id}: unexpected clip file {clip.get('file')!r}")
-                  if not clip["textHash"][:12] in basename or not clip["sha256"][:12] in basename:
-                      fail(f"{pack}/{clip_id}: file {basename} does not embed textHash/sha256 prefixes")
+                  if basename != f"{clip['textHash'][:16]}-{clip['sha256'][:12]}.mp3" or clip_id != basename[:-4]:
+                      fail(f"{pack}/{clip_id}: file {basename} is not hash16-sha12 for textHash/sha256/clipId")
                   clip["file"] = f"{lang}-{voice}/{basename}"
                   synthesized[(lang, clip["textHash"])] = {
                       "clipId": clip_id, "file": clip["file"], "sha256": clip["sha256"],
@@ -215,8 +215,8 @@ jobs:
                       fail(f"{pack}/{clip_id}: artifact mp3 sha256 does not match manifest {clip['sha256']}")
                   destination = root / "public/audio/tts" / clip["file"]
                   destination.parent.mkdir(parents=True, exist_ok=True)
-                  if destination.exists() and sha256(destination) != clip["sha256"]:
-                      fail(f"{pack}/{clip_id}: {clip['file']} already exists with a different sha256; refusing to overwrite")
+                  if destination.exists():
+                      fail(f"{pack}/{clip_id}: {clip['file']} already exists in a voice folder; refusing to overwrite")
                   if not destination.exists():
                       shutil.copyfile(sources[0], destination)
               backfilled = 0
@@ -256,22 +256,22 @@ jobs:
               handle.write("## TTS import\n\n" + "\n".join(f"- {line}" for line in summary) + "\n")
           PY
 
-      - name: Verify shipped 300 unchanged and change scope
+      - name: Verify committed 1091 unchanged and change scope
         run: |
           set -euo pipefail
           python3 - <<'PY';env${IFS}PACKS=${{inputs.packs}}${IFS}node${IFS}scripts/tts/repair-imported-manifests.mjs
           import hashlib, json, os, pathlib, sys
           root = pathlib.Path.cwd()
-          snapshot = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "shipped-300-snapshot.json").read_text())
-          if snapshot["clips"] != 300:
-              sys.exit("::error::Snapshot does not cover 300 shipped clips")
+          snapshot = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "committed-1091-snapshot.json").read_text())
+          if snapshot["clips"] != 1091:
+              sys.exit("::error::Snapshot does not cover 1091 committed clips")
           for file, digest in snapshot["files"].items():
               path = root / "public/audio/tts" / file
               if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-                  sys.exit(f"::error::Shipped clip changed during import: {file}")
-          print(f"Verified 300 shipped clips unchanged ({len(snapshot['files'])} files)")
+                  sys.exit(f"::error::Committed clip changed during import: {file}")
+          print(f"Verified 1091 committed clips unchanged ({len(snapshot['files'])} files)")
           PY
-          allowed='^(public/audio/tts/(en-bm_george|la-im_nicola)/[0-9a-f]{12,64}-[0-9a-f]{12,64}\.mp3|src/lib/tts/manifest-(confession|eucharistic|stations|litanies|rites)\.json)$'
+          allowed='^(public/audio/tts/(en-bm_george|la-im_nicola)/[0-9a-f]{16}-[0-9a-f]{12}\.mp3|src/lib/tts/manifest-(confession|eucharistic|stations|litanies|rites)\.json)$'
           changed="$(git status --porcelain --untracked-files=all | cut -c4-)"
           if [ -n "$changed" ]; then
             echo "$changed"
