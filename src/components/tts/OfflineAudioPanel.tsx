@@ -421,7 +421,7 @@ export default function OfflineAudioPanel() {
                           ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
                           : status.state === "partial"
                             ? `Shared core clips installed · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
-                            : `Not downloaded · ${formatMiB(status.totalBytes)}`}
+                            : `Not downloaded · ${status.total} clips · ${formatMiB(status.totalBytes)}`}
                   </p>
                 </div>
                 {status?.state === "installed" ? (
@@ -489,9 +489,7 @@ export default function OfflineAudioPanel() {
         packIds={{ en: "rosary-extras-en", la: "rosary-extras-la" }}
       />
       <PackGroup
-        label="Essential Prayers"
-        packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }}
-      />
+        label="Essential Prayers" packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }} /> <PackGroup label="Confession" packIds={{ en: "confession-en", la: "confession-la" }} /> <PackGroup label="Eucharistic Adoration" packIds={{ en: "eucharistic-en", la: "eucharistic-la" }} /> <PackGroup label="Stations of the Cross" packIds={{ en: "stations-en", la: "stations-la" }} /> <PackGroup label="Litanies" packIds={{ en: "litanies-en", la: "litanies-la" }} />
     </div>
   );
 }
@@ -585,7 +583,7 @@ function PackGroup({
                         ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
                         : status.state === "partial"
                           ? `Shared core clips installed · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
-                          : `Not downloaded · ${formatMiB(status.totalBytes)}`}
+                          : `Not downloaded · ${status.total} clips · ${formatMiB(status.totalBytes)}`}
                 </p>
               </div>
               {status?.state === "installed" ? (

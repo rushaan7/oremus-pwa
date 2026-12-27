@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import ListenBar from "./ListenBar";
-import { loadTtsManifest } from "@/lib/tts/manifests";
+import { loadTtsManifest } from "@/lib/tts/manifests"; import { buildOccurrenceQueue, type DisplayRow } from "@/lib/tts/occurrence-cues";
 import {
   getPackStatus,
   packClipEntries,
@@ -24,11 +24,11 @@ export default function CueListenBar({
   cuePrefix,
   mode,
   title,
-  onActiveStep,
+  onActiveStep, occurrence,
 }: {
   packIds: Record<TtsLanguage, string>;
   cuePrefix: (language: TtsLanguage) => string;
-  mode: "lines" | "steps";
+  mode: "lines" | "steps" | "occurrence"; occurrence?: { pack: string; slug: string; rows: Record<TtsLanguage, DisplayRow[]> };
   title: string;
   onActiveStep?: (step: number) => void;
 }) {
@@ -76,7 +76,7 @@ export default function CueListenBar({
       if (generation !== generationRef.current) return false;
       const pack = manifest.packs[packIds[language]];
       if (!pack) throw new Error("audio pack missing");
-      const prefix = cuePrefix(language);
+      const occurrenceQueue = mode === "occurrence" && occurrence ? buildOccurrenceQueue({ pack: occurrence.pack, slug: occurrence.slug, lang: language, rows: occurrence.rows[language], clips: pack.clips, cues: pack.cues, texts: pack.texts }) : null; const prefix = cuePrefix(language);
       const matching = Object.entries(pack.cues)
         .filter(
           ([key]) =>
@@ -87,11 +87,8 @@ export default function CueListenBar({
             Number(key.match(/-(\d+):/)?.[1] ?? 0);
           return indexOf(a) - indexOf(b);
         });
-      if (!matching.length) throw new Error("no audio cue for this prayer");
-      const steps =
-        mode === "lines"
-          ? matching[0]![1].map((clipId) => [clipId])
-          : matching.map(([, clipIds]) => clipIds);
+      if (!occurrenceQueue?.length && !matching.length) throw new Error("no audio cue for this prayer");
+      const steps = occurrenceQueue ? occurrenceQueue.map((step) => [step.clipId]) : mode === "lines" ? matching[0]![1].map((clipId) => [clipId]) : matching.map(([, clipIds]) => clipIds);
       setStepCount(steps.length);
       const clipsById: Record<string, TtsClip & ClipMeta> = {};
       for (const [clipId, clip] of packClipEntries(pack)) {
@@ -114,7 +111,7 @@ export default function CueListenBar({
       // eslint-disable-next-line react-hooks/immutability -- player callbacks
       player.onStepChange = (step) => {
         stepRef.current = step;
-        onActiveStep?.(step);
+        onActiveStep?.(occurrenceQueue ? (occurrenceQueue[step]?.rowIndex ?? -1) : step);
       };
       player.onStatusChange = (status) => {
         setPlaying(status === "playing");
@@ -141,7 +138,7 @@ export default function CueListenBar({
     } finally {
       setPreparing(false);
     }
-  }, [cuePrefix, language, mode, onActiveStep, packIds, rate, title]);
+  }, [cuePrefix, language, mode, occurrence, onActiveStep, packIds, rate, title]);
 
   const toggle = useCallback(async () => {
     if (!installed) return;
