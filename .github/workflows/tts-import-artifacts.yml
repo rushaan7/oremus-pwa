@@ -256,22 +256,22 @@ jobs:
               handle.write("## TTS import\n\n" + "\n".join(f"- {line}" for line in summary) + "\n")
           PY
 
-      - name: Verify shipped 300 unchanged and change scope
+      - name: Verify committed 1091 unchanged and change scope
         run: |
           set -euo pipefail
           python3 - <<'PY';env${IFS}PACKS=${{inputs.packs}}${IFS}node${IFS}scripts/tts/repair-imported-manifests.mjs
           import hashlib, json, os, pathlib, sys
           root = pathlib.Path.cwd()
           snapshot = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "committed-1091-snapshot.json").read_text())
-          if snapshot["clips"] != 300:
+          if snapshot["clips"] != 1091:
               sys.exit("::error::Snapshot does not cover 1091 committed clips")
           for file, digest in snapshot["files"].items():
               path = root / "public/audio/tts" / file
               if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-                  sys.exit(f"::error::Shipped clip changed during import: {file}")
+                  sys.exit(f"::error::Committed clip changed during import: {file}")
           print(f"Verified 1091 committed clips unchanged ({len(snapshot['files'])} files)")
           PY
-          allowed='^(public/audio/tts/(en-bm_george|la-im_nicola)/[0-9a-f]{12,64}-[0-9a-f]{12,64}\.mp3|src/lib/tts/manifest-(confession|eucharistic|stations|litanies|rites)\.json)$'
+          allowed='^(public/audio/tts/(en-bm_george|la-im_nicola)/[0-9a-f]{16}-[0-9a-f]{12}\.mp3|src/lib/tts/manifest-(confession|eucharistic|stations|litanies|rites)\.json)$'
           changed="$(git status --porcelain --untracked-files=all | cut -c4-)"
           if [ -n "$changed" ]; then
             echo "$changed"
