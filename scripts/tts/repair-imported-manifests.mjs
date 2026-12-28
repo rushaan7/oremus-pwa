@@ -23,8 +23,9 @@ for (const pack of packs) {
     if (bad(id)) throw new Error(`${pack}: invalid occurrence id ${id}`);
     list.push({ id, lang, hash: textHashOf(text) });
   };
+  const category = ({ litanies: 'litany', rites: 'rite', exorcism: 'rite' }[pack] ?? pack);
   for (const item of treasury.items ?? []) {
-    if (item.category !== ({ litanies: 'litany', rites: 'rite' }[pack] ?? pack)) continue;
+    if (item.category !== category || (pack === 'exorcism' && item.slug !== 'rite-major-exorcism')) continue;
     addOccurrence('en', item.titleEn, `${item.slug}-title`, headers);
     addOccurrence('la', item.titleLa, `${item.slug}-title`, headers);
     (item.sections ?? []).forEach((section, si) => {
@@ -52,6 +53,21 @@ for (const pack of packs) {
   let repaired = 0;
   for (const [key, entries] of reusedByKey) {
     const occs = occByKey.get(key) ?? [];
+    if (pack === 'exorcism') {
+      const occurrenceIds = new Set(occs.map((occ) => occ.id));
+      const baseIds = new Set(entries.map((entry) => {
+        if (bad(entry.unitId)) throw new Error(`${pack}: reused entry missing unitId for ${key}`);
+        return entry.unitId.replace(/-(?:male|female)$/, '');
+      }));
+      if (baseIds.size > occs.length) throw new Error(`${pack}: reused ${key} base occurrence count ${baseIds.size} exceeds occurrences ${occs.length}`);
+      for (const entry of entries) {
+        const baseId = entry.unitId.replace(/-(?:male|female)$/, '');
+        if (!occurrenceIds.has(baseId)) throw new Error(`${pack}: reused ${entry.unitId} has no matching ${key} treasury occurrence`);
+        const cue = cueKeyOf(pack, entry.unitId, entry.lang, [entry.textHash]);
+        if (entry.cue !== cue) throw new Error(`${pack}: reused ${entry.unitId} cue ${entry.cue} != ${cue}`);
+      }
+      continue;
+    }
     if (entries.length > occs.length) throw new Error(`${pack}: reused ${key} count ${entries.length} exceeds occurrences ${occs.length}`);
     const assigned = occs.slice(occs.length - entries.length);
     entries.forEach((entry, i) => {
