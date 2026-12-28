@@ -200,7 +200,7 @@ describe("Rite of Major Exorcism alignment", () => {
       const sets = item.variants ? Object.values(item.variants) : [item.lines];
       return [item.titleEn, item.titleLa, ...sets.flatMap((lines) => [...lines.en, ...lines.la])];
     }).join(" ");
-    for (const exact of ["Domnum", "adiutorio", "eius", "Reppelle", "among", "amongst", "Saint Michael"]) {
+    for (const exact of ["Domnum", "adiutorio", "eius", "Repelle", "among", "amongst", "Saint Michael"]) {
       expect(allText).toContain(exact);
     }
     expect(allText).toMatch(/Spiritus Sancte/);

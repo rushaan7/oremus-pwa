@@ -41,6 +41,12 @@ jobs:
                   compile(source, f"{name}:embedded-python-{compiled + 1}", "exec")
                   compiled += 1
               print(f"{name}: YAML OK")
+          synth = pathlib.Path(files[0]).read_text()
+          importer = pathlib.Path(files[1]).read_text()
+          assert "- exorcism" in synth and "exorcism: 809" in synth
+          assert "manifest-rites.json" in synth
+          assert "1389" in importer and "1431" in importer and "exorcism" in importer
+          assert "1091" not in synth + importer and "1133" not in synth + importer
           if compiled == 0:
               sys.exit("no embedded Python blocks found to py_compile")
           print(f"py_compile OK for {compiled} embedded Python blocks")

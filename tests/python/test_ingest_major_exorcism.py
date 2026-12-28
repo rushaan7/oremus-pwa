@@ -36,8 +36,8 @@ class MajorExorcismIngestTest(unittest.TestCase):
                 self.assertNotIn(section['rubricEn'], ' '.join(section['lines']['en']))
 
     def test_normalisation_keeps_sourced_forms(self):
-        self.assertEqual(norm_text('Jesu Domnum adiutorio eius Reppelle', 'la'),
-                         'Iesu Domnum adiutorio eius Reppelle')
+        self.assertEqual(norm_text('Jesu Domnum adiutorio eius Repelle', 'la'),
+                         'Iesu Domnum adiutorio eius Repelle')
         self.assertEqual(norm_text('O Jesu', 'en'), 'O Jesus')
 
     def test_sub_tuum_splits_final_amen_without_changing_words(self):

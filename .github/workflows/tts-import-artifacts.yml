@@ -7,7 +7,7 @@ name: TTS import artifacts
 # entries whose clipId/file/sha256 are null (notably source: existing from
 # runs before the shipped-manifest resolution fix) are backfilled from the
 # shipped manifests and from clips synthesized in the imported packs.
-# The 1091 committed clips are snapshotted by sha256 before the import and
+# The 1389 committed clips are snapshotted by sha256 before the import and
 # verified unchanged afterwards. Nothing is pushed anywhere except
 # target_branch, and main/master are refused outright.
 
@@ -23,7 +23,7 @@ on:
         required: true
         type: string
       packs:
-        description: "Pack(s) to import, comma- or space-separated (confession, eucharistic, stations, litanies, rites)"
+        description: "Pack(s) to import, comma- or space-separated (confession, eucharistic, stations, litanies, rites, exorcism)"
         required: true
         type: string
 
@@ -64,7 +64,7 @@ jobs:
           import os, re, sys
           run_ids = [t for t in re.split(r"[,\s]+", os.environ["RUN_IDS"].strip()) if t]
           packs = [t for t in re.split(r"[,\s]+", os.environ["PACKS"].strip()) if t]
-          allowed = {"confession", "eucharistic", "stations", "litanies", "rites"}
+          allowed = {"confession", "eucharistic", "stations", "litanies", "rites", "exorcism"}
           if not run_ids or any(not r.isdigit() for r in run_ids):
               sys.exit(f"::error::run_ids must be numeric run ID(s), got: {os.environ['RUN_IDS']!r}")
           if len(set(run_ids)) != len(run_ids):
@@ -81,13 +81,13 @@ jobs:
           ref: ${{ inputs.target_branch }}
           fetch-depth: 0
 
-      - name: Snapshot committed 1091 clips by sha256
+      - name: Snapshot committed 1389 clips by sha256
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import hashlib, json, os, pathlib, sys
           root = pathlib.Path.cwd()
-          shipped = ["manifest.json", "manifest-essential.json", "manifest-extras.json", "manifest-confession.json", "manifest-eucharistic.json", "manifest-stations.json", "manifest-litanies.json"]
+          shipped = ["manifest.json", "manifest-essential.json", "manifest-extras.json", "manifest-confession.json", "manifest-eucharistic.json", "manifest-stations.json", "manifest-litanies.json", "manifest-rites.json"]
           index = {}; entries = []
           for name in shipped:
               manifest = json.loads((root / "src/lib/tts" / name).read_text())
@@ -102,17 +102,17 @@ jobs:
           physical_files={str(p.relative_to(root/"public/audio/tts")) for p in (root/"public/audio/tts").rglob("*.mp3")}
           missing_files=sorted(unique_files-physical_files)
           orphan_files=sorted(physical_files-unique_files)
-          if len(entries)!=1133 or len(unique_files)!=1091 or len(physical_files)!=1091 or missing_files or orphan_files:
-              sys.exit(f"::error::Expected raw=1133 unique=1091 physical=1091 missing=0 orphan=0 committed clips across 7 manifests, found raw={len(entries)} unique={len(unique_files)} physical={len(physical_files)} missing={len(missing_files)} orphan={len(orphan_files)}; refusing to import against a drifted snapshot.")
+          if len(entries)!=1431 or len(unique_files)!=1389 or len(physical_files)!=1389 or missing_files or orphan_files:
+              sys.exit(f"::error::Expected raw=1431 unique=1389 physical=1389 missing=0 orphan=0 committed clips across 8 manifests, found raw={len(entries)} unique={len(unique_files)} physical={len(physical_files)} missing={len(missing_files)} orphan={len(orphan_files)}; refusing to import against a drifted snapshot.")
           snapshot = {}
           for entry in entries:
               path = root / "public/audio/tts" / entry["file"]
               digest = hashlib.sha256(path.read_bytes()).hexdigest()
               if digest != entry["sha256"]:
                   sys.exit(f"::error::Shipped clip {entry['file']} sha256 {digest} != manifest {entry['sha256']}")
-              snapshot[entry["file"]] = digest
-          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "committed-1091-snapshot.json"
-          out.write_text(json.dumps({"clips": 1091, "rawEntries": len(entries), "uniqueFiles": len(unique_files), "physicalMp3": len(physical_files), "files": snapshot}, indent=2, sort_keys=True) + "\n")
+              snapshot.setdefault(pathlib.Path(entry["file"]).name, digest)
+          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "committed-1389-snapshot.json"
+          out.write_text(json.dumps({"clips": 1389, "rawEntries": len(entries), "uniqueFiles": len(unique_files), "physicalMp3": len(physical_files), "files": snapshot}, indent=2, sort_keys=True) + "\n")
           print(f"Snapshotted committed clips rawEntries={len(entries)} uniqueFiles={len(unique_files)} physicalMp3={len(physical_files)} crossSharedExtra={len(entries)-len(unique_files)} missing=0 orphan=0 ({len(snapshot)} files) to {out}")
           PY
 
@@ -261,22 +261,22 @@ jobs:
               handle.write("## TTS import\n\n" + "\n".join(f"- {line}" for line in summary) + "\n")
           PY
 
-      - name: Verify committed 1091 unchanged and change scope
+      - name: Verify committed 1389 unchanged and change scope
         run: |
           set -euo pipefail
           python3 - <<'PY';env${IFS}PACKS=${{inputs.packs}}${IFS}node${IFS}scripts/tts/repair-imported-manifests.mjs
           import hashlib, json, os, pathlib, sys
           root = pathlib.Path.cwd()
-          snapshot = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "committed-1091-snapshot.json").read_text())
-          if snapshot["clips"] != 1091 or snapshot.get("rawEntries") != 1133 or snapshot.get("uniqueFiles") != 1091 or snapshot.get("physicalMp3") != 1091 or len(snapshot["files"]) != 1091:
-              sys.exit("::error::Snapshot does not cover 1091 committed clips")
+          snapshot = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "committed-1389-snapshot.json").read_text())
+          if snapshot["clips"] != 1389 or snapshot.get("rawEntries") != 1431 or snapshot.get("uniqueFiles") != 1389 or snapshot.get("physicalMp3") != 1389 or len(snapshot["files"]) != 1389:
+              sys.exit("::error::Snapshot does not cover 1389 committed clips")
           for file, digest in snapshot["files"].items():
               path = root / "public/audio/tts" / file
               if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
                   sys.exit(f"::error::Committed clip changed during import: {file}")
-          print(f"Verified 1091 committed clips unchanged ({len(snapshot['files'])} files)")
+          print(f"Verified 1389 committed clips unchanged ({len(snapshot['files'])} files)")
           PY
-          allowed='^(public/audio/tts/(en-bm_george|la-im_nicola)/[0-9a-f]{16}-[0-9a-f]{12}\.mp3|src/lib/tts/manifest-(confession|eucharistic|stations|litanies|rites)\.json)$'
+          allowed='^(public/audio/tts/(en-bm_george|la-im_nicola)/[0-9a-f]{16}-[0-9a-f]{12}\.mp3|src/lib/tts/manifest-(confession|eucharistic|stations|litanies|rites|exorcism)\.json)$'
           changed="$(git status --porcelain --untracked-files=all | cut -c4-)"
           if [ -n "$changed" ]; then
             echo "$changed"

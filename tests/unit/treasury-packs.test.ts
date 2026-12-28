@@ -279,7 +279,7 @@ describe('rite of major exorcism (PR6a text-only)', () => {
       if (section.rubricEn) expect(section.lines.en.join(' ')).not.toContain(section.rubricEn);
     }
     const all = JSON.stringify(item);
-    for (const token of ['Praecipio tibi', 'Oratio I', 'Domnum', 'adiutorio', 'Reppelle']) expect(all).toContain(token);
+    for (const token of ['Praecipio tibi', 'Oratio I', 'Domnum', 'adiutorio', 'Repelle']) expect(all).toContain(token);
     expect(readFileSync('src/lib/tts/manifest-rites.json', 'utf8')).not.toContain('rite-major-exorcism');
   });
 });
