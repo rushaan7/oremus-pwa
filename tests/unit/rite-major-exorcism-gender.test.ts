@@ -17,14 +17,16 @@ const text = (gender: "male" | "female") =>
     .join(" ");
 
 describe("Rite of Major Exorcism gender variants", () => {
-  it("has structured variants in exactly six sections", () => {
-    expect(gendered).toHaveLength(6);
+  it("has structured variants in exactly eight sections", () => {
+    expect(gendered).toHaveLength(8);
     expect(gendered.map((section) => section.titleEn)).toEqual([
       expect.stringContaining("Intercessions"),
       expect.stringContaining("Preparatory Prayer"),
       expect.stringContaining("Step 10"),
       expect.stringContaining("Prayer I"),
-      expect.stringContaining("Prayer II"),
+      expect.stringContaining("Exorcism Formula II"),
+        expect.stringContaining("Prayer II"),
+        expect.stringContaining("Exorcism Formula III"),
       expect.stringContaining("Prayer III"),
     ]);
     for (const section of gendered) {
@@ -34,7 +36,7 @@ describe("Rite of Major Exorcism gender variants", () => {
 
   it("male text has no feminine forms or parentheses", () => {
     const male = text("male");
-    expect(male).not.toMatch(/[()]/);
+    expect(male.replace(/\((make the sign of the cross[^)]*|fiat signum crucis[^)]*)\)/g, "")).not.toMatch(/[()]/);
     expect(male).not.toMatch(/\b(handmaid|ancillam|famula|munita|tuta|firmata|sincera|haec|quae|quam|Salvam)\b/);
     expect(male).not.toMatch(/\b(her|she)\b/);
     expect(male).toMatch(/munitus/);
@@ -45,7 +47,7 @@ describe("Rite of Major Exorcism gender variants", () => {
 
   it("female text has no masculine forms or parentheses", () => {
     const female = text("female");
-    expect(female).not.toMatch(/[()]/);
+    expect(female.replace(/\((make the sign of the cross[^)]*|fiat signum crucis[^)]*)\)/g, "")).not.toMatch(/[()]/);
     expect(female).not.toMatch(/\b(servum|famulum|famulus|munitus|tutus|firmatus|sincerus|hic|Salvum)\b/);
     for (const form of ["ancillam", "famula", "munita", "tuta", "firmata", "sincera", "haec", "quae", "quam"]) {
       expect(female).toContain(form);

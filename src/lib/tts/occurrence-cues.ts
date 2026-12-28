@@ -60,7 +60,7 @@ export function buildOccurrenceQueue(args: {
     const text = args.texts?.[entry[0]];
     if (text) {
       const key = normalizeSpeakableText(text);
-      if (!byText.has(key)) byText.set(key, entry);
+      if (key && !byText.has(key)) byText.set(key, entry);
     }
   }
   const cueEntries = Object.entries(args.cues ?? {});
@@ -72,9 +72,34 @@ export function buildOccurrenceQueue(args: {
       ([k]) => k === cuePrefix || k.startsWith(cuePrefix + ":"),
     )?.[1][0];
     const norm = normalizeSpeakableText(row.cueText ?? row.text);
-    const fallbackClipId = cueEntries.find(
-      ([k]) => k.includes(`:${unitId}:${args.lang}:`),
-    )?.[1][0];
+    // Placeholder/punctuation-only rows (e.g. a lone ~) normalise to empty;
+    // every key startsWith(empty), so they must never match a clip.
+    if (!norm) return;
+    const baseUnitId = `${args.slug}-s${row.section}-l${row.line}`;
+    const fallbackClipId =
+      cueEntries.find(([k]) => k.includes(`:${unitId}:${args.lang}:`))?.[1][0] ??
+      cueEntries.find(([k]) => k.includes(`:${baseUnitId}:${args.lang}:`))?.[1][0];
+    // Newly gendered rows resolve to existing base clips whose spoken
+    // text still contains printed bracket alternatives (flagged; MP3 and
+    // manifest untouched), so prefix matching fails mid-row. Use the
+    // clip with the longest shared normalised prefix as fallback.
+    let bracketFallback: [string, TtsClip] | undefined;
+    let bracketScore = 0;
+    for (const [key, entry] of byText) {
+      let i = 0;
+      while (i < norm.length && i < key.length && norm[i] === key[i]) i++;
+      // Bracket alternatives are inserted mid-row in the spoken clip, so
+      // a word-boundary suffix of the resolved row may be the longest
+      // verbatim run shared with that clip.
+      for (let start = 0; start < norm.length - 12; start++) {
+        if (start > 0 && norm[start - 1] !== ' ') continue;
+        const suffix = norm.slice(start);
+        if (suffix.length <= i) break;
+        if (key.includes(suffix)) { i = suffix.length; break; }
+      }
+      if (i > bracketScore) { bracketScore = i; bracketFallback = entry; }
+    }
+    if (bracketScore < 12 || bracketScore < norm.length * 0.4) bracketFallback = undefined;
     const match =
       (cueClipId && args.clips[cueClipId]
         ? ([cueClipId, args.clips[cueClipId]] as [string, TtsClip])
@@ -88,6 +113,7 @@ export function buildOccurrenceQueue(args: {
           (norm.startsWith("pater noster ave maria") &&
             key.startsWith("pater noster qui es")),
       )?.[1] ??
+      bracketFallback ??
       (fallbackClipId && args.clips[fallbackClipId]
         ? ([fallbackClipId, args.clips[fallbackClipId]] as [string, TtsClip])
         : undefined);
