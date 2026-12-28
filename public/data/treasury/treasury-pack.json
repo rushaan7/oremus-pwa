@@ -4129,33 +4129,95 @@
           "titleLa": "Preces",
           "lines": {
             "en": [
-              "V. Save thy servant (handmaid).",
-              "R. Who puts his (her) trust in thee, my God.",
-              "V. Be unto him (her), O Lord, a tower of strength.",
+              "V. Save thy servant.",
+              "R. Who puts his trust in thee, my God.",
+              "V. Be unto him, O Lord, a tower of strength.",
               "R. From the face of the enemy.",
-              "V. Let not the enemy prevail against him (her).",
-              "R. Nor the son of iniquity approach to hurt him (her).",
-              "V. O Lord, send him (her) aid from thy holy place.",
-              "R. And from Sion protect him (her).",
+              "V. Let not the enemy prevail against him.",
+              "R. Nor the son of iniquity approach to hurt him.",
+              "V. O Lord, send him aid from thy holy place.",
+              "R. And from Sion protect him.",
               "V. O Lord, hear my prayer.",
               "R. And let my cry come unto thee.",
               "V. The Lord be with you.",
               "R. And with thy spirit."
             ],
             "la": [
-              "V. Salvum (-am) fac servum tuum (ancillam tuam).",
+              "V. Salvum fac servum tuum.",
               "R. Deus meus, sperantem in te.",
               "V. Esto ei, Domine, turris fortitudinis.",
               "R. A facie inimici.",
-              "V. Nihil proficiat inimicus in eo (ea).",
+              "V. Nihil proficiat inimicus in eo.",
               "R. Et filius iniquitatis non apponat nocere ei.",
               "V. Mitte ei, Domine, auxilium de sancto.",
-              "R. Et de Sion tuere eum (eam).",
+              "R. Et de Sion tuere eum.",
               "V. Domine, exaudi orationem meam.",
               "R. Et clamor meus ad te veniat.",
               "V. Dominus vobiscum.",
               "R. Et cum spiritu tuo."
             ]
+          },
+          "variants": {
+            "male": {
+              "en": [
+                "V. Save thy servant.",
+                "R. Who puts his trust in thee, my God.",
+                "V. Be unto him, O Lord, a tower of strength.",
+                "R. From the face of the enemy.",
+                "V. Let not the enemy prevail against him.",
+                "R. Nor the son of iniquity approach to hurt him.",
+                "V. O Lord, send him aid from thy holy place.",
+                "R. And from Sion protect him.",
+                "V. O Lord, hear my prayer.",
+                "R. And let my cry come unto thee.",
+                "V. The Lord be with you.",
+                "R. And with thy spirit."
+              ],
+              "la": [
+                "V. Salvum fac servum tuum.",
+                "R. Deus meus, sperantem in te.",
+                "V. Esto ei, Domine, turris fortitudinis.",
+                "R. A facie inimici.",
+                "V. Nihil proficiat inimicus in eo.",
+                "R. Et filius iniquitatis non apponat nocere ei.",
+                "V. Mitte ei, Domine, auxilium de sancto.",
+                "R. Et de Sion tuere eum.",
+                "V. Domine, exaudi orationem meam.",
+                "R. Et clamor meus ad te veniat.",
+                "V. Dominus vobiscum.",
+                "R. Et cum spiritu tuo."
+              ]
+            },
+            "female": {
+              "en": [
+                "V. Save thy handmaid.",
+                "R. Who puts her trust in thee, my God.",
+                "V. Be unto her, O Lord, a tower of strength.",
+                "R. From the face of the enemy.",
+                "V. Let not the enemy prevail against her.",
+                "R. Nor the son of iniquity approach to hurt her.",
+                "V. O Lord, send her aid from thy holy place.",
+                "R. And from Sion protect her.",
+                "V. O Lord, hear my prayer.",
+                "R. And let my cry come unto thee.",
+                "V. The Lord be with you.",
+                "R. And with thy spirit."
+              ],
+              "la": [
+                "V. Salvam fac ancillam tuam.",
+                "R. Deus meus, sperantem in te.",
+                "V. Esto ei, Domine, turris fortitudinis.",
+                "R. A facie inimici.",
+                "V. Nihil proficiat inimicus in ea.",
+                "R. Et filius iniquitatis non apponat nocere ei.",
+                "V. Mitte ei, Domine, auxilium de sancto.",
+                "R. Et de Sion tuere eam.",
+                "V. Domine, exaudi orationem meam.",
+                "R. Et clamor meus ad te veniat.",
+                "V. Dominus vobiscum.",
+                "R. Et cum spiritu tuo."
+              ]
+            }
           }
         },
         {
@@ -4172,10 +4234,44 @@
             "la": [
               "Oremus.",
               "Deus, cui proprium est misereri semper et parcere: suscipe deprecationem nostram; ut hunc",
-              "famulum tuum, quem (hanc famulam tuam, quam) delictorum catena constringit,",
+              "famulum tuum, quem delictorum catena constringit,",
               "miseratio tuae pietatis clementer absolvat. Per Christum Dominum nostrum.",
               "R. Amen."
             ]
+          },
+          "variants": {
+            "male": {
+              "en": [
+                "Let us pray.",
+                "O God, whose property is ever to have mercy and to spare, receive our petition, that we and all thy servants",
+                "who are bound by the chain of sins may, by the compassion of thy goodness, mercifully be absolved.",
+                "Through Christ our Lord.",
+                "R. Amen."
+              ],
+              "la": [
+                "Oremus.",
+                "Deus, cui proprium est misereri semper et parcere: suscipe deprecationem nostram; ut hunc",
+                "famulum tuum, quem delictorum catena constringit,",
+                "miseratio tuae pietatis clementer absolvat. Per Christum Dominum nostrum.",
+                "R. Amen."
+              ]
+            },
+            "female": {
+              "en": [
+                "Let us pray.",
+                "O God, whose property is ever to have mercy and to spare, receive our petition, that we and all thy servants",
+                "who are bound by the chain of sins may, by the compassion of thy goodness, mercifully be absolved.",
+                "Through Christ our Lord.",
+                "R. Amen."
+              ],
+              "la": [
+                "Oremus.",
+                "Deus, cui proprium est misereri semper et parcere: suscipe deprecationem nostram; ut hunc",
+                "hanc famulam tuam, quam delictorum catena constringit,",
+                "miseratio tuae pietatis clementer absolvat. Per Christum Dominum nostrum.",
+                "R. Amen."
+              ]
+            }
           }
         },
         {
@@ -4456,23 +4552,61 @@
           "titleLa": "Step 10 · The Exorcism Formulas — Praecipio tibi",
           "lines": {
             "en": [
-              "I command you, whosoever you are, unclean spirit, and all your companions possessing this servant of God",
-              "(this handmaid of God): that by the mysteries of the Incarnation, Passion, Resurrection, and Ascension of our",
+              "I command you, whosoever you are, unclean spirit, and all your companions possessing this servant",
+              "of God: that by the mysteries of the Incarnation, Passion, Resurrection, and Ascension of our",
               "Lord Jesus Christ, by the sending of the Holy Spirit, and by the coming of the same our Lord to judgment,",
               "you tell me your name, and the day and hour of your departure, with some sign; and that you obey me, a",
               "minister of God although unworthy, wholly in all things; and that you in no way offend this creature of God,",
               "or those standing around, or their goods."
             ],
             "la": [
-              "Praecipio tibi, quicumque es, spiritus immunde, et omnibus sociis tuis hunc Dei famulum",
-              "(hanc Dei famulam) obsidentibus: ut per mysteria Incarnationis, Passionis, Resurrectionis, et",
+              "Praecipio tibi, quicumque es, spiritus immunde, et omnibus sociis tuis hunc Dei",
+              "famulum obsidentibus: ut per mysteria Incarnationis, Passionis, Resurrectionis, et",
               "Ascensionis Domini nostri Iesu Christi, per missionem Spiritus Sancti, et per adventum",
               "eiusdem Domini nostri ad iudicium, dicas mihi nomen tuum, diem, et horam exitus tui, cum",
               "aliquo signo: et ut mihi Dei ministro licet indigno, prorsus in omnibus obedias: neque hanc",
               "creaturam Dei, vel circumstantes, aut eorum bona ullo modo offendas."
             ]
           },
-          "rubricEn": "The verbatim formulas are taken from the public-domain 1614 Rituale Romanum (Titulus XII, Caput II). The exorcist alternates the imperative exorcisms with the deprecatory prayers addressed to God, repeating them as needed."
+          "rubricEn": "The verbatim formulas are taken from the public-domain 1614 Rituale Romanum (Titulus XII, Caput II). The exorcist alternates the imperative exorcisms with the deprecatory prayers addressed to God, repeating them as needed.",
+          "variants": {
+            "male": {
+              "en": [
+                "I command you, whosoever you are, unclean spirit, and all your companions possessing this servant",
+                "of God: that by the mysteries of the Incarnation, Passion, Resurrection, and Ascension of our",
+                "Lord Jesus Christ, by the sending of the Holy Spirit, and by the coming of the same our Lord to judgment,",
+                "you tell me your name, and the day and hour of your departure, with some sign; and that you obey me, a",
+                "minister of God although unworthy, wholly in all things; and that you in no way offend this creature of God,",
+                "or those standing around, or their goods."
+              ],
+              "la": [
+                "Praecipio tibi, quicumque es, spiritus immunde, et omnibus sociis tuis hunc Dei",
+                "famulum obsidentibus: ut per mysteria Incarnationis, Passionis, Resurrectionis, et",
+                "Ascensionis Domini nostri Iesu Christi, per missionem Spiritus Sancti, et per adventum",
+                "eiusdem Domini nostri ad iudicium, dicas mihi nomen tuum, diem, et horam exitus tui, cum",
+                "aliquo signo: et ut mihi Dei ministro licet indigno, prorsus in omnibus obedias: neque hanc",
+                "creaturam Dei, vel circumstantes, aut eorum bona ullo modo offendas."
+              ]
+            },
+            "female": {
+              "en": [
+                "I command you, whosoever you are, unclean spirit, and all your companions possessing this handmaid",
+                "of God: that by the mysteries of the Incarnation, Passion, Resurrection, and Ascension of our",
+                "Lord Jesus Christ, by the sending of the Holy Spirit, and by the coming of the same our Lord to judgment,",
+                "you tell me your name, and the day and hour of your departure, with some sign; and that you obey me, a",
+                "minister of God although unworthy, wholly in all things; and that you in no way offend this creature of God,",
+                "or those standing around, or their goods."
+              ],
+              "la": [
+                "Praecipio tibi, quicumque es, spiritus immunde, et omnibus sociis tuis hanc Dei",
+                "famulam obsidentibus: ut per mysteria Incarnationis, Passionis, Resurrectionis, et",
+                "Ascensionis Domini nostri Iesu Christi, per missionem Spiritus Sancti, et per adventum",
+                "eiusdem Domini nostri ad iudicium, dicas mihi nomen tuum, diem, et horam exitus tui, cum",
+                "aliquo signo: et ut mihi Dei ministro licet indigno, prorsus in omnibus obedias: neque hanc",
+                "creaturam Dei, vel circumstantes, aut eorum bona ullo modo offendas."
+              ]
+            }
+          }
         },
         {
           "titleEn": "Exorcism Formula I",
@@ -4522,34 +4656,100 @@
           "lines": {
             "en": [
               "O God, Creator and Defender of the human race, who didst form man in thine own image: look upon this thy",
-              "servant N., who (this thy handmaid N., who) is assailed by the wiles of an unclean spirit, whom the old",
+              "servant N., who is assailed by the wiles of an unclean spirit, whom the old",
               "adversary, the ancient enemy of the earth, encompasses with the horror of dread, and numbs the sense of the",
               "human mind with stupor, confounds with terror, and agitates with the fear of trembling dread. Repel, O",
               "Lord, the power of the devil, and remove his deceitful snares: let the wicked tempter flee far away: may thy",
-              "servant (may thy handmaid) be fortified by the sign of thy name (on the forehead), and be safe in soul and",
+              "servant be fortified by the sign of thy name on the forehead, and be safe in soul and",
               "body.",
               "The following three crosses are made on the breast of the possessed.",
               "Do thou guard the inner parts of this breast. Do thou rule the vitals. Do thou strengthen the heart. In the soul",
               "let the temptations of the adverse power vanish. Grant, O Lord, at this invocation of thy most holy name,",
-              "grace, that he who hitherto terrified may flee terrified, and depart conquered, and that this thy servant (this",
-              "thy handmaid), strengthened in heart and sincere in mind, may be able to render due service unto thee.",
+              "grace, that he who hitherto terrified may flee terrified, and depart conquered, and that this thy",
+              "servant, strengthened in heart and sincere in mind, may be able to render due service unto thee.",
               "Through the Lord."
             ],
             "la": [
               "Deus, conditor et defensor generis humani, qui hominem, ad imaginem tuam formasti:",
-              "respice super hunc famulum tuum N., qui (hanc famulam tuam N., quae) dolis immundi",
+              "respice super hunc famulum tuum N., qui dolis immundi",
               "spiritus appetitur, quem vetus adversarius, antiquus hostis terrae, formidinis horrore",
               "circumvolat, et sensum mentis humanae stupore defigit, terrore conturbat, et metu trepidi",
               "timoris exagitat. Reppelle, Domine, virtutem diaboli, fallacesque eius insidias amove: procul",
-              "impius tentator aufugiat: sit nominis tui signo (in fronte) famulus tuus munitus (famula tua",
-              "munita) et in animo tutus (-a) et corpore.",
+              "impius tentator aufugiat: sit nominis tui signo in fronte",
+              "famulus tuus munitus et in animo tutus et corpore.",
               "Tres cruces sequentes fiant in pectore daemoniaci.",
               "Tu pectoris huius interna custodias. Tu viscera regas. Tu cor confirmes. In anima",
               "adversatricis potestatis tentamenta evanescant. Da, Domine, ad hanc invocationem",
               "sanctissimi nominis tui gratiam, ut, qui hucusque terrebat, territus aufugiat, et victus",
-              "abscedat, tibique possit hic famulus tuus (haec famula tua) et corde firmatus (-a) et mente",
-              "sincerus (-a), debitum praebere famulatum. Per Dominum."
+              "abscedat, tibique possit hic famulus tuus et corde firmatus et mente",
+              "sincerus, debitum praebere famulatum. Per Dominum."
             ]
+          },
+          "variants": {
+            "male": {
+              "en": [
+                "O God, Creator and Defender of the human race, who didst form man in thine own image: look upon this thy",
+                "servant N., who is assailed by the wiles of an unclean spirit, whom the old",
+                "adversary, the ancient enemy of the earth, encompasses with the horror of dread, and numbs the sense of the",
+                "human mind with stupor, confounds with terror, and agitates with the fear of trembling dread. Repel, O",
+                "Lord, the power of the devil, and remove his deceitful snares: let the wicked tempter flee far away: may thy",
+                "servant be fortified by the sign of thy name on the forehead, and be safe in soul and",
+                "body.",
+                "The following three crosses are made on the breast of the possessed.",
+                "Do thou guard the inner parts of this breast. Do thou rule the vitals. Do thou strengthen the heart. In the soul",
+                "let the temptations of the adverse power vanish. Grant, O Lord, at this invocation of thy most holy name,",
+                "grace, that he who hitherto terrified may flee terrified, and depart conquered, and that this thy",
+                "servant, strengthened in heart and sincere in mind, may be able to render due service unto thee.",
+                "Through the Lord."
+              ],
+              "la": [
+                "Deus, conditor et defensor generis humani, qui hominem, ad imaginem tuam formasti:",
+                "respice super hunc famulum tuum N., qui dolis immundi",
+                "spiritus appetitur, quem vetus adversarius, antiquus hostis terrae, formidinis horrore",
+                "circumvolat, et sensum mentis humanae stupore defigit, terrore conturbat, et metu trepidi",
+                "timoris exagitat. Reppelle, Domine, virtutem diaboli, fallacesque eius insidias amove: procul",
+                "impius tentator aufugiat: sit nominis tui signo in fronte",
+                "famulus tuus munitus et in animo tutus et corpore.",
+                "Tres cruces sequentes fiant in pectore daemoniaci.",
+                "Tu pectoris huius interna custodias. Tu viscera regas. Tu cor confirmes. In anima",
+                "adversatricis potestatis tentamenta evanescant. Da, Domine, ad hanc invocationem",
+                "sanctissimi nominis tui gratiam, ut, qui hucusque terrebat, territus aufugiat, et victus",
+                "abscedat, tibique possit hic famulus tuus et corde firmatus et mente",
+                "sincerus, debitum praebere famulatum. Per Dominum."
+              ]
+            },
+            "female": {
+              "en": [
+                "O God, Creator and Defender of the human race, who didst form man in thine own image: look upon this thy",
+                "handmaid N., who is assailed by the wiles of an unclean spirit, whom the old",
+                "adversary, the ancient enemy of the earth, encompasses with the horror of dread, and numbs the sense of the",
+                "human mind with stupor, confounds with terror, and agitates with the fear of trembling dread. Repel, O",
+                "Lord, the power of the devil, and remove his deceitful snares: let the wicked tempter flee far away: may thy",
+                "handmaid be fortified by the sign of thy name on the forehead, and be safe in soul and",
+                "body.",
+                "The following three crosses are made on the breast of the possessed.",
+                "Do thou guard the inner parts of this breast. Do thou rule the vitals. Do thou strengthen the heart. In the soul",
+                "let the temptations of the adverse power vanish. Grant, O Lord, at this invocation of thy most holy name,",
+                "grace, that he who hitherto terrified may flee terrified, and depart conquered, and that this thy",
+                "handmaid, strengthened in heart and sincere in mind, may be able to render due service unto thee.",
+                "Through the Lord."
+              ],
+              "la": [
+                "Deus, conditor et defensor generis humani, qui hominem, ad imaginem tuam formasti:",
+                "respice super hanc famulam tuam N., quae dolis immundi",
+                "spiritus appetitur, quem vetus adversarius, antiquus hostis terrae, formidinis horrore",
+                "circumvolat, et sensum mentis humanae stupore defigit, terrore conturbat, et metu trepidi",
+                "timoris exagitat. Reppelle, Domine, virtutem diaboli, fallacesque eius insidias amove: procul",
+                "impius tentator aufugiat: sit nominis tui signo in fronte famula tua",
+                "munita et in animo tuta et corpore.",
+                "Tres cruces sequentes fiant in pectore daemoniaci.",
+                "Tu pectoris huius interna custodias. Tu viscera regas. Tu cor confirmes. In anima",
+                "adversatricis potestatis tentamenta evanescant. Da, Domine, ad hanc invocationem",
+                "sanctissimi nominis tui gratiam, ut, qui hucusque terrebat, territus aufugiat, et victus",
+                "abscedat, tibique possit haec famula tua et corde firmata et mente",
+                "sincera, debitum praebere famulatum. Per Dominum."
+              ]
+            }
           }
         },
         {
@@ -4617,7 +4817,7 @@
               "Martyrs, God of Virgins, God, who hast power to give life after death, rest after labor: because there is no",
               "other God besides thee, nor can there be a true God, save thee, Creator of heaven and earth, who art the true",
               "King, and of whose kingdom there shall be no end; humbly I beseech the majesty of thy glory, that thou",
-              "wouldst vouchsafe to deliver this thy servant (this thy handmaid) from unclean spirits. Through Christ our",
+              "wouldst vouchsafe to deliver this thy servant from unclean spirits. Through Christ our",
               "Lord.",
               "R. Amen."
             ],
@@ -4626,10 +4826,52 @@
               "Apostolorum, Deus Martyrum, Deus Virginum, Deus, qui potestatem habes donare vitam",
               "post mortem, requiem post laborem: quia non est alius Deus praeter te, nec esse poterit verus,",
               "nisi tu, Creator caeli et terrae, qui verus Rex es, et cuius regni non erit finis; humiliter",
-              "maiestati gloriae tuae supplico, ut hunc famulum tuum (hanc famulam tuam) de immundis",
+              "maiestati gloriae tuae supplico, ut hunc famulum tuum de immundis",
               "spiritibus liberare digneris. Per Christum Dominum nostrum.",
               "R. Amen."
             ]
+          },
+          "variants": {
+            "male": {
+              "en": [
+                "O God of heaven, God of earth, God of Angels, God of Archangels, God of Prophets, God of Apostles, God of",
+                "Martyrs, God of Virgins, God, who hast power to give life after death, rest after labor: because there is no",
+                "other God besides thee, nor can there be a true God, save thee, Creator of heaven and earth, who art the true",
+                "King, and of whose kingdom there shall be no end; humbly I beseech the majesty of thy glory, that thou",
+                "wouldst vouchsafe to deliver this thy servant from unclean spirits. Through Christ our",
+                "Lord.",
+                "R. Amen."
+              ],
+              "la": [
+                "Deus caeli, Deus terrae, Deus Angelorum, Deus Archangelorum, Deus Prophetarum, Deus",
+                "Apostolorum, Deus Martyrum, Deus Virginum, Deus, qui potestatem habes donare vitam",
+                "post mortem, requiem post laborem: quia non est alius Deus praeter te, nec esse poterit verus,",
+                "nisi tu, Creator caeli et terrae, qui verus Rex es, et cuius regni non erit finis; humiliter",
+                "maiestati gloriae tuae supplico, ut hunc famulum tuum de immundis",
+                "spiritibus liberare digneris. Per Christum Dominum nostrum.",
+                "R. Amen."
+              ]
+            },
+            "female": {
+              "en": [
+                "O God of heaven, God of earth, God of Angels, God of Archangels, God of Prophets, God of Apostles, God of",
+                "Martyrs, God of Virgins, God, who hast power to give life after death, rest after labor: because there is no",
+                "other God besides thee, nor can there be a true God, save thee, Creator of heaven and earth, who art the true",
+                "King, and of whose kingdom there shall be no end; humbly I beseech the majesty of thy glory, that thou",
+                "wouldst vouchsafe to deliver this thy handmaid from unclean spirits. Through Christ our",
+                "Lord.",
+                "R. Amen."
+              ],
+              "la": [
+                "Deus caeli, Deus terrae, Deus Angelorum, Deus Archangelorum, Deus Prophetarum, Deus",
+                "Apostolorum, Deus Martyrum, Deus Virginum, Deus, qui potestatem habes donare vitam",
+                "post mortem, requiem post laborem: quia non est alius Deus praeter te, nec esse poterit verus,",
+                "nisi tu, Creator caeli et terrae, qui verus Rex es, et cuius regni non erit finis; humiliter",
+                "maiestati gloriae tuae supplico, ut hanc famulam tuam de immundis",
+                "spiritibus liberare digneris. Per Christum Dominum nostrum.",
+                "R. Amen."
+              ]
+            }
           }
         },
         {
@@ -4690,6 +4932,32 @@
               "Deus, qui humani generis ita es conditor, ut sis etiam reformator: propitiare populis adoptivis, et novo testamento sobolem novae procreationis ascribe; ut, quod non potuit natura consequi, gratia se gaudeat recepisse. Per Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
               "R. Amen."
             ]
+          },
+          "variants": {
+            "male": {
+              "en": [
+                "Let us pray.",
+                "O God, who art so the Creator of the human race that thou art also its Restorer: be gracious to thy adopted peoples, and by the new covenant enroll the offspring of a new birth; that what nature could not attain, grace may rejoice to have received. Through our Lord Jesus Christ thy Son, who lives and reigns with thee in the unity of the Holy Spirit, God, world without end.",
+                "R. Amen."
+              ],
+              "la": [
+                "Oremus.",
+                "Deus, qui humani generis ita es conditor, ut sis etiam reformator: propitiare populis adoptivis, et novo testamento sobolem novae procreationis ascribe; ut, quod non potuit natura consequi, gratia se gaudeat recepisse. Per Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+                "R. Amen."
+              ]
+            },
+            "female": {
+              "en": [
+                "Let us pray.",
+                "O God, who art so the Creator of the human race that thou art also its Restorer: be gracious to thy adopted peoples, and by the new covenant enroll the offspring of a new birth; that what nature could not attain, grace may rejoice to have received. Through our Lord Jesus Christ thy Son, who lives and reigns with thee in the unity of the Holy Spirit, God, world without end.",
+                "R. Amen."
+              ],
+              "la": [
+                "Oremus.",
+                "Deus, qui humani generis ita es conditor, ut sis etiam reformator: propitiare populis adoptivis, et novo testamento sobolem novae procreationis ascribe; ut, quod non potuit natura consequi, gratia se gaudeat recepisse. Per Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+                "R. Amen."
+              ]
+            }
           }
         },
         {

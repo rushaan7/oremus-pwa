@@ -182,6 +182,58 @@ def is_collapsible(step_n, heading_en, first_in_step):
         return True
     return False
 
+# Printed masculine forms carry feminine alternatives in parentheses in six
+# sections. Expand them into structured male/female variants; the base lines
+# are the male variant. Rubric parentheses such as (in fronte) lose only the
+# parentheses. Non-inflected wording is left exactly as printed.
+GENDER_SECTIONS = ("Intercessions", "Preparatory Prayer", "Step 10",
+                   "Prayer I", "Prayer III", "Prayer II")
+GENDER_REPLACEMENTS = [
+    # Bilingual rows split some printed phrases across lines; these keep the break.
+    ("this servant of God\n(this handmaid of God)", "this servant\nof God", "this handmaid\nof God"),
+    ("hunc Dei famulum\n(hanc Dei famulam)", "hunc Dei\nfamulum", "hanc Dei\nfamulam"),
+    ("this thy\nservant N., who (this thy handmaid N., who)", "this thy\nservant N., who", "this thy\nhandmaid N., who"),
+    ("may thy\nservant (may thy handmaid) be fortified by the sign of thy name (on the forehead)", "may thy\nservant be fortified by the sign of thy name on the forehead", "may thy\nhandmaid be fortified by the sign of thy name on the forehead"),
+    ("this thy servant (this\nthy handmaid)", "this thy\nservant", "this thy\nhandmaid"),
+    ("hunc famulum tuum\nN., qui (hanc famulam tuam N., quae)", "hunc famulum tuum\nN., qui", "hanc famulam tuam\nN., quae"),
+    ("signo (in fronte) famulus tuus munitus (famula tua\nmunita) et in animo tutus (-a) et corpore", "signo in fronte\nfamulus tuus munitus et in animo tutus et corpore", "signo in fronte famula tua\nmunita et in animo tuta et corpore"),
+    ("hic famulus tuus (haec famula tua) et corde firmatus (-a) et mente\nsincerus (-a)", "hic famulus tuus et corde firmatus et mente\nsincerus", "haec famula tua et corde firmata et mente\nsincera"),
+    ("this thy servant N., who (this thy handmaid N., who)", "this thy servant N., who", "this thy handmaid N., who"),
+    ("this servant of God N., who (this handmaid of God N., who)", "this servant of God N., who", "this handmaid of God N., who"),
+    ("this servant of God N., whom (this handmaid of God N., whom)", "this servant of God N., whom", "this handmaid of God N., whom"),
+    ("this servant of God (this handmaid of God)", "this servant of God", "this handmaid of God"),
+    ("may thy servant (may thy handmaid)", "may thy servant", "may thy handmaid"),
+    ("this thy servant (this thy handmaid)", "this thy servant", "this thy handmaid"),
+    ("servant (handmaid)", "servant", "handmaid"),
+    ("his (her)", "his", "her"), ("him (her)", "him", "her"),
+    ("depart from this man,", "depart from this man,", "depart from this woman,"),
+    ("(on the forehead)", "on the forehead", "on the forehead"),
+    ("(on the breast)", "on the breast", "on the breast"),
+    ("Salvum (-am) fac servum tuum (ancillam tuam)", "Salvum fac servum tuum", "Salvam fac ancillam tuam"),
+    ("famulum tuum, quem (hanc famulam tuam, quam)", "famulum tuum, quem", "hanc famulam tuam, quam"),
+    ("hunc Dei famulum (hanc Dei famulam)", "hunc Dei famulum", "hanc Dei famulam"),
+    ("hunc famulum tuum N., qui (hanc famulam tuam N., quae)", "hunc famulum tuum N., qui", "hanc famulam tuam N., quae"),
+    ("famulus tuus munitus (famula tua munita) et in animo tutus (-a) et corpore", "famulus tuus munitus et in animo tutus et corpore", "famula tua munita et in animo tuta et corpore"),
+    ("hic famulus tuus (haec famula tua) et corde firmatus (-a) et mente sincerus (-a)", "hic famulus tuus et corde firmatus et mente sincerus", "haec famula tua et corde firmata et mente sincera"),
+    ("ab hoc famulo Dei N., qui (ab hac famula Dei N., quae)", "ab hoc famulo Dei N., qui", "ab hac famula Dei N., quae"),
+    ("ab hoc famulo Dei N., quem (ab hac famula Dei N., quam)", "ab hoc famulo Dei N., quem", "ab hac famula Dei N., quam"),
+    ("hunc famulum tuum (hanc famulam tuam)", "hunc famulum tuum", "hanc famulam tuam"),
+    ("in eo (ea)", "in eo", "in ea"), ("eum (eam)", "eum", "eam"),
+    ("(in fronte)", "in fronte", "in fronte"), ("(in pectore)", "in pectore", "in pectore"),
+]
+
+def gender_variants(title_en, en, la):
+    if not any(s in title_en for s in GENDER_SECTIONS):
+        return None
+    def expand(lines, index):
+        text = "\n".join(lines)
+        for printed, male, female in GENDER_REPLACEMENTS:
+            text = text.replace(printed, (male, female)[index])
+        return text.split("\n")
+    return {"male": {"en": expand(en, 0), "la": expand(la, 0)},
+            "female": {"en": expand(en, 1), "la": expand(la, 1)}}
+
+
 def build_item(text):
     steps = parse(text)
     assert [s["n"] for s in steps] == list(range(1, 13)), [s["n"] for s in steps]
@@ -208,7 +260,11 @@ def build_item(text):
             else:
                 sec_rubric = h_rubric
             en, la = align(pair["la"], pair["en"])
-            section = {"titleEn": h_en, "titleLa": h_la, "lines": {"en": en, "la": la}}
+            variants = gender_variants(h_en, en, la)
+            section = {"titleEn": h_en, "titleLa": h_la,
+                       "lines": variants["male"] if variants else {"en": en, "la": la}}
+            if variants:
+                section["variants"] = variants
             if sec_rubric:
                 section["rubricEn"] = sec_rubric
             if is_collapsible(step["n"], h_en, j == 0):

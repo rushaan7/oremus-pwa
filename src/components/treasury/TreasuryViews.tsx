@@ -15,6 +15,7 @@ import {
   type SegmentedOption,
 } from "@/components/ui/SegmentedToggle";
 import type { LanguageMode } from "@/types";
+import { resolveSectionLines, type RiteGender } from "@/lib/treasury/gender";
 import { BilingualBlock } from "./BilingualBlock";
 import CueListenBar from "@/components/tts/CueListenBar";
 
@@ -241,6 +242,9 @@ export function TreasuryIndex({
 
 export function TreasuryDetail({ slug }: { slug: string }) {
   const [activeLine, setActiveLine] = useState(-1);
+  // Ephemeral only: never persisted, put in the URL, or sent anywhere.
+  const [gender, setGender] = useState<RiteGender>("male");
+  const [personName, setPersonName] = useState("");
   const pack = useTreasury();
   const item = pack?.items.find((i) => i.slug === slug); const audioPack = item && item.slug !== 'rite-major-exorcism' ? TREASURY_AUDIO_PACKS[item.category] : undefined; const displayRows = useMemo(() => { const build = (lang: "en" | "la") => item?.sections.flatMap((section, sectionIndex) => (section.lines[lang] ?? []).map((text, line) => ({ section: sectionIndex, line, text }))) ?? []; return { en: build("en"), la: build("la") }; }, [item]); const activeRow = displayRows.en[activeLine] ?? displayRows.la[activeLine];
   return (
@@ -276,6 +280,40 @@ export function TreasuryDetail({ slug }: { slug: string }) {
         </PaperCard>
       ) : (
         <div className="space-y-4">
+          {item.slug === "rite-major-exorcism" ? (
+            <div className="flex flex-wrap items-center gap-2" aria-label="Gender and name">
+              <SegmentedToggle
+                label="Gender"
+                value={gender}
+                options={[
+                  { value: "male", label: "Male" },
+                  { value: "female", label: "Female" },
+                ]}
+                onChange={setGender}
+                compact
+              />
+              <input
+                type="text"
+                value={personName}
+                onChange={(event) => setPersonName(event.target.value)}
+                placeholder="Name (optional — replaces N.)"
+                aria-label="Name (optional — replaces N.)"
+                autoComplete="off"
+                autoCapitalize="words"
+                className="min-h-11 min-w-[190px] flex-1 rounded-full border border-hairline bg-transparent px-4 text-sm text-ink placeholder:text-muted"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setGender("male");
+                  setPersonName("");
+                }}
+                className="min-h-11 rounded-full border border-hairline px-4 text-sm text-muted"
+              >
+                Clear
+              </button>
+            </div>
+          ) : null}
           {item.category === "essential" ? (
             CORE_PRAYER_SLUGS.has(item.slug) ? (
               <CueListenBar
@@ -300,7 +338,7 @@ export function TreasuryDetail({ slug }: { slug: string }) {
               </div>
             );
             const body = (
-              <BilingualBlock lines={section.lines} activeLine={audioPack ? (activeRow?.section === i ? activeRow.line : -1) : i === 0 ? activeLine : -1} />
+              <BilingualBlock lines={resolveSectionLines(section, gender, personName)} activeLine={audioPack ? (activeRow?.section === i ? activeRow.line : -1) : i === 0 ? activeLine : -1} />
             );
             return (
               <PaperCard key={i} padding="lg" className="space-y-4">
