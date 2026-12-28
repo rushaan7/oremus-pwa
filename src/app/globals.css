@@ -1,74 +1,96 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Oremus — Sacred Editorial Minimalism Design Tokens
-   Themes: Parchment (default light), Vellum (sepia), Nocturne (dark OLED)
+   Oremus — Vesper Codex Design System
+   Themes: Parchment (daylight paper), Vellum (aged sepia), Nocturne (OLED night)
+   Typography: Crimson Pro (prayer & display) + Inter (interface)
    ========================================================================== */
 
 :root,
 [data-theme="parchment"] {
-  --bg-page: #FAF8F3;
-  --bg-card: #F3EFE6;
-  --bg-elevated: #ECE6D8;
-  --ink-primary: #1C1B19;
-  --ink-secondary: #64615B;
-  --border-hairline: #E4DFD4;
-  --rubric: #8E2424;
+  --bg-page: #f8f4eb;
+  --bg-card: #f2ecdf;
+  --bg-elevated: #e9e0ce;
+  --ink-primary: #1b1916;
+  --ink-secondary: #686259;
+  --ink-faint: #8d867a;
+  --border-hairline: #ded6c6;
+  --rubric: #8c1f1f;
+  --gilt: #a5834b;
+  --liturgical-soft: color-mix(in srgb, var(--liturgical-active) 14%, var(--bg-card));
+  --surface-glass: rgb(248 244 235 / 0.82);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 18px 42px -30px rgb(73 52 24 / 0.45);
+  --shadow-float: 0 2px 0 rgb(255 255 255 / 0.65) inset, 0 22px 48px -22px rgb(52 36 14 / 0.42), 0 0 0 1px rgb(116 92 54 / 0.08);
   color-scheme: light;
 }
 
 [data-theme="vellum"] {
-  --bg-page: #F2E9D8;
-  --bg-card: #EAE0CC;
-  --bg-elevated: #E1D5BD;
-  --ink-primary: #2B2118;
-  --ink-secondary: #68594A;
-  --border-hairline: #DDD0B8;
-  --rubric: #8E2424;
+  --bg-page: #f1e7d4;
+  --bg-card: #e9dec9;
+  --bg-elevated: #dfd1b7;
+  --ink-primary: #2a2017;
+  --ink-secondary: #6b5a48;
+  --ink-faint: #8c7a62;
+  --border-hairline: #d7c8ac;
+  --rubric: #8c1f1f;
+  --gilt: #98733a;
+  --liturgical-soft: color-mix(in srgb, var(--liturgical-active) 15%, var(--bg-card));
+  --surface-glass: rgb(241 231 212 / 0.84);
+  --shadow-card: 0 1px 0 rgb(255 249 236 / 0.55) inset, 0 20px 42px -30px rgb(63 41 14 / 0.5);
+  --shadow-float: 0 2px 0 rgb(255 249 236 / 0.5) inset, 0 24px 48px -22px rgb(54 35 10 / 0.45), 0 0 0 1px rgb(95 70 32 / 0.1);
   color-scheme: light;
 }
 
 [data-theme="nocturne"] {
-  --bg-page: #0E0E0F;
-  --bg-card: #161618;
-  --bg-elevated: #1E1E22;
-  --ink-primary: #E8E4DC;
-  --ink-secondary: #959088;
-  --border-hairline: #6E6E76;
-  --rubric: #CF6A60;
+  --bg-page: #0b0c0f;
+  --bg-card: #13151a;
+  --bg-elevated: #1b1e25;
+  --ink-primary: #ede8dd;
+  --ink-secondary: #9b958b;
+  --ink-faint: #736e65;
+  --border-hairline: #2a2d35;
+  --rubric: #d6786c;
+  --gilt: #c6a76a;
+  --liturgical-soft: color-mix(in srgb, var(--liturgical-active) 18%, var(--bg-card));
+  --surface-glass: rgb(11 12 15 / 0.78);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 20px 48px -28px rgb(0 0 0 / 0.85);
+  --shadow-float: 0 1px 0 rgb(255 255 255 / 0.07) inset, 0 26px 54px -22px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.04);
   color-scheme: dark;
 }
 
 /* Optional WCAG high-contrast boost while preserving paper surface character */
 [data-theme="parchment"][data-contrast="high"] {
   --ink-primary: #111110;
-  --ink-secondary: #43403B;
-  --border-hairline: #C7C0B2;
-  --rubric: #7B1818;
+  --ink-secondary: #433f38;
+  --ink-faint: #5d574d;
+  --border-hairline: #c5bcaa;
+  --rubric: #771414;
 }
 
 [data-theme="vellum"][data-contrast="high"] {
-  --ink-primary: #1E160F;
-  --ink-secondary: #4B3E31;
-  --border-hairline: #C2B295;
-  --rubric: #7B1818;
+  --ink-primary: #1e160f;
+  --ink-secondary: #4b3e31;
+  --ink-faint: #665646;
+  --border-hairline: #bfae90;
+  --rubric: #771414;
 }
 
 [data-theme="nocturne"][data-contrast="high"] {
-  --ink-primary: #F7F4ED;
-  --ink-secondary: #B9B3AA;
-  --border-hairline: #3C3C42;
-  --rubric: #E57F75;
+  --ink-primary: #f8f4ec;
+  --ink-secondary: #bdb6ac;
+  --ink-faint: #989188;
+  --border-hairline: #3e414a;
+  --rubric: #e8857a;
 }
 
 /* Liturgical Color System */
 :root {
-  --liturgical-green: #2D5A3D;
+  --liturgical-green: #2d5a3d;
   --liturgical-violet: #543864;
-  --liturgical-white: #9A7B3E;
-  --liturgical-red: #8B2626;
-  --liturgical-rose: #9E5A6B;
-  --liturgical-black: #2E2E30;
+  --liturgical-white: #9a7b3e;
+  --liturgical-red: #8b2626;
+  --liturgical-rose: #9e5a6b;
+  --liturgical-black: #2e2e30;
   --liturgical-active: var(--liturgical-green);
 
   /* Reading typography defaults (synced live from oremus_settings) */
@@ -77,41 +99,16 @@
   --oremus-reading-font: var(--font-eb-garamond), Georgia, "Times New Roman", serif;
 }
 
-[data-liturgical="green"] {
-  --liturgical-active: var(--liturgical-green);
-}
+[data-liturgical="green"] { --liturgical-active: var(--liturgical-green); }
+[data-liturgical="violet"] { --liturgical-active: var(--liturgical-violet); }
+[data-liturgical="white"] { --liturgical-active: var(--liturgical-white); }
+[data-liturgical="red"] { --liturgical-active: var(--liturgical-red); }
+[data-liturgical="rose"] { --liturgical-active: var(--liturgical-rose); }
+[data-liturgical="black"] { --liturgical-active: var(--liturgical-black); }
 
-[data-liturgical="violet"] {
-  --liturgical-active: var(--liturgical-violet);
-}
-
-[data-liturgical="white"] {
-  --liturgical-active: var(--liturgical-white);
-}
-
-[data-liturgical="red"] {
-  --liturgical-active: var(--liturgical-red);
-}
-
-[data-liturgical="rose"] {
-  --liturgical-active: var(--liturgical-rose);
-}
-
-[data-liturgical="black"] {
-  --liturgical-active: var(--liturgical-black);
-}
-
-[data-font="serif"] {
-  --oremus-reading-font: var(--font-eb-garamond), Georgia, "Times New Roman", serif;
-}
-
-[data-font="sans"] {
-  --oremus-reading-font: var(--font-inter), system-ui, -apple-system, sans-serif;
-}
-
-[data-font="accessible"] {
-  --oremus-reading-font: var(--font-atkinson), system-ui, -apple-system, sans-serif;
-}
+[data-font="serif"] { --oremus-reading-font: var(--font-eb-garamond), Georgia, "Times New Roman", serif; }
+[data-font="sans"] { --oremus-reading-font: var(--font-inter), system-ui, -apple-system, sans-serif; }
+[data-font="accessible"] { --oremus-reading-font: var(--font-atkinson), system-ui, -apple-system, sans-serif; }
 
 @theme inline {
   --color-page: var(--bg-page);
@@ -119,19 +116,27 @@
   --color-elevated: var(--bg-elevated);
   --color-ink: var(--ink-primary);
   --color-muted: var(--ink-secondary);
+  --color-faint: var(--ink-faint);
   --color-hairline: var(--border-hairline);
   --color-rubric: var(--rubric);
+  --color-gilt: var(--gilt);
   --color-liturgical: var(--liturgical-active);
+  --color-liturgical-soft: var(--liturgical-soft);
 
   --font-serif: var(--font-eb-garamond), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-accessible: var(--font-atkinson), system-ui, -apple-system, sans-serif;
 }
 
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
 html {
   background-color: var(--bg-page);
   color: var(--ink-primary);
   -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -139,7 +144,6 @@ body {
   background-color: var(--bg-page);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  /* Normal tracking: negative tracking made straight pairs stick. */
   letter-spacing: 0;
   font-kerning: normal;
   font-optical-sizing: auto;
@@ -147,6 +151,26 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ambient liturgical light — a quiet wash of colour behind the folio */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 55% at 50% -12%, color-mix(in srgb, var(--gilt) 13%, transparent), transparent 62%),
+    radial-gradient(70% 45% at 100% 8%, color-mix(in srgb, var(--liturgical-active) 8%, transparent), transparent 70%),
+    radial-gradient(60% 40% at 0% 100%, color-mix(in srgb, var(--rubric) 5%, transparent), transparent 72%);
+}
+
+[data-theme="nocturne"] body::before {
+  background:
+    radial-gradient(110% 50% at 50% -10%, color-mix(in srgb, var(--gilt) 11%, transparent), transparent 60%),
+    radial-gradient(75% 50% at 100% 0%, color-mix(in srgb, var(--liturgical-active) 12%, transparent), transparent 68%),
+    radial-gradient(60% 40% at 0% 100%, color-mix(in srgb, var(--rubric) 7%, transparent), transparent 72%);
 }
 
 button,
@@ -157,31 +181,64 @@ textarea {
   font-kerning: normal;
 }
 
-/*
- * EB Garamond applies a classical u -> v glyph substitution under
- * lang="la" (qui renders as qvi, tuum as tvvm). Keep lang="la" for
- * screen readers/TTS, but select English OpenType language rules so
- * Ecclesiastical Latin renders with a normal lowercase u. The ae/oe
- * ligature glyphs (æ, œ) are unaffected.
- */
+::selection {
+  background: color-mix(in srgb, var(--liturgical-active) 24%, transparent);
+  color: var(--ink-primary);
+}
+
+/* EB Garamond / Crimson Pro language rules */
 [lang="la"] {
   font-language-override: "ENG";
 }
 
-/* Theme swatch dots: visible hairline ring on every surface, including
-   the near-black Nocturne dot against the Nocturne background. */
 .theme-swatch {
-  border: 1px solid color-mix(in srgb, var(--ink-primary) 38%, transparent);
-  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.35);
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 32%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.28), 0 6px 14px -10px rgb(0 0 0 / 0.55);
 }
 
-/* Crisp accessible focus ring */
 :focus-visible {
   outline: 2px solid var(--liturgical-active);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* Editorial reading prose container */
+/* Thin editorial scrollbars on desktop */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ink-primary) 22%, transparent) transparent;
+  }
+}
+
+/* ==========================================================================
+   Type roles
+   ========================================================================== */
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variant-caps: all-small-caps;
+}
+
+.display-title {
+  font-optical-sizing: auto;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+
+.route-title {
+  font-optical-sizing: auto;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+
+.prose-read {
+  max-width: 68ch;
+  font-variant-numeric: oldstyle-nums;
+}
+
 .prayer-prose {
   font-family: var(--oremus-reading-font);
   font-size: var(--oremus-font-size);
@@ -189,9 +246,17 @@ textarea {
   font-kerning: normal;
   max-width: 65ch;
   color: var(--ink-primary);
+  hanging-punctuation: first allow-end;
+  font-variant-numeric: oldstyle-nums;
+  text-wrap: pretty;
 }
 
-/* Chant/breath pause (*) and flex (†) cues in muted Rubric Crimson. */
+.prose-read,
+.prayer-prose {
+  hanging-punctuation: first allow-end;
+  font-variant-numeric: oldstyle-nums;
+}
+
 .chant-cue {
   color: var(--rubric);
 }
@@ -200,153 +265,595 @@ textarea {
   font-variant-caps: small-caps;
 }
 
+.drop-cap::first-letter {
+  font-family: var(--font-serif, serif);
+  font-size: 3.2em;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.12em;
+  color: var(--rubric);
+}
+
+@supports (initial-letter: 3) {
+  .drop-cap::first-letter {
+    initial-letter: 3;
+    float: none;
+    font-size: inherit;
+  }
+}
+
+h2 { letter-spacing: 0.005em; }
+
+hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-hairline), transparent);
+}
+
+p { overflow-wrap: anywhere; }
+
+.rubric-action { color: var(--rubric); }
+
+/* ==========================================================================
+   Surfaces & ornaments
+   ========================================================================== */
+
+.codex-card {
+  position: relative;
+  border: 1px solid var(--border-hairline);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-card) 88%, white 12%), var(--bg-card) 55%);
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="nocturne"] .codex-card {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-card) 90%, white 4%), var(--bg-card) 60%);
+}
+
+.codex-card--ribbon::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.15rem;
+  bottom: 1.15rem;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--liturgical-active), color-mix(in srgb, var(--liturgical-active) 55%, transparent));
+}
+
+.section-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--ink-faint);
+}
+
+.section-rule::before,
+.section-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--border-hairline));
+}
+
+.section-rule::after {
+  background: linear-gradient(90deg, var(--border-hairline), transparent);
+}
+
+.gilt-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gilt) 55%, transparent), transparent);
+}
+
+/* Animated underline for editorial links */
+.editorial-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 280ms var(--ease-calm);
+}
+
+@media (hover: hover) {
+  .editorial-link:hover { background-size: 100% 1px; }
+}
+
+/* ==========================================================================
+   Motion language — "Liturgical Calm"
+   ========================================================================== */
+
+:root {
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-contemplative: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-micro: 140ms;
+  --dur-state: 220ms;
+  --dur-sheet: 320ms;
+  --dur-route: 320ms;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+button, a { touch-action: manipulation; }
+
+button, a, [role="radio"] {
+  transition:
+    transform var(--dur-micro) var(--ease-editorial),
+    opacity var(--dur-micro) var(--ease-editorial),
+    background-color var(--dur-state) var(--ease-editorial),
+    color var(--dur-state) var(--ease-editorial),
+    border-color var(--dur-state) var(--ease-editorial),
+    box-shadow var(--dur-state) var(--ease-editorial);
+}
+
+button:active, a:active {
+  transform: scale(0.975);
+  opacity: 0.94;
+}
+
+[data-motion="subtle"] button:active,
+[data-motion="subtle"] a:active { transform: scale(0.992); }
+
+[data-motion="off"] button,
+[data-motion="off"] a { transition: none; }
+
+[data-motion="off"] button:active,
+[data-motion="off"] a:active { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  button:active, a:active { transform: none; }
+}
+
+/* Route transition: ink settling onto the page */
+.route-stage {
+  animation: oremus-route-in 480ms var(--ease-calm) both;
+  will-change: opacity, transform, filter;
+}
+
+@keyframes oremus-route-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-stage { animation: none; }
+}
+
+[data-motion="off"] .route-stage { animation: none; }
+[data-motion="subtle"] .route-stage { animation-duration: 220ms; }
+
+/* Legacy main settle (kept for inner surfaces) */
+main { animation: oremus-settle 260ms var(--ease-calm); }
+@keyframes oremus-settle { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+[data-motion="off"] main { animation: none; }
+[data-motion="off"] button:active { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+  button:active { transform: none; }
+}
+
+/* Header scroll response */
+.oremus-header-title {
+  opacity: var(--hdr, 0);
+  transform: translateY(calc((1 - var(--hdr, 0)) * 5px));
+}
+
+html[data-motion="full"] h1 {
+  transform: translateY(calc(var(--hdr, 0) * -8px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion="full"] h1 { transform: none; }
+}
+
+/* Staggered rise */
+@keyframes oremus-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.oremus-stagger > * {
+  animation: oremus-rise 520ms var(--ease-calm) both;
+}
+
+.oremus-stagger > *:nth-child(1) { animation-delay: 20ms; }
+.oremus-stagger > *:nth-child(2) { animation-delay: 70ms; }
+.oremus-stagger > *:nth-child(3) { animation-delay: 120ms; }
+.oremus-stagger > *:nth-child(4) { animation-delay: 170ms; }
+.oremus-stagger > *:nth-child(5) { animation-delay: 220ms; }
+.oremus-stagger > *:nth-child(6) { animation-delay: 270ms; }
+.oremus-stagger > *:nth-child(7) { animation-delay: 320ms; }
+.oremus-stagger > *:nth-child(8) { animation-delay: 370ms; }
+
+[data-motion="subtle"] .oremus-stagger > * { animation-duration: 220ms; }
+[data-motion="off"] .oremus-stagger > * { animation: none; }
+@media (prefers-reduced-motion: reduce) { .oremus-stagger > * { animation: none; } }
+
+/* Legacy / shared micro-animations */
+@keyframes oremus-breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }
+.oremus-halo { animation: oremus-breathe 2.6s var(--ease-contemplative) infinite; }
+
+@keyframes oremus-ripple { from { opacity: 0.45; transform: scale(0.2); } to { opacity: 0; transform: scale(1); } }
+.oremus-ripple { animation: oremus-ripple 480ms var(--ease-calm) forwards; }
+
+@keyframes oremus-slide-r { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+@keyframes oremus-slide-l { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+.oremus-slide-r { animation: oremus-slide-r 260ms var(--ease-calm); }
+.oremus-slide-l { animation: oremus-slide-l 260ms var(--ease-calm); }
+
+.oremus-check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: oremus-draw 320ms var(--ease-calm) forwards;
+}
+@keyframes oremus-draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .oremus-halo, .oremus-ripple, .oremus-slide-r, .oremus-slide-l { animation: none; }
+  .oremus-check path { animation: none; stroke-dashoffset: 0; }
+}
+[data-motion="off"] .oremus-halo,
+[data-motion="off"] .oremus-ripple,
+[data-motion="off"] .oremus-slide-r,
+[data-motion="off"] .oremus-slide-l { animation: none; }
+
+@keyframes oremus-sheet-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+.oremus-sheet { animation: oremus-sheet-in 300ms var(--ease-calm); }
+@media (prefers-reduced-motion: reduce) { .oremus-sheet { animation: none; } }
+[data-motion="off"] .oremus-sheet { animation: none; }
+
+@keyframes oremus-sheet-out { from { opacity: 1; } to { opacity: 0; transform: translateY(8px) scale(0.99); } }
+.oremus-sheet-out { animation: oremus-sheet-out 200ms var(--ease-calm) forwards; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .oremus-sheet-out { animation: none; } }
+[data-motion="off"] .oremus-sheet-out { animation: none; }
+
+[data-motion="subtle"] main { animation-duration: 140ms; }
+[data-motion="subtle"] .oremus-halo { animation: none; }
+[data-motion="subtle"] .oremus-slide-r,
+[data-motion="subtle"] .oremus-slide-l { animation-duration: 140ms; }
+[data-motion="subtle"] .oremus-sheet { animation-duration: 160ms; }
+[data-motion="subtle"] button:active { transform: scale(0.99); }
+
+/* Shimmer skeleton */
+@keyframes oremus-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.oremus-shimmer {
+  background: linear-gradient(100deg, var(--bg-card) 40%, var(--bg-page) 50%, var(--bg-card) 60%);
+  background-size: 200% 100%;
+  animation: oremus-shimmer 1.4s linear infinite;
+}
+[data-motion="off"] .oremus-shimmer { animation: none; }
+@media (prefers-reduced-motion: reduce) { .oremus-shimmer { animation: none; } }
+
+.oremus-pop { transition: transform 180ms var(--ease-tactile); }
+.oremus-pop:active { transform: scale(1.12); }
+
+/* Search result stagger */
+@keyframes oremus-result { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.oremus-results > * { animation: oremus-result 220ms var(--ease-editorial) both; }
+.oremus-results > *:nth-child(2) { animation-delay: 20ms; }
+.oremus-results > *:nth-child(3) { animation-delay: 40ms; }
+.oremus-results > *:nth-child(4) { animation-delay: 60ms; }
+.oremus-results > *:nth-child(5) { animation-delay: 80ms; }
+[data-motion="off"] .oremus-results > * { animation: none; }
+@media (prefers-reduced-motion: reduce) { .oremus-results > * { animation: none; } }
+
+/* Ambient grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-theme="nocturne"] body::after { opacity: 0.04; }
+
+/* Desktop hover lift */
+@media (hover: hover) and (pointer: fine) {
+  html[data-motion="full"] button:hover,
+  html[data-motion="full"] a:hover {
+    box-shadow: 0 0 0 1px var(--border-hairline), 0 8px 26px -16px var(--liturgical-active);
+  }
+}
+
+/* Calm arrival for segmented controls & inline chips (no vertical drop) */
+@keyframes oremus-settle-in {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+.oremus-settle-in {
+  animation: oremus-settle-in 360ms var(--ease-calm) both;
+}
+@media (prefers-reduced-motion: reduce) { .oremus-settle-in { animation: none; } }
+[data-motion="off"] .oremus-settle-in { animation: none; }
+[data-motion="subtle"] .oremus-settle-in { animation-duration: 180ms; }
+
+/* ==========================================================================
+   App shell layout: locked shell, main scrolls between bars
+   ========================================================================== */
+
+html, body { height: 100%; overflow: hidden; }
+
+@media (max-width: 1023px) {
+  main {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    padding-top: calc(4.5rem + env(safe-area-inset-top)) !important;
+    padding-bottom: calc(7.25rem + env(safe-area-inset-bottom)) !important;
+    scroll-padding-top: 5.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  main {
+    position: fixed;
+    inset: 0 0 0 17rem;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-padding-top: 3rem;
+  }
+}
+
+/* Extra breathing room when the global audio dock is present */
+body.has-audio-dock main {
+  padding-bottom: calc(11.5rem + env(safe-area-inset-bottom)) !important;
+}
+
+@media (min-width: 1024px) {
+  body.has-audio-dock main { padding-bottom: 3rem !important; }
+  body.has-audio-dock .route-stage { padding-bottom: 7.5rem; }
+}
+
+html[data-launch-skip="1"] .launch-curtain { display: none !important; }
+.launch-curtain { animation: oremus-curtain-fallback 0.4s ease 2s forwards; }
+@keyframes oremus-curtain-fallback { to { opacity: 0; pointer-events: none; visibility: hidden; } }
+
+/* Nocturne liturgical accent tuning */
+[data-theme="nocturne"][data-liturgical="green"] { --liturgical-active: #6fa383; }
+[data-theme="nocturne"][data-liturgical="violet"] { --liturgical-active: #a98bbe; }
+[data-theme="nocturne"][data-liturgical="white"] { --liturgical-active: #c9a868; }
+[data-theme="nocturne"][data-liturgical="red"] { --liturgical-active: #d4706a; }
+[data-theme="nocturne"][data-liturgical="rose"] { --liturgical-active: #c98698; }
+[data-theme="nocturne"][data-liturgical="black"] { --liturgical-active: #8a8a90; }
+
+/* Reading modes */
+@media (min-width: 768px) {
+  .parallel-pair { display: grid; grid-template-columns: subgrid; }
+}
+@media (max-width: 767px) {
+  .parallel-latin {
+    font-style: italic;
+    margin-left: 1rem;
+    border-left: 1px solid var(--border-hairline);
+    padding-left: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   Reading experience
+   ========================================================================== */
+
+.reading-line {
+  position: relative;
+  border-radius: 10px;
+  transition: background-color 320ms var(--ease-calm), box-shadow 320ms var(--ease-calm);
+}
+
+.reading-line[data-active-line] {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--liturgical-active) 15%, transparent), transparent 72%);
+  box-shadow: inset 2px 0 0 var(--liturgical-active);
+}
+
+.reading-line .line-play {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 220ms var(--ease-calm), transform 220ms var(--ease-calm), color 220ms var(--ease-calm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reading-line:hover .line-play,
+  .reading-line:focus-within .line-play { opacity: 1; transform: none; }
+}
+
+@media (hover: none) {
+  .reading-line .line-play { opacity: 0.55; transform: none; }
+  .reading-line[data-active-line] .line-play { opacity: 1; }
+}
+
+.reading-line[data-active-line] .line-play { color: var(--liturgical-active); opacity: 1; }
+
+.verse-number {
+  font-family: var(--font-sans);
+  font-size: 0.62em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--rubric);
+  vertical-align: 0.42em;
+  margin-right: 0.45em;
+  font-variant-numeric: lining-nums;
+}
+
+/* Collapsible optional sections (Psalms, Gospels, Benedictus, Step 6…) */
+details[data-optional-section] {
+  border-radius: 12px;
+}
+
+details[data-optional-section] > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  cursor: pointer;
+  padding: 0.35rem 0;
+}
+
+details[data-optional-section] > summary::-webkit-details-marker { display: none; }
+
+details[data-optional-section] > summary::after {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1;
+  transition: transform 320ms var(--ease-calm), background-color 220ms var(--ease-calm), color 220ms var(--ease-calm);
+}
+
+details[data-optional-section][open] > summary::after {
+  content: "−";
+  transform: rotate(180deg);
+  background: var(--liturgical-soft);
+  color: var(--ink-primary);
+}
+
+details[data-optional-section] > summary + * {
+  animation: oremus-rise 420ms var(--ease-calm) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details[data-optional-section] > summary + * { animation: none; }
+}
+[data-motion="off"] details[data-optional-section] > summary + * { animation: none; }
+
+/* ==========================================================================
+   Bottom sheet / Aa drawer
+   ========================================================================== */
+
+.oremus-sheet-surface {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-card) 92%, white 8%), var(--bg-card) 30%);
+  box-shadow: 0 -24px 60px -30px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+[data-theme="nocturne"] .oremus-sheet-surface {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-card) 94%, white 4%), var(--bg-card) 35%);
+  box-shadow: 0 -28px 70px -30px rgb(0 0 0 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+/* ==========================================================================
+   Global audio dock
+   ========================================================================== */
+
+.audio-dock {
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  border: 1px solid color-mix(in srgb, var(--border-hairline) 85%, transparent);
+  box-shadow: var(--shadow-float);
+}
+
+.audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.audio-bars > span {
+  display: block;
+  width: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: oremus-bar 900ms var(--ease-contemplative) infinite;
+}
+
+.audio-bars > span:nth-child(2) { animation-delay: 160ms; }
+.audio-bars > span:nth-child(3) { animation-delay: 320ms; }
+
+@keyframes oremus-bar {
+  0%, 100% { transform: scaleY(0.3); opacity: 0.55; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+[data-motion="off"] .audio-bars > span,
+[data-motion="subtle"] .audio-bars > span { animation: none; transform: scaleY(0.7); }
+
+/* ==========================================================================
+   Utility surfaces
+   ========================================================================== */
+
+.surface-glass {
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+
+.surface-card-gradient {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-card) 88%, white 12%), var(--bg-card));
+}
+
+.gilt-text {
+  color: var(--gilt);
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Hide scrollbars on horizontal chip rails */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Small screen refinements */
+@media (max-width: 380px) {
+  .prayer-prose { font-size: min(var(--oremus-font-size), 17px); }
+}
+
+/* Reading progress ribbon */
+.reading-ribbon {
+  background: linear-gradient(90deg, var(--liturgical-active), color-mix(in srgb, var(--gilt) 70%, var(--liturgical-active)));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--liturgical-active) 45%, transparent);
+}
+
+/* Check-in / completion states */
+.completed-state {
+  background: var(--liturgical-active);
+  color: #faf8f3;
+  border-color: var(--liturgical-active);
+}
+
+[data-theme="nocturne"] .completed-state { color: #0b0c0f; }
+
 /* Respect reduced motion strictly across the entire app */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
-
-/* Liturgical Calm motion tokens */
-:root{
-  --ease-calm:cubic-bezier(0.22,1,0.36,1);
-  --ease-tactile:cubic-bezier(0.2,0.8,0.2,1);
-  --ease-contemplative:cubic-bezier(0.4,0,0.2,1);
-}
-*{-webkit-tap-highlight-color:transparent}
-button,a{touch-action:manipulation}
-button:active{transform:scale(0.97);transition:transform 120ms var(--ease-tactile)}
-main{animation:oremus-settle 260ms var(--ease-calm)}
-@keyframes oremus-settle{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){
-  main{animation:none}
-  button:active{transform:none}
-}
-[data-motion="off"] main{animation:none}
-[data-motion="off"] button:active{transform:none}
-
-nav a span{transition:opacity 240ms var(--ease-calm),transform 240ms var(--ease-calm)}
-
-/* v1.1 visible animations */
-@keyframes oremus-breathe{0%,100%{opacity:.35}50%{opacity:.8}}
-.oremus-halo{animation:oremus-breathe 2.6s var(--ease-contemplative) infinite}
-@keyframes oremus-ripple{from{opacity:.45;transform:scale(.2)}to{opacity:0;transform:scale(1)}}
-.oremus-ripple{animation:oremus-ripple 480ms var(--ease-calm) forwards}
-@keyframes oremus-slide-r{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
-@keyframes oremus-slide-l{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
-.oremus-slide-r{animation:oremus-slide-r 220ms var(--ease-calm)}
-.oremus-slide-l{animation:oremus-slide-l 220ms var(--ease-calm)}
-.oremus-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:oremus-draw 320ms var(--ease-calm) forwards}
-@keyframes oremus-draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.oremus-halo,.oremus-ripple,.oremus-slide-r,.oremus-slide-l{animation:none}.oremus-check path{animation:none;stroke-dashoffset:0}}
-[data-motion="off"] .oremus-halo,[data-motion="off"] .oremus-ripple,[data-motion="off"] .oremus-slide-r,[data-motion="off"] .oremus-slide-l{animation:none}
-@keyframes oremus-sheet-in{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
-.oremus-sheet{animation:oremus-sheet-in 300ms var(--ease-calm)}
-@media (prefers-reduced-motion:reduce){.oremus-sheet{animation:none}}
-[data-motion="off"] .oremus-sheet{animation:none}
-
-p{overflow-wrap:anywhere}
-@keyframes oremus-sheet-out{from{opacity:1}to{opacity:0;transform:translateY(8px) scale(.99)}}
-.oremus-sheet-out{animation:oremus-sheet-out 200ms var(--ease-calm) forwards;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.oremus-sheet-out{animation:none}}
-[data-motion="off"] .oremus-sheet-out{animation:none}
-
-[data-motion="subtle"] main{animation-duration:140ms}
-[data-motion="subtle"] .oremus-halo{animation:none}
-[data-motion="subtle"] .oremus-slide-r,[data-motion="subtle"] .oremus-slide-l{animation-duration:140ms}
-[data-motion="subtle"] .oremus-sheet{animation-duration:160ms}
-[data-motion="subtle"] button:active{transform:scale(0.99)}
-
-/* v1.2 Phase 3 micro-feedback */
-html:not([data-motion="off"]) body,html:not([data-motion="off"]) main,html:not([data-motion="off"]) header,html:not([data-motion="off"]) nav{transition:background-color 220ms var(--ease-calm),color 220ms var(--ease-calm),border-color 220ms var(--ease-calm)}
-@media (prefers-reduced-motion:reduce){body,main,header,nav{transition:none}}
-@keyframes oremus-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.oremus-stagger>*{animation:oremus-rise 360ms var(--ease-calm) both}
-.oremus-stagger>*:nth-child(2){animation-delay:40ms}.oremus-stagger>*:nth-child(3){animation-delay:80ms}.oremus-stagger>*:nth-child(4){animation-delay:120ms}.oremus-stagger>*:nth-child(5){animation-delay:160ms}.oremus-stagger>*:nth-child(6){animation-delay:200ms}
-[data-motion="subtle"] .oremus-stagger>*{animation-duration:180ms}
-[data-motion="off"] .oremus-stagger>*{animation:none}
-@media (prefers-reduced-motion:reduce){.oremus-stagger>*{animation:none}}
-@keyframes oremus-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
-.oremus-shimmer{background:linear-gradient(100deg,var(--bg-card) 40%,var(--bg-page) 50%,var(--bg-card) 60%);background-size:200% 100%;animation:oremus-shimmer 1.4s linear infinite}
-[data-motion="off"] .oremus-shimmer{animation:none}
-@media (prefers-reduced-motion:reduce){.oremus-shimmer{animation:none}}
-.oremus-pop{transition:transform 180ms var(--ease-tactile)}
-.oremus-pop:active{transform:scale(1.12)}
-
-/* v1.2 unified motion language */
-:root{--ease-editorial:cubic-bezier(0.22,1,0.36,1);--ease-spring-soft:cubic-bezier(0.34,1.2,0.64,1);--ease-exit:cubic-bezier(0.4,0,1,1);--dur-micro:140ms;--dur-state:220ms;--dur-sheet:320ms;--dur-route:280ms}
-button,a,[role="radio"]{transition:transform var(--dur-micro) var(--ease-editorial),opacity var(--dur-micro) var(--ease-editorial),background-color var(--dur-state) var(--ease-editorial),color var(--dur-state) var(--ease-editorial),border-color var(--dur-state) var(--ease-editorial)}
-button:active,a:active{transform:scale(0.97);opacity:.92}
-[data-motion="subtle"] button:active,[data-motion="subtle"] a:active{transform:scale(0.99)}
-[data-motion="off"] button,[data-motion="off"] a{transition:none}
-[data-motion="off"] button:active,[data-motion="off"] a:active{transform:none}
-@media (prefers-reduced-motion:reduce){button,a{transition:none}button:active,a:active{transform:none}}
-.oremus-header-title{opacity:var(--hdr,0);transform:translateY(calc((1 - var(--hdr,0)) * 6px))}
-main{transform:none}
-
-/* v1.2 shell scale-back + hero parallax + palette stagger */
-html[data-motion="full"] body.sheet-open main{transform:scale(0.995);opacity:.92;transition:transform 200ms var(--ease-spring-soft),opacity 200ms var(--ease-spring-soft)}
-body:not(.sheet-open) main{transform:none}
-@media (prefers-reduced-motion:reduce){body.sheet-open main{transform:none}}
-html[data-motion="full"] h1{transform:translateY(calc(var(--hdr,0) * -10px));opacity:calc(1 - var(--hdr,0) * 0.35)}
-@keyframes oremus-result{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.oremus-results>*{animation:oremus-result 180ms var(--ease-editorial) both}
-.oremus-results>*:nth-child(2){animation-delay:20ms}.oremus-results>*:nth-child(3){animation-delay:40ms}.oremus-results>*:nth-child(4){animation-delay:60ms}.oremus-results>*:nth-child(5){animation-delay:80ms}
-[data-motion="off"] .oremus-results>*{animation:none}
-@media (prefers-reduced-motion:reduce){.oremus-results>*{animation:none}}
-
-/* v1.2 ambient grain */
-body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-@media (hover:hover) and (pointer:fine){
- html[data-motion="full"] button:hover,html[data-motion="full"] a:hover{box-shadow:0 0 0 1px var(--border-hairline),0 6px 24px -12px var(--liturgical-active)}
-}
-
-@keyframes oremus-title-in{from{clip-path:inset(0 0 100% 0);transform:translateY(12px)}to{clip-path:inset(0 0 0 0);transform:translateY(calc(var(--hdr,0) * -10px))}}
-@media (prefers-reduced-motion:reduce){h1{animation:none}}
-
-/* reading room: folio labels + ruled dividers */
-h2{letter-spacing:.01em}
-hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--border-hairline),transparent)}
-
-/* v1.2 elevation: warm layered vellum, specular top edge */
-section[class*="bg-card"],article[class*="bg-card"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 32px -20px rgba(60,40,20,.35)}
-html[data-theme="nocturne"] section[class*="bg-card"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 36px -20px rgba(0,0,0,.7)}
-body{background-image:radial-gradient(120% 60% at 50% -10%,rgba(180,140,80,.10),transparent 60%)}
-.route-title{font-optical-sizing:auto;text-wrap:balance}
-
-/* type roles */
-.eyebrow{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;font-variant:small-caps}
-.display-title{font-optical-sizing:auto;text-wrap:balance}
-.prose-read{max-width:68ch;font-variant-numeric:oldstyle-nums}
-
-/* locked shell: main scrolls between bars, document never scrolls */
-html,body{height:100%;overflow:hidden}
-@media (max-width:1023px){
- main{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-top:calc(5rem + env(safe-area-inset-top))!important;padding-bottom:calc(6rem + env(safe-area-inset-bottom))!important}
-}
-@media (min-width:1024px){
- main{position:fixed;inset:0 0 0 16rem;overflow-y:auto;overscroll-behavior-y:contain}
-}
-
-html[data-launch-skip="1"] .launch-curtain{display:none!important}
-
-.launch-curtain{animation:oremus-curtain-fallback .4s ease 2s forwards}@keyframes oremus-curtain-fallback{to{opacity:0;pointer-events:none;visibility:hidden}}
-
-[data-theme="nocturne"][data-liturgical="green"]{--liturgical-active:#6FA383}[data-theme="nocturne"][data-liturgical="violet"]{--liturgical-active:#A98BBE}[data-theme="nocturne"][data-liturgical="red"]{--liturgical-active:#D4706A}[data-theme="nocturne"][data-liturgical="black"]{--liturgical-active:#8A8A90}
-
-.prose-read,.prayer-prose{hanging-punctuation:first allow-end;font-variant-numeric:oldstyle-nums}
-.drop-cap::first-letter{font-family:var(--font-serif,serif);font-size:3.2em;line-height:.85;float:left;padding-right:.12em;color:var(--rubric)}
-@supports (initial-letter:3){.drop-cap::first-letter{initial-letter:3;float:none;font-size:inherit}}
-[data-theme="parchment"] body,[data-theme="vellum"] body{background-image:radial-gradient(rgba(120,90,40,.03) 1px,transparent 1px);background-size:3px 3px}
-.rubric-action{color:var(--rubric)}
-
-@media(min-width:768px){.parallel-pair{display:grid;grid-template-columns:subgrid}}
-@media(max-width:767px){.parallel-latin{font-style:italic;margin-left:1rem;border-left:1px solid var(--border-hairline);padding-left:.75rem}}
-
-@media(prefers-reduced-motion:no-preference){html:not([data-motion="off"]) .oremus-halo{animation:oremus-bead-spring .35s cubic-bezier(.2,.8,.2,1)}@keyframes oremus-bead-spring{40%{transform:scale(1.18)}}}

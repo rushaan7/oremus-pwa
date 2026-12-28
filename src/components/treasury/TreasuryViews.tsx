@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Eraser, Pin, PinOff } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight, Check, Eraser, Pin, PinOff, Volume2 } from "lucide-react";
 import { useSettingsStore } from "@/lib/store/settings";
 import { loadTreasury } from "@/lib/treasury/load";
 import type { TreasuryItem, TreasuryPack } from "@/lib/treasury/schema";
@@ -17,7 +17,10 @@ import {
 import type { LanguageMode } from "@/types";
 import { resolveSectionLines, type RiteGender } from "@/lib/treasury/gender";
 import { BilingualBlock } from "./BilingualBlock";
-import CueListenBar from "@/components/tts/CueListenBar";
+import CueListenBar, {
+  type CueAudioController,
+} from "@/components/tts/CueListenBar";
+import { JumpToCurrent } from "@/components/ui/JumpToCurrent";
 
 export const TREASURY_AUDIO_PACKS: Record<string, string> = {
   confession: "confession",
@@ -27,28 +30,48 @@ export const TREASURY_AUDIO_PACKS: Record<string, string> = {
   rite: "rites",
   "rite-major-exorcism": "exorcism",
 };
+
 const CORE_PRAYER_SLUGS = new Set([
-  "sign-of-cross", "apostles-creed", "our-father", "hail-mary", "glory-be",
-  "fatima-prayer", "hail-holy-queen", "rosary-collect", "sub-tuum-praesidium",
-  "st-michael", "eternal-father", "sorrowful-passion", "holy-god-trisagion",
-  "divine-mercy-closing", "act-of-contrition", "seven-sorrows-versicle",
+  "sign-of-cross",
+  "apostles-creed",
+  "our-father",
+  "hail-mary",
+  "glory-be",
+  "fatima-prayer",
+  "hail-holy-queen",
+  "rosary-collect",
+  "sub-tuum-praesidium",
+  "st-michael",
+  "eternal-father",
+  "sorrowful-passion",
+  "holy-god-trisagion",
+  "divine-mercy-closing",
+  "act-of-contrition",
+  "seven-sorrows-versicle",
   "seven-sorrows-collect",
 ]);
+
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";
 import { hebrewToVulgate } from "@/lib/bible/psalm-bridge";
 import { getMissalReadingKey } from "@/lib/treasury/readings";
+import { cn } from "@/lib/utils/cn";
 
 function readingHref(ref: string): string {
   const psalm = ref.match(/^Psalm\s+(\d+)$/);
   // Lectionary psalms use Hebrew numbering; DRC uses Vulgate numbering.
-  if (psalm) return bibleHref("DRC", "PSA", hebrewToVulgate(Number(psalm[1]))[0] ?? Number(psalm[1]));
+  if (psalm) {
+    return bibleHref(
+      "DRC",
+      "PSA",
+      hebrewToVulgate(Number(psalm[1]))[0] ?? Number(psalm[1]),
+    );
+  }
   const first = ref.split(";")[0] ?? ref;
   const parsed = parseCitation(first.replace(/,.*$/, ""));
   return parsed
     ? bibleHref("DRC", parsed.bookId, parsed.chapter, parsed.verse)
     : "/bible";
 }
-import { cn } from "@/lib/utils/cn";
 
 const LANGUAGE_OPTIONS: readonly SegmentedOption<LanguageMode>[] = [
   { value: "en", label: "English" },
@@ -125,12 +148,16 @@ export function TreasuryIndex({
   titleLa,
   basePath,
   filterGroups,
+  eyebrow,
+  description,
 }: {
   categories: TreasuryItem["category"][];
   titleEn: string;
   titleLa: string;
   basePath: string;
   filterGroups?: { label: string; slugs: string[] }[];
+  eyebrow?: string;
+  description?: string;
 }) {
   const pack = useTreasury();
   const { pins, toggle } = usePins();
@@ -146,102 +173,158 @@ export function TreasuryIndex({
     [pack, categories, filter, filterGroups],
   );
   const pinned = items.filter((i) => pins.includes(i.slug));
+  const filters = filterGroups
+    ? ["all", ...filterGroups.map((g) => g.label)]
+    : ["all", ...categories];
 
-  const renderItem = (item: TreasuryItem) => (
-    <PaperCard key={item.slug} padding="md" className="flex items-start gap-3">
+  const renderItem = (item: TreasuryItem, position: number) => (
+    <PaperCard
+      key={item.slug}
+      padding="md"
+      className="group flex items-start gap-3 transition-transform duration-300 hover:-translate-y-0.5"
+    >
       <Link href={`${basePath}/${item.slug}`} className="min-w-0 flex-1">
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-rubric">
-          {CATEGORY_LABELS[item.category]}
-        </p>
-        <h3 className="mt-1 font-serif text-xl font-normal text-ink">
+        <div className="flex items-center gap-2">
+          <span className="tabular text-[10px] font-semibold tracking-[0.16em] text-faint">
+            {String(position + 1).padStart(2, "0")}
+          </span>
+          <span className="h-px w-4 bg-hairline" aria-hidden="true" />
+          <p className="eyebrow text-rubric">{CATEGORY_LABELS[item.category]}</p>
+        </div>
+        <h3 className="mt-2 font-serif text-[1.35rem] font-medium leading-tight text-ink transition-colors group-hover:text-rubric">
           {item.titleEn}
         </h3>
-        <p lang="la" className="text-sm italic text-muted">
+        <p lang="la" className="mt-0.5 font-serif text-sm italic text-muted">
           {item.titleLa}
         </p>
         {item.descriptionEn ? (
-          <p className="mt-1.5 text-sm leading-relaxed text-muted">
+          <p className="mt-2 text-[13px] leading-relaxed text-muted">
             {item.descriptionEn}
           </p>
         ) : null}
       </Link>
-      <HapticTrigger
-        onAction={() => toggle(item.slug)}
-        ariaLabel={pins.includes(item.slug) ? "Unpin" : "Pin"}
-        className="oremus-pop inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-hairline bg-page text-muted hover:text-ink"
-      >
-        {pins.includes(item.slug) ? (
-          <PinOff className="h-4 w-4" strokeWidth={1.5} />
-        ) : (
-          <Pin className="h-4 w-4" strokeWidth={1.5} />
-        )}
-      </HapticTrigger>
-      <Link
-        href={`${basePath}/${item.slug}`}
-        aria-label={`Open ${item.titleEn}`}
-        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-hairline bg-page text-ink hover:bg-card"
-      >
-        <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-      </Link>
+      <div className="flex shrink-0 flex-col gap-1.5">
+        <HapticTrigger
+          onAction={() => toggle(item.slug)}
+          ariaLabel={pins.includes(item.slug) ? "Unpin" : "Pin"}
+          className={cn(
+            "oremus-pop inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border bg-page/70 transition-colors",
+            pins.includes(item.slug)
+              ? "border-liturgical text-liturgical"
+              : "border-hairline text-muted hover:text-ink",
+          )}
+        >
+          {pins.includes(item.slug) ? (
+            <PinOff className="h-4 w-4" strokeWidth={1.5} />
+          ) : (
+            <Pin className="h-4 w-4" strokeWidth={1.5} />
+          )}
+        </HapticTrigger>
+        <Link
+          href={`${basePath}/${item.slug}`}
+          aria-label={`Open ${item.titleEn}`}
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page text-ink hover:border-liturgical hover:bg-elevated"
+        >
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.5} />
+        </Link>
+      </div>
     </PaperCard>
   );
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
-        <div className="space-y-1.5">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-            Treasury · Public Domain
-          </p>
-          <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            {titleEn}
-          </h1>
-          <p lang="la" className="italic text-muted">
-            {titleLa}
-          </p>
+    <div className="space-y-7">
+      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-10">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 200 200"
+          className="pointer-events-none absolute -right-8 -top-10 h-56 w-56 text-liturgical opacity-[0.07]"
+        >
+          <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" strokeWidth="1" />
+          <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" strokeWidth="1" />
+          <path d="M100 38v124M68 72h64" stroke="currentColor" strokeWidth="2" fill="none" />
+        </svg>
+        <div className="relative flex flex-wrap items-start justify-between gap-6">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="eyebrow text-rubric">
+              {eyebrow ?? "Treasury · Public Domain"}
+            </p>
+            <h1 className="display-title font-serif text-[2.25rem] font-medium leading-[1.04] text-ink sm:text-5xl">
+              {titleEn}
+            </h1>
+            <p lang="la" className="font-serif text-lg italic text-muted">
+              {titleLa}
+            </p>
+            {description ? (
+              <p className="max-w-xl pt-1 text-sm leading-relaxed text-muted">
+                {description}
+              </p>
+            ) : null}
+          </div>
+          <LanguageBar />
         </div>
-        <LanguageBar />
+        <div className="gilt-hairline mt-6" aria-hidden="true" />
+        <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-faint">
+          {pack ? `${items.length} entries` : "Opening the codex…"} · English &amp; Ecclesiastical Latin · Offline
+        </p>
       </header>
 
-      <div className="flex flex-wrap gap-2">
-        {(filterGroups
-          ? ["all", ...filterGroups.map((g) => g.label)]
-          : ["all", ...categories]
-        ).map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            onClick={() => setFilter(cat)}
-            aria-pressed={filter === cat}
-            className={cn(
-              "inline-flex min-h-[44px] items-center rounded-md border px-3 text-sm",
-              filter === cat
-                ? "border-liturgical bg-card font-medium text-ink"
-                : "border-hairline bg-page text-muted hover:text-ink",
-            )}
-          >
-            {cat === "all"
-              ? "All"
-              : (CATEGORY_LABELS[cat as TreasuryItem["category"]] ?? cat)}
-          </button>
-        ))}
+      <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter prayers">
+        {filters.map((cat) => {
+          const active = filter === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setFilter(cat)}
+              aria-pressed={active}
+              className={cn(
+                "inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-4 text-[13px] transition-all duration-300",
+                active
+                  ? "border-liturgical bg-liturgical-soft font-medium text-ink shadow-[inset_0_0_0_1px_var(--liturgical-active)]"
+                  : "border-hairline bg-page/60 text-muted hover:bg-card hover:text-ink",
+              )}
+            >
+              {cat === "all"
+                ? "All"
+                : (CATEGORY_LABELS[cat as TreasuryItem["category"]] ?? cat)}
+            </button>
+          );
+        })}
       </div>
 
       {!pack ? (
-        <PaperCard padding="lg">
-          <p className="text-sm text-muted">Loading the Treasury…</p>
-        </PaperCard>
+        <div className="grid gap-3 lg:grid-cols-2">
+          {[0, 1, 2, 3].map((i) => (
+            <PaperCard key={i} padding="md">
+              <span className="oremus-shimmer block h-3 w-24 rounded" />
+              <span className="oremus-shimmer mt-3 block h-6 w-2/3 rounded" />
+              <span className="oremus-shimmer mt-2 block h-4 w-1/2 rounded" />
+            </PaperCard>
+          ))}
+        </div>
       ) : (
         <>
           {pinned.length ? (
             <section className="space-y-3">
-              <h2 className="font-serif text-2xl font-normal text-ink">Pinned</h2>
-              {pinned.map(renderItem)}
+              <div className="flex items-center gap-3">
+                <h2 className="font-serif text-2xl font-medium text-ink">Pinned</h2>
+                <span className="section-rule flex-1 text-[10px] uppercase tracking-[0.16em]">
+                  <span>{pinned.length}</span>
+                </span>
+              </div>
+              <div className="grid gap-3 lg:grid-cols-2">
+                {pinned.map((item, idx) => renderItem(item, idx))}
+              </div>
             </section>
           ) : null}
           <section className="grid gap-3 lg:grid-cols-2">
-            {items.map(renderItem)}
+            {items.map((item, idx) => renderItem(item, idx))}
           </section>
+          {items.length === 0 ? (
+            <PaperCard padding="lg">
+              <p className="text-sm text-muted">No entries in this group yet.</p>
+            </PaperCard>
+          ) : null}
         </>
       )}
     </div>
@@ -253,49 +336,86 @@ export function TreasuryDetail({ slug }: { slug: string }) {
   // Ephemeral only: never persisted, put in the URL, or sent anywhere.
   const [gender, setGender] = useState<RiteGender>("male");
   const [personName, setPersonName] = useState("");
+  const controllerRef = useRef<CueAudioController | null>(null);
   const pack = useTreasury();
   const item = pack?.items.find((i) => i.slug === slug);
   const audioPack = item
     ? TREASURY_AUDIO_PACKS[item.slug] ?? TREASURY_AUDIO_PACKS[item.category]
     : undefined;
+  const isEssential = item?.category === "essential";
+  const hasAudio = Boolean(item && (isEssential || audioPack));
+
   const displayRows = useMemo(() => {
     const build = (lang: "en" | "la") =>
       item?.sections.flatMap((section, sectionIndex) => {
         const sourceLines = section.variants?.[gender] ?? section.lines;
-        return resolveSectionLines(section, gender, personName)[lang].map((text, line) => ({
+        return resolveSectionLines(section, gender, personName)[lang].map(
+          (text, line) => ({
             section: sectionIndex,
             line,
             text,
             cueText: sourceLines[lang][line],
             ...(section.variants ? { variant: gender } : {}),
-          }));
+          }),
+        );
       }) ?? [];
     return { en: build("en"), la: build("la") };
   }, [gender, item, personName]);
+
   const activeRow = displayRows.en[activeLine] ?? displayRows.la[activeLine];
+  const handleController = useCallback((controller: CueAudioController | null) => {
+    controllerRef.current = controller;
+  }, []);
+  const playLine = useCallback((lineIndex: number) => {
+    void controllerRef.current?.playRow(lineIndex);
+  }, []);
+
+  const backHref = item?.category === "rite" ? "/rites" : "/prayers";
+  const backLabel = item?.category === "rite" ? "Rituale Romanum" : "Treasury of Prayers";
+
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
-        <div className="space-y-1.5">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-rubric">
-            {item ? CATEGORY_LABELS[item.category] : "Treasury"}
-          </p>
-          <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            {item?.titleEn ?? "Loading…"}
-          </h1>
-          {item ? (
-            <p lang="la" className="italic text-muted">
-              {item.titleLa}
+      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-6 shadow-[var(--shadow-card)] sm:px-8 sm:py-9">
+        <div className="flex flex-wrap items-start justify-between gap-5">
+          <div className="max-w-2xl space-y-2">
+            <Link
+              href={backHref}
+              className="editorial-link inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted hover:text-ink"
+            >
+              ← {backLabel}
+            </Link>
+            <p className="eyebrow text-rubric">
+              {item ? CATEGORY_LABELS[item.category] : "Treasury"}
             </p>
-          ) : null}
-          {item?.descriptionEn ? (
-            <p className="max-w-2xl text-sm leading-relaxed text-muted">
-              {item.descriptionEn}
-            </p>
-          ) : null}
+            <h1 className="display-title font-serif text-[2.15rem] font-medium leading-[1.05] text-ink sm:text-[2.8rem]">
+              {item?.titleEn ?? "Loading…"}
+            </h1>
+            {item ? (
+              <p lang="la" className="font-serif text-lg italic text-muted">
+                {item.titleLa}
+              </p>
+            ) : null}
+            {item?.descriptionEn ? (
+              <p className="max-w-2xl pt-1 text-sm leading-relaxed text-muted">
+                {item.descriptionEn}
+              </p>
+            ) : null}
+            {item ? (
+              <div className="flex flex-wrap items-center gap-2 pt-2 text-[11px] text-muted">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-page/60 px-2.5 py-1">
+                  <Volume2 className="h-3 w-3 text-liturgical" strokeWidth={1.75} />
+                  {hasAudio ? "Audio available offline" : "Text only"}
+                </span>
+                <span className="rounded-full border border-hairline bg-page/60 px-2.5 py-1">
+                  {item.sections.length} sections
+                </span>
+              </div>
+            ) : null}
+          </div>
+          <LanguageBar />
         </div>
-        <LanguageBar />
       </header>
+
       {!pack ? (
         <PaperCard padding="lg">
           <p className="text-sm text-muted">Loading…</p>
@@ -307,43 +427,54 @@ export function TreasuryDetail({ slug }: { slug: string }) {
       ) : (
         <div className="space-y-4">
           {item.slug === "rite-major-exorcism" ? (
-            <div className="flex flex-wrap items-center gap-2" aria-label="Gender and name">
-              <SegmentedToggle
-                label="Gender"
-                value={gender}
-                options={[
-                  { value: "male", label: "Male" },
-                  { value: "female", label: "Female" },
-                ]}
-                onChange={(nextGender) => {
-                  setGender(nextGender);
-                  setActiveLine(-1);
-                }}
-                compact
-              />
-              <input
-                type="text"
-                value={personName}
-                onChange={(event) => setPersonName(event.target.value)}
-                placeholder="Name (optional — replaces N.)"
-                aria-label="Name (optional — replaces N.)"
-                autoComplete="off"
-                autoCapitalize="words"
-                className="min-h-11 min-w-[190px] flex-1 rounded-full border border-hairline bg-transparent px-4 text-sm text-ink placeholder:text-muted"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  setGender("male");
-                  setPersonName("");
-                }}
-                className="min-h-11 rounded-full border border-hairline px-4 text-sm text-muted"
-              >
-                Clear
-              </button>
-            </div>
+            <PaperCard padding="md" className="space-y-3">
+              <div className="flex items-baseline justify-between gap-3">
+                <p className="eyebrow text-faint">Minister &amp; intention</p>
+                <span className="text-[11px] text-muted">Private · never stored</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2" aria-label="Gender and name">
+                <SegmentedToggle
+                  label="Gender"
+                  value={gender}
+                  options={[
+                    { value: "male", label: "Male" },
+                    { value: "female", label: "Female" },
+                  ]}
+                  onChange={(nextGender) => {
+                    setGender(nextGender);
+                    setActiveLine(-1);
+                  }}
+                  compact
+                />
+                <input
+                  type="text"
+                  value={personName}
+                  onChange={(event) => setPersonName(event.target.value)}
+                  placeholder="Name (optional — replaces N.)"
+                  aria-label="Name (optional — replaces N.)"
+                  autoComplete="off"
+                  autoCapitalize="words"
+                  className="min-h-11 min-w-[190px] flex-1 rounded-full border border-hairline bg-page/60 px-4 text-sm text-ink placeholder:text-muted focus:border-liturgical focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGender("male");
+                    setPersonName("");
+                  }}
+                  className="min-h-11 rounded-full border border-hairline bg-page/60 px-4 text-sm text-muted hover:text-ink"
+                >
+                  Clear
+                </button>
+              </div>
+              <p className="text-[11px] leading-relaxed text-muted">
+                The name replaces every <span className="font-medium text-ink">N.</span> on this
+                page only — it is never saved, synced, or sent anywhere.
+              </p>
+            </PaperCard>
           ) : null}
-          {item.category === "essential" ? (
+
+          {hasAudio && item.category === "essential" ? (
             CORE_PRAYER_SLUGS.has(item.slug) ? (
               <CueListenBar
                 packIds={{ en: "rosary-core-en", la: "rosary-core-la" }}
@@ -351,52 +482,103 @@ export function TreasuryDetail({ slug }: { slug: string }) {
                 mode="lines"
                 title={item.titleEn}
                 onActiveStep={setActiveLine}
+                onControllerChange={handleController}
               />
             ) : (
               <CueListenBar
                 packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }}
-                cuePrefix={(language) => `cue:essential:${item.slug}:${language}:`} mode="lines" title={item.titleEn} onActiveStep={setActiveLine} /> )                 ) : audioPack ? (
-                  <CueListenBar
-                    key={item.slug === "rite-major-exorcism" ? gender : "treasury"}
-                    packIds={{ en: `${audioPack}-en`, la: `${audioPack}-la` }}
-                    cuePrefix={() => `cue:${audioPack}:${item.slug}-`}
-                    mode="occurrence"
-                    occurrence={{ pack: audioPack, slug: item.slug, rows: displayRows }}
-                    title={item.titleEn}
-                    onActiveStep={setActiveLine}
-                  />
-                ) : null}
+                cuePrefix={(language) => `cue:essential:${item.slug}:${language}:`}
+                mode="lines"
+                title={item.titleEn}
+                onActiveStep={setActiveLine}
+                onControllerChange={handleController}
+              />
+            )
+          ) : hasAudio && audioPack ? (
+            <CueListenBar
+              key={item.slug === "rite-major-exorcism" ? `${gender}` : "treasury"}
+              packIds={{ en: `${audioPack}-en`, la: `${audioPack}-la` }}
+              cuePrefix={() => `cue:${audioPack}:${item.slug}-`}
+              mode="occurrence"
+              occurrence={{ pack: audioPack, slug: item.slug, rows: displayRows }}
+              title={item.titleEn}
+              onActiveStep={setActiveLine}
+              onControllerChange={handleController}
+            />
+          ) : null}
+
+          {hasAudio ? (
+            <p className="px-1 text-[11px] leading-relaxed text-muted">
+              Tap the play mark beside any line to listen from there. The player
+              can be collapsed into the mini-bar while you read.
+            </p>
+          ) : null}
+
           {item.sections.map((section, i) => {
+            const sectionActiveLine =
+              hasAudio && activeRow?.section === i ? activeRow.line : -1;
             const heading = (
               <div className="border-b border-hairline pb-3">
-                <h2 className="font-serif text-xl font-normal text-ink">{section.titleEn}</h2>
+                <div className="flex items-baseline gap-2.5">
+                  <span className="tabular text-[10px] font-semibold tracking-[0.16em] text-faint">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h2 className="font-serif text-xl font-medium text-ink">
+                    {section.titleEn}
+                  </h2>
+                </div>
                 {section.titleLa && section.titleLa !== section.titleEn ? (
-                  <p lang="la" className="text-sm italic text-muted">{section.titleLa}</p>
+                  <p lang="la" className="mt-0.5 font-serif text-sm italic text-muted">
+                    {section.titleLa}
+                  </p>
                 ) : null}
-                {section.rubricEn ? <RubricText className="mt-2 block">{section.rubricEn}</RubricText> : null}
+                {section.rubricEn ? (
+                  <RubricText className="mt-2 block">{section.rubricEn}</RubricText>
+                ) : null}
               </div>
             );
             const body = (
-              <BilingualBlock lines={resolveSectionLines(section, gender, personName)} activeLine={audioPack ? (activeRow?.section === i ? activeRow.line : -1) : i === 0 ? activeLine : -1} />
+              <BilingualBlock
+                lines={resolveSectionLines(section, gender, personName)}
+                activeLine={sectionActiveLine}
+                onPlayLine={hasAudio ? playLine : undefined}
+              />
             );
             return (
-              <PaperCard key={i} padding="lg" className="space-y-4">
+              <PaperCard key={i} padding="lg" className="space-y-5">
                 {section.collapsible ? (
-                  <details data-optional-section="true">
-                    <summary className="cursor-pointer font-serif text-xl font-normal text-ink">
-                      {section.titleEn}
-                      {section.optional ? <span className="ml-2 align-middle text-sm italic text-muted">(optional)</span> : null}
+                  <details data-optional-section="true" className="group/section">
+                    <summary className="font-serif text-xl font-medium text-ink">
+                      <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                        <span className="tabular text-[10px] font-semibold tracking-[0.16em] text-faint">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span>{section.titleEn}</span>
+                        {section.optional ? (
+                          <span className="font-sans text-xs font-normal italic text-muted">
+                            (optional)
+                          </span>
+                        ) : null}
+                      </span>
                     </summary>
-                    <div className="mt-3 space-y-4">{heading}{body}</div>
+                    <div className="mt-4 space-y-4">
+                      {heading}
+                      {body}
+                    </div>
                   </details>
                 ) : (
-                  <>{heading}{body}</>
+                  <>
+                    {heading}
+                    {body}
+                  </>
                 )}
               </PaperCard>
             );
           })}
         </div>
       )}
+
+      <JumpToCurrent activeKey={hasAudio ? activeLine : null} />
     </div>
   );
 }
@@ -482,11 +664,9 @@ export function Examination() {
     });
   return (
     <div className="space-y-6">
-      <header className="space-y-2 border-b border-hairline pb-5">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-rubric">
-          Confession · Private
-        </p>
-        <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+      <header className="space-y-2 rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8">
+        <p className="eyebrow text-rubric">Confession · Private</p>
+        <h1 className="display-title font-serif text-[2.1rem] font-medium leading-tight text-ink sm:text-4xl">
           Examination of Conscience
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted">
@@ -497,7 +677,7 @@ export function Examination() {
         <button
           type="button"
           onClick={() => setChecked(new Set())}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rubric bg-page px-4 text-sm font-medium text-rubric hover:bg-card"
+          className="mt-2 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-rubric/70 bg-page px-4 text-sm font-medium text-rubric hover:bg-card"
         >
           <Eraser className="h-4 w-4" strokeWidth={1.5} />
           Wipe Checklist
@@ -505,14 +685,30 @@ export function Examination() {
       </header>
       {EXAMINATION.map((group) => (
         <PaperCard key={group.heading} padding="lg" className="space-y-3">
-          <h2 className="font-serif text-xl font-normal text-ink">
+          <h2 className="font-serif text-xl font-medium text-ink">
             {group.heading}
           </h2>
           {group.items.map((text) => {
             const key = `${group.heading}:${text}`;
             return (
-              <HapticTrigger key={key} ariaLabel={text} onAction={() => toggle(key)} className="flex min-h-[44px] w-full cursor-pointer items-start gap-3 text-left text-sm leading-relaxed text-ink">
-                <span aria-hidden className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border ${checked.has(key) ? "border-rubric bg-rubric text-white" : "border-hairline"}`}>{checked.has(key) ? "✓" : ""}</span>
+              <HapticTrigger
+                key={key}
+                ariaLabel={text}
+                onAction={() => toggle(key)}
+                className="flex min-h-[44px] w-full cursor-pointer items-start gap-3 rounded-xl px-1 text-left text-sm leading-relaxed text-ink hover:bg-page/60"
+              >
+                <span
+                  aria-hidden
+                  className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                    checked.has(key)
+                      ? "border-rubric bg-rubric text-white"
+                      : "border-hairline bg-page"
+                  }`}
+                >
+                  {checked.has(key) ? (
+                    <Check className="h-3 w-3" strokeWidth={2.5} />
+                  ) : null}
+                </span>
                 <span>{text}</span>
               </HapticTrigger>
             );
@@ -522,13 +718,13 @@ export function Examination() {
       <PaperCard padding="md" className="flex flex-wrap gap-3">
         <Link
           href="/prayers/acts-of-contrition"
-          className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-4 text-sm font-medium text-ink hover:bg-card"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-page px-4 text-sm font-medium text-ink hover:bg-card"
         >
           Acts of Contrition
         </Link>
         <Link
           href="/prayers/confession-guide"
-          className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-4 text-sm font-medium text-ink hover:bg-card"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-page px-4 text-sm font-medium text-ink hover:bg-card"
         >
           Guide to Confession
         </Link>
@@ -556,15 +752,15 @@ export function MissalView() {
   const reading = pack?.readingsIndex.find((r) => r.key === readingKey);
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
+      <header className="flex flex-wrap items-start justify-between gap-4 rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8">
         <div className="space-y-1.5">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
+          <p className="eyebrow text-muted">
             Missal Companion · Public Domain
           </p>
-          <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+          <h1 className="display-title font-serif text-[2.1rem] font-medium leading-tight text-ink sm:text-4xl">
             Order of Mass &amp; Readings
           </h1>
-          <p lang="la" className="italic text-muted">
+          <p lang="la" className="font-serif italic text-muted">
             Ordo Missae · Lectionarium
           </p>
         </div>
@@ -572,10 +768,10 @@ export function MissalView() {
       </header>
 
       <PaperCard liturgicalRibbon padding="lg" className="space-y-3">
-        <h2 className="font-serif text-2xl font-normal text-ink">
+        <h2 className="font-serif text-2xl font-medium text-ink">
           Daily Mass Readings
         </h2>
-        <p className="text-sm text-muted">
+        <p className="text-sm leading-relaxed text-muted">
           {todayLabel ?? "Today"} — lectionary reference index. Texts resolve
           against your chosen public-domain Bible translation in the Bible
           reader.
@@ -588,7 +784,7 @@ export function MissalView() {
           <select
             value={readingKey}
             onChange={(e) => setReadingKey(e.target.value)}
-            className="min-h-[44px] rounded-md border border-hairline bg-page px-3 text-sm text-ink"
+            className="min-h-[44px] rounded-full border border-hairline bg-page px-4 text-sm text-ink"
           >
             {(pack?.readingsIndex ?? []).map((r) => (
               <option key={r.key} value={r.key}>
@@ -608,11 +804,12 @@ export function MissalView() {
               ["Gospel", reading.gospel],
             ].map(([k, v]) => (
               <div key={k} className="border-b border-hairline pb-2">
-                <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
-                  {k}
-                </dt>
+                <dt className="eyebrow text-muted">{k}</dt>
                 <dd className="mt-0.5">
-                  <Link href={readingHref(v)} className="font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-liturgical">
+                  <Link
+                    href={readingHref(v)}
+                    className="editorial-link font-medium text-ink hover:text-rubric"
+                  >
                     {v}
                   </Link>
                 </dd>

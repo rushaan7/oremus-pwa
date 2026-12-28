@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "motion/react";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -396,19 +397,19 @@ export function OfficeWorkspace() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-4 border-b border-hairline pb-5">
+      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-6 shadow-[var(--shadow-card)] sm:px-8 sm:py-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-muted">
+            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
               <span
                 aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 rounded-full bg-liturgical"
+                className="inline-block h-2.5 w-2.5 rounded-full bg-liturgical shadow-[0_0_0_3px_var(--liturgical-soft)]"
               />
               {day
                 ? `${day.seasonNameEn} · Psalter Week ${["I", "II", "III", "IV"][day.psalterWeek - 1]}`
                 : "Liturgy of the Hours"}
             </p>
-            <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+            <h1 className="display-title font-serif text-[2.15rem] font-medium leading-[1.05] text-ink sm:text-[2.8rem]">
               {day ? day.nameEn : "Divine Office"}
             </h1>
             {day ? (
@@ -487,13 +488,22 @@ export function OfficeWorkspace() {
                 aria-selected={tab === id}
                 onClick={() => setTab(id)}
                 className={cn(
-                  "inline-flex min-h-[44px] items-center justify-center rounded-md border px-3 text-sm",
+                  "relative inline-flex min-h-[44px] items-center justify-center overflow-hidden rounded-full border px-3.5 text-sm",
                   tab === id
-                    ? "border-liturgical bg-card font-medium text-ink"
+                    ? "border-liturgical font-medium text-ink"
                     : "border-hairline bg-page text-muted hover:text-ink",
                 )}
               >
-                {label}
+                {tab === id ? (
+                  <motion.span
+                    layoutId="office-tab-pill"
+                    initial={false}
+                    transition={{ type: "spring", stiffness: 380, damping: 34, mass: 0.75 }}
+                    className="absolute inset-0 rounded-full bg-liturgical-soft"
+                    aria-hidden="true"
+                  />
+                ) : null}
+                <span className="relative">{label}</span>
               </button>
             ))}
           </div>
@@ -501,7 +511,7 @@ export function OfficeWorkspace() {
       </header>
 
       {tab === "office" ? (
-        <>
+        <div key="office" className="oremus-settle-in space-y-4">
           <div className="grid grid-cols-2 gap-2 lg:flex lg:flex-wrap" aria-label="Canonical hours">
             {HOURS.map((h) => (
               <div key={h.id} className="flex items-stretch">
@@ -621,9 +631,9 @@ export function OfficeWorkspace() {
               </PaperCard>
             </div>
           )}
-        </>
+        </div>
       ) : tab === "commons" ? (
-        <div className="space-y-4">
+        <div key="commons" className="oremus-settle-in space-y-4">
           <PaperCard padding="lg" className="space-y-2">
             <h2 className="font-serif text-2xl font-normal text-ink">
               Commons &amp; Propers
@@ -661,6 +671,7 @@ export function OfficeWorkspace() {
           ))}
         </div>
       ) : (
+        <div key="ordo" className="oremus-settle-in">
         <PaperCard padding="lg" className="space-y-3">
           <h2 className="font-serif text-2xl font-normal text-ink">Ordo</h2>
           {day ? (
@@ -697,6 +708,7 @@ export function OfficeWorkspace() {
             bundled; licensed texts can be supplied via the BYO pack importer.
           </p>
         </PaperCard>
+        </div>
       )}
     </div>
   );

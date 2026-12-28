@@ -199,6 +199,14 @@ export default function RosaryAudioControls({
     <ListenBar
       toggleTestId="rosary-audio-button"
       session={{
+        title: plan.chapletId === "rosary" ? "The Holy Rosary" : "Chaplet",
+        subtitle: `${label} voice · step ${Math.min(currentIndex + 1, plan.steps.length)} of ${plan.steps.length}`,
+        stepIndex: currentIndex,
+        stepCount: plan.steps.length,
+        progress:
+          plan.steps.length > 0
+            ? Math.min(1, (currentIndex + 1) / plan.steps.length)
+            : null,
         toggleLabel: buttonText,
         isPlaying,
         isPreparing: !packStatus || isPreparing,

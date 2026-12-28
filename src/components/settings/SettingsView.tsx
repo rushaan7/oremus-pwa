@@ -88,7 +88,7 @@ function SettingToggleRow({
         <span
           aria-hidden="true"
           className={cn(
-            "inline-block h-5 w-5 rounded-full transition-transform",
+            "inline-block h-5 w-5 rounded-full shadow-[0_2px_6px_rgba(0,0,0,0.25)] transition-transform duration-300 [transition-timing-function:var(--ease-spring-soft)]",
             checked
               ? "translate-x-6 bg-[#FAF8F3]"
               : "translate-x-1 bg-muted",
@@ -145,24 +145,24 @@ export function SettingsView() {
 
   return (
     <div className="space-y-8">
-      <header className="space-y-2 border-b border-hairline pb-5">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-          Preferences &amp; Typography
-        </p>
-        <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-          Settings
-        </h1>
-        <p className="text-sm text-muted">
-          All preferences persist immediately in{" "}
-          <code className="rounded border border-hairline bg-card px-1.5 py-0.5 text-xs text-ink">
-            {APP_CONFIG.settingsStorageKey}
-          </code>{" "}
-          on this device.
-        </p>
+      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-9">
+        <div className="space-y-2">
+          <p className="eyebrow text-rubric">Preferences &amp; Typography</p>
+          <h1 className="display-title font-serif text-[2.25rem] font-medium leading-[1.04] text-ink sm:text-5xl">
+            Settings
+          </h1>
+          <p className="max-w-xl text-sm leading-relaxed text-muted">
+            All preferences persist immediately in{" "}
+            <code className="rounded-md border border-hairline bg-page px-1.5 py-0.5 text-xs text-ink">
+              {APP_CONFIG.settingsStorageKey}
+            </code>{" "}
+            on this device.
+          </p>
+        </div>
       </header>
 
       {/* 1. Theme Surface */}
-      <Accordion title="Appearance & Motion" preview="Theme · motion · language" defaultOpen><PaperCard padding="md" className="space-y-4">
+      <Accordion title="Appearance & Motion" preview="Theme surface · high contrast" defaultOpen><PaperCard padding="md" className="space-y-4">
         <div className="space-y-1">
           <h2 className="font-serif text-xl font-normal text-ink">
             Reading Surface Theme
@@ -188,9 +188,9 @@ export function SettingsView() {
                 aria-checked={active}
                 onClick={() => settings.setTheme(option.id as ThemeMode)}
                 className={cn(
-                  "flex min-h-[68px] cursor-pointer items-center justify-between rounded-md border p-3.5 text-left transition-colors",
+                  "flex min-h-[78px] cursor-pointer items-center justify-between rounded-2xl border p-4 text-left transition-all",
                   active
-                    ? "border-liturgical bg-page"
+                    ? "border-liturgical bg-page shadow-[0_10px_28px_-22px_var(--liturgical-active)]"
                     : "border-hairline bg-page/60 hover:bg-page",
                 )}
               >
@@ -233,7 +233,7 @@ export function SettingsView() {
       </PaperCard></Accordion>
 
       {/* 2. Language & Liturgical Notation */}
-      <Accordion title="Appearance & Motion" preview="Theme · motion · language" defaultOpen><PaperCard padding="md" className="space-y-5">
+      <Accordion title="Language & Liturgical Notation" preview="English · Latin · rubrics & accents"><PaperCard padding="md" className="space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <h2 className="font-serif text-xl font-normal text-ink">
@@ -292,7 +292,7 @@ export function SettingsView() {
       </PaperCard></Accordion>
 
       {/* 3. Typography & Live Preview */}
-      <Accordion title="Sounds & Haptics" preview="Chime, vibration, wake lock"><PaperCard padding="md" className="space-y-5">
+      <Accordion title="Typography & Reading Comfort" preview="Type size · line height · preview"><PaperCard padding="md" className="space-y-5">
         <div className="space-y-1">
           <h2 className="font-serif text-xl font-normal text-ink">
             Typography &amp; Reading Comfort
@@ -428,7 +428,7 @@ export function SettingsView() {
       </PaperCard></Accordion>
 
       {/* 4. Prayer Ergonomics (Wake Lock, Haptics, Audio) */}
-      <Accordion title="Offline & Storage" preview="Local database & packs"><PaperCard padding="md" className="space-y-3">
+      <Accordion title="Prayer Ergonomics & Audio" preview="Wake lock · haptics · chime · offline audio"><PaperCard padding="md" className="space-y-3">
         <Link href="/settings/audio" className="flex min-h-[44px] items-center justify-between rounded-md border border-hairline px-3 text-sm font-medium text-ink">
           <span>Offline Audio</span><span aria-hidden="true">→</span>
         </Link>
@@ -491,7 +491,7 @@ export function SettingsView() {
       </PaperCard></Accordion>
 
       {/* 5. Local Storage & Reset */}
-      <Accordion title="Backup & Privacy" preview="Export, import, local storage"><PaperCard padding="md" className="space-y-4">
+      <Accordion title="Storage & Backup" preview="IndexedDB · export & import · reset"><PaperCard padding="md" className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <h2 className="font-serif text-xl font-normal text-ink">

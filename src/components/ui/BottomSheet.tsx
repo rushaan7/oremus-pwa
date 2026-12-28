@@ -9,8 +9,11 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { motion, useDragControls, useMotionValue, useTransform } from "motion/react";
+import { AnimatePresence, motion, useDragControls, useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
+
+const SPRING_SHEET = { type: "spring" as const, stiffness: 360, damping: 36, mass: 0.82 };
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export function BottomSheet({
   open,
@@ -23,28 +26,15 @@ export function BottomSheet({
   title: string;
   children: ReactNode;
 }) {
-  const [closing, setClosing] = useState(false);
   const [showScrollFade, setShowScrollFade] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
-  const y = useMotionValue(0);
   const dragControls = useDragControls();
-  const backdropOpacity = useTransform(y, [0, 300], [1, 0.2]);
+  const prefersReducedMotion = useReducedMotion();
 
   const close = useCallback(() => {
-    if (document.documentElement.dataset.motion === "off") {
-      onClose();
-      return;
-    }
-    setClosing(true);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      setClosing(false);
-      y.set(0);
-      onClose();
-    }, 200);
-  }, [onClose, y]);
+    onClose();
+  }, [onClose]);
 
   const updateScrollFade = useCallback(() => {
     const body = bodyRef.current;
@@ -108,7 +98,7 @@ export function BottomSheet({
         document
           .querySelector<HTMLElement>('[aria-label="Close sheet"]')
           ?.focus(),
-      50,
+      80,
     );
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
@@ -138,99 +128,113 @@ export function BottomSheet({
     };
   }, [close, open]);
 
-  if (!open) return null;
+  if (typeof document === "undefined") return null;
 
-  const full =
-    typeof document !== "undefined" &&
-    document.documentElement.dataset.motion === "full";
+  const fullMotion =
+    !prefersReducedMotion &&
+    document.documentElement.dataset.motion !== "off" &&
+    document.documentElement.dataset.motion !== "subtle";
 
   const startDrag = (event: PointerEvent<HTMLElement>) => {
-    if (!full) return;
+    if (!fullMotion) return;
     if ((event.target as HTMLElement).closest("button")) return;
     dragControls.start(event);
   };
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-[80] flex h-[100dvh] items-end justify-center md:items-center"
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-    >
-      <motion.button
-        type="button"
-        aria-label="Close"
-        onClick={close}
-        style={{ opacity: backdropOpacity }}
-        className="absolute inset-0 bg-ink/30 backdrop-blur-sm"
-      />
-      <motion.div
-        data-testid="bottom-sheet-panel"
-        drag={full ? "y" : false}
-        dragListener={false}
-        dragControls={dragControls}
-        dragConstraints={{ top: 0, bottom: 0 }}
-        dragElastic={{ top: 0.08, bottom: 0.6 }}
-        style={{
-          y,
-          maxHeight:
-            "min(88dvh, 720px, calc(100dvh - env(safe-area-inset-top, 0px) - 24px))",
-        }}
-        onDragEnd={(_, info) => {
-          if (info.offset.y > 90 || info.velocity.y > 500) close();
-        }}
-        className={`relative flex w-full flex-col overflow-hidden rounded-t-2xl border-x-0 border-b-0 border-t border-hairline bg-card md:max-w-lg md:rounded-2xl md:border ${
-          closing ? "oremus-sheet-out pointer-events-none" : "oremus-sheet"
-        }`}
-      >
+    <AnimatePresence>
+      {open ? (
         <div
-          data-testid="bottom-sheet-header"
-          onPointerDown={startDrag}
-          style={{ touchAction: full ? "none" : undefined }}
-          className="shrink-0 px-5 pb-3 pt-2"
+          key="oremus-sheet-root"
+          className="fixed inset-0 z-[80] flex h-[100dvh] items-end justify-center md:items-center"
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
         >
-          <div
-            aria-hidden="true"
-            className="mx-auto mb-2 h-1 w-10 rounded-full bg-muted/35"
+          <motion.button
+            type="button"
+            aria-label="Close"
+            onClick={close}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.24, ease: EASE_OUT }}
+            className="absolute inset-0 bg-ink/35 backdrop-blur-[6px]"
           />
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="font-serif text-xl text-ink">{title}</h2>
-            <button
-              type="button"
-              aria-label="Close sheet"
-              onClick={close}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-muted hover:text-ink"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-
-        <div className="relative flex min-h-0 flex-1 flex-col">
-          <div
-            ref={bodyRef}
-            data-testid="bottom-sheet-body"
-            onScroll={updateScrollFade}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1"
-            style={{
-              WebkitOverflowScrolling: "touch",
-              touchAction: "pan-y",
-              paddingBottom:
-                "calc(env(safe-area-inset-bottom, 0px) + 28px)",
+          <motion.div
+            data-testid="bottom-sheet-panel"
+            drag={fullMotion ? "y" : false}
+            dragListener={false}
+            dragControls={dragControls}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0.05, bottom: 0.55 }}
+            dragSnapToOrigin
+            initial={{ y: 56, opacity: 0, scale: 0.985 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 72, opacity: 0, scale: 0.985 }}
+            transition={fullMotion ? SPRING_SHEET : { duration: 0.18, ease: EASE_OUT }}
+            onDragEnd={(_, info) => {
+              if (info.offset.y > 96 || info.velocity.y > 560) close();
             }}
+            style={{
+              maxHeight:
+                "min(88dvh, 720px, calc(100dvh - env(safe-area-inset-top, 0px) - 24px))",
+              willChange: "transform, opacity",
+            }}
+            className="oremus-sheet-surface relative flex w-full flex-col overflow-hidden rounded-t-[28px] border-x-0 border-b-0 border-t border-hairline md:max-w-lg md:rounded-[26px] md:border"
           >
-            <div ref={contentRef}>{children}</div>
-          </div>
-          <div
-            aria-hidden="true"
-            data-testid="bottom-sheet-scroll-fade"
-            className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-card to-transparent transition-opacity duration-200 ${
-              showScrollFade ? "opacity-100" : "opacity-0"
-            }`}
-          />
+            <div
+              data-testid="bottom-sheet-header"
+              onPointerDown={startDrag}
+              style={{ touchAction: fullMotion ? "none" : undefined }}
+              className="shrink-0 px-5 pb-3 pt-2.5"
+            >
+              <div
+                aria-hidden="true"
+                className="mx-auto mb-2.5 h-1 w-11 rounded-full bg-ink/20"
+              />
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-serif text-[1.4rem] font-medium leading-tight text-ink">
+                  {title}
+                </h2>
+                <button
+                  type="button"
+                  aria-label="Close sheet"
+                  onClick={close}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-muted hover:bg-elevated/70 hover:text-ink"
+                >
+                  <X className="h-5 w-5" strokeWidth={1.5} />
+                </button>
+              </div>
+            </div>
+
+            <div className="relative flex min-h-0 flex-1 flex-col">
+              <div
+                ref={bodyRef}
+                data-testid="bottom-sheet-body"
+                onScroll={updateScrollFade}
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1"
+                style={{
+                  WebkitOverflowScrolling: "touch",
+                  touchAction: "pan-y",
+                  paddingBottom:
+                    "calc(env(safe-area-inset-bottom, 0px) + 30px)",
+                }}
+              >
+                <div ref={contentRef}>{children}</div>
+              </div>
+              <div
+                aria-hidden="true"
+                data-testid="bottom-sheet-scroll-fade"
+                className={`pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-card via-card/80 to-transparent transition-opacity duration-200 ${
+                  showScrollFade ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            </div>
+          </motion.div>
         </div>
-      </motion.div>
-    </div>,
+      ) : null}
+    </AnimatePresence>,
     document.body,
   );
 }
