@@ -13,19 +13,24 @@ const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 // re-synthesizing shipped extras/essential clips would change their
 // SHA-256/content-addressed IDs and break the zero-refetch contract.
 export const COMMITTED_MANIFESTS = [
-  "src/lib/tts/manifest.json",
-  "src/lib/tts/manifest-extras.json",
-  "src/lib/tts/manifest-essential.json",
+ "src/lib/tts/manifest.json",
+ "src/lib/tts/manifest-extras.json",
+ "src/lib/tts/manifest-essential.json",
+ "src/lib/tts/manifest-confession.json",
+ "src/lib/tts/manifest-eucharistic.json",
+ "src/lib/tts/manifest-stations.json",
+ "src/lib/tts/manifest-litanies.json",
+ "src/lib/tts/manifest-rites.json",
 ];
 export function committedClipIndex() {
   const byLang: Record<string, Set<string>> = { en: new Set(), la: new Set() };
   const clips = new Map<string, string>();
   for (const file of COMMITTED_MANIFESTS) {
     const m = JSON.parse(readFileSync(file, "utf8"));
-    for (const [packId, pack] of Object.entries(m.packs) as [string, { clips: Record<string, { textHash: string; sha256: string }> }][]) {
-      const lang = packId.endsWith("-la") ? "la" : "en";
+    for (const [packId, pack] of Object.entries(m.packs ?? { [m.pack]: { clips: m.clips } }) as [string, { clips: Record<string, { textHash: string; sha256: string }> }][]) {
+      const packLang = packId.endsWith("-la") ? "la" : packId.endsWith("-en") ? "en" : undefined;
       for (const [clipId, clip] of Object.entries(pack.clips)) {
-        byLang[lang]!.add(clip.textHash);
+        byLang[packLang ?? (clipId.startsWith("la-") ? "la" : "en")]!.add(clip.textHash);
         const prev = clips.get(clipId);
         if (prev && prev !== clip.sha256)
           throw new Error(`committed clip ${clipId} hash drift across manifests`);

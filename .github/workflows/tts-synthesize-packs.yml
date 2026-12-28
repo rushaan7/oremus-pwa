@@ -17,6 +17,7 @@ on:
           - stations
           - litanies
           - rites
+          - exorcism
 
 permissions:
   contents: read
@@ -53,12 +54,12 @@ jobs:
           import { createHash } from "node:crypto";
           import { readdirSync, readFileSync, writeFileSync } from "node:fs";
           import { join, relative, sep } from "node:path";
-          import { committedClipIndex } from "../build-new-pack-units"; const COMMITTED_MANIFESTS = ["src/lib/tts/manifest.json", "src/lib/tts/manifest-extras.json", "src/lib/tts/manifest-essential.json", "src/lib/tts/manifest-confession.json", "src/lib/tts/manifest-eucharistic.json", "src/lib/tts/manifest-stations.json", "src/lib/tts/manifest-litanies.json"];        import { cueKeyOf } from "../manifest-builder";
+          import { committedClipIndex } from "../build-new-pack-units"; const COMMITTED_MANIFESTS = ["src/lib/tts/manifest.json", "src/lib/tts/manifest-extras.json", "src/lib/tts/manifest-essential.json", "src/lib/tts/manifest-confession.json", "src/lib/tts/manifest-eucharistic.json", "src/lib/tts/manifest-stations.json", "src/lib/tts/manifest-litanies.json", "src/lib/tts/manifest-rites.json"];        import { cueKeyOf } from "../manifest-builder";
           import { latinToIpa } from "../latin-g2p";
           import { sanitizeSpeakable } from "../sanitize";
           const root = join(__dirname, "..", "..", "..");
-          const EXPECTED_COMMITTED_RAW_ENTRIES = 1133; const EXPECTED_COMMITTED_UNIQUE_CLIPS = 1091; const EXPECTED_COMMITTED_PHYSICAL_CLIPS = 1091; const EXPECTED_TOTAL_NEW_UNITS = 298; const EXPECTED_NEW_UNITS_BY_PACK: Record<string, number> = { confession: 0, eucharistic: 0, stations: 0, litanies: 0, rites: 298 };
-          const PACK_CATEGORIES: Record<string, string> = { confession: "confession", eucharistic: "eucharistic", stations: "stations", litanies: "litany", rites: "rite" };
+          const EXPECTED_COMMITTED_RAW_ENTRIES = 1431; const EXPECTED_COMMITTED_UNIQUE_CLIPS = 1389; const EXPECTED_COMMITTED_PHYSICAL_CLIPS = 1389; const EXPECTED_TOTAL_NEW_UNITS = 809; const EXPECTED_NEW_UNITS_BY_PACK: Record<string, number> = { confession: 0, eucharistic: 0, stations: 0, litanies: 0, rites: 0, exorcism: 809 };
+          const PACK_CATEGORIES: Record<string, string> = { confession: "confession", eucharistic: "eucharistic", stations: "stations", litanies: "litany", rites: "rite", exorcism: "rite" };
           const pack = process.env.PACK ?? "";
           if (!(pack in PACK_CATEGORIES)) throw new Error(`unknown pack: ${pack}`);
           type Lang = "la" | "en";
@@ -69,13 +70,32 @@ jobs:
           if (committedRawEntryCount !== EXPECTED_COMMITTED_RAW_ENTRIES || committedFiles.size !== EXPECTED_COMMITTED_UNIQUE_CLIPS || physicalFiles.size !== EXPECTED_COMMITTED_PHYSICAL_CLIPS || missingFiles.length || orphanFiles.length) throw new Error(`committed clip drift: expected raw=${EXPECTED_COMMITTED_RAW_ENTRIES} unique=${EXPECTED_COMMITTED_UNIQUE_CLIPS} physical=${EXPECTED_COMMITTED_PHYSICAL_CLIPS} missing=0 orphan=0 across ${COMMITTED_MANIFESTS.length} manifests, got raw=${committedRawEntryCount} unique=${committedFiles.size} physical=${physicalFiles.size} missing=${missingFiles.length} orphan=${orphanFiles.length}`);
           console.log(`committed clips: rawEntries=${committedRawEntryCount} uniqueFiles=${committedFiles.size} physicalMp3=${physicalFiles.size} crossSharedExtra=${committedRawEntryCount - committedFiles.size} missing=${missingFiles.length} orphan=${orphanFiles.length}`); const pendingByKey = new Map(pending.map((unit) => [`${unit.lang}:${unit.hash}`, unit] as const)); const reusedByPack = new Map<string, Reused[]>();
           // Pending units are candidates to synthesize in their own pack, so they must not join the committed/existing exclusion set.
+          const unknownLatinWords = new Set<string>();
+          function latinIpaWithFallback(text: string): string {
+            let current = text;
+            for (let attempt = 0; attempt < 64; attempt++) {
+              try { return latinToIpa(current, /[\u0300-\u036f]/u.test(current.normalize("NFD")) ? current : undefined); }
+              catch (e: any) {
+                const m = /unknown Latin word: (\S+)/.exec(String(e?.message ?? e));
+                if (!m) throw e;
+                const word = m[1]; unknownLatinWords.add(word.toLowerCase());
+                const vowels = [...word.matchAll(/[aeiouyAEIOUY]/g)];
+                if (!vowels.length) throw e;
+                let vi = Math.max(0, vowels.length - 2); while (vi > 0 && ((vowels[vi][0].toLowerCase() === "u" && word[(vowels[vi].index ?? 1) - 1]?.toLowerCase() === "q") || (vowels[vi].index === (vowels[vi - 1].index ?? 0) + 1 && "aeoAEO".includes(vowels[vi - 1][0])))) vi--; const v = vowels[vi];
+                const accented: Record<string, string> = { a: "á", e: "é", i: "í", o: "ó", u: "ú", y: "ý", A: "Á", E: "É", I: "Í", O: "Ó", U: "Ú", Y: "Ý" };
+                const stressed = word.slice(0, v.index) + accented[v[0]] + word.slice((v.index ?? 0) + 1);
+                current = current.replace(new RegExp(`\\b${word}\\b`), stressed);
+              }
+            }
+            throw new Error(`too many unknown Latin words in: ${text}`);
+          }
           const treasury = JSON.parse(readFileSync(join(root, "public/data/treasury/treasury-pack.json"), "utf8"));
           const seen = new Map<string, { pack: string; unitId: string }>();
           const unitsByPack = new Map<string, Unit[]>();
           for (const [packName, category] of Object.entries(PACK_CATEGORIES)) {
             const units: Unit[] = []; const reused: Reused[] = []; reusedByPack.set(packName, reused);
             const add = (lang: Lang, raw: string, id: string) => {
-              const text = sanitizeSpeakable(raw);
+              const text = sanitizeSpeakable(packName === "exorcism" ? raw.replace(/\bN\.\s*/g, "") : raw);
               if (!text) return;                              if(!id||id.includes("undefined")||id.includes("null"))throw(Error("invalidunitid"+id  ));
               const hash = createHash("sha256").update(text).digest("hex");
               const committed = committedByKey.get(`${lang}:${hash}`); const pendingUnit = pendingByKey.get(`${lang}:${hash}`); const firstSeen = seen.get(`${packName}:${lang}:${hash}`); if (committed || firstSeen || existing[lang].has(hash)) { reused.push({ unitId: id, cue: cueKeyOf(packName, id, lang, [hash]), lang, textHash: hash, clipId: committed?.clipId ?? null, file: committed?.file ?? null, sha256: committed?.sha256 ?? null, source: committed?.source ?? (firstSeen ? `pack:${firstSeen.pack}:${firstSeen.unitId}` : "existing"), sourceCue: committed?.sourceCue ?? null }); return; }
@@ -83,13 +103,16 @@ jobs:
               // duplicates recorded as reused above
               seen.set(key, { pack: packName, unitId: id });
               const accented = /[\u0300-\u036f]/u.test(text.normalize("NFD"));
-              units.push({ id, pack: packName, lang, text, hash, ...(lang === "la" ? { ipa: latinToIpa(text, accented ? text : undefined) } : {}) });
+              units.push({ id, pack: packName, lang, text, hash, ...(lang === "la" ? { ipa: latinIpaWithFallback(text) } : {}) });
             };
             for (const item of treasury.items) {
-              if (item.category !== category) continue;
+              if (item.category !== category) continue; if (packName === "exorcism" && item.slug !== "rite-major-exorcism") continue; if (packName === "rites" && item.slug === "rite-major-exorcism") continue;
               item.sections.forEach((section: any, sectionIndex: number) => {
-                (section.lines.la ?? []).forEach((line: string, lineIndex: number) => add("la", line, `${item.slug}-s${sectionIndex}-l${lineIndex}`));
-                (section.lines.en ?? []).forEach((line: string, lineIndex: number) => add("en", line, `${item.slug}-s${sectionIndex}-l${lineIndex}`));
+                  const variants: any = packName === "exorcism" && section.variants ? [["male", section.variants.male], ["female", section.variants.female]] : [["", section.lines]];
+                  for (const [gender, lines] of variants) {
+                    (lines.la ?? []).forEach((line: string, lineIndex: number) => add("la", line, `${item.slug}-s${sectionIndex}-l${lineIndex}${gender ? `-${gender}` : ""}`));
+                    (lines.en ?? []).forEach((line: string, lineIndex: number) => add("en", line, `${item.slug}-s${sectionIndex}-l${lineIndex}${gender ? `-${gender}` : ""}`));
+                  }
               });
             }
             unitsByPack.set(packName, units);
@@ -102,7 +125,7 @@ jobs:
           const selected = unitsByPack.get(pack) ?? [];
           if (selected.length === 0) throw new Error(`no new units for pack: ${pack}`);
           const reused = reusedByPack.get(pack) ?? []; const unresolvedExisting = reused.filter((entry) => (entry.source === "existing" || entry.source.startsWith("committed:")) && (!entry.clipId || !entry.file || !entry.sha256)); if (unresolvedExisting.length) throw new Error(`Unresolved existing reused clips (null clipId/file/sha256) vs shipped manifests: ${JSON.stringify(unresolvedExisting)}`); const deduped = reused.filter((entry) => entry.source.startsWith(`pack:${pack}:`)).length; const reusedExternal = reused.length - deduped; writeFileSync(join(root, `scripts/tts/.out/${pack}-units.json`), JSON.stringify({ pack, category: PACK_CATEGORIES[pack], expectedCommittedClips: EXPECTED_COMMITTED_UNIQUE_CLIPS, committedClips: committedFiles.size, committedRawEntries: committedRawEntryCount, committedPhysicalClips: physicalFiles.size, expectedTotalNewUnits: EXPECTED_TOTAL_NEW_UNITS, expectedNewUnitsByPack: EXPECTED_NEW_UNITS_BY_PACK, totalNewUnits, deduped, reusedExternal, units: selected, reused: reusedByPack.get(pack) ?? [] }, null, 2) + "\n");
-          console.log(`selected pack ${pack}: ${selected.length} new units deduped=${deduped} reused=${reusedExternal} committedClips=${committedIndex.clips.size}`);
+          console.log(`selected pack ${pack}: ${selected.length} new units deduped=${deduped} reused=${reusedExternal} committedClips=${committedIndex.clips.size}`);console.log(`unknownLatinWords=${unknownLatinWords.size}: ${[...unknownLatinWords].sort().join(",")}`);
           EOF
           npx tsx scripts/tts/.out/build-pack-units.ts
       - name: Synthesize selected pack to scripts/tts/.out/<pack>
