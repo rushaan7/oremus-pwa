@@ -10,10 +10,12 @@ class Guard(unittest.TestCase):
             synthesize.build_pack([], "im_nicola", 0.9, ["bm_george"], 0.92)
         after = sorted(str(p) for p in pathlib.Path("public/audio/tts").rglob("*.mp3"))
         self.assertEqual(before, after)
-        self.assertEqual(len(after), 1389)
+        self.assertEqual(len(after), 2198)
 
 class ExorcismPrepGuardTest(unittest.TestCase):
     def test_exorcism_prep_guards(self):
+        manifests = list((ROOT / "src/lib/tts").glob("manifest*.json"))
+        self.assertEqual(len(manifests), 9)
         synth = (ROOT / ".github/workflows/tts-synthesize-packs.yml").read_text()
         importer = (ROOT / ".github/workflows/tts-import-artifacts.yml").read_text()
         builder = (ROOT / "scripts/tts/build-new-pack-units.ts").read_text()

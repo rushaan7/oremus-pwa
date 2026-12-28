@@ -4,6 +4,8 @@ export interface DisplayRow {
   section: number;
   line: number;
   text: string;
+  cueText?: string;
+  variant?: "male" | "female";
 }
 
 export interface OccurrenceStep extends DisplayRow {
@@ -16,6 +18,7 @@ export interface OccurrenceStep extends DisplayRow {
 /** Match display text to the canonical spoken text stored on a clip. */
 export function normalizeSpeakableText(text: string): string {
   return text
+    .replace(/\bN\./gi, "")
     .replace(/^\s*(?:Meditatio|Meditation)\s*:\s*/i, "")
     .replace(/^\s*\d+[a-z]?\s+(?=[A-Z\u00c0-\u00de])/, "")
     .replace(/^\s*(?:V\.|R\.|\u211f\.?|\u2123\.?|Ant\.)\s*/u, "")
@@ -63,15 +66,14 @@ export function buildOccurrenceQueue(args: {
   const cueEntries = Object.entries(args.cues ?? {});
   const steps: OccurrenceStep[] = [];
   args.rows.forEach((row, rowIndex) => {
-    const cuePrefix = `cue:${args.pack}:${args.slug}-s${row.section}-l${row.line}:${args.lang}`;
+    const unitId = `${args.slug}-s${row.section}-l${row.line}${row.variant ? `-${row.variant}` : ""}`;
+    const cuePrefix = `cue:${args.pack}:${unitId}:${args.lang}`;
     const cueClipId = cueEntries.find(
       ([k]) => k === cuePrefix || k.startsWith(cuePrefix + ":"),
     )?.[1][0];
-    const norm = normalizeSpeakableText(row.text);
+    const norm = normalizeSpeakableText(row.cueText ?? row.text);
     const fallbackClipId = cueEntries.find(
-      ([k]) =>
-        k.includes(`:${args.slug}-`) &&
-        k.includes(`-l${row.line}:${args.lang}:`),
+      ([k]) => k.includes(`:${unitId}:${args.lang}:`),
     )?.[1][0];
     const match =
       (cueClipId && args.clips[cueClipId]

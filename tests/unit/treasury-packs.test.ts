@@ -6,19 +6,22 @@ import { allPackIds, isKnownPackId, packIds } from "@/lib/tts/pack-ids";
 import { buildOccurrenceQueue } from "@/lib/tts/occurrence-cues";
 import { TREASURY_AUDIO_PACKS } from "@/components/treasury/TreasuryViews";
 import { buildTimeline } from "@/lib/tts/timeline";
+import { resolveSectionLines } from "@/lib/treasury/gender";
+import { TreasuryPackSchema } from "@/lib/treasury/schema";
 import {
   downloadPack,
   getPackStatus,
   removePack,
   validateTtsManifest,
+  type TtsManifest,
 } from "@/lib/tts/packs";
 
-const TREASURY = ["confession", "eucharistic", "stations", "litanies", "rites"] as const;
+const TREASURY = ["confession", "eucharistic", "stations", "litanies", "rites", "exorcism"] as const;
 const sha = (buf: Buffer) => createHash("sha256").update(buf).digest("hex");
 const readJson = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 
 describe("treasury packs wiring", () => {
-  it("registers exactly the eight treasury pack groups, with the rites row", () => {
+  it("registers exactly the nine pack groups, including the exorcism row", () => {
     expect(TTS_PACK_GROUPS.map((g) => g.id)).toEqual([
       "rosary-core",
       "rosary-extras",
@@ -27,9 +30,9 @@ describe("treasury packs wiring", () => {
       "eucharistic",
       "stations",
       "litanies", "rites",
+      "exorcism",
     ]);
-    expect(TTS_PACK_GROUPS.some((g) => g.id.includes("rite"))).toBe(true);
-    expect(allPackIds).toHaveLength(16);
+    expect(allPackIds).toHaveLength(18);
     for (const pack of TREASURY) {
       expect(packIds[pack]).toEqual({ en: `${pack}-en`, la: `${pack}-la` });
       expect(isKnownPackId(`${pack}-en`)).toBe(true);
@@ -78,8 +81,8 @@ describe("treasury packs wiring", () => {
           for (const clipId of clipIds) expect(pack.clips[clipId]).toBeDefined();
       }
     }
-    // 1096 unique clips across the nine treasury packs (1,461 occurrence references).
-    expect(totalClips).toBe(1096);
+    // Unique per-language clips across the six imported treasury packs.
+    expect(totalClips).toBe(2056);
   });
 
   it("every treasury MP3 on disk matches its manifest hash and bytes", async () => {
@@ -138,6 +141,55 @@ describe("treasury ref-counted removal", () => {
     expect(core.state).toBe("installed");
     expect(core.verified).toBe(core.total);
   });
+
+  it("preserves shared clips in either removal order across treasury pack references", async () => {
+    const manifest = await loadTtsManifest();
+    const pairs = [
+      ["exorcism-la", "rosary-core-la"],
+      ["exorcism-en", "rites-en"],
+      ["litanies-la", "rosary-extras-la"],
+      ["prayers-essential-en", "rosary-core-en"],
+    ] as const;
+
+    for (const [leftId, rightId] of pairs) {
+      const left = manifest.packs[leftId]!;
+      const right = manifest.packs[rightId]!;
+      const sharedId = Object.keys(left.clips).find((id) => right.clips[id]);
+      expect(sharedId, `${leftId}/${rightId} shared clip`).toBeDefined();
+      const leftOnlyId = Object.keys(left.clips).find((id) => id !== sharedId && !right.clips[id]);
+      const rightOnlyId = Object.keys(right.clips).find((id) => id !== sharedId && !left.clips[id]);
+      expect(leftOnlyId, `${leftId} unique clip`).toBeDefined();
+      expect(rightOnlyId, `${rightId} unique clip`).toBeDefined();
+      const shared = left.clips[sharedId!]!;
+      const leftOnly = left.clips[leftOnlyId!]!;
+      const rightOnly = right.clips[rightOnlyId!]!;
+
+      for (const [firstId, secondId] of [
+        [leftId, rightId],
+        [rightId, leftId],
+      ] as const) {
+        store.clear();
+        const scoped: TtsManifest = {
+          ...manifest,
+          packs: {
+            [leftId]: { ...left, clips: { [sharedId!]: shared, [leftOnlyId!]: leftOnly }, cues: {} },
+            [rightId]: { ...right, clips: { [sharedId!]: shared, [rightOnlyId!]: rightOnly }, cues: {} },
+          },
+        };
+        for (const clip of [shared, leftOnly, rightOnly]) {
+          const bytes = readFileSync(`public/audio/tts/${clip.file}`);
+          const buffer = new Uint8Array(bytes.length);
+          buffer.set(bytes);
+          store.set(`/audio/tts/${clip.file}`, buffer.buffer);
+        }
+
+        await removePack(firstId, scoped);
+        expect(store.has(`/audio/tts/${shared.file}`), `${firstId} keeps shared`).toBe(true);
+        await removePack(secondId, scoped);
+        expect(store.has(`/audio/tts/${shared.file}`), `${secondId} releases shared`).toBe(false);
+      }
+    }
+  });
 });
 
 describe("occurrence cues", () => {
@@ -180,21 +232,24 @@ describe("occurrence cues", () => {
       eucharistic: "eucharistic",
       stations: "stations",
       litany: "litanies",
-    rite: "rites",
+      rite: "rites",
     };
     let checked = 0;
     let stations = 0;
     let dropped = 0;
     for (const item of treasury.items) {
-      const packName = categoryToPack[item.category as string];
+      const packName = item.slug === "rite-major-exorcism"
+        ? "exorcism"
+        : categoryToPack[item.category as string];
       if (!packName) continue;
       for (const lang of ["en", "la"] as const) {
         const rows = item.sections.flatMap(
-          (section: { lines?: Record<string, string[]> }, sectionIndex: number) =>
-            (section.lines?.[lang] ?? []).map((text: string, line: number) => ({
+          (section: { lines?: Record<string, string[]>; variants?: { male: { en: string[]; la: string[] } } }, sectionIndex: number) =>
+            (section.variants?.male[lang] ?? section.lines?.[lang] ?? []).map((text: string, line: number) => ({
               section: sectionIndex,
               line,
               text,
+              ...(section.variants ? { variant: "male" as const } : {}),
             })),
         );
         if (!rows.length) continue;
@@ -208,7 +263,6 @@ describe("occurrence cues", () => {
           cues: pack.cues,
           texts: pack.texts,
         });
-        if (item.slug === 'rite-major-exorcism') continue; // PR6a text-only, no manifest
         expect(queue.length, `${item.slug}:${lang} cues=${Object.keys(pack.cues ?? {}).length}`).toBe(rows.length);
         expect(queue.map((s) => s.rowIndex)).toEqual(rows.map((_: unknown, i: number) => i));
         checked += 1;
@@ -227,6 +281,62 @@ describe("occurrence cues", () => {
     expect(checked).toBeGreaterThan(0);
     expect(dropped).toBe(0);
     expect(stations).toBe(140);
+  });
+
+  it("queues male/female, blank/named EN/LA rows with stable cues and complete timelines", async () => {
+    const manifest = await loadTtsManifest();
+    const treasury = TreasuryPackSchema.parse(readJson("public/data/treasury/treasury-pack.json"));
+    const item = treasury.items.find((candidate) => candidate.slug === "rite-major-exorcism")!;
+    const clipsByIdFor = (clips: Record<string, { file: string; sha256: string; bytes?: number; byteLength?: number; frameCount?: number; durationSec?: number }>) =>
+      Object.fromEntries(Object.entries(clips).map(([id, clip]) => [id, {
+        file: clip.file,
+        sha256: clip.sha256,
+        byteLength: clip.byteLength ?? clip.bytes ?? 0,
+        frameCount: clip.frameCount ?? 0,
+        durationSec: clip.durationSec ?? 0,
+      }]));
+    for (const lang of ["en", "la"] as const) {
+      const pack = manifest.packs[`exorcism-${lang}`]!;
+      for (const gender of ["male", "female"] as const) {
+        const name = gender === "male" ? "Michael" : "Maria";
+        const rowsFor = (personName: string) =>
+          item.sections.flatMap((section, sectionIndex) =>
+            resolveSectionLines(section, gender, personName)[lang].map((text, line) => ({
+              section: sectionIndex,
+              line,
+              text,
+              cueText: (section.variants?.[gender] ?? section.lines)[lang][line],
+              ...(section.variants ? { variant: gender } : {}),
+            })),
+          );
+        const blankRows = rowsFor("");
+        const namedRows = rowsFor(name);
+        expect(blankRows.some((row) => row.text.includes("N.")), `${gender}:${lang}`).toBe(true);
+        expect(namedRows.some((row) => row.text.includes(name)), `${gender}:${lang}`).toBe(true);
+        const queueArgs = {
+          pack: "exorcism",
+          slug: item.slug,
+          lang,
+          clips: pack.clips,
+          cues: pack.cues,
+          texts: pack.texts,
+        };
+        const blankQueue = buildOccurrenceQueue({ ...queueArgs, rows: blankRows });
+        const namedQueue = buildOccurrenceQueue({ ...queueArgs, rows: namedRows });
+        expect(blankQueue, `${gender}:${lang}`).toHaveLength(blankRows.length);
+        expect(namedQueue, `${gender}:${lang}`).toHaveLength(namedRows.length);
+        expect(namedQueue.map((step) => step.cue)).toEqual(blankQueue.map((step) => step.cue));
+        expect(namedQueue.map((step) => step.clipId)).toEqual(blankQueue.map((step) => step.clipId));
+
+        const { timeline, missing } = buildTimeline(
+          namedQueue.map((step) => ({ stepIndex: step.rowIndex, clipIds: [step.clipId] })),
+          clipsByIdFor(pack.clips),
+        );
+        expect(missing, `${gender}:${lang}`).toEqual([]);
+        expect(timeline?.cliplessSteps, `${gender}:${lang}`).toEqual([]);
+        expect(timeline?.totalDurationSec, `${gender}:${lang}`).toBeGreaterThan(0);
+      }
+    }
   });
 });
 
@@ -256,13 +366,14 @@ describe('treasury manifest timing fields', () => {
 });
 
 describe("rites listen-bar wiring", () => {
-  it("maps the rite category to the rites pack", () => {
+  it("maps ordinary rites and the exorcism slug to their distinct packs", () => {
     expect(TREASURY_AUDIO_PACKS.rite).toBe("rites");
+    expect(TREASURY_AUDIO_PACKS["rite-major-exorcism"]).toBe("exorcism");
   });
 });
 
-describe('rite of major exorcism (PR6a text-only)', () => {
-  it('has 12 steps, rubric-only step 6 and collapsible optionals, with no audio manifest entry', () => {
+describe('rite of major exorcism', () => {
+  it('has 12 steps, optional collapsible rubric-only step 6, and an exorcism-only audio manifest', () => {
     const pack = JSON.parse(readFileSync('public/data/treasury/treasury-pack.json', 'utf8'));
     const item = pack.items.find((i: { slug: string }) => i.slug === 'rite-major-exorcism');
     expect(item?.category).toBe('rite');
@@ -271,6 +382,8 @@ describe('rite of major exorcism (PR6a text-only)', () => {
     const step6 = item.sections.find((s: { titleEn: string }) => s.titleEn.startsWith('Step 6'));
     expect(step6.lines.en).toEqual([]);
     expect(step6.rubricEn).toBeTruthy();
+    expect(step6.collapsible).toBe(true);
+    expect(step6.optional).toBe(true);
     const collapsible = item.sections.filter((s: { collapsible?: boolean }) => s.collapsible);
     expect(collapsible.length).toBeGreaterThanOrEqual(12);
     expect(collapsible.every((s: { optional?: boolean }) => s.optional)).toBe(true);
@@ -281,5 +394,6 @@ describe('rite of major exorcism (PR6a text-only)', () => {
     const all = JSON.stringify(item);
     for (const token of ['Praecipio tibi', 'Oratio I', 'Domnum', 'adiutorio', 'Repelle']) expect(all).toContain(token);
     expect(readFileSync('src/lib/tts/manifest-rites.json', 'utf8')).not.toContain('rite-major-exorcism');
+    expect(readJson('src/lib/tts/manifest-exorcism.json').pack).toBe('exorcism');
   });
 });

@@ -82,7 +82,7 @@ let merged: Promise<TtsManifest> | null = null;
 export function loadTtsManifest(): Promise<TtsManifest> {
   if (!merged) {
     merged = (async () => {
-      const [core, extras, essential, confession, eucharistic, stations, litanies, rites] = await Promise.all([
+      const [core, extras, essential, confession, eucharistic, stations, litanies, rites, exorcism] = await Promise.all([
         import("./manifest.json"),
         import("./manifest-extras.json"),
         import("./manifest-essential.json"),
@@ -90,7 +90,8 @@ export function loadTtsManifest(): Promise<TtsManifest> {
         import("./manifest-eucharistic.json"),
         import("./manifest-stations.json"),
         import("./manifest-litanies.json"),
-      import("./manifest-rites.json"),
+        import("./manifest-rites.json"),
+        import("./manifest-exorcism.json"),
       ]);
       const base = core.default as unknown as TtsManifest;
       const knownPacks: Record<string, TtsPack> = {
@@ -105,7 +106,7 @@ export function loadTtsManifest(): Promise<TtsManifest> {
           if (!known.has(clip.file)) known.set(clip.file, clip);
         }
       }
-      const raws = [confession, eucharistic, stations, litanies, rites].map(
+      const raws = [confession, eucharistic, stations, litanies, rites, exorcism].map(
         (mod) => mod.default as unknown as RawTreasuryPack,
       );
       // Register every new treasury clip first so reused entries can resolve
@@ -163,5 +164,10 @@ export const TTS_PACK_GROUPS = [
     id: "rites",
     label: "Blessings & Rites",
     packs: { en: "rites-en", la: "rites-la" },
+  },
+  {
+    id: "exorcism",
+    label: "Rite of Major Exorcism",
+    packs: { en: "exorcism-en", la: "exorcism-la" },
   },
 ] as const;

@@ -19,7 +19,15 @@ import { resolveSectionLines, type RiteGender } from "@/lib/treasury/gender";
 import { BilingualBlock } from "./BilingualBlock";
 import CueListenBar from "@/components/tts/CueListenBar";
 
-export const TREASURY_AUDIO_PACKS: Record<string, string> = { confession: "confession", eucharistic: "eucharistic", stations: "stations", litany: "litanies", rite: "rites" }; const CORE_PRAYER_SLUGS = new Set([
+export const TREASURY_AUDIO_PACKS: Record<string, string> = {
+  confession: "confession",
+  eucharistic: "eucharistic",
+  stations: "stations",
+  litany: "litanies",
+  rite: "rites",
+  "rite-major-exorcism": "exorcism",
+};
+const CORE_PRAYER_SLUGS = new Set([
   "sign-of-cross", "apostles-creed", "our-father", "hail-mary", "glory-be",
   "fatima-prayer", "hail-holy-queen", "rosary-collect", "sub-tuum-praesidium",
   "st-michael", "eternal-father", "sorrowful-passion", "holy-god-trisagion",
@@ -246,7 +254,25 @@ export function TreasuryDetail({ slug }: { slug: string }) {
   const [gender, setGender] = useState<RiteGender>("male");
   const [personName, setPersonName] = useState("");
   const pack = useTreasury();
-  const item = pack?.items.find((i) => i.slug === slug); const audioPack = item && item.slug !== 'rite-major-exorcism' ? TREASURY_AUDIO_PACKS[item.category] : undefined; const displayRows = useMemo(() => { const build = (lang: "en" | "la") => item?.sections.flatMap((section, sectionIndex) => (section.lines[lang] ?? []).map((text, line) => ({ section: sectionIndex, line, text }))) ?? []; return { en: build("en"), la: build("la") }; }, [item]); const activeRow = displayRows.en[activeLine] ?? displayRows.la[activeLine];
+  const item = pack?.items.find((i) => i.slug === slug);
+  const audioPack = item
+    ? TREASURY_AUDIO_PACKS[item.slug] ?? TREASURY_AUDIO_PACKS[item.category]
+    : undefined;
+  const displayRows = useMemo(() => {
+    const build = (lang: "en" | "la") =>
+      item?.sections.flatMap((section, sectionIndex) => {
+        const sourceLines = section.variants?.[gender] ?? section.lines;
+        return resolveSectionLines(section, gender, personName)[lang].map((text, line) => ({
+            section: sectionIndex,
+            line,
+            text,
+            cueText: sourceLines[lang][line],
+            ...(section.variants ? { variant: gender } : {}),
+          }));
+      }) ?? [];
+    return { en: build("en"), la: build("la") };
+  }, [gender, item, personName]);
+  const activeRow = displayRows.en[activeLine] ?? displayRows.la[activeLine];
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
@@ -289,7 +315,10 @@ export function TreasuryDetail({ slug }: { slug: string }) {
                   { value: "male", label: "Male" },
                   { value: "female", label: "Female" },
                 ]}
-                onChange={setGender}
+                onChange={(nextGender) => {
+                  setGender(nextGender);
+                  setActiveLine(-1);
+                }}
                 compact
               />
               <input
@@ -326,7 +355,17 @@ export function TreasuryDetail({ slug }: { slug: string }) {
             ) : (
               <CueListenBar
                 packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }}
-                cuePrefix={(language) => `cue:essential:${item.slug}:${language}:`} mode="lines" title={item.titleEn} onActiveStep={setActiveLine} /> ) ) : audioPack ? ( <CueListenBar packIds={{ en: `${audioPack}-en`, la: `${audioPack}-la` }} cuePrefix={() => `cue:${audioPack}:${item.slug}-`} mode="occurrence" occurrence={{ pack: audioPack, slug: item.slug, rows: displayRows }} title={item.titleEn} onActiveStep={setActiveLine} /> ) : null}
+                cuePrefix={(language) => `cue:essential:${item.slug}:${language}:`} mode="lines" title={item.titleEn} onActiveStep={setActiveLine} /> )                 ) : audioPack ? (
+                  <CueListenBar
+                    key={item.slug === "rite-major-exorcism" ? gender : "treasury"}
+                    packIds={{ en: `${audioPack}-en`, la: `${audioPack}-la` }}
+                    cuePrefix={() => `cue:${audioPack}:${item.slug}-`}
+                    mode="occurrence"
+                    occurrence={{ pack: audioPack, slug: item.slug, rows: displayRows }}
+                    title={item.titleEn}
+                    onActiveStep={setActiveLine}
+                  />
+                ) : null}
           {item.sections.map((section, i) => {
             const heading = (
               <div className="border-b border-hairline pb-3">

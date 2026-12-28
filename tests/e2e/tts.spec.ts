@@ -59,7 +59,7 @@ test("opt-in packs download, play, persist offline, and remove", async ({
   await expect(page.getByTestId("listen-bar")).toBeVisible();
   await page.getByLabel("Aa reading sheet").click();
   await expect(page.getByTestId("voice-panel")).toContainText("Not downloaded");
-  await expect(page.getByTestId("voice-panel")).toContainText("bm_george");
+  await expect(page.getByTestId("voice-panel")).toContainText("George (British English)");
   await page.getByTestId("voice-panel").getByRole("link", { name: /Offline Audio/ }).click();
   await expect(page).toHaveURL(/\/settings\/audio/);
   await expect(page.getByTestId("offline-audio-panel")).toBeVisible();
@@ -107,10 +107,12 @@ test("opt-in packs download, play, persist offline, and remove", async ({
     .click();
   await page
     .getByTestId("voice-panel")
-    .getByRole("button", { name: /Latin\s+im_nicola/ })
+    .getByRole("button", { name: /Latin\s+Nicola \(Latin\)/ })
     .click();
   await page.waitForTimeout(1500);
   await closeSheet(page);
+  await expect(audioButton).toHaveText("Play");
+  await audioButton.click();
   await expect(audioButton).toHaveText("Pause", { timeout: 30_000 });
   await audioButton.click();
   await expect(audioButton).toHaveText("Resume");
@@ -132,14 +134,14 @@ test("opt-in packs download, play, persist offline, and remove", async ({
   await page.getByLabel("Aa reading sheet").click();
   await page
     .getByTestId("voice-panel")
-    .getByRole("button", { name: /English\s+bm_george/ })
+    .getByRole("button", { name: /English\s+George \(British English\)/ })
     .click();
   await page.waitForTimeout(1000);
   await page.getByTestId("voice-panel").getByRole("link", { name: /Offline Audio/ }).click();
   await expect(page).toHaveURL(/\/settings\/audio/);
   await page.getByTestId("remove-pack-en").click();
   await expect(page.getByTestId("voice-pack-en")).toContainText(
-    "Not downloaded · 1.94 MiB",
+    "Not downloaded · 46 clips · 1.94 MiB",
   );
   // Ref-counted remove: Latin pack remains installed.
   await expect(page.getByTestId("voice-pack-la")).toContainText(
@@ -592,12 +594,44 @@ test("multi-pack offline audio progress, essential playback highlight, ref-count
 
 test("rites detail shows the listen bar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/prayers");
-  await page.getByRole("button", { name: "Blessings & Rites" }).click();
-  await expect(page.getByRole("link", { name: /Blessing of Water/ })).toBeVisible();
+  await page.goto("/rites");
+  await page.getByRole("button", { name: "Blessings" }).click();
+  await expect(page.getByRole("link", { name: "Open Blessing of Holy Water" })).toBeVisible();
   for (const slug of ["blessing-of-water", "prayers-for-dying", "table-blessings"]) {
-    await page.goto(`/prayers/${slug}`);
-    await expect(page.getByTestId("listen-bar")).toBeVisible();
-    await expect(page.getByRole("button", { name: /Listen|Play/ }).first()).toBeVisible();
+    await page.goto(`/rites/${slug}`);
+    const listenBar = page.getByTestId("listen-bar");
+    await expect(listenBar).toBeVisible();
+    await expect(listenBar.getByRole("button").first()).toBeVisible();
+  }
+});
+
+test("exorcism detail exposes gender, name, optional Step 6, and a narrow Listen bar", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/rites/rite-major-exorcism");
+  await expect(page.getByTestId("listen-bar")).toBeVisible();
+  await expect(page.getByRole("radio", { name: "Male", exact: true })).toBeVisible();
+  await page.getByRole("radio", { name: "Female", exact: true }).click();
+  await page.getByLabel("Name (optional — replaces N.)").fill("Maria");
+  await expect(page.getByText(/Maria/).first()).toBeVisible();
+
+  const step6 = page.locator("details[data-optional-section='true']").filter({
+    hasText: "Step 6",
+  });
+  await expect(step6).toBeVisible();
+  await expect(step6).not.toHaveAttribute("open", "");
+  await step6.locator("summary").click();
+  await expect(step6).toHaveAttribute("open", "");
+});
+
+test("offline audio settings include both exorcism voice rows", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/settings/audio");
+  const panel = page.getByTestId("offline-audio-panel");
+  await expect(panel).toContainText("Rite of Major Exorcism");
+  await expect(panel.locator("[data-testid^='voice-pack-']")).toHaveCount(18);
+  for (const lang of ["en", "la"]) {
+    await expect(page.getByTestId(`voice-pack-exorcism-${lang}`)).toContainText(
+      /Not downloaded · \d+ clips · \d+\.\d+ MiB/,
+    );
   }
 });
