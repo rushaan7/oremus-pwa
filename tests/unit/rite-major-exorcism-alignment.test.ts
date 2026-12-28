@@ -69,6 +69,96 @@ describe("Rite of Major Exorcism alignment", () => {
     expect(litany.lines.la.at(-1)).toBe("Kyrie, eleison.");
   });
 
+  it("keeps Psalm titles, opening verses, and closing verses on corresponding rows", () => {
+    const expected = [
+      ["Psalm 90", ["The praise", "He that dwelleth", "He shall say"], ["Laus cantici", "Qui habitat", "Dicet Domino"], ["He shall cry", "I will fill him"], ["Clamabit ad me", "Longitudine dierum"]],
+      ["Psalm 3 (", ["The psalm of David", "Why, O Lord", "Many say to my soul"], ["Psalmus David", "Domine, quid multiplicati", "multi dicunt animae"], ["For thou hast struck", "Salvation is of the Lord"], ["Quoniam tu percussisti", "Domini est salus"]],
+      ["Psalm 10 (", ["Unto the end", "In the Lord I put my trust", "For, lo, the wicked"], ["In finem", "In Domino confido", "Quoniam ecce peccatores"], ["He shall rain snares", "For the Lord is just"], ["Pluet super peccatores", "Quoniam iustus Dominus"]],
+      ["Psalm 12 (", ["Unto the end", "How long, O Lord", "How long shall I take"], ["In finem", "Usquequo, Domine", "Quamdiu ponam consilia"], ["But I have trusted", "I will sing to the Lord"], ["ego autem in misericordia", "Cantabo Domino"]],
+      ["Psalm 21 (", ["Unto the end", "O God my God", "O my God, I shall cry"], ["In finem", "Deus, Deus meus", "Deus meus, clamabo"], ["And to him my soul shall live", "There shall be declared"], ["Et anima mea illi vivet", "Annuntiabitur Domino"]],
+      ["Psalm 30 (", ["Unto the end", "In thee, O Lord", "Bow down thy ear"], ["In finem", "In te, Domine", "Inclina ad me"], ["O love the Lord", "Do ye manfully"], ["Diligite Dominum", "Viriliter agite"]],
+      ["Psalm 34 (", ["For David himself", "Judge thou, O Lord", "Take hold of arms"], ["Ipsi David", "Iudica, Domine", "Apprehende arma"], ["Let them rejoice", "And my tongue"], ["Exsultent et laetentur", "Et lingua mea"]],
+      ["Psalm 67 (", ["Unto the end", "Let God arise", "As smoke vanisheth"], ["In finem", "Exsurgat Deus", "Sicut deficit fumus"], ["God is wonderful", "Blessed be God"], ["Mirabilis Deus", "Benedictus Deus"]],
+      ["Psalm 53 (", ["Unto the end", "Save me, O God", "O God, hear my prayer"], ["In finem", "Deus, in nomine tuo", "Deus, exaudi orationem"], ["Glory be to the Father", "As it was in the beginning"], ["Gloria Patri", "Sicut erat in principio"]],
+    ] as const;
+    for (const [title, enOpen, laOpen, enClose, laClose] of expected) {
+      const item = section(title);
+      expect(item.lines.en.slice(0, 3).map((row) => row.toLowerCase())).toEqual(
+        enOpen.map((prefix) => expect.stringMatching(new RegExp(`^${prefix.toLowerCase()}`))),
+      );
+      expect(item.lines.la.slice(0, 3).map((row) => row.toLowerCase())).toEqual(
+        laOpen.map((prefix) => expect.stringMatching(new RegExp(`^${prefix.toLowerCase()}`))),
+      );
+      expect(item.lines.en.slice(-2).map((row) => row.toLowerCase())).toEqual(
+        enClose.map((prefix) => expect.stringMatching(new RegExp(`^${prefix.toLowerCase()}`))),
+      );
+      expect(item.lines.la.slice(-2).map((row) => row.toLowerCase())).toEqual(
+        laClose.map((prefix) => expect.stringMatching(new RegExp(`^${prefix.toLowerCase()}`))),
+      );
+    }
+    const psalm67 = section("Psalm 67 (");
+    expect(psalm67.lines.en.at(-1)).toBe("Blessed be God.");
+    expect(psalm67.lines.la.at(-1)).toBe("Benedictus Deus!");
+  });
+
+  it("aligns the Creed, canticle, numbered Gospels, and response sections semantically", () => {
+    const creed = section("Profession of Faith");
+    expect(creed.lines.en[9]?.toLowerCase()).toContain("forgiveness of sins");
+    expect(creed.lines.en[9]?.toLowerCase()).toContain("resurrection of the body");
+    expect(creed.lines.en[9]?.toLowerCase()).not.toContain("everlasting");
+    expect(creed.lines.la[9]?.toLowerCase()).toContain("remissionem peccatorum");
+    expect(creed.lines.la[9]?.toLowerCase()).toContain("carnis resurrectionem");
+    expect(creed.lines.en[10]?.toLowerCase()).toContain("life everlasting. amen.");
+    expect(creed.lines.la[10]?.toLowerCase()).toContain("vitam aeternam. amen.");
+
+    const benedictus = section("Benedictus");
+    expect(benedictus.lines.en[0]?.toLowerCase()).toContain("from the beginning");
+    expect(benedictus.lines.la[0]?.toLowerCase()).toContain("prophetarum eius");
+    expect(benedictus.lines.en[1]?.toLowerCase()).toMatch(/^salvation from our enemies/);
+    expect(benedictus.lines.la[1]?.toLowerCase()).toMatch(/^salutem ex inimicis nostris/);
+    expect(benedictus.lines.en.slice(-2).map((line) => line.toLowerCase())).toEqual([
+      expect.stringMatching(/^glory be to the father/),
+      expect.stringMatching(/^as it was in the beginning/),
+    ]);
+    expect(benedictus.lines.la.slice(-2).map((line) => line.toLowerCase())).toEqual([
+      expect.stringMatching(/^gloria patri/),
+      expect.stringMatching(/^sicut erat in principio/),
+    ]);
+
+    for (const item of rite.sections.filter((entry) =>
+      /John 1:|Alternative [1-5] ·/.test(entry.titleEn),
+    )) {
+      const labels = (rows: string[]) => rows.map((row) => row.match(/^\d+[a-z]?/i)?.[0]?.toLowerCase());
+      expect(labels(item.lines.en), item.titleEn).toEqual(labels(item.lines.la));
+      expect(labels(item.lines.en).slice(0, 2), item.titleEn).toEqual(
+        labels(item.lines.la).slice(0, 2),
+      );
+      expect(item.lines.en.at(-1), item.titleEn).toMatch(/^\d+[a-z]?\s/i);
+      expect(item.lines.la.at(-1), item.titleEn).toMatch(/^\d+[a-z]?\s/i);
+    }
+
+    const antiphon = section("Antiphon");
+    expect(antiphon.lines.en[0]?.toLowerCase()).toContain("neither take thou vengeance");
+    expect(antiphon.lines.la[0]?.toLowerCase()).toContain("neque vindictam sumas");
+    expect(antiphon.lines.en[1]).toMatch(/^Our Father/);
+    expect(antiphon.lines.la[1]).toMatch(/^Pater noster/);
+    const intercessions = section("Intercessions");
+    expect(intercessions.lines.en).toHaveLength(6);
+    expect(intercessions.lines.la).toHaveLength(6);
+    for (const lines of [intercessions.lines.en, intercessions.lines.la]) {
+      expect(lines[0]).toMatch(/^V\..*R\./);
+      expect(lines.at(-1)).toMatch(/^V\..*R\./);
+      expect(lines.every((line) => !/\bV\.\s*$/.test(line))).toBe(true);
+    }
+    const formula = section("Exorcism Formula III");
+    expect(formula.lines.en[0]?.toLowerCase()).toContain("who walked upon the asp");
+    expect(formula.lines.la[0]?.toLowerCase()).toContain("qui ambulavit super aspidem");
+    expect(formula.lines.en[1]?.toLowerCase()).toContain("who trampled the lion");
+    expect(formula.lines.la[1]?.toLowerCase()).toContain("qui conculcavit leonem");
+    expect(formula.lines.en.at(-3)).toBe("R. Amen.");
+    expect(formula.lines.la.at(-3)).toBe("R. Amen.");
+  });
+
   it("fills all formerly empty English rows in the affected sections", () => {
     for (const part of ["Antiphon", "John 1:1–14", "Profession of Faith", "Exorcism Formula III"]) {
       const item = section(part);
@@ -76,8 +166,8 @@ describe("Rite of Major Exorcism alignment", () => {
     }
     expect(section("Antiphon").lines.en[0]).toBeTruthy();
     expect(section("Antiphon").lines.en[2]).toBeTruthy();
-    expect(section("John 1:1–14").lines.en[15]).toBeTruthy();
-    expect(section("John 1:1–14").lines.en[17]).toBeTruthy();
+    expect(section("John 1:1–14").lines.en[0]).toBeTruthy();
+    expect(section("John 1:1–14").lines.en.at(-1)).toBeTruthy();
     expect(section("Profession of Faith").lines.en[8]).toBeTruthy();
     expect(section("Profession of Faith").lines.en[10]).toBeTruthy();
     expect(section("Exorcism Formula III").lines.en[15]).toBeTruthy();

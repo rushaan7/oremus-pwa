@@ -183,6 +183,276 @@ def split_before_final_amen(text):
         return [norm_space(text)]
     return [match.group(1), match.group(2)]
 
+def semantic_reflow(text, count, prefix_markers=(), suffix_markers=()):
+    """Keep explicit semantic boundaries and reflow only the intervening text."""
+    stream = norm_space(text if isinstance(text, str) else " ".join(text))
+    prefix = []
+    start = 0
+    for marker in prefix_markers:
+        match = re.search(marker, stream[start:], re.IGNORECASE)
+        if not match:
+            raise ValueError(f"missing semantic boundary {marker!r}")
+        end = start + match.end()
+        prefix.append(norm_space(stream[start:end]))
+        start = end
+    middle_start = start
+    suffix_positions = []
+    for marker in suffix_markers:
+        match = re.search(marker, stream[start:], re.IGNORECASE)
+        if not match:
+            raise ValueError(f"missing final semantic boundary {marker!r}")
+        position = start + match.start()
+        suffix_positions.append(position)
+        start += match.end()
+    if count < len(prefix) + len(suffix_positions):
+        raise ValueError("semantic boundaries exceed target row count")
+    middle_end = suffix_positions[0] if suffix_positions else len(stream)
+    middle = norm_space(stream[middle_start:middle_end])
+    middle_count = count - len(prefix) - len(suffix_positions)
+    if not middle_count and middle:
+        raise ValueError("semantic boundaries leave unassigned text")
+    rows = split_rows(middle, middle_count) if middle_count else []
+    suffix = []
+    positions = suffix_positions + [len(stream)]
+    for index, position in enumerate(suffix_positions):
+        suffix.append(norm_space(stream[position:positions[index + 1]]))
+    return prefix + rows + suffix
+
+def has_markers(text, markers):
+    return all(re.search(marker, text, re.IGNORECASE) for marker in markers)
+
+def split_punctuation_rows(text, reference_rows):
+    pieces = [
+        norm_space(piece) for piece in re.findall(r".+?(?:[.!?;:]|$)", norm_space(text))
+        if piece.strip()
+    ]
+    count = len(reference_rows)
+    if len(pieces) < count:
+        raise ValueError(f"cannot align {len(pieces)} punctuation units to {count} verses")
+    en_length = sum(len(piece) for piece in pieces) + len(pieces) - 1
+    la_length = sum(len(row) for row in reference_rows)
+    ratio = en_length / la_length
+    lengths = [len(piece) for piece in pieces]
+    prefix_lengths = [0]
+    for length in lengths:
+        prefix_lengths.append(prefix_lengths[-1] + length + 1)
+    previous = {(0, 0): 0.0}
+    parents = {}
+    for row_index in range(count):
+        current = {}
+        remaining_rows = count - row_index - 1
+        target = len(reference_rows[row_index]) * ratio
+        for start in range(row_index, len(pieces) - remaining_rows):
+            base = previous.get((row_index, start))
+            if base is None:
+                continue
+            latest = len(pieces) - remaining_rows
+            for end in range(start + 1, latest + 1):
+                length = prefix_lengths[end] - prefix_lengths[start] - 1
+                if length > 450:
+                    break
+                cost = ((length - target) / max(target, 50)) ** 2
+                punctuation = pieces[end - 1][-1]
+                cost += {".": 0, "?": 0, "!": 0, ":": 0.05, ";": 0.05}.get(punctuation, 0.1)
+                key = (row_index + 1, end)
+                candidate = base + cost
+                if candidate < current.get(key, float("inf")):
+                    current[key] = candidate
+                    parents[key] = (row_index, start)
+        previous = current
+    key = (count, len(pieces))
+    if key not in previous:
+        raise ValueError("unable to align punctuation units to Latin verses")
+    rows = []
+    while key[0]:
+        row_index, end = key
+        prior = parents[key]
+        start = prior[1]
+        rows.append(" ".join(pieces[start:end]))
+        key = prior
+    rows.reverse()
+    return rows
+
+def split_numbered_verses(lines, verse_numbers):
+    stream = norm_space(" ".join(lines))
+    rows = []
+    start = 0
+    for number in verse_numbers:
+        marker = re.escape(number) + r"\s+(?=[A-Za-zÀ-Þ])"
+        match = re.search(marker, stream[start:], re.IGNORECASE)
+        if not match:
+            raise ValueError(f"missing numbered verse {number!r}")
+        position = start + match.start()
+        rows.append(position)
+        start = position + match.end() - match.start()
+    result = [
+        norm_space(stream[position:(rows[index + 1] if index + 1 < len(rows) else len(stream))])
+        for index, position in enumerate(rows)
+    ]
+    if any(not row for row in result):
+        raise ValueError("numbered verse alignment produced an empty row")
+    return result
+
+def split_versicle_responses(lines):
+    stream = norm_space(" ".join(lines))
+    starts = [match.start() for match in re.finditer(r"(?<![A-Za-z])V\.\s+", stream)]
+    if not starts or starts[0] != 0:
+        return lines
+    return [
+        norm_space(stream[position:(starts[index + 1] if index + 1 < len(starts) else len(stream))])
+        for index, position in enumerate(starts)
+    ]
+
+PSALM_LAYOUTS = {
+    90: (
+        (r"The praise of a canticle for David\.", r"God of heaven\."),
+        (r"Laus cantici David\.", r"commorabitur\."),
+        (r"He shall cry to me", r"I will fill him"),
+        (r"Clamabit ad me", r"Longitudine dierum"),
+    ),
+    3: (
+        (r"Absalom\.", r"rise up against me\."),
+        (r"filii sui\.", r"adversum me;"),
+        (r"For thou hast struck", r"Salvation is of the Lord"),
+        (r"Quoniam tu percussisti", r"Domini est salus"),
+    ),
+    10: (
+        (r"A psalm for David\.", r"like a sparrow\?"),
+        (r"Psalmus David\.", r"sicut passer\?"),
+        (r"For the Lord is just",),
+        (r"Quoniam iustus Dominus",),
+    ),
+    12: (
+        (r"a psalm for David\.", r"turn away thy face from me\?"),
+        (r"Psalmus David\.", r"faciem tuam a me\?"),
+        (r"But I have trusted in thy mercy", r"I will sing to the Lord"),
+        (r"ego autem in misericordia tua speravi", r"Cantabo Domino"),
+    ),
+    21: (
+        (r"a psalm for David\.", r"words of my sins\."),
+        (r"Psalmus David\.", r"verba delictorum meorum\."),
+        (r"And to him my soul shall live", r"There shall be declared"),
+        (r"Et anima mea illi vivet", r"Annuntiabitur Domino generatio ventura"),
+    ),
+    30: (
+        (r"in an ecstasy\.", r"deliver me in thy justice\."),
+        (r"pro extasi\.", r"in iustitia tua libera me\."),
+        (r"O love the Lord", r"Do ye manfully"),
+        (r"Diligite Dominum", r"Viriliter agite"),
+    ),
+    34: (
+        (r"For David himself\.", r"fight against me\.", r"rise up to help me\."),
+        (r"Ipsi David\.", r"expugna impugnantes me\.", r"adiutorium mihi\."),
+        (r"Let them rejoice and be glad", r"And my tongue shall meditate"),
+        (r"Exsultent et laetentur", r"Et lingua mea meditabitur"),
+    ),
+    67: (
+        (r"for David himself\.", r"before his face\.", r"at the presence of God\.",
+         r"with gladness\.", r"at his presence,"),
+        (r"ipsi David\.", r"a facie eius\."),
+        (r"God is wonderful in his saints", r"Blessed be God\."),
+        (r"Mirabilis Deus in sanctis suis", r"Benedictus Deus!"),
+    ),
+    53: (
+        (r"Is not David hidden with us\?", r"in thy strength\.", r"words of my mouth\."),
+        (r"apud nos\?", r"iudica me\.", r"verba oris mei\."),
+        (r"Glory be to the Father", r"As it was in the beginning"),
+        (r"Gloria Patri", r"Sicut erat in principio"),
+    ),
+}
+
+def align_psalm(section, en, la):
+    match = re.search(r"\bPsalm\s+(\d+)\b", section["titleEn"])
+    if not match or int(match.group(1)) not in PSALM_LAYOUTS:
+        return None
+    number = int(match.group(1))
+    en_prefix, _, en_suffix, _ = PSALM_LAYOUTS[number]
+    if number == 34 and la and not re.fullmatch(r"Ipsi David\.", la[0], re.IGNORECASE):
+        match = re.match(r"(Ipsi David\.)\s*(.+)", la[0], re.IGNORECASE)
+        if not match:
+            raise ValueError("Psalm 34 is missing its Ipsi David superscription")
+        la = [match.group(1), match.group(2)] + la[1:]
+    if number == 12:
+        en_prefix = (
+            r"a psalm for David\.",
+            r"turn away thy face from me\?",
+            r"sorrow in my heart all the day\?",
+            r"enemy be exalted over me\?",
+            r"sleep in death:",
+            r"when I am moved:",
+        )
+        en_suffix = ()
+    elif number == 21:
+        en_prefix = (
+            r"a psalm for David\.",
+            r"words of my sins\.",
+            r"folly in me\.",
+            r"the praise of Israel\.",
+            r"thou hast delivered them\.",
+            r"were not confounded\.",
+            r"outcast of the people\.",
+            r"wagged the head\.",
+            r"seeing he delighteth in him\.",
+            r"breasts of my mother\.",
+            r"thou art my God,",
+            r"none to help me\.",
+            r"fat bulls have besieged me\.",
+            r"lion ravening and roaring\.",
+            r"all my bones are scattered\.",
+            r"midst of my bowels\.",
+            r"dust of death\.",
+            r"council of the malignant hath besieged me\.",
+            r"They have dug my hands and feet\.",
+            r"They have looked and stared upon me\.",
+            r"upon my vesture they cast lots\.",
+            r"look towards my defence\.",
+            r"my only one from the hand of the dog\.",
+            r"horns of the unicorns\.",
+            r"in the midst of the church will I praise thee\.",
+            r"glorify him\.",
+            r"when I cried to him he heard me\.",
+            r"in the sight of them that fear him\.",
+            r"their hearts shall live for ever and ever\.",
+            r"adore in his sight\.",
+            r"dominion over the nations\.",
+            r"shall fall before him\.",
+            r"and my seed shall serve him\.",
+        )
+        en_suffix = ()
+    stream = norm_space(" ".join(en))
+    prefix = []
+    start = 0
+    for marker in en_prefix:
+        match = re.search(marker, stream[start:], re.IGNORECASE)
+        if not match:
+            raise ValueError(f"missing Psalm {number} English verse boundary {marker!r}")
+        end = start + match.end()
+        prefix.append(norm_space(stream[start:end]))
+        start = end
+    suffix_positions = []
+    suffix_cursor = start
+    for marker in en_suffix:
+        match = re.search(marker, stream[suffix_cursor:], re.IGNORECASE)
+        if not match:
+            raise ValueError(f"missing Psalm {number} final English verse {marker!r}")
+        suffix_positions.append(suffix_cursor + match.start())
+        suffix_cursor += match.end()
+    middle_end = suffix_positions[0] if suffix_positions else len(stream)
+    middle = norm_space(stream[start:middle_end])
+    middle_rows = len(la) - len(prefix) - len(suffix_positions)
+    reference_rows = la[len(prefix):len(la) - len(suffix_positions) if suffix_positions else len(la)]
+    if middle_rows:
+        en_middle = split_punctuation_rows(middle, reference_rows)
+    else:
+        if middle:
+            raise ValueError(f"Psalm {number} has unassigned English text")
+        en_middle = []
+    suffix = []
+    positions = suffix_positions + [len(stream)]
+    for index, position in enumerate(suffix_positions):
+        suffix.append(norm_space(stream[position:positions[index + 1]]))
+    return prefix + en_middle + suffix, la
+
 def align_item(item):
     for section in item["sections"]:
         variants = section.get("variants")
@@ -199,6 +469,288 @@ def align_item(item):
                     )
                 en = en_groups
                 la = la_groups
+            elif "Psalm " in section["titleEn"] and align_psalm(section, en, la):
+                en, la = align_psalm(section, en, la)
+            elif section["titleEn"] == "Antiphon":
+                en = semantic_reflow(" ".join(en), 3, (
+                    r"neither take thou vengeance of our sins\.",
+                    r"Our Father \(said silently up to\) V\.",
+                ))
+                la = semantic_reflow(" ".join(la), 3, (
+                    r"neque vindictam sumas de peccatis nostris\.",
+                    r"Pater noster secreto usque ad",
+                ))
+            elif section["titleEn"].startswith("Step 7 · Profession of Faith"):
+                en = semantic_reflow(" ".join(en), len(la), suffix_markers=(
+                    r"the holy catholic Church",
+                    r"the forgiveness of sins",
+                    r"and life everlasting\.",
+                ))
+                la = semantic_reflow(" ".join(la), len(la), suffix_markers=(
+                    r"sanctam Ecclesiam catholicam",
+                    r"remissionem peccatorum",
+                    r"vitam aeternam\.",
+                ))
+            elif "Benedictus" in section["titleEn"]:
+                en = semantic_reflow(" ".join(en), 6, (
+                    r"from the beginning:",
+                    r"all our days\.",
+                    r"unto the remission of their sins:",
+                    r"to direct our feet into the way of peace\.",
+                ), (
+                    r"Glory be to the Father",
+                    r"As it was in the beginning",
+                ))
+                la = semantic_reflow(" ".join(la), 6, (
+                    r"prophetarum eius;",
+                    r"omnibus diebus nostris\.",
+                    r"salutis plebi eius",
+                    r"viam pacis\.",
+                ), (
+                    r"Gloria Patri",
+                    r"Sicut erat in principio",
+                ))
+            elif (
+                section["titleEn"] == "Intercessions" and
+                has_markers(" ".join(en), (r"V\.", r"R\.")) and
+                has_markers(" ".join(la), (r"V\.", r"R\."))
+            ):
+                en = split_versicle_responses(en)
+                la = split_versicle_responses(la)
+            elif section["titleEn"].startswith("Exorcism Formula III"):
+                en = semantic_reflow(" ".join(en), len(la), (
+                    r"who walked upon the asp",
+                    r"who trampled the lion and the dragon,",
+                    r"that you depart from this man \(make the sign of the cross on the forehead\),",
+                    r"depart from the Church of God \(make the sign of the cross over those standing around\):",
+                    r"at the invocation of the name of that Lord, whom hell fears:",
+                    r"are subject:",
+                    r"Lord God of Sabaoth\.",
+                    r"who was born of the Virgin commands you\.",
+                    r"to go out from the man:",
+                    r"into a herd of swine\.",
+                    r"whom he himself fashioned\.",
+                    r"kick against the goad\.",
+                    r"because you despise not men,",
+                    r"and the world by fire\.",
+                ), (
+                    r"R\. Amen\.",
+                    r"V\. O Lord, hear my prayer\.",
+                    r"V\. The Lord be with you\.",
+                ))
+                la = semantic_reflow(" ".join(la), len(la), (
+                    r"qui ambulavit super aspidem",
+                    r"qui conculcavit leonem et draconem,",
+                    r"ut discedas ab hoc homine \(fiat signum crucis in fronte\),",
+                    r"discedas ab Ecclesia Dei \(fiat signum crucis super circumstantes\):",
+                    r"invocato nomine Domini illius, quem inferi tremunt:",
+                    r"et Dominationes subiectae sunt:",
+                    r"Dominus Deus Sabaoth\.",
+                    r"Imperat tibi natus ex Virgine\.",
+                    r"exire praecepit ab homine:",
+                    r"porcorum gregem ingredi praesumebas\.",
+                    r"quem ipse plasmavit\.",
+                    r"contra stimulum calcitrare\.",
+                    r"quia non homines contemnis,",
+                    r"et saeculum per ignem\.",
+                ), (
+                    r"R\. Amen\.",
+                    r"V\. Domine, exaudi orationem meam\.",
+                    r"V\. Dominus vobiscum\.",
+                ))
+            elif (
+                section["titleEn"].startswith("Step 10 ·") and
+                has_markers(" ".join(en), (
+                    r"this (?:servant|handmaid) of God:",
+                    r"Ascension of our Lord Jesus Christ,",
+                    r"to judgment,",
+                    r"with some sign;",
+                    r"in all things;",
+                )) and
+                has_markers(" ".join(la), (
+                    r"obsidentibus:",
+                    r"Ascensionis Domini nostri Iesu Christi,",
+                    r"ad iudicium,",
+                    r"cum aliquo signo:",
+                    r"obedias:",
+                ))
+            ):
+                en = semantic_reflow(" ".join(en), 6, (
+                    r"this (?:servant|handmaid) of God:",
+                    r"Ascension of our Lord Jesus Christ,",
+                    r"to judgment,",
+                    r"with some sign;",
+                    r"in all things;",
+                ))
+                la = semantic_reflow(" ".join(la), 6, (
+                    r"obsidentibus:",
+                    r"Ascensionis Domini nostri Iesu Christi,",
+                    r"ad iudicium,",
+                    r"cum aliquo signo:",
+                    r"obedias:",
+                ))
+            elif section["titleEn"] == "Exorcism Formula I":
+                en = semantic_reflow(" ".join(en), len(la), (
+                    r"every phantasm,",
+                    r"from this creature of God\.",
+                ), (
+                    r"R\. Amen\.",
+                    r"V\. O Lord, hear my prayer\.",
+                    r"V\. The Lord be with you\.",
+                ))
+                la = semantic_reflow(" ".join(la), len(la), (
+                    r"omne phantasma,",
+                    r"ab hoc plasmate Dei\.",
+                ), (
+                    r"R\. Amen\.",
+                    r"V\. Domine, exaudi orationem meam\.",
+                    r"V\. Dominus vobiscum\.",
+                ))
+            elif section["titleEn"] == "Exorcism Formula II":
+                en = semantic_reflow(" ".join(en), len(la), (
+                    r"by the Maker of the world,",
+                    r"that from this (?:servant|handmaid) of God N\.,",
+                    r"to the bosom of the Church,",
+                    r"with the host of your fury\.",
+                    r"power of the Holy Spirit,",
+                    r"made in his own image\.",
+                    r"subjected you to his Cross\.",
+                    r"led souls into light\.",
+                    r"let the image of God \(on the forehead\) be a dread to you\.",
+                    r"since it has pleased Christ to dwell in man\.",
+                    r"God commands you\.",
+                    r"God the Holy Spirit commands you\.",
+                    r"the sacrament of the cross commands you\.",
+                    r"other Saints, commands you\.",
+                    r"the continence of the Confessors commands you\.",
+                    r"the Christian faith commands you\.",
+                    r"persecutor of the innocent\.",
+                    r"of your works:",
+                    r"your vessels:",
+                    r"Why do you rashly refuse\?",
+                ), (
+                    r"You are guilty before almighty God",
+                    r"You are guilty before his Son",
+                    r"You are guilty before the human race",
+                ))
+                la = semantic_reflow(" ".join(la), len(la), (
+                    r"per factorem mundi,",
+                    r"ut ab h(?:oc|ac) famul(?:o|a) Dei N\.,",
+                    r"ad Ecclesiae sinum recurrit,",
+                    r"festinus discedas\.",
+                    r"virtute Spiritus Sancti,",
+                    r"imaginem suam fecit\.",
+                    r"Cruci suae subiugavit\.",
+                    r"animas ad lucem perduxit\.",
+                    r"sit tibi formido imago Dei \(in fronte\)\.",
+                    r"Christo in homine habitare\.",
+                    r"Imperat tibi Deus\.",
+                    r"Imperat tibi Deus Spiritus Sanctus\.",
+                    r"Imperat tibi sacramentum crucis\.",
+                    r"ceterorum Sanctorum\.",
+                    r"Imperat tibi continentia Confessorum\.",
+                    r"christianae fidei mysteriorum virtus\.",
+                    r"innocentium persecutor\.",
+                    r"de operibus tuis:",
+                    r"vasa tua diripuit:",
+                    r"Quid temerarie detrectas\?",
+                ), (
+                    r"Reus es omnipotenti Deo",
+                    r"Reus es Filio eius",
+                    r"Reus es humano generi",
+                ))
+            elif section["titleEn"] == "Prayer I":
+                en = semantic_reflow(" ".join(en), 13, (
+                    r"image:",
+                    r"unclean spirit,",
+                    r"horror of dread,",
+                    r"confounds with terror,",
+                    r"power of the devil,",
+                    r"flee far away:",
+                    r"safe in soul and body\.",
+                    r"the possessed\.",
+                    r"strengthen the heart\.",
+                    r"power vanish\.",
+                    r"flee terrified,",
+                    r"sincere in mind,",
+                ))
+                la = semantic_reflow(" ".join(la), 13, (
+                    r"formasti:",
+                    r"spiritus appetitur,",
+                    r"circumvolat,",
+                    r"terrore conturbat,",
+                    r"virtutem diaboli,",
+                    r"tentator aufugiat:",
+                    r"et corpore\.",
+                    r"pectore daemoniaci\.",
+                    r"Tu cor confirmes\.",
+                    r"tentamenta evanescant\.",
+                    r"terri(?:tus|ta) aufugiat,",
+                    r"mente sincer(?:us|a),",
+                ))
+            elif section["titleEn"] == "Preparatory Prayer":
+                en = semantic_reflow(" ".join(en), 3, (
+                    r"Let us pray\.",
+                ), (r"R\. Amen\.",))
+                la = semantic_reflow(" ".join(la), 3, (
+                    r"Oremus\.",
+                ), (r"R\. Amen\.",))
+            elif section["titleEn"] == "Prayer II":
+                en = semantic_reflow(" ".join(en), len(la), suffix_markers=(
+                    r"Through Christ our Lord\.",
+                    r"R\. Amen\.",
+                ))
+                la = semantic_reflow(" ".join(la), len(la), suffix_markers=(
+                    r"Per Christum Dominum nostrum\.",
+                    r"R\. Amen\.",
+                ))
+            elif section["titleEn"] == "Prayer III":
+                en = semantic_reflow(" ".join(en), 3, (
+                    r"Let us pray\.",
+                ), (r"R\. Amen\.",))
+                la = semantic_reflow(" ".join(la), 3, (
+                    r"Oremus\.",
+                ), (r"R\. Amen\.",))
+            elif "Magnificat" in section["titleEn"]:
+                en = semantic_reflow(" ".join(en), 11, (
+                    r"My Saviour\.",
+                    r"call me blessed\.",
+                    r"and holy is his name\.",
+                    r"to them that fear him\.",
+                    r"the conceit of their heart\.",
+                    r"the humble\.",
+                    r"empty away\.",
+                    r"being mindful of his mercy\.",
+                    r"to his seed for ever\.",
+                ), (
+                    r"Glory be to the Father",
+                    r"As it was in the beginning",
+                ))
+                la = semantic_reflow(" ".join(la), 11, (
+                    r"Deo salutari meo\.",
+                    r"omnes generationes\.",
+                    r"sanctum nomen eius\.",
+                    r"timentibus eum\.",
+                    r"cordis sui\.",
+                    r"humiles\.",
+                    r"inanes\.",
+                    r"misericordiae suae\.",
+                    r"in saecula\.",
+                ), (
+                    r"Gloria Patri",
+                    r"Sicut erat in principio",
+                ))
+            elif re.search(r"(?:John 1:|Alternative [1-5] ·)", section["titleEn"]):
+                range_match = re.search(r":(\d+)([a-z]?)–(\d+)", section["titleEn"], re.IGNORECASE)
+                if range_match:
+                    first = int(range_match.group(1))
+                    last = int(range_match.group(3))
+                    suffix = range_match.group(2).lower()
+                    verse_numbers = [f"{first}{suffix}"] + [
+                        str(value) for value in range(first + 1, last + 1)
+                    ]
+                    en = split_numbered_verses(en, verse_numbers)
+                    la = split_numbered_verses(la, verse_numbers)
             elif section["titleEn"] == "Sub tuum praesidium":
                 en = split_before_final_amen(" ".join(en))
                 la = split_before_final_amen(" ".join(la))
@@ -231,7 +783,8 @@ def align_item(item):
                     )
                     if preferred_count != len(la):
                         la = split_rows(" ".join(la), preferred_count)
-                    en = split_rows(" ".join(en), len(la))
+                    if len(en) != len(la):
+                        en = split_rows(" ".join(en), len(la))
             elif en:
                 raise ValueError(f"{section['titleEn']} has English without Latin")
             lines["en"], lines["la"] = en, la
