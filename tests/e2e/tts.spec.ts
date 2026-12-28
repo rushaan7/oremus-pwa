@@ -589,3 +589,15 @@ test("multi-pack offline audio progress, essential playback highlight, ref-count
   );
   expect(errors).toEqual([]);
 });
+
+test("rites detail shows the listen bar", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/prayers");
+  await page.getByRole("button", { name: "Blessings & Rites" }).click();
+  await expect(page.getByRole("link", { name: /Blessing of Water/ })).toBeVisible();
+  for (const slug of ["blessing-of-water", "prayers-for-dying", "table-blessings"]) {
+    await page.goto(`/prayers/${slug}`);
+    await expect(page.getByTestId("listen-bar")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Listen|Play/ }).first()).toBeVisible();
+  }
+});

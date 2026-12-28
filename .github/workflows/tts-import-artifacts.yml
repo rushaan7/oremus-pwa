@@ -199,7 +199,8 @@ jobs:
                   lang, voice = clip.get("lang"), clip.get("voice")
                   if voices.get(lang) != voice:
                       fail(f"{pack}/{clip_id}: unexpected lang/voice {lang}/{voice}")
-                  if not (isinstance(clip.get("bytes"), int) and clip["bytes"] > 0 and re.fullmatch(r"[0-9a-f]{64}", clip.get("textHash") or "") and re.fullmatch(r"[0-9a-f]{64}", clip.get("sha256") or "")): fail(f"{pack}/{clip_id}: canonicalClip fields missing/invalid (bytes/textHash/sha256)"); basename = pathlib.Path(clip.get("file") or "").name
+                  if not (isinstance(clip.get("bytes"), int) and clip["bytes"] > 0 and re.fullmatch(r"[0-9a-f]{64}", clip.get("textHash") or "") and re.fullmatch(r"[0-9a-f]{64}", clip.get("sha256") or "")): fail(f"{pack}/{clip_id}: canonicalClip fields missing/invalid (bytes/textHash/sha256)")
+                  basename = pathlib.Path(clip.get("file") or "").name
                   if not re.fullmatch(r"[0-9a-f]{16}-[0-9a-f]{12}\.mp3", basename):
                       fail(f"{pack}/{clip_id}: unexpected clip file {clip.get('file')!r}")
                   if basename != f"{clip['textHash'][:16]}-{clip['sha256'][:12]}.mp3" or clip_id != basename[:-4]:
