@@ -37,22 +37,22 @@ export function BilingualBlock({ lines, activeLine = -1 }: { lines: BilingualLin
   if (languageMode === "en") {
     return (
       <div className="space-y-2.5">
-        {(lines.en.length ? lines.en : lines.la).map((line, i) => (
+        {(lines.en.length ? lines.en : lines.la).map((line, i) => line ? (
           <p key={i} lang="en" data-active-line={i === activeLine || undefined} className={`prayer-prose ${i === activeLine ? "rounded bg-elevated px-1 -mx-1" : ""}`}>
             <ChantText text={clean(line)} />
           </p>
-        ))}
+        ) : null)}
       </div>
     );
   }
   if (languageMode === "la") {
     return (
       <div className="space-y-2.5">
-        {lines.la.map((line, i) => (
+        {lines.la.map((line, i) => line ? (
           <p key={i} lang="la" data-active-line={i === activeLine || undefined} className={`prayer-prose ${i === activeLine ? "rounded bg-elevated px-1 -mx-1" : ""}`}>
             <ChantText text={clean(la(line))} />
           </p>
-        ))}
+        ) : null)}
       </div>
     );
   }

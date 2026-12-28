@@ -15,6 +15,7 @@ import {
   type SegmentedOption,
 } from "@/components/ui/SegmentedToggle";
 import type { LanguageMode } from "@/types";
+import { resolveSectionLines, type RiteGender } from "@/lib/treasury/gender";
 import { BilingualBlock } from "./BilingualBlock";
 import CueListenBar from "@/components/tts/CueListenBar";
 
@@ -241,8 +242,11 @@ export function TreasuryIndex({
 
 export function TreasuryDetail({ slug }: { slug: string }) {
   const [activeLine, setActiveLine] = useState(-1);
+  // Ephemeral only: never persisted, put in the URL, or sent anywhere.
+  const [gender, setGender] = useState<RiteGender>("male");
+  const [personName, setPersonName] = useState("");
   const pack = useTreasury();
-  const item = pack?.items.find((i) => i.slug === slug); const audioPack = item ? TREASURY_AUDIO_PACKS[item.category] : undefined; const displayRows = useMemo(() => { const build = (lang: "en" | "la") => item?.sections.flatMap((section, sectionIndex) => (section.lines[lang] ?? []).map((text, line) => ({ section: sectionIndex, line, text }))) ?? []; return { en: build("en"), la: build("la") }; }, [item]); const activeRow = displayRows.en[activeLine] ?? displayRows.la[activeLine];
+  const item = pack?.items.find((i) => i.slug === slug); const audioPack = item && item.slug !== 'rite-major-exorcism' ? TREASURY_AUDIO_PACKS[item.category] : undefined; const displayRows = useMemo(() => { const build = (lang: "en" | "la") => item?.sections.flatMap((section, sectionIndex) => (section.lines[lang] ?? []).map((text, line) => ({ section: sectionIndex, line, text }))) ?? []; return { en: build("en"), la: build("la") }; }, [item]); const activeRow = displayRows.en[activeLine] ?? displayRows.la[activeLine];
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
@@ -276,6 +280,40 @@ export function TreasuryDetail({ slug }: { slug: string }) {
         </PaperCard>
       ) : (
         <div className="space-y-4">
+          {item.slug === "rite-major-exorcism" ? (
+            <div className="flex flex-wrap items-center gap-2" aria-label="Gender and name">
+              <SegmentedToggle
+                label="Gender"
+                value={gender}
+                options={[
+                  { value: "male", label: "Male" },
+                  { value: "female", label: "Female" },
+                ]}
+                onChange={setGender}
+                compact
+              />
+              <input
+                type="text"
+                value={personName}
+                onChange={(event) => setPersonName(event.target.value)}
+                placeholder="Name (optional — replaces N.)"
+                aria-label="Name (optional — replaces N.)"
+                autoComplete="off"
+                autoCapitalize="words"
+                className="min-h-11 min-w-[190px] flex-1 rounded-full border border-hairline bg-transparent px-4 text-sm text-ink placeholder:text-muted"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setGender("male");
+                  setPersonName("");
+                }}
+                className="min-h-11 rounded-full border border-hairline px-4 text-sm text-muted"
+              >
+                Clear
+              </button>
+            </div>
+          ) : null}
           {item.category === "essential" ? (
             CORE_PRAYER_SLUGS.has(item.slug) ? (
               <CueListenBar
@@ -289,24 +327,35 @@ export function TreasuryDetail({ slug }: { slug: string }) {
               <CueListenBar
                 packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }}
                 cuePrefix={(language) => `cue:essential:${item.slug}:${language}:`} mode="lines" title={item.titleEn} onActiveStep={setActiveLine} /> ) ) : audioPack ? ( <CueListenBar packIds={{ en: `${audioPack}-en`, la: `${audioPack}-la` }} cuePrefix={() => `cue:${audioPack}:${item.slug}-`} mode="occurrence" occurrence={{ pack: audioPack, slug: item.slug, rows: displayRows }} title={item.titleEn} onActiveStep={setActiveLine} /> ) : null}
-          {item.sections.map((section, i) => (
-            <PaperCard key={i} padding="lg" className="space-y-4">
+          {item.sections.map((section, i) => {
+            const heading = (
               <div className="border-b border-hairline pb-3">
-                <h2 className="font-serif text-xl font-normal text-ink">
-                  {section.titleEn}
-                </h2>
+                <h2 className="font-serif text-xl font-normal text-ink">{section.titleEn}</h2>
                 {section.titleLa && section.titleLa !== section.titleEn ? (
-                  <p lang="la" className="text-sm italic text-muted">
-                    {section.titleLa}
-                  </p>
+                  <p lang="la" className="text-sm italic text-muted">{section.titleLa}</p>
                 ) : null}
-                {section.rubricEn ? (
-                  <RubricText className="mt-2 block">{section.rubricEn}</RubricText>
-                ) : null}
+                {section.rubricEn ? <RubricText className="mt-2 block">{section.rubricEn}</RubricText> : null}
               </div>
-              <BilingualBlock lines={section.lines} activeLine={audioPack ? (activeRow?.section === i ? activeRow.line : -1) : i === 0 ? activeLine : -1} />
-            </PaperCard>
-          ))}
+            );
+            const body = (
+              <BilingualBlock lines={resolveSectionLines(section, gender, personName)} activeLine={audioPack ? (activeRow?.section === i ? activeRow.line : -1) : i === 0 ? activeLine : -1} />
+            );
+            return (
+              <PaperCard key={i} padding="lg" className="space-y-4">
+                {section.collapsible ? (
+                  <details data-optional-section="true">
+                    <summary className="cursor-pointer font-serif text-xl font-normal text-ink">
+                      {section.titleEn}
+                      {section.optional ? <span className="ml-2 align-middle text-sm italic text-muted">(optional)</span> : null}
+                    </summary>
+                    <div className="mt-3 space-y-4">{heading}{body}</div>
+                  </details>
+                ) : (
+                  <>{heading}{body}</>
+                )}
+              </PaperCard>
+            );
+          })}
         </div>
       )}
     </div>

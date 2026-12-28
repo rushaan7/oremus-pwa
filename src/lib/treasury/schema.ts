@@ -6,7 +6,13 @@ export const TreasurySectionSchema = z.object({
   titleLa: z.string().optional(),
   rubricEn: z.string().optional(),
   rubricLa: z.string().optional(),
+  collapsible: z.boolean().optional(),
+  optional: z.boolean().optional(),
   lines: BilingualLinesSchema,
+  // Structured gender variants (Rite of Major Exorcism); lines is the male variant.
+  variants: z
+    .object({ male: BilingualLinesSchema, female: BilingualLinesSchema })
+    .optional(),
   psalmRef: z.string().optional(),
 });
 
@@ -45,6 +51,7 @@ export const TreasuryPackSchema = z.object({
   readingsIndex: z.array(ReadingIndexEntrySchema),
 });
 
+export type TreasurySection = z.infer<typeof TreasurySectionSchema>;
 export type TreasuryItem = z.infer<typeof TreasuryItemSchema>;
 export type TreasuryPack = z.infer<typeof TreasuryPackSchema>;
 export type ReadingIndexEntry = z.infer<typeof ReadingIndexEntrySchema>;

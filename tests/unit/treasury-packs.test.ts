@@ -208,6 +208,7 @@ describe("occurrence cues", () => {
           cues: pack.cues,
           texts: pack.texts,
         });
+        if (item.slug === 'rite-major-exorcism') continue; // PR6a text-only, no manifest
         expect(queue.length, `${item.slug}:${lang} cues=${Object.keys(pack.cues ?? {}).length}`).toBe(rows.length);
         expect(queue.map((s) => s.rowIndex)).toEqual(rows.map((_: unknown, i: number) => i));
         checked += 1;
@@ -257,5 +258,28 @@ describe('treasury manifest timing fields', () => {
 describe("rites listen-bar wiring", () => {
   it("maps the rite category to the rites pack", () => {
     expect(TREASURY_AUDIO_PACKS.rite).toBe("rites");
+  });
+});
+
+describe('rite of major exorcism (PR6a text-only)', () => {
+  it('has 12 steps, rubric-only step 6 and collapsible optionals, with no audio manifest entry', () => {
+    const pack = JSON.parse(readFileSync('public/data/treasury/treasury-pack.json', 'utf8'));
+    const item = pack.items.find((i: { slug: string }) => i.slug === 'rite-major-exorcism');
+    expect(item?.category).toBe('rite');
+    const stepTitles = item.sections.map((s: { titleEn: string }) => s.titleEn).filter((t: string) => t.startsWith('Step '));
+    expect(stepTitles).toHaveLength(12);
+    const step6 = item.sections.find((s: { titleEn: string }) => s.titleEn.startsWith('Step 6'));
+    expect(step6.lines.en).toEqual([]);
+    expect(step6.rubricEn).toBeTruthy();
+    const collapsible = item.sections.filter((s: { collapsible?: boolean }) => s.collapsible);
+    expect(collapsible.length).toBeGreaterThanOrEqual(12);
+    expect(collapsible.every((s: { optional?: boolean }) => s.optional)).toBe(true);
+    for (const section of item.sections) {
+      expect(section.lines.en.length).toBe(section.lines.la.length);
+      if (section.rubricEn) expect(section.lines.en.join(' ')).not.toContain(section.rubricEn);
+    }
+    const all = JSON.stringify(item);
+    for (const token of ['Praecipio tibi', 'Oratio I', 'Domnum', 'adiutorio', 'Reppelle']) expect(all).toContain(token);
+    expect(readFileSync('src/lib/tts/manifest-rites.json', 'utf8')).not.toContain('rite-major-exorcism');
   });
 });
