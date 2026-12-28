@@ -7,7 +7,7 @@ psalms / gospel alternatives / canticle. It does not touch MP3s, TTS
 manifests, the G2P lexicon or sanitize rules.
 
 Usage: python3 scripts/ingest_major_exorcism.py [source.txt] [pack.json]
-Defaults: rite-major-exorcism.txt and public/data/treasury/treasury-pack.json
+If source.txt is absent, re-align the existing rite in pack.json instead.
 """
 import json, re, sys
 from pathlib import Path
@@ -110,6 +110,111 @@ def paras(block):
 
 def lines_of(block):
     return [norm_space(l) for l in block if l.strip()]
+
+def split_rows(text, count):
+    """Split existing text at balanced word boundaries, preferring punctuation."""
+    words = norm_space(text).split()
+    if not count:
+        return []
+    if len(words) < count:
+        raise ValueError(f"cannot split {len(words)} words into {count} rows")
+    rows = []
+    start = 0
+    remaining_chars = sum(map(len, words)) + len(words) - 1
+    for row_index in range(count - 1):
+        remaining_rows = count - row_index
+        latest = len(words) - (remaining_rows - 1)
+        target = remaining_chars / remaining_rows
+        candidates = []
+        chars = 0
+        for end in range(start + 1, latest + 1):
+            chars += len(words[end - 1]) + (1 if end > start + 1 else 0)
+            last = words[end - 1]
+            punctuation_cost = (
+                0 if re.search(r"[.!?]$", last) else
+                10 if re.search(r"[;:]$", last) else
+                25 if last.endswith(",") else 60
+            )
+            if chars <= 450:
+                candidates.append((abs(chars - target) + punctuation_cost, end, chars))
+        if not candidates:
+            raise ValueError("unable to split text into rows of at most 450 characters")
+        _, end, used = min(candidates)
+        rows.append(" ".join(words[start:end]))
+        start = end
+        remaining_chars -= used + 1
+    rows.append(" ".join(words[start:]))
+    if any(len(row) > 450 for row in rows):
+        raise ValueError("reflow produced a row longer than 450 characters")
+    return rows
+
+def combine_litany_rows(lines):
+    """Combine complete litany sentences, including source-wrapped clauses."""
+    source = [norm_space(line) for line in lines if line and line.strip()]
+    rows = []
+    pending = []
+    for line in source:
+        pending.append(line)
+        if re.search(r"[.!?][”\"]?$", line):
+            rows.append(" ".join(pending))
+            pending = []
+    if pending:
+        rows.append(" ".join(pending))
+    return rows
+
+def split_at_markers(text, markers):
+    rows = []
+    start = 0
+    for marker in markers:
+        match = re.search(marker, text[start:], flags=re.IGNORECASE)
+        if not match:
+            raise ValueError(f"missing alignment boundary {marker!r}")
+        end = start + match.end()
+        rows.append(norm_space(text[start:end]))
+        start = end
+    rows.append(norm_space(text[start:]))
+    return rows
+
+def align_item(item):
+    for section in item["sections"]:
+        variants = section.get("variants")
+        line_sets = variants.values() if variants else (section["lines"],)
+        for lines in line_sets:
+            en = [norm_space(line) for line in lines["en"] if line and line.strip()]
+            la = [norm_space(line) for line in lines["la"] if line and line.strip()]
+            if section["titleEn"].startswith("Step 3 · The Litany"):
+                en_groups = combine_litany_rows(en)
+                la_groups = combine_litany_rows(la)
+                if len(la_groups) != len(en_groups):
+                    raise ValueError(
+                        f"litany groups differ unexpectedly: EN {len(en_groups)}, LA {len(la_groups)}"
+                    )
+                en = en_groups
+                la = la_groups
+            elif la:
+                pater_markers_en = [r"name;", r"heaven\.", r"us;"]
+                pater_markers_la = [r"tuum;", r"terra\.", r"nostris;"]
+                if (
+                    section["titleEn"].startswith("Step 8 ·") and
+                    all(re.search(marker, " ".join(en), re.IGNORECASE) for marker in pater_markers_en) and
+                    all(re.search(marker, " ".join(la), re.IGNORECASE) for marker in pater_markers_la)
+                ):
+                    en = split_at_markers(" ".join(en), pater_markers_en)
+                    la = split_at_markers(" ".join(la), pater_markers_la)
+                else:
+                    preferred_count = (
+                        2 if section["titleEn"].startswith("Step 12 ·") or
+                             section["titleEn"] == "Glory Be" else
+                        len(la)
+                    )
+                    if preferred_count != len(la):
+                        la = split_rows(" ".join(la), preferred_count)
+                    en = split_rows(" ".join(en), len(la))
+            elif en:
+                raise ValueError(f"{section['titleEn']} has English without Latin")
+            lines["en"], lines["la"] = en, la
+        if variants:
+            section["lines"] = variants["male"]
 
 def align(la_block, en_block):
     la_p, en_p = paras(la_block), paras(en_block)
@@ -271,18 +376,29 @@ def build_item(text):
                 section["collapsible"] = True
                 section["optional"] = True
             sections.append(section)
-    return {
+    item = {
         "slug": SLUG, "category": "rite",
         "titleEn": "Rite of Major Exorcism", "titleLa": "De exorcismo maiore",
         "descriptionEn": "The twelve steps of the Rituale Romanum rite of major exorcism, in Latin and English.",
         "tags": ["exorcism", "rituale", "major exorcism"],
         "sections": sections,
     }
+    align_item(item)
+    return item
 
 def main(argv):
     src = Path(argv[1]) if len(argv) > 1 else Path("rite-major-exorcism.txt")
     pack_path = Path(argv[2]) if len(argv) > 2 else Path("public/data/treasury/treasury-pack.json")
-    item = build_item(src.read_text(encoding="utf-8"))
+    if src.is_file():
+        item = build_item(src.read_text(encoding="utf-8"))
+    else:
+        pack = json.loads(pack_path.read_text(encoding="utf-8"))
+        item = next(i for i in pack["items"] if i["slug"] == SLUG)
+        align_item(item)
+        pack_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        rows = sum(len(s["lines"]["en"]) for s in item["sections"])
+        print(f"{SLUG}: {len(item['sections'])} sections, {rows} aligned rows -> {pack_path}")
+        return
     pack = json.loads(pack_path.read_text(encoding="utf-8"))
     items = [i for i in pack["items"] if i["slug"] != SLUG]
     # keep rites together: insert after the last existing rite
