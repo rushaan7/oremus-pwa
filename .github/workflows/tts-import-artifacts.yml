@@ -110,7 +110,7 @@ jobs:
               digest = hashlib.sha256(path.read_bytes()).hexdigest()
               if digest != entry["sha256"]:
                   sys.exit(f"::error::Shipped clip {entry['file']} sha256 {digest} != manifest {entry['sha256']}")
-              snapshot.setdefault(pathlib.Path(entry["file"]).name, digest)
+              snapshot.setdefault(entry["file"], digest)
           out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "committed-1389-snapshot.json"
           out.write_text(json.dumps({"clips": 1389, "rawEntries": len(entries), "uniqueFiles": len(unique_files), "physicalMp3": len(physical_files), "files": snapshot}, indent=2, sort_keys=True) + "\n")
           print(f"Snapshotted committed clips rawEntries={len(entries)} uniqueFiles={len(unique_files)} physicalMp3={len(physical_files)} crossSharedExtra={len(entries)-len(unique_files)} missing=0 orphan=0 ({len(snapshot)} files) to {out}")

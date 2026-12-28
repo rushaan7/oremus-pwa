@@ -488,8 +488,13 @@ export default function OfflineAudioPanel() {
         label="Rosary Extras (Litany of Loreto)"
         packIds={{ en: "rosary-extras-en", la: "rosary-extras-la" }}
       />
-      <PackGroup
-        label="Essential Prayers" packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }} /> <PackGroup label="Confession" packIds={{ en: "confession-en", la: "confession-la" }} /> <PackGroup label="Eucharistic Adoration" packIds={{ en: "eucharistic-en", la: "eucharistic-la" }} /> <PackGroup label="Stations of the Cross" packIds={{ en: "stations-en", la: "stations-la" }} /> <PackGroup label="Litanies" packIds={{ en: "litanies-en", la: "litanies-la" }} /> <PackGroup label="Blessings & Rites" packIds={{ en: "rites-en", la: "rites-la" }} />
+      <PackGroup label="Essential Prayers" packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }} />
+      <PackGroup label="Confession" packIds={{ en: "confession-en", la: "confession-la" }} />
+      <PackGroup label="Eucharistic Adoration" packIds={{ en: "eucharistic-en", la: "eucharistic-la" }} />
+      <PackGroup label="Stations of the Cross" packIds={{ en: "stations-en", la: "stations-la" }} />
+      <PackGroup label="Litanies" packIds={{ en: "litanies-en", la: "litanies-la" }} />
+      <PackGroup label="Blessings & Rites" packIds={{ en: "rites-en", la: "rites-la" }} />
+      <PackGroup label="Rite of Major Exorcism" packIds={{ en: "exorcism-en", la: "exorcism-la" }} />
     </div>
   );
 }

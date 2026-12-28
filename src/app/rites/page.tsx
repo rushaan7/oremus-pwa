@@ -23,8 +23,7 @@ export default function RitesPage() {
           slugs: ["blessing-of-sick", "prayers-for-dying"],
         },
         { label: "Dead", slugs: ["office-of-dead"] },
-          { label: "Exorcism", slugs: ["rite-major-exorcism"] },
-          { label: "Exorcism", slugs: ["rite-major-exorcism"] },
+        { label: "Exorcism", slugs: ["rite-major-exorcism"] },
       ]}
     />
   );

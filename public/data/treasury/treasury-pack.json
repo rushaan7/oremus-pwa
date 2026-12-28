@@ -4180,7 +4180,9 @@
           "lines": {
             "en": [],
             "la": []
-          }
+          },
+          "collapsible": true,
+          "optional": true
         },
         {
           "titleEn": "Step 7 · Profession of Faith and Baptismal Renunciation",
