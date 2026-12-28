@@ -40,6 +40,26 @@ class MajorExorcismIngestTest(unittest.TestCase):
                          'Iesu Domnum adiutorio eius Reppelle')
         self.assertEqual(norm_text('O Jesu', 'en'), 'O Jesus')
 
+    def test_sub_tuum_splits_final_amen_without_changing_words(self):
+        item = {'sections': [{
+            'titleEn': 'Sub tuum praesidium',
+            'lines': {
+                'en': ['We fly to thy patronage, O holy Mother of God; despise not our petitions in our necessities, but deliver us always from all dangers, O glorious and blessed Virgin. Amen.'],
+                'la': ['Sub tuum praesidium confugimus, Sancta Dei Genetrix. Nostras deprecationes ne despicias in necessitatibus nostris, sed a periculis cunctis libera nos semper, Virgo gloriosa et benedicta. Amen.'],
+            },
+        }]}
+        before = {
+            lang: words(item['sections'][0]['lines'][lang])
+            for lang in ('en', 'la')
+        }
+        align_item(item)
+        lines = item['sections'][0]['lines']
+        self.assertEqual(lines['en'][-1], 'Amen.')
+        self.assertEqual(lines['la'][-1], 'Amen.')
+        self.assertEqual(len(lines['en']), len(lines['la']))
+        for lang in ('en', 'la'):
+            self.assertEqual(words(lines[lang]), before[lang])
+
     def test_litany_combines_calls_and_keeps_standalone_response(self):
         self.assertEqual(combine_litany_rows(['Invocation,', 'response.', 'Kyrie, eleison.']),
                          ['Invocation, response.', 'Kyrie, eleison.'])

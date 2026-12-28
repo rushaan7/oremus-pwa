@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { TreasuryPackSchema } from "@/lib/treasury/schema";
+import { sanitizeSpeakable } from "../../scripts/tts/sanitize";
 
 const pack = TreasuryPackSchema.parse(
   JSON.parse(readFileSync("public/data/treasury/treasury-pack.json", "utf8")),
@@ -18,22 +19,26 @@ const manifestFiles = [
 ];
 type ManifestClip = { textHash: string };
 type ManifestData = {
-  packs?: Record<string, { clips: Record<string, ManifestClip> }>;
-  clips?: Record<string, ManifestClip>;
+  packs?: Record<string, { language: string; clips: Record<string, ManifestClip> }>;
+  clips?: Record<string, ManifestClip & { lang: string }>;
 };
-const manifestHashes = new Set(
-  manifestFiles.flatMap((file) => {
+const manifestHashes: Record<string, Set<string>> = { en: new Set(), la: new Set() };
+for (const file of manifestFiles) {
     const manifest = JSON.parse(
       readFileSync(`src/lib/tts/${file}`, "utf8"),
     ) as ManifestData;
-    return manifest.packs
-      ? Object.values(manifest.packs).flatMap((pack) =>
-          Object.values(pack.clips).map((clip) => clip.textHash),
-        )
-      : Object.values(manifest.clips ?? {}).map((clip) => clip.textHash);
-  }),
-);
+    if (manifest.packs) {
+      for (const pack of Object.values(manifest.packs))
+        for (const clip of Object.values(pack.clips))
+          manifestHashes[pack.language]!.add(clip.textHash);
+    } else {
+      for (const clip of Object.values(manifest.clips ?? {}))
+        manifestHashes[clip.lang]!.add(clip.textHash);
+    }
+}
 const hash = (text: string) => createHash("sha256").update(text).digest("hex");
+const isReused = (lang: string, text: string) =>
+  manifestHashes[lang]!.has(hash(sanitizeSpeakable(text) ?? text));
 const rite = pack.items.find((item) => item.slug === "rite-major-exorcism")!;
 const section = (part: string) =>
   rite.sections.find((item) => item.titleEn === part) ??
@@ -92,6 +97,12 @@ describe("Rite of Major Exorcism alignment", () => {
     expect(section("Step 12").lines.la).toHaveLength(2);
     expect(section("Glory Be").lines.en).toHaveLength(2);
     expect(section("Glory Be").lines.la).toHaveLength(2);
+    expect(section("Sub tuum praesidium").lines.en).toHaveLength(2);
+    expect(section("Sub tuum praesidium").lines.la).toHaveLength(2);
+    expect(section("Sub tuum praesidium").lines.en[1]).toBe("Amen.");
+    expect(section("Sub tuum praesidium").lines.la[1]).toBe("Amen.");
+    expect(section("Prayer to Saint Michael").lines.en).toHaveLength(4);
+    expect(section("Prayer to Saint Michael").lines.la).toHaveLength(4);
   });
 
   it("preserves curated spellings and the six male-base gender variants", () => {
@@ -109,12 +120,20 @@ describe("Rite of Major Exorcism alignment", () => {
       expect(item.lines).toEqual(item.variants!.male);
   });
 
-  it("keeps exact-reuse prayer rows identical to existing manifest text hashes", () => {
+  it("uses sanitized, language-specific manifest hashes for exact prayer reuse", () => {
     const sign = section("Sign of the Cross");
-    expect(manifestHashes.has(hash(sign.lines.la[0]!))).toBe(true);
+    expect(isReused("la", sign.lines.la[0]!)).toBe(true);
+    expect(isReused("en", sign.lines.en[0]!)).toBe(false);
+    for (const line of section("Step 8").lines.la)
+      expect(isReused("la", line)).toBe(false);
+    for (const line of section("Profession of Faith").lines.la)
+      expect(isReused("la", line)).toBe(false);
     const gloria = section("Glory Be");
     for (const line of gloria.lines.la)
-      expect(manifestHashes.has(hash(line))).toBe(true);
-    expect(manifestHashes.has(hash(section("Step 12").lines.la[1]!))).toBe(true);
+      expect(isReused("la", line)).toBe(true);
+    expect(isReused("la", section("Step 12").lines.la[1]!)).toBe(true);
+    expect(isReused("en", section("Step 12").lines.en[1]!)).toBe(true);
+    expect(isReused("en", section("Sub tuum praesidium").lines.en[0]!)).toBe(true);
+    expect(isReused("la", section("Sub tuum praesidium").lines.la[1]!)).toBe(true);
   });
 });

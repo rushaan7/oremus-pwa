@@ -172,8 +172,16 @@ def split_at_markers(text, markers):
         end = start + match.end()
         rows.append(norm_space(text[start:end]))
         start = end
-    rows.append(norm_space(text[start:]))
+    remainder = norm_space(text[start:])
+    if remainder:
+        rows.append(remainder)
     return rows
+
+def split_before_final_amen(text):
+    match = re.fullmatch(r"(.*\.)\s+(Amen\.)", norm_space(text), re.IGNORECASE)
+    if not match:
+        return [norm_space(text)]
+    return [match.group(1), match.group(2)]
 
 def align_item(item):
     for section in item["sections"]:
@@ -191,6 +199,20 @@ def align_item(item):
                     )
                 en = en_groups
                 la = la_groups
+            elif section["titleEn"] == "Sub tuum praesidium":
+                en = split_before_final_amen(" ".join(en))
+                la = split_before_final_amen(" ".join(la))
+                if len(en) != len(la):
+                    raise ValueError("Sub tuum English and Latin final Amen rows differ")
+            elif section["titleEn"].startswith("Prayer to Saint Michael"):
+                en = split_at_markers(" ".join(en), [
+                    r"battle\.", r"devil\.", r"souls\.", r"Amen\.",
+                ])
+                la = split_at_markers(" ".join(la), [
+                    r"proelio;", r"praesidium\.", r"detrude\.", r"Amen\.",
+                ])
+                if len(en) != len(la):
+                    raise ValueError("Saint Michael English and Latin clause rows differ")
             elif la:
                 pater_markers_en = [r"name;", r"heaven\.", r"us;"]
                 pater_markers_la = [r"tuum;", r"terra\.", r"nostris;"]
