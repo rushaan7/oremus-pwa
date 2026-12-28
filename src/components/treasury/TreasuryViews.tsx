@@ -242,7 +242,7 @@ export function TreasuryIndex({
 export function TreasuryDetail({ slug }: { slug: string }) {
   const [activeLine, setActiveLine] = useState(-1);
   const pack = useTreasury();
-  const item = pack?.items.find((i) => i.slug === slug); const audioPack = item ? TREASURY_AUDIO_PACKS[item.category] : undefined; const displayRows = useMemo(() => { const build = (lang: "en" | "la") => item?.sections.flatMap((section, sectionIndex) => (section.lines[lang] ?? []).map((text, line) => ({ section: sectionIndex, line, text }))) ?? []; return { en: build("en"), la: build("la") }; }, [item]); const activeRow = displayRows.en[activeLine] ?? displayRows.la[activeLine];
+  const item = pack?.items.find((i) => i.slug === slug); const audioPack = item && item.slug !== 'rite-major-exorcism' ? TREASURY_AUDIO_PACKS[item.category] : undefined; const displayRows = useMemo(() => { const build = (lang: "en" | "la") => item?.sections.flatMap((section, sectionIndex) => (section.lines[lang] ?? []).map((text, line) => ({ section: sectionIndex, line, text }))) ?? []; return { en: build("en"), la: build("la") }; }, [item]); const activeRow = displayRows.en[activeLine] ?? displayRows.la[activeLine];
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
@@ -289,24 +289,35 @@ export function TreasuryDetail({ slug }: { slug: string }) {
               <CueListenBar
                 packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }}
                 cuePrefix={(language) => `cue:essential:${item.slug}:${language}:`} mode="lines" title={item.titleEn} onActiveStep={setActiveLine} /> ) ) : audioPack ? ( <CueListenBar packIds={{ en: `${audioPack}-en`, la: `${audioPack}-la` }} cuePrefix={() => `cue:${audioPack}:${item.slug}-`} mode="occurrence" occurrence={{ pack: audioPack, slug: item.slug, rows: displayRows }} title={item.titleEn} onActiveStep={setActiveLine} /> ) : null}
-          {item.sections.map((section, i) => (
-            <PaperCard key={i} padding="lg" className="space-y-4">
+          {item.sections.map((section, i) => {
+            const heading = (
               <div className="border-b border-hairline pb-3">
-                <h2 className="font-serif text-xl font-normal text-ink">
-                  {section.titleEn}
-                </h2>
+                <h2 className="font-serif text-xl font-normal text-ink">{section.titleEn}</h2>
                 {section.titleLa && section.titleLa !== section.titleEn ? (
-                  <p lang="la" className="text-sm italic text-muted">
-                    {section.titleLa}
-                  </p>
+                  <p lang="la" className="text-sm italic text-muted">{section.titleLa}</p>
                 ) : null}
-                {section.rubricEn ? (
-                  <RubricText className="mt-2 block">{section.rubricEn}</RubricText>
-                ) : null}
+                {section.rubricEn ? <RubricText className="mt-2 block">{section.rubricEn}</RubricText> : null}
               </div>
+            );
+            const body = (
               <BilingualBlock lines={section.lines} activeLine={audioPack ? (activeRow?.section === i ? activeRow.line : -1) : i === 0 ? activeLine : -1} />
-            </PaperCard>
-          ))}
+            );
+            return (
+              <PaperCard key={i} padding="lg" className="space-y-4">
+                {section.collapsible ? (
+                  <details data-optional-section="true">
+                    <summary className="cursor-pointer font-serif text-xl font-normal text-ink">
+                      {section.titleEn}
+                      {section.optional ? <span className="ml-2 align-middle text-sm italic text-muted">(optional)</span> : null}
+                    </summary>
+                    <div className="mt-3 space-y-4">{heading}{body}</div>
+                  </details>
+                ) : (
+                  <>{heading}{body}</>
+                )}
+              </PaperCard>
+            );
+          })}
         </div>
       )}
     </div>

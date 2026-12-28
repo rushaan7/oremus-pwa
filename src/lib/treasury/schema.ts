@@ -6,6 +6,8 @@ export const TreasurySectionSchema = z.object({
   titleLa: z.string().optional(),
   rubricEn: z.string().optional(),
   rubricLa: z.string().optional(),
+  collapsible: z.boolean().optional(),
+  optional: z.boolean().optional(),
   lines: BilingualLinesSchema,
   psalmRef: z.string().optional(),
 });

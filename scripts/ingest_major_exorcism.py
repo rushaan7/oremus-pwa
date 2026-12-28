@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Ingest the Rite of Major Exorcism source text into the treasury pack.
+
+Text/UI only (PR6a): this writes one treasury item with bilingual sections,
+muted rubrics (kept out of the speakable lines) and collapsible optional
+psalms / gospel alternatives / canticle. It does not touch MP3s, TTS
+manifests, the G2P lexicon or sanitize rules.
+
+Usage: python3 scripts/ingest_major_exorcism.py [source.txt] [pack.json]
+Defaults: rite-major-exorcism.txt and public/data/treasury/treasury-pack.json
+"""
+import json, re, sys
+from pathlib import Path
+
+SLUG = "rite-major-exorcism"
+HEADING_RE = re.compile(
+    r"^(PSALM \d+|PSALMUS \d+ .*|ALTERNATIVE \d+( · .*)?|SIGNUM CRUCIS|ASPERSIO .*|ANTIPHONA|PRECES|ORATIO PRAEPARATORIA|"
+    r"EXORCISMUS [IV]+|ORATIO [IV]+|PRAECIPIO TIBI|CANTICUM [A-Z]+|"
+    r"MAGNIFICAT|BENEDICTUS|GLORIA PATRI|SANCTE MICHAEL ARCHANGELE|"
+    r"AVE MARIA|SUB TUUM PRAESIDIUM|PATER NOSTER|CREDO|ASPERSION .*|"
+    r"PROFESSION OF FAITH|PRESENTATION OF THE CROSS|BLESSING .*|"
+    r"IOANNES [0-9:.-–]+|MATTHAEUS [0-9:.-–]+|MARCUS [0-9:.-–]+|LUCAS [0-9:.-–]+)$")
+REF_EN = {"IOANNES": "John", "MATTHAEUS": "Matthew", "MARCUS": "Mark", "LUCAS": "Luke"}
+
+def norm_space(s):
+    return re.sub(r"[ \t]+", " ", s).strip()
+
+def norm_text(s, lang):
+    s = norm_space(s)
+    if lang == "la":  # Latin normalised to Iesus / Iesu / Iesum
+        s = re.sub(r"\bJesus\b", "Iesus", s)
+        s = re.sub(r"\bJesu\b", "Iesu", s)
+        s = re.sub(r"\bJesum\b", "Iesum", s)
+    else:  # English normalised to Jesus
+        s = re.sub(r"\bJesu\b", "Jesus", s)
+        s = re.sub(r"\bIesus\b", "Jesus", s)
+        s = re.sub(r"\bIesu\b", "Jesus", s)
+    # Domnum, adiutorio, eius and Reppelle are kept exactly as sourced.
+    return s
+
+def clean_lines(text):
+    lines = text.splitlines()
+    start = next(i for i, l in enumerate(lines) if l.strip() == "STEP 1")
+    out = []
+    for l in lines[start:]:
+        if "THE RITE OF MAJOR EXORCISM" in l:
+            continue
+        if re.fullmatch(r"\s*\d{1,2}\s*", l):
+            continue
+        out.append(l.rstrip())
+    return out
+
+def split_tail_heading(block_lines):
+    """Headings for the next pair sit at the tail of an English block."""
+    lines = [l.strip() for l in block_lines]
+    while lines and not lines[-1]:
+        lines.pop()
+    # scan the last up-to-4 non-empty lines for a heading start
+    idx = [i for i, l in enumerate(lines) if l]
+    for pos in range(max(0, len(idx) - 4), len(idx)):
+        i = idx[pos]
+        if HEADING_RE.match(norm_space(lines[i])):
+            # a heading must follow a sentence end / Amen, not mid-text
+            prev = lines[idx[pos - 1]] if pos > 0 else ""
+            if pos == 0 or prev in ("or", "Or") or prev.endswith((".", "Amen.", ":", "”", '"')):
+                return lines[:i], [norm_space(x) for x in lines[i:] if x.strip()]
+    return lines, []
+
+def parse(text):
+    steps = []
+    step = None; pre = []; cur = None; buf = []; pending_pre = []
+    def flush_block():
+        nonlocal buf, pending_pre
+        if cur and step is not None:
+            if cur == "en":
+                body, tail = split_tail_heading(buf)
+                step["pairs"][-1]["en"] = body
+                pending_pre = tail
+            else:
+                step["pairs"].append({"pre": list(pre), "la": list(buf), "en": []})
+        buf = []
+    for line in clean_lines(text):
+        s = line.strip()
+        if re.fullmatch(r"STEP \d+", s):
+            flush_block()
+            step = {"n": int(s.split()[1]), "pre": [], "pairs": []}
+            steps.append(step); pre = []; cur = None; pending_pre = []
+            continue
+        if s in ("LATIN", "LITURGICAL ENGLISH TRANSLATION"):
+            flush_block()
+            if s == "LATIN":
+                pre = pending_pre if pending_pre else (pre if not step["pairs"] else [])
+                pending_pre = []
+                cur = "la"
+            else:
+                cur = "en"
+            continue
+        if cur:
+            buf.append(line)
+        elif s:
+            pre.append(norm_space(s))
+            if step is not None and not step["pairs"]:
+                step["pre"] = list(pre)
+    flush_block()
+    return steps
+
+def paras(block):
+    text = "\n".join(block).strip()
+    return [norm_space(p.replace("\n", " ")) for p in re.split(r"\n\s*\n", text) if p.strip()]
+
+def lines_of(block):
+    return [norm_space(l) for l in block if l.strip()]
+
+def align(la_block, en_block):
+    la_p, en_p = paras(la_block), paras(en_block)
+    la_l, en_l = lines_of(la_block), lines_of(en_block)
+    verse = max(len(la_l), len(en_l)) > 8 and (all(len(x) < 95 for x in la_l + en_l) or abs(len(la_l)-len(en_l)) <= 2)
+    if verse or len(la_l) == len(en_l):
+        la, en = la_l, en_l
+    elif len(la_p) == len(en_p):
+        la, en = la_p, en_p
+    else:
+        la, en = la_p, en_p
+    n = max(len(la), len(en))
+    la += [""] * (n - len(la)); en += [""] * (n - len(en))
+    return ([norm_text(x, "en") for x in en], [norm_text(x, "la") for x in la])
+
+def heading_pair(pre):
+    """Return (headingEn, headingLa, rubricEn) from pre/heading lines."""
+    if not pre:
+        return "", "", ""
+    head = norm_space(pre[0]); rest = pre[1:]
+    m = re.fullmatch(r"PSALM (\d+)", head)
+    if m:
+        incipit = rest[0] if rest else ""
+        rubric = " ".join(rest[1:]) if len(rest) > 1 else ""
+        en = f"Psalm {m.group(1)}" + (f" ({incipit})" if incipit else "")
+        return en, f"Psalmus {m.group(1)}", rubric
+    m = re.fullmatch(r"ALTERNATIVE (\d+)(?: · (.+))?", head)
+    if m and (m.group(2) or rest):
+        ref = norm_space(m.group(2) or rest[0]); book, _, nums = ref.partition(" ")
+        if m.group(2): rest = [""] + rest
+        return (f"Alternative {m.group(1)} · {REF_EN.get(book, book.title())} {nums}",
+                f"{book.title()} {nums}", " ".join(rest[1:]))
+    simple = {
+        "ANTIPHONA": ("Antiphon", "Antiphona"), "SIGNUM CRUCIS": ("Sign of the Cross", "Signum Crucis"), "PRECES": ("Intercessions", "Preces"),
+        "ORATIO PRAEPARATORIA": ("Preparatory Prayer", "Oratio praeparatoria"),
+        "PRAECIPIO TIBI": ("I Command You", "Praecipio tibi"),
+        "GLORIA PATRI": ("Glory Be", "Gloria Patri"), "AVE MARIA": ("Hail Mary", "Ave Maria"),
+        "PATER NOSTER": ("Our Father", "Pater noster"), "CREDO": ("Apostles' Creed", "Credo"),
+        "SANCTE MICHAEL ARCHANGELE": ("Prayer to Saint Michael", "Sancte Michael Archangele"),
+        "SUB TUUM PRAESIDIUM": ("Sub tuum praesidium", "Sub tuum praesidium"),
+        "CANTICUM MARIAE": ("Canticle of Mary · Magnificat", "Canticum Mariae · Magnificat"),
+        "CANTICUM ZACHARIAE": ("Canticle of Zechariah · Benedictus", "Canticum Zachariae · Benedictus"),
+    }
+    if head in simple:
+        en, la = simple[head]
+        rest = [r for r in rest if r.upper() not in ("MAGNIFICAT", "BENEDICTUS")]
+        return en, la, " ".join(rest)
+    if head.startswith("ASPERSIO"):
+        return "Aspersion Antiphon", "Aspersio · Antiphona", " ".join(rest)
+    if head.startswith("PSALMUS"):
+        return "Psalm 50 · Versicle", "Psalmus 50 · Versus", " ".join(rest)
+    m = re.fullmatch(r"EXORCISMUS ([IV]+)", head)
+    if m:
+        return f"Exorcism Formula {m.group(1)}", f"Exorcismus {m.group(1)}", " ".join(rest)
+    m = re.fullmatch(r"ORATIO ([IV]+)", head)
+    if m:
+        return f"Prayer {m.group(1)}", f"Oratio {m.group(1)}", " ".join(rest)
+    m = re.fullmatch(r"(IOANNES|MATTHAEUS|MARCUS|LUCAS) ([0-9:.-–]+)", head)
+    if m:
+        return f"{REF_EN[m.group(1)]} {m.group(2)}", f"{m.group(1).title()} {m.group(2)}", " ".join(rest)
+    # Title-case heading (e.g. step subheading) or unknown caps heading
+    return head.title() if head.isupper() else head, head.title() if head.isupper() else head, " ".join(rest)
+
+def is_collapsible(step_n, heading_en, first_in_step):
+    if step_n == 4 and heading_en.startswith("Psalm ") and not heading_en.startswith("Psalm 90"):
+        return True
+    if step_n == 5 and heading_en.startswith("Alternative"):
+        return True
+    if step_n == 11 and "Benedictus" in heading_en:
+        return True
+    return False
+
+def build_item(text):
+    steps = parse(text)
+    assert [s["n"] for s in steps] == list(range(1, 13)), [s["n"] for s in steps]
+    sections = []
+    for step in steps:
+        pre = step["pre"]
+        title = pre[0] if pre else f"Step {step['n']}"
+        # trailing heading lines in the step pre-block
+        head_at = next((i for i, l in enumerate(pre) if i > 0 and HEADING_RE.match(l)), None)
+        rubric = " ".join(pre[1:head_at] if head_at else pre[1:])
+        first_pre = pre[head_at:] if head_at else []
+        if not step["pairs"]:  # Step 6: rubric only
+            sections.append({"titleEn": f"Step {step['n']} · {title}",
+                             "titleLa": f"Step {step['n']} · {title}",
+                             "rubricEn": rubric, "lines": {"en": [], "la": []}})
+            continue
+        for j, pair in enumerate(step["pairs"]):
+            pair_pre = first_pre if j == 0 else pair["pre"]
+            h_en, h_la, h_rubric = heading_pair(pair_pre)
+            if j == 0:
+                h_en = f"Step {step['n']} · {title}" + (f" — {h_en}" if h_en else "")
+                h_la = f"Step {step['n']} · {title}" + (f" — {h_la}" if h_la else "")
+                sec_rubric = " ".join(x for x in [rubric, h_rubric] if x)
+            else:
+                sec_rubric = h_rubric
+            en, la = align(pair["la"], pair["en"])
+            section = {"titleEn": h_en, "titleLa": h_la, "lines": {"en": en, "la": la}}
+            if sec_rubric:
+                section["rubricEn"] = sec_rubric
+            if is_collapsible(step["n"], h_en, j == 0):
+                section["collapsible"] = True
+                section["optional"] = True
+            sections.append(section)
+    return {
+        "slug": SLUG, "category": "rite",
+        "titleEn": "Rite of Major Exorcism", "titleLa": "De exorcismo maiore",
+        "descriptionEn": "The twelve steps of the Rituale Romanum rite of major exorcism, in Latin and English.",
+        "tags": ["exorcism", "rituale", "major exorcism"],
+        "sections": sections,
+    }
+
+def main(argv):
+    src = Path(argv[1]) if len(argv) > 1 else Path("rite-major-exorcism.txt")
+    pack_path = Path(argv[2]) if len(argv) > 2 else Path("public/data/treasury/treasury-pack.json")
+    item = build_item(src.read_text(encoding="utf-8"))
+    pack = json.loads(pack_path.read_text(encoding="utf-8"))
+    items = [i for i in pack["items"] if i["slug"] != SLUG]
+    # keep rites together: insert after the last existing rite
+    at = max((i for i, x in enumerate(items) if x["category"] == "rite"), default=len(items) - 1) + 1
+    items.insert(at, item); pack["items"] = items
+    pack_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    rows = sum(len(s["lines"]["en"]) for s in item["sections"])
+    print(f"{SLUG}: {len(item['sections'])} sections, {rows} bilingual rows -> {pack_path}")
+
+if __name__ == "__main__":
+    main(sys.argv)
