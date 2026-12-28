@@ -31,11 +31,12 @@ def norm_text(s, lang):
         s = re.sub(r"\bJesus\b", "Iesus", s)
         s = re.sub(r"\bJesu\b", "Iesu", s)
         s = re.sub(r"\bJesum\b", "Iesum", s)
+        s = re.sub(r"\bRep{2}elle\b", "Repelle", s)
     else:  # English normalised to Jesus
         s = re.sub(r"\bJesu\b", "Jesus", s)
         s = re.sub(r"\bIesus\b", "Jesus", s)
         s = re.sub(r"\bIesu\b", "Jesus", s)
-    # Domnum, adiutorio, eius and Reppelle are kept exactly as sourced.
+    # Domnum, adiutorio and eius are kept exactly as sourced; Repelle is corrected to single p.
     return s
 
 def clean_lines(text):
@@ -460,6 +461,7 @@ def align_item(item):
         for lines in line_sets:
             en = [norm_space(line) for line in lines["en"] if line and line.strip()]
             la = [norm_space(line) for line in lines["la"] if line and line.strip()]
+            la = [re.sub(r"\bRep{2}elle\b", "Repelle", line) for line in la]
             if section["titleEn"].startswith("Step 3 · The Litany"):
                 en_groups = combine_litany_rows(en)
                 la_groups = combine_litany_rows(la)
