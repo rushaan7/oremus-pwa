@@ -152,7 +152,8 @@ test("opt-in packs download, play, persist offline, and remove", async ({
   await expect(audioButton).toHaveText("Download English audio to play");
 
   await context.setOffline(true);
-  await page.getByRole("link", { name: "Open Offline Audio" }).click();
+  await page.getByRole("button", { name: "Expand audio player" }).click();
+    await page.getByRole("link", { name: "Open Offline Audio" }).click();
   await page.getByTestId("download-pack-en").click();
   await expect(page.getByTestId("offline-audio-panel")).toContainText(
     "You’re offline. Connect to the internet to download this audio pack.",
@@ -323,7 +324,8 @@ test("concurrent downloads stay monotonic and bead seeks move audio", async ({
   await page.goto("/rosary");
   const audioButton = page.getByTestId("rosary-audio-button");
   await expect(audioButton).toHaveText("Download English audio to play");
-  await page.getByRole("link", { name: "Open Offline Audio" }).click();
+  await page.getByRole("button", { name: "Expand audio player" }).click();
+    await page.getByRole("link", { name: "Open Offline Audio" }).click();
   await expect(page).toHaveURL(/\/settings\/audio/);
   await expect(page.getByTestId("offline-audio-panel")).toBeVisible();
 
