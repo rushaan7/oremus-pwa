@@ -53,6 +53,7 @@ import {
 } from "@/lib/rosary/packs";
 import type { BilingualTextInput } from "@/lib/rosary/schemas";
 import { useSettingsStore } from "@/lib/store/settings";
+import { useSwipeNavigation } from "@/lib/hooks/useSwipeNavigation";
 import { cn } from "@/lib/utils/cn";
 import Link from "next/link";
 import { bibleHref } from "@/lib/bible/catalog";
@@ -540,6 +541,14 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
     }
   }, [completedSummary, safeIndex, audioChimeEnabled, hapticsEnabled]);
 
+  const swipeRef = useRef<HTMLDivElement | null>(null);
+  useSwipeNavigation({
+    ref: swipeRef,
+    enabled: activeTab === "pray" && !completedSummary && !pocketOpen,
+    onSwipeLeft: handleAdvance,
+    onSwipeRight: handleRewind,
+  });
+
   const handleJumpToStep = useCallback(
     (index: number) => {
       const clamped = clampStepIndex(index, plan.totalSteps);
@@ -633,7 +642,12 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
   const isLastStep = safeIndex >= plan.totalSteps - 1;
 
   return (
-    <div style={liturgicalStyle} className="space-y-6">
+    <div
+      ref={swipeRef}
+      data-testid="rosary-workspace"
+      style={liturgicalStyle}
+      className="space-y-6"
+    >
       {/* Pocket Eyes-Free Overlay */}
       {pocketOpen && !completedSummary ? (
         <PocketMode

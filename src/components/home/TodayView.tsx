@@ -20,10 +20,8 @@ import { getRecommendedMysterySet, loadStarterPacks } from "@/lib/rosary/packs";
 import { getLiturgicalDay, type LiturgicalDayInfo } from "@/lib/liturgy/calendar";
 import { HOURS, suggestedHour } from "@/lib/liturgy/office-engine";
 import { useSettingsStore } from "@/lib/store/settings";
-import { THEME_OPTIONS } from "@/lib/theme/tokens";
-import { cn } from "@/lib/utils/cn";
 import { formatCivilDate } from "@/lib/utils/date";
-import type { LanguageMode, RosarySession, ThemeMode } from "@/types";
+import type { LanguageMode, RosarySession } from "@/types";
 import { LiturgicalBadge } from "@/components/ui/LiturgicalBadge";
 import { CardOrnament } from "@/components/ui/CardOrnament";
 import { PaperCard } from "@/components/ui/PaperCard";
@@ -53,8 +51,6 @@ function getClientDateBucket(): string {
 }
 
 export function TodayView() {
-  const theme = useSettingsStore((s) => s.theme);
-  const setTheme = useSettingsStore((s) => s.setTheme);
   const languageMode = useSettingsStore((s) => s.languageMode);
   const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
   const primaryBibleVersion = useSettingsStore((s) => s.primaryBibleVersion);
@@ -190,7 +186,7 @@ export function TodayView() {
           <circle cx="110" cy="92" r="4.5" fill="var(--rubric)" opacity="0.85" />
           <circle cx="110" cy="110" r="2" fill="var(--gilt)" />
         </svg>
-        <div className="relative space-y-6">
+        <div className="relative space-y-5">
           <div className="flex flex-wrap items-center gap-3">
             <LiturgicalBadge
               color={liturgicalDay?.color ?? "green"}
@@ -231,38 +227,8 @@ export function TodayView() {
             </p>
           </div>
           <div className="gilt-hairline" aria-hidden="true" />
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div
-              role="radiogroup"
-              aria-label="Theme surface"
-              className="inline-flex flex-wrap items-center gap-2"
-            >
-              {THEME_OPTIONS.map((option) => {
-                const active = theme === option.id;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => setTheme(option.id as ThemeMode)}
-                    className={cn(
-                      "inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] transition-all",
-                      active
-                        ? "border-liturgical bg-card font-medium text-ink shadow-[0_8px_20px_-16px_var(--liturgical-active)]"
-                        : "border-hairline bg-page/60 text-muted hover:bg-card hover:text-ink",
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="theme-swatch h-3.5 w-3.5 rounded-full"
-                      style={{ backgroundColor: option.background }}
-                    />
-                    <span>{option.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="eyebrow text-[10px] text-muted">Reading language</p>
             <SegmentedToggle
               label="Language display mode"
               value={languageMode}

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { APP_CONFIG } from "@/config/app";
 import { useSettingsStore } from "@/lib/store/settings";
 import { getLineHeightValue } from "@/lib/theme/tokens";
+import { syncThemeIconLinks } from "@/lib/theme/icons";
 import {
   resolveThemePreference,
   subscribeToSystemDarkness,
@@ -55,6 +56,7 @@ export function ThemeSync() {
 
     const metaTheme = document.querySelectorAll('meta[name="theme-color"]');
     metaTheme.forEach((m) => m.setAttribute("content", palette.background));
+    syncThemeIconLinks(document, effectiveTheme);
   }, [
     fontFamily,
     fontSize,

@@ -9,9 +9,22 @@ test("today dashboard has quick tiles and no dev specimen", async ({ page }) => 
 
 test("theme and language toggle", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("radio", { name: /Parchment/i }).click();
-  await page.getByRole("radio", { name: /Nocturne/i }).click();
+  await expect(
+    page.getByRole("radiogroup", { name: "Theme surface" }),
+  ).toHaveCount(0);
+  await page.getByLabel("Aa reading sheet").first().click();
+  const dialog = page.getByRole("dialog", { name: "Reading" });
+  await dialog.getByRole("button", { name: "parchment" }).click();
+  await dialog.getByRole("button", { name: "nocturne" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "nocturne");
+  await expect(
+    page.locator('link[rel="icon"][type="image/svg+xml"]').first(),
+  ).toHaveAttribute("href", /favicon-dark\.svg/);
+  await expect(
+    page.locator('link[rel="apple-touch-icon"]').first(),
+  ).toHaveAttribute("href", /apple-touch-icon-dark\.png/);
+  await page.getByLabel("Close sheet").click();
+  await page.waitForTimeout(350);
   await page.getByRole("radio", { name: "Latine" }).click();
 });
 

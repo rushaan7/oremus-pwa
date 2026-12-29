@@ -1084,10 +1084,7 @@ export function BibleReader({
                 ) : null}
                 {selected === verse ? (
                   <BottomSheet open onClose={() => setSelected(null)} title="Verse actions"><div className="space-y-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="text-sm font-medium text-ink">{book?.nameEn} {chapter}:{verse} ({version})</p>
-                      <button type="button" aria-label="Close verse actions" onClick={() => setSelected(null)} className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md text-muted hover:text-ink">×</button>
-                    </div>
+                    <p className="text-sm font-medium text-ink">{book?.nameEn} {chapter}:{verse} ({version})</p>
                     <div className="flex flex-wrap gap-2">
                       {TONES.map(({ tone: t, label, className }) => (
                         <button

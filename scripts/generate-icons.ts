@@ -108,18 +108,26 @@ async function main(): Promise<void> {
     scale: 1.05,
     strokeScale: 1.75,
   });
+  const darkFaviconSvg = buildOremusSvg(DARK_PALETTE, {
+    scale: 1.05,
+    strokeScale: 1.75,
+  });
 
   await Promise.all([
     writeFile(path.join(iconsDir, "oremus-light.svg"), lightSvg, "utf8"),
     writeFile(path.join(iconsDir, "oremus-maskable.svg"), maskableSvg, "utf8"),
     writeFile(path.join(iconsDir, "oremus-dark.svg"), darkSvg, "utf8"),
+    writeFile(path.join(iconsDir, "favicon-dark.svg"), darkFaviconSvg, "utf8"),
     writeFile(path.join(publicDir, "favicon.svg"), faviconSvg, "utf8"),
   ]);
 
-  const [png16, png32] = await Promise.all([
+  const [png16, png32, darkPng16, darkPng32] = await Promise.all([
     renderPng(faviconSvg, 16, path.join(iconsDir, "favicon-16x16.png")),
     renderPng(faviconSvg, 32, path.join(iconsDir, "favicon-32x32.png")),
+    renderPng(darkFaviconSvg, 16, path.join(iconsDir, "favicon-dark-16x16.png")),
+    renderPng(darkFaviconSvg, 32, path.join(iconsDir, "favicon-dark-32x32.png")),
     renderPng(lightSvg, 180, path.join(iconsDir, "apple-touch-icon.png")),
+    renderPng(darkSvg, 180, path.join(iconsDir, "apple-touch-icon-dark.png")),
     renderPng(lightSvg, 192, path.join(iconsDir, "icon-192x192.png")),
     renderPng(lightSvg, 512, path.join(iconsDir, "icon-512x512.png")),
     renderPng(maskableSvg, 192, path.join(iconsDir, "icon-maskable-192x192.png")),
@@ -134,7 +142,15 @@ async function main(): Promise<void> {
   ]);
   await writeFile(path.join(publicDir, "favicon.ico"), icoBuffer);
 
-  console.log("Generated Oremus SVG, PNG, and ICO icons in public/ and public/icons/.");
+  const darkIcoBuffer = buildIcoFromPngs([
+    { size: 16, png: darkPng16 },
+    { size: 32, png: darkPng32 },
+  ]);
+  await writeFile(path.join(iconsDir, "favicon-dark.ico"), darkIcoBuffer);
+
+  console.log(
+    "Generated Oremus SVG, PNG, and ICO icons (light + dark variants) in public/ and public/icons/.",
+  );
 }
 
 main().catch((err: unknown) => {
