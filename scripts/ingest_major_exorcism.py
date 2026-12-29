@@ -523,13 +523,13 @@ def align_item(item):
                 en = semantic_reflow(" ".join(en), len(la), (
                     r"who walked upon the asp",
                     r"who trampled the lion and the dragon,",
-                    r"that you depart from this man \(make the sign of the cross on the forehead\),",
+                    r"that you depart from this (?:man|woman) \(?make the sign of the cross on the forehead\),",
                     r"depart from the Church of God \(make the sign of the cross over those standing around\):",
                     r"at the invocation of the name of that Lord, whom hell fears:",
                     r"are subject:",
                     r"Lord God of Sabaoth\.",
                     r"who was born of the Virgin commands you\.",
-                    r"to go out from the man:",
+                    r"to go out from the (?:man|woman):",
                     r"into a herd of swine\.",
                     r"whom he himself fashioned\.",
                     r"kick against the goad\.",
@@ -543,15 +543,15 @@ def align_item(item):
                 la = semantic_reflow(" ".join(la), len(la), (
                     r"qui ambulavit super aspidem",
                     r"qui conculcavit leonem et draconem,",
-                    r"ut discedas ab hoc homine \(fiat signum crucis in fronte\),",
+                    r"ut discedas ab h(?:oc homine|ac muliere) \(?fiat signum crucis in fronte\),",
                     r"discedas ab Ecclesia Dei \(fiat signum crucis super circumstantes\):",
                     r"invocato nomine Domini illius, quem inferi tremunt:",
                     r"et Dominationes subiectae sunt:",
                     r"Dominus Deus Sabaoth\.",
                     r"Imperat tibi natus ex Virgine\.",
-                    r"exire praecepit ab homine:",
+                    r"exire praecepit ab (?:homine|muliere):",
                     r"porcorum gregem ingredi praesumebas\.",
-                    r"quem ipse plasmavit\.",
+                    r"qu(?:em|am) ipse plasmavit\.",
                     r"contra stimulum calcitrare\.",
                     r"quia non homines contemnis,",
                     r"et saeculum per ignem\.",
@@ -618,7 +618,7 @@ def align_item(item):
                     r"made in his own image\.",
                     r"subjected you to his Cross\.",
                     r"led souls into light\.",
-                    r"let the image of God \(on the forehead\) be a dread to you\.",
+                    r"let the image of God \(?on the forehead\)? be a dread to you\.",
                     r"since it has pleased Christ to dwell in man\.",
                     r"God commands you\.",
                     r"God the Holy Spirit commands you\.",
@@ -644,7 +644,7 @@ def align_item(item):
                     r"imaginem suam fecit\.",
                     r"Cruci suae subiugavit\.",
                     r"animas ad lucem perduxit\.",
-                    r"sit tibi formido imago Dei \(in fronte\)\.",
+                    r"sit tibi formido imago Dei \(?in fronte\)?\.",
                     r"Christo in homine habitare\.",
                     r"Imperat tibi Deus\.",
                     r"Imperat tibi Deus Spiritus Sanctus\.",
@@ -869,7 +869,8 @@ def is_collapsible(step_n, heading_en, first_in_step):
 # are the male variant. Rubric parentheses such as (in fronte) lose only the
 # parentheses. Non-inflected wording is left exactly as printed.
 GENDER_SECTIONS = ("Intercessions", "Preparatory Prayer", "Step 10",
-                   "Prayer I", "Prayer III", "Prayer II")
+                   "Prayer I", "Prayer III", "Prayer II", "Exorcism Formula II",
+    "Exorcism Formula III")
 GENDER_REPLACEMENTS = [
     # Bilingual rows split some printed phrases across lines; these keep the break.
     ("this servant of God\n(this handmaid of God)", "this servant\nof God", "this handmaid\nof God"),
@@ -902,6 +903,17 @@ GENDER_REPLACEMENTS = [
     ("hunc famulum tuum (hanc famulam tuam)", "hunc famulum tuum", "hanc famulam tuam"),
     ("in eo (ea)", "in eo", "in ea"), ("eum (eam)", "eum", "eam"),
     ("(in fronte)", "in fronte", "in fronte"), ("(in pectore)", "in pectore", "in pectore"),
+    ("depart from this man", "depart from this man", "depart from this woman"),
+    ("from the man", "from the man", "from the woman"),
+    ("ab hoc famulo Dei N.,", "ab hoc famulo Dei N.,", "ab hac famula Dei N.,"),
+    ("ab homine isto", "ab homine isto", "ab muliere ista"),
+    ("ab hoc homine", "ab hoc homine", "ab hac muliere"),
+    ("ab homine, quem", "ab homine, quem", "ab muliere, quam"),
+    ("ab homine", "ab homine", "ab muliere"),
+    ("that from this servant of God N.,", "that from this servant of God N.,", "that from this handmaid of God N.,"),
+    ("who (from this handmaid of God N., who)", "who", "who"),
+    ("from this servant of God N., whom (from this handmaid of God N., whom)", "from this servant of God N., whom", "from this handmaid of God N., whom"),
+    ("qui (ab hac famula Dei N., quae)", "qui", "quae"),
 ]
 
 def gender_variants(title_en, en, la):
@@ -945,8 +957,9 @@ def build_item(text):
             variants = gender_variants(h_en, en, la)
             section = {"titleEn": h_en, "titleLa": h_la,
                        "lines": variants["male"] if variants else {"en": en, "la": la}}
-            if variants:
+            if variants and "variants" not in section:
                 section["variants"] = variants
+                section["lines"] = variants["male"]
             if sec_rubric:
                 section["rubricEn"] = sec_rubric
             if is_collapsible(step["n"], h_en, j == 0):
@@ -971,6 +984,11 @@ def main(argv):
     else:
         pack = json.loads(pack_path.read_text(encoding="utf-8"))
         item = next(i for i in pack["items"] if i["slug"] == SLUG)
+        for section in item["sections"]:
+            variants = gender_variants(section.get("titleEn", ""), section["lines"]["en"], section["lines"]["la"])
+            if variants and "variants" not in section:
+                section["variants"] = variants
+                section["lines"] = variants["male"]
         align_item(item)
         pack_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         rows = sum(len(s["lines"]["en"]) for s in item["sections"])

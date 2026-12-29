@@ -4,28 +4,44 @@ import { AnimatePresence, motion } from "motion/react";
 
 export function LaunchCurtain() {
   const [show, setShow] = useState(true);
+  const [fading, setFading] = useState(false);
   useEffect(() => {
+    let fadeTimer: ReturnType<typeof setTimeout> | undefined;
+    let removeTimer: ReturnType<typeof setTimeout> | undefined;
+    const dismiss = () => {
+      if (fadeTimer) clearTimeout(fadeTimer);
+      if (removeTimer) clearTimeout(removeTimer);
+      setFading(true);
+      setShow(false);
+    };
+    window.addEventListener("pagehide", dismiss);
+    window.addEventListener("pageshow", dismiss);
+    window.addEventListener("popstate", dismiss);
     if (sessionStorage.getItem("oremus:launched")) {
-      queueMicrotask(() => setShow(false));
-      return;
+      queueMicrotask(dismiss);
+    } else {
+      sessionStorage.setItem("oremus:launched", "1");
+      if (document.documentElement.dataset.motion === "off" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        queueMicrotask(dismiss);
+      } else {
+        fadeTimer = setTimeout(() => setFading(true), 650);
+        removeTimer = setTimeout(() => setShow(false), 1200);
+      }
     }
-    sessionStorage.setItem("oremus:launched", "1");
-    if (document.documentElement.dataset.motion === "off") {
-      queueMicrotask(() => setShow(false));
-      return;
-    }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      queueMicrotask(() => setShow(false));
-      return;
-    }
-    const t = setTimeout(() => setShow(false), 760);
-    return () => clearTimeout(t);
+    return () => {
+      if (fadeTimer) clearTimeout(fadeTimer);
+      if (removeTimer) clearTimeout(removeTimer);
+      window.removeEventListener("pagehide", dismiss);
+      window.removeEventListener("pageshow", dismiss);
+      window.removeEventListener("popstate", dismiss);
+    };
   }, []);
   return (
     <AnimatePresence>
       {show ? (
         <motion.div
-          exit={{ opacity: 0, y: -18, filter: "blur(6px)" }}
+          animate={{ opacity: fading ? 0 : 1 }}
+            exit={{ opacity: 0, y: -18, filter: "blur(6px)" }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="launch-curtain pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-page"
         >

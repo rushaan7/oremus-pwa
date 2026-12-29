@@ -46,7 +46,8 @@ export function BilingualBlock({
   const showChantMarkers = useSettingsStore((s) => s.showChantMarkers);
   const la = (t: string) => (showLatinAccents ? t : stripAccents(t));
   const clean = (t: string) =>
-    showChantMarkers ? t : t.replace(/[*†‡]/g, "");
+    showChantMarkers ? t.replace(/~/g, "") : t.replace(/[*†‡~]/g, "");
+  const isPlaceholderOnly = (t: string) => !/[^\s~*†‡]/u.test(t);
 
   const renderPlay = (index: number) => {
     if (!onPlayLine) return null;
@@ -128,7 +129,8 @@ export function BilingualBlock({
   const count = Math.max(enLines.length, laLines.length);
   return (
     <div className="space-y-1.5">
-      {Array.from({ length: count }, (_, i) => (
+      {Array.from({ length: count }, (_, i) =>
+          isPlaceholderOnly(enLines[i] ?? "") && isPlaceholderOnly(laLines[i] ?? "") ? null : (
         <div
           key={i}
           data-active-line={i === activeLine || undefined}
