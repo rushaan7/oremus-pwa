@@ -315,10 +315,19 @@ test("dark theme selection and scrollbar rules resolve at 390x664", async ({
   expect(audit.theme).toBe("nocturne");
   expect(audit.colorScheme).toBe("dark");
   expect(audit.selectionVar).toMatch(/^#5c4b2a$/i);
-  expect(audit.scrollbarVar).toMatch(
-    /rgba\(\s*240,\s*235,\s*224,\s*0\.24\s*\)/,
+  expect(audit.scrollbarVar.toLowerCase()).toMatch(
+    /^(rgba\(\s*240,\s*235,\s*224,\s*0\.24\s*\)|#f0ebe03d)$/,
   );
   expect(audit.selectionRules.length).toBeGreaterThan(0);
+  const pseudoBg = audit.pseudo?.backgroundColor ?? "";
+  if (
+    pseudoBg &&
+    pseudoBg !== "rgba(0, 0, 0, 0)" &&
+    pseudoBg !== "transparent"
+  ) {
+    expect(pseudoBg).toMatch(/92,\s*75,\s*42|#5c4b2a/i);
+    expect(audit.pseudo?.color ?? "").toMatch(/244,\s*239,\s*228|#f4efe4/i);
+  }
   const selectionStyle = audit.selectionRules
     .map((rule) => `${rule.background} ${rule.color}`)
     .join(" ");
