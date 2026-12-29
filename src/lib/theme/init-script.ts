@@ -1,19 +1,14 @@
 import { APP_CONFIG } from "@/config/app";
 
+const THEME_BACKGROUNDS = Object.fromEntries(
+  Object.values(APP_CONFIG.themes).map((theme) => [theme.id, theme.background]),
+);
+
 /**
  * Synchronous pre-paint script injected in `<head>` to eliminate theme or font
  * flicker on first render by reading `oremus_settings` directly from localStorage.
+ * With no saved preference it resolves the System option: OS dark -> Nocturne,
+ * otherwise the light default. Explicit saved themes are always preserved.
  */
-export const THEME_INIT_SCRIPT = `(function(){try{var raw=window.localStorage.getItem(${JSON.stringify(
-  APP_CONFIG.settingsStorageKey,
-)});var root=document.documentElement;var theme=${JSON.stringify(
-  APP_CONFIG.defaults.theme,
-)};var fontSize=${APP_CONFIG.defaults.fontSize};var lineHeight=${
-  APP_CONFIG.typography.lineHeights[APP_CONFIG.defaults.lineHeight].value
-};var fontFamily=${JSON.stringify(
-  APP_CONFIG.defaults.fontFamily,
-)};var contrast="normal";if(raw){var parsed=JSON.parse(raw);var s=parsed&&parsed.state?parsed.state:parsed;if(s){if(s.theme==="parchment"||s.theme==="vellum"||s.theme==="nocturne"){theme=s.theme;}if(typeof s.fontSize==="number"&&isFinite(s.fontSize)){fontSize=Math.min(${APP_CONFIG.typography.fontSizeMax},Math.max(${APP_CONFIG.typography.fontSizeMin},Math.round(s.fontSize)));}if(s.lineHeight==="compact"){lineHeight=${APP_CONFIG.typography.lineHeights.compact.value};}else if(s.lineHeight==="book"){lineHeight=${APP_CONFIG.typography.lineHeights.book.value};}else if(s.lineHeight==="airy"){lineHeight=${APP_CONFIG.typography.lineHeights.airy.value};}if(s.fontFamily==="serif"||s.fontFamily==="sans"||s.fontFamily==="accessible"){fontFamily=s.fontFamily;}if(s.highContrast===true){contrast="high";}}}root.dataset.theme=theme;root.dataset.motion=(s&&s.motionPreference)||"full";root.dataset.font=fontFamily;root.dataset.contrast=contrast;root.dataset.liturgical=root.dataset.liturgical||${JSON.stringify(
-  APP_CONFIG.defaults.liturgicalColor,
-)};root.style.colorScheme=theme==="nocturne"?"dark":"light";root.style.setProperty("--oremus-font-size",fontSize+"px");root.style.setProperty("--oremus-line-height",String(lineHeight));try{if(window.sessionStorage.getItem("oremus:launched")){root.dataset.launchSkip="1";}}catch(_e2){} }catch(_e){document.documentElement.dataset.theme=${JSON.stringify(
-  APP_CONFIG.defaults.theme,
-)};}})();`;
+export const THEME_INIT_SCRIPT = `(function(){var root=document.documentElement;var prefersDark=false;try{prefersDark=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);}catch(_e0){}var systemTheme=prefersDark?"nocturne":"parchment";var themePreference="system";var theme=systemTheme;var motion="full";var fontSize=${APP_CONFIG.defaults.fontSize};var lineHeight=${APP_CONFIG.typography.lineHeights[APP_CONFIG.defaults.lineHeight].value};var fontFamily=${JSON.stringify(APP_CONFIG.defaults.fontFamily)};var contrast="normal";try{var raw=window.localStorage.getItem(${JSON.stringify(APP_CONFIG.settingsStorageKey)});if(raw){var parsed=JSON.parse(raw);var s=parsed&&parsed.state?parsed.state:parsed;if(s){if(s.themePreference==="system"||s.themePreference==="parchment"||s.themePreference==="vellum"||s.themePreference==="nocturne"){themePreference=s.themePreference;}else if(s.theme==="parchment"||s.theme==="vellum"||s.theme==="nocturne"){themePreference=s.theme;}theme=themePreference==="system"?systemTheme:themePreference;if(typeof s.fontSize==="number"&&isFinite(s.fontSize)){fontSize=Math.min(${APP_CONFIG.typography.fontSizeMax},Math.max(${APP_CONFIG.typography.fontSizeMin},Math.round(s.fontSize)));}if(s.lineHeight==="compact"){lineHeight=${APP_CONFIG.typography.lineHeights.compact.value};}else if(s.lineHeight==="book"){lineHeight=${APP_CONFIG.typography.lineHeights.book.value};}else if(s.lineHeight==="airy"){lineHeight=${APP_CONFIG.typography.lineHeights.airy.value};}if(s.fontFamily==="serif"||s.fontFamily==="sans"||s.fontFamily==="accessible"){fontFamily=s.fontFamily;}if(s.highContrast===true){contrast="high";}if(s.motionPreference==="full"||s.motionPreference==="subtle"||s.motionPreference==="off"){motion=s.motionPreference;}}}}catch(_e1){themePreference="system";theme=systemTheme;}root.dataset.theme=theme;root.dataset.motion=motion;root.dataset.font=fontFamily;root.dataset.contrast=contrast;root.dataset.liturgical=root.dataset.liturgical||${JSON.stringify(APP_CONFIG.defaults.liturgicalColor)};root.style.colorScheme=theme==="nocturne"?"dark":"light";root.style.setProperty("--oremus-font-size",fontSize+"px");root.style.setProperty("--oremus-line-height",String(lineHeight));try{var colors=${JSON.stringify(THEME_BACKGROUNDS)};var color=colors[theme]||colors.parchment;var metas=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<metas.length;i++){var m=metas[i];var media=m.getAttribute("media")||"";if(themePreference==="system"&&media){if(prefersDark&&media.indexOf("dark")===-1){continue;}if(!prefersDark&&media.indexOf("light")===-1){continue;}}if(m.getAttribute("content")!==color){m.setAttribute("content",color);}}}catch(_e3){}try{if(window.sessionStorage.getItem("oremus:launched")){root.dataset.launchSkip="1";}}catch(_e2){}})();`;
+

@@ -1,4 +1,5 @@
 export type ThemeMode = "parchment" | "vellum" | "nocturne";
+export type ThemePreference = "system" | ThemeMode;
 
 export type LanguageMode = "en" | "la" | "parallel";
 
@@ -240,6 +241,8 @@ export interface SearchIndexMeta {
 
 export interface AppSettingsPreferences {
   theme: ThemeMode;
+  /** Explicit manual choice, or "system" to follow the OS color scheme. */
+  themePreference: ThemePreference;
   languageMode: LanguageMode;
   fontSize: number;
   lineHeight: LineHeightPreset;

@@ -13,7 +13,33 @@ import { AnimatePresence, motion, useDragControls, useReducedMotion } from "moti
 import { X } from "lucide-react";
 
 const SPRING_SHEET = { type: "spring" as const, stiffness: 420, damping: 38, mass: 0.82 };
+const SHEET_EXIT = { duration: 0.26, ease: [0.22, 1, 0.36, 1] as const };
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const SHEET_REDUCED = { duration: 0.16, ease: EASE_OUT };
+
+function SheetScrim({
+  onClose,
+  reducedMotion,
+}: {
+  onClose: () => void;
+  reducedMotion: boolean;
+}) {
+  return (
+    <motion.button
+      type="button"
+      aria-label="Close"
+      onClick={onClose}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{
+        opacity: 0,
+        transition: reducedMotion ? SHEET_REDUCED : SHEET_EXIT,
+      }}
+      transition={reducedMotion ? SHEET_REDUCED : SPRING_SHEET}
+      className="sheet-scrim fixed inset-0 z-[79]"
+    />
+  );
+}
 
 export function BottomSheet({
   open,
@@ -142,37 +168,38 @@ export function BottomSheet({
   };
 
   return createPortal(
-    <AnimatePresence>
-      {open ? (
-        <div
-          key="oremus-sheet-root"
-          className="fixed inset-0 z-[80] flex h-[100dvh] items-end justify-center md:items-center"
-          role="dialog"
-          aria-modal="true"
-          aria-label={title}
-        >
-          <motion.button
-            type="button"
-            aria-label="Close"
-            onClick={close}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.28, ease: EASE_OUT }}
-            className="absolute inset-0 bg-ink/40 backdrop-blur-[8px]"
+    <>
+      <AnimatePresence>
+        {open ? (
+          <SheetScrim
+            key="oremus-sheet-scrim"
+            onClose={close}
+            reducedMotion={!fullMotion}
           />
+        ) : null}
+      </AnimatePresence>
+      <AnimatePresence>
+        {open ? (
           <motion.div
+            key="oremus-sheet-panel"
             data-testid="bottom-sheet-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
             drag={fullMotion ? "y" : false}
             dragListener={false}
             dragControls={dragControls}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0.03, bottom: 0.46 }}
             dragSnapToOrigin
-            initial={{ y: 72, opacity: 0, scale: 0.985 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 88, opacity: 0, scale: 0.99 }}
-            transition={fullMotion ? SPRING_SHEET : { duration: 0.18, ease: EASE_OUT }}
+            initial={{ y: 72, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{
+              y: 88,
+              opacity: 0,
+              transition: fullMotion ? SHEET_EXIT : SHEET_REDUCED,
+            }}
+            transition={fullMotion ? SPRING_SHEET : SHEET_REDUCED}
             onDragEnd={(_, info) => {
               if (info.offset.y > 96 || info.velocity.y > 560) close();
             }}
@@ -181,7 +208,7 @@ export function BottomSheet({
                 "min(88dvh, 720px, calc(100dvh - env(safe-area-inset-top, 0px) - 24px))",
               willChange: "transform, opacity",
             }}
-            className="oremus-sheet-surface relative flex w-full flex-col overflow-hidden rounded-t-[30px] border-x-0 border-b-0 border-t border-hairline md:max-w-lg md:rounded-[28px] md:border"
+            className="oremus-sheet-surface fixed inset-x-0 bottom-0 z-[80] mx-auto flex w-full flex-col overflow-hidden rounded-t-[30px] border-x-0 border-b-0 border-t border-hairline md:inset-y-0 md:my-auto md:h-fit md:max-w-lg md:rounded-[28px] md:border"
           >
             <span
               aria-hidden="true"
@@ -236,9 +263,9 @@ export function BottomSheet({
               />
             </div>
           </motion.div>
-        </div>
-      ) : null}
-    </AnimatePresence>,
+        ) : null}
+      </AnimatePresence>
+    </>,
     document.body,
   );
 }

@@ -75,6 +75,31 @@ test("psalm 50 single default then compare alignment", async ({ page }) => {
   await expect(page.getByText(/Miserere mei, Deus/)).toBeVisible();
 });
 
+test("bible next chapter updates URL, heading and rendered content", async ({ page }) => {
+  await page.goto("/bible/read?v=DRC&b=PSA&c=50");
+  await expect(page.getByRole("heading", { level: 1, name: "Psalm 50" })).toBeVisible();
+  const reader = page.locator(".scripture-reader");
+  await expect(reader).toHaveAttribute("data-chapter", "50");
+  const before = await reader.innerText();
+  await page.getByLabel("Next chapter 51").click();
+  await expect(page).toHaveURL(/b=PSA&c=51/);
+  await expect(page.getByRole("heading", { level: 1, name: "Psalm 51" })).toBeVisible();
+  await expect(page.locator(".scripture-reader")).toHaveAttribute("data-chapter", "51");
+  await expect(page.locator(".scripture-reader")).not.toHaveText(before);
+});
+
+test("bible translations section starts collapsed, opens and highlights active", async ({ page }) => {
+  await page.goto("/bible");
+  const toggle = page.getByRole("button", { name: /Translations/i });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#bible-translations-panel")).toHaveCSS("opacity", "0");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  const active = page.getByRole("button", { name: /Douay-Rheims/i });
+  await expect(active).toHaveAttribute("aria-pressed", "true");
+  await expect(active).toHaveAttribute("aria-current", "true");
+});
+
 test("main single child after navs", async ({ page }) => {
   await page.goto("/");
   for (const href of ["/rosary","/office","/bible","/more","/"]) { await page.goto(href); }

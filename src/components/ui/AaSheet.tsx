@@ -8,6 +8,7 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { ThemeMiniature } from "@/components/ui/ThemeMiniature";
 import { useSettingsStore } from "@/lib/store/settings";
 import { APP_CONFIG } from "@/config/app";
+import { systemThemeLabel } from "@/lib/theme/system";
 import { cn } from "@/lib/utils/cn";
 import type { LineHeightPreset, ThemeMode } from "@/types";
 
@@ -41,6 +42,7 @@ function optionClass(selected: boolean): string {
 export function AaButton() {
   const [open, setOpen] = useState(false);
   const theme = useSettingsStore((s) => s.theme);
+  const themePreference = useSettingsStore((s) => s.themePreference);
   const setTheme = useSettingsStore((s) => s.setTheme);
   const languageMode = useSettingsStore((s) => s.languageMode);
   const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
@@ -128,7 +130,11 @@ export function AaButton() {
           <section>
             <div className="mb-2.5 flex items-baseline justify-between">
               <p className="eyebrow text-faint">Surface</p>
-              <span className="text-[11px] capitalize text-muted">{theme}</span>
+              <span className="text-[11px] capitalize text-muted">
+                {themePreference === "system"
+                  ? `System · ${systemThemeLabel(theme)}`
+                  : theme}
+              </span>
             </div>
             <div className="grid grid-cols-3 gap-2.5">
               {THEME_CHOICES.map((choice) => {

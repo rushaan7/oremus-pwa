@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { buildOccurrenceQueue } from "@/lib/tts/occurrence-cues";
+import { BilingualBlock } from "@/components/treasury/BilingualBlock";
+import {
+  buildOccurrenceQueue,
+  normalizeSpeakableText,
+} from "@/lib/tts/occurrence-cues";
 import { loadTtsManifest } from "@/lib/tts/manifests";
 import packJson from "../../public/data/treasury/treasury-pack.json";
 
@@ -23,6 +29,68 @@ describe("v2.0.1 table blessings placeholder rows", () => {
     const manifest = await loadTtsManifest();
     const rows = [{ section: 0, line: 0, text: "~" }, { section: 0, line: 1, text: "†" }, { section: 0, line: 2, text: "" }];
     const pack = manifest.packs["rites-en"]; expect(buildOccurrenceQueue({ pack: "rites", slug: "table-blessings", lang: "en", rows, clips: pack!.clips, cues: pack!.cues, texts: pack!.texts })).toEqual([]);
+  });
+  it("renders zero orphan play buttons when cues are missing or unmatched", async () => {
+    const item = items.find((x) => x.slug === "table-blessings")!;
+    const manifest = await loadTtsManifest();
+    const pack = manifest.packs["rites-en"]!;
+    const rows = item.sections.flatMap((section, sectionIndex) =>
+      section.lines.en.map((text, line) => ({ section: sectionIndex, line, text })),
+    );
+    const steps = buildOccurrenceQueue({
+      pack: "rites",
+      slug: item.slug,
+      lang: "en",
+      rows,
+      clips: pack.clips,
+      cues: pack.cues,
+      texts: pack.texts,
+    });
+    expect(steps.some((step) => step.clipId.includes("blessing-of-water"))).toBe(false);
+
+    const renderAll = (keys: ReadonlySet<string> | null) =>
+      item.sections
+        .map((section, sectionIndex) => {
+          const local =
+            keys === null
+              ? null
+              : new Set(
+                  [...keys]
+                    .filter((key) => key.startsWith(`${sectionIndex}:`))
+                    .map((key) => Number(key.slice(key.indexOf(":") + 1))),
+                );
+          return renderToStaticMarkup(
+            createElement(BilingualBlock, {
+              lines: section.lines,
+              onPlayLine: () => {},
+              playableLines: local,
+            }),
+          );
+        })
+        .join("");
+
+    const playCount = (markup: string) =>
+      (markup.match(/aria-label="Play from this line/g) ?? []).length;
+    const rowCount = (markup: string) =>
+      (markup.match(/data-line-index="/g) ?? []).length;
+    const speakableRows = rows.filter((row) =>
+      normalizeSpeakableText(row.text).length > 0,
+    ).length;
+
+    const resolved = renderAll(
+      new Set(steps.map((step) => `${step.section}:${step.line}`)),
+    );
+    expect(playCount(resolved)).toBe(steps.length);
+    expect(rowCount(resolved)).toBe(speakableRows);
+    expect(resolved).not.toContain("~");
+
+    const unmatched = renderAll(new Set());
+    expect(playCount(unmatched)).toBe(0);
+    expect(rowCount(unmatched)).toBe(speakableRows);
+
+    const resolving = renderAll(null);
+    expect(playCount(resolving)).toBe(0);
+    expect(rowCount(resolving)).toBe(speakableRows);
   });
 });
 

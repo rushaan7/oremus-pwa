@@ -31,6 +31,8 @@ export const TREASURY_AUDIO_PACKS: Record<string, string> = {
   "rite-major-exorcism": "exorcism",
 };
 
+const EMPTY_PLAYABLE_LINES: ReadonlySet<number> = new Set();
+
 const CORE_PRAYER_SLUGS = new Set([
   "sign-of-cross",
   "apostles-creed",
@@ -367,6 +369,42 @@ export function TreasuryDetail({ slug }: { slug: string }) {
   }, [gender, item, personName]);
 
   const activeRow = displayRows.en[activeLine] ?? displayRows.la[activeLine];
+  const occurrence = useMemo(
+    () =>
+      audioPack && item
+        ? { pack: audioPack, slug: item.slug, rows: displayRows }
+        : undefined,
+    [audioPack, displayRows, item],
+  );
+  const isOccurrenceAudio = hasAudio && Boolean(audioPack);
+  const playableKey = item
+    ? `${item.slug}:${gender}:${audioPack ?? ""}`
+    : "";
+  const [playableState, setPlayableState] = useState<{
+    key: string;
+    keys: ReadonlySet<string>;
+  } | null>(null);
+  const handlePlayableKeysChange = useCallback(
+    (keys: ReadonlySet<string> | null) => {
+      setPlayableState(keys ? { key: playableKey, keys } : null);
+    },
+    [playableKey],
+  );
+  const playableBySection = useMemo(() => {
+    if (!playableState || playableState.key !== playableKey) return null;
+    const bySection = new Map<number, Set<number>>();
+    for (const key of playableState.keys) {
+      const separator = key.indexOf(":");
+      if (separator <= 0) continue;
+      const section = Number(key.slice(0, separator));
+      const line = Number(key.slice(separator + 1));
+      if (!Number.isInteger(section) || !Number.isInteger(line)) continue;
+      const lineSet = bySection.get(section) ?? new Set<number>();
+      lineSet.add(line);
+      bySection.set(section, lineSet);
+    }
+    return bySection;
+  }, [playableKey, playableState]);
   const handleController = useCallback((controller: CueAudioController | null) => {
     controllerRef.current = controller;
   }, []);
@@ -504,10 +542,11 @@ export function TreasuryDetail({ slug }: { slug: string }) {
               packIds={{ en: `${audioPack}-en`, la: `${audioPack}-la` }}
               cuePrefix={() => `cue:${audioPack}:${item.slug}-`}
               mode="occurrence"
-              occurrence={{ pack: audioPack, slug: item.slug, rows: displayRows }}
+              occurrence={occurrence}
               title={item.titleEn}
               onActiveStep={setActiveLine}
               onControllerChange={handleController}
+              onPlayableKeysChange={handlePlayableKeysChange}
             />
           ) : null}
 
@@ -549,11 +588,24 @@ export function TreasuryDetail({ slug }: { slug: string }) {
                 ) : null}
               </div>
             );
+            const sectionPlayable = isOccurrenceAudio
+              ? playableBySection
+                ? (playableBySection.get(i) ?? EMPTY_PLAYABLE_LINES)
+                : null
+              : undefined;
+            const sectionPlayLine = hasAudio
+              ? isOccurrenceAudio
+                ? (lineIndex: number) => {
+                    void controllerRef.current?.playKey?.(i, lineIndex);
+                  }
+                : playLine
+              : undefined;
             const body = (
               <BilingualBlock
                 lines={resolveSectionLines(section, gender, personName)}
                 activeLine={sectionActiveLine}
-                onPlayLine={hasAudio ? playLine : undefined}
+                onPlayLine={sectionPlayLine}
+                playableLines={sectionPlayable}
               />
             );
             return (

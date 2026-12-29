@@ -13,6 +13,7 @@ import {
   type BooleanSettingKey,
 } from "@/lib/store/settings";
 import { THEME_OPTIONS } from "@/lib/theme/tokens";
+import { systemThemeLabel } from "@/lib/theme/system";
 import { cn } from "@/lib/utils/cn";
 import type {
   FontFamilyPreset,
@@ -143,6 +144,9 @@ export function SettingsView() {
 
   const previewEnglish =
     "Glory be to the Father, and to the Son, and to the Holy Ghost.";
+  const themePreference = settings.themePreference ?? "system";
+  const isSystemTheme = themePreference === "system";
+  const systemResolvedLabel = systemThemeLabel(settings.theme);
 
   return (
     <div className="space-y-8">
@@ -185,8 +189,53 @@ export function SettingsView() {
           aria-label="Theme selection"
           className="grid gap-3 sm:grid-cols-3"
         >
+          <button
+            type="button"
+            role="radio"
+            aria-checked={isSystemTheme}
+            onClick={() => settings.setThemePreference("system")}
+            className={cn(
+              "group flex min-h-[92px] cursor-pointer items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all sm:col-span-3",
+              isSystemTheme
+                ? "border-liturgical bg-page shadow-[0_12px_28px_-22px_var(--liturgical-active),inset_0_1px_0_var(--codex-edge)]"
+                : "border-hairline bg-page/60 hover:bg-page",
+            )}
+          >
+            <span className="flex min-w-0 items-center gap-3.5">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-11 w-[4.5rem] shrink-0 overflow-hidden rounded-full border border-hairline shadow-[inset_0_1px_0_var(--codex-edge)]"
+              >
+                <span
+                  className="h-full w-1/2"
+                  style={{ backgroundColor: APP_CONFIG.themes.parchment.background }}
+                />
+                <span
+                  className="h-full w-1/2"
+                  style={{ backgroundColor: APP_CONFIG.themes.nocturne.background }}
+                />
+              </span>
+              <span className="min-w-0">
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-medium text-ink">System</span>
+                  <span className="rounded-full border border-liturgical/50 bg-liturgical-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink">
+                    System · {systemResolvedLabel}
+                  </span>
+                </span>
+                <span className="mt-1 block text-xs leading-relaxed text-muted">
+                  Auto — follows this device&apos;s Light or Dark appearance.
+                </span>
+              </span>
+            </span>
+            {isSystemTheme ? (
+              <Check
+                className="h-4 w-4 shrink-0 text-liturgical"
+                strokeWidth={2}
+              />
+            ) : null}
+          </button>
           {THEME_OPTIONS.map((option) => {
-            const active = settings.theme === option.id;
+            const active = themePreference === option.id;
             return (
               <button
                 key={option.id}

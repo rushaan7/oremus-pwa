@@ -1639,6 +1639,16 @@ details[data-optional-section][open] > summary::after {
   animation: none;
 }
 
+/* Shared sheet scrim: backdrop-filter stays fixed on its own layer and only
+   opacity is animated, avoiding WebKit's blur(0px) → blur(Xpx) flash. */
+.sheet-scrim {
+  background: color-mix(in srgb, var(--ink-primary) 38%, transparent);
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
+  backdrop-filter: blur(8px) saturate(1.15);
+  transform: translateZ(0);
+  will-change: opacity;
+}
+
 /* Sheet surfaces --------------------------------------------------------- */
 .oremus-sheet-surface {
   background:

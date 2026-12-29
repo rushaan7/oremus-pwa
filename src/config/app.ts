@@ -4,6 +4,7 @@ import type {
   LineHeightPreset,
   LiturgicalColor,
   ThemeMode,
+  ThemePreference,
 } from "@/types";
 
 export interface ThemePalette {
@@ -50,6 +51,7 @@ export const APP_CONFIG = {
   },
   defaults: {
     theme: "parchment" as ThemeMode,
+    themePreference: "system" as ThemePreference,
     languageMode: "en" as LanguageMode,
     fontSize: 18,
     lineHeight: "book" as LineHeightPreset,
