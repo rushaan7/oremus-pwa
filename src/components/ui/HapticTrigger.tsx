@@ -60,7 +60,7 @@ export function HapticTrigger({
       <input
         type="checkbox"
         aria-label={ariaLabel}
-        aria-pressed={ariaPressed}
+        aria-checked={ariaPressed}
         disabled={disabled}
         {...({ switch: "" } as Record<string, string>)}
         onChange={onAction}

@@ -453,10 +453,10 @@ export function CommandPalette() {
     return found;
   }, [index, query, primaryBibleVersion]);
 
-  useEffect(() => {
-    if (activeIndex < results.length) return;
-    setActiveIndex(0);
-  }, [activeIndex, results.length]);
+  const clampedActiveIndex = Math.min(
+    activeIndex,
+    Math.max(0, results.length - 1),
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -464,7 +464,7 @@ export function CommandPalette() {
       '[role="option"][aria-selected="true"]',
     );
     active?.scrollIntoView({ block: "nearest" });
-  }, [activeIndex, open, query, results.length]);
+  }, [clampedActiveIndex, open, query, results.length]);
 
   const go = useCallback(
     (href: string) => {
@@ -531,14 +531,22 @@ export function CommandPalette() {
                 if (e.key === "ArrowDown") {
                   e.preventDefault();
                   setActiveIndex((i) =>
-                    Math.min(i + 1, Math.max(0, results.length - 1)),
+                    Math.min(
+                      Math.min(i, Math.max(0, results.length - 1)) + 1,
+                      Math.max(0, results.length - 1),
+                    ),
                   );
                 } else if (e.key === "ArrowUp") {
                   e.preventDefault();
-                  setActiveIndex((i) => Math.max(i - 1, 0));
-                } else if (e.key === "Enter" && results[activeIndex]) {
+                  setActiveIndex((i) =>
+                    Math.max(
+                      Math.min(i, Math.max(0, results.length - 1)) - 1,
+                      0,
+                    ),
+                  );
+                } else if (e.key === "Enter" && results[clampedActiveIndex]) {
                   e.preventDefault();
-                  go(results[activeIndex].href);
+                  go(results[clampedActiveIndex].href);
                 }
               }}
               placeholder="Search prayers, rites, Bible…"
@@ -549,8 +557,8 @@ export function CommandPalette() {
               aria-autocomplete="list"
               aria-controls="oremus-search-listbox"
               aria-activedescendant={
-                results[activeIndex]
-                  ? `oremus-opt-${results[activeIndex].id}`
+                results[clampedActiveIndex]
+                  ? `oremus-opt-${results[clampedActiveIndex].id}`
                   : undefined
               }
               enterKeyHint="search"
@@ -628,7 +636,7 @@ export function CommandPalette() {
                   className="oremus-results space-y-1"
                 >
                   {results.map((result, i) => {
-                    const active = i === activeIndex;
+                    const active = i === clampedActiveIndex;
                     return (
                       <li key={result.id} role="presentation">
                         <button
