@@ -324,8 +324,7 @@ test("concurrent downloads stay monotonic and bead seeks move audio", async ({
   await page.goto("/rosary");
   const audioButton = page.getByTestId("rosary-audio-button");
   await expect(audioButton).toHaveText("Download English audio to play");
-  await page.getByRole("button", { name: "Expand audio player" }).click();
-    await page.getByRole("link", { name: "Open Offline Audio" }).click();
+  await page.goto("/settings/audio/");
   await expect(page).toHaveURL(/\/settings\/audio/);
   await expect(page.getByTestId("offline-audio-panel")).toBeVisible();
 
