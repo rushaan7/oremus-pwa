@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import CueListenBar from "@/components/tts/CueListenBar";
-import { HelpCircle } from "lucide-react";
+import { useRef, useState } from "react";
+import CueListenBar, {
+  type CueAudioController,
+} from "@/components/tts/CueListenBar";
+import { HelpCircle, Play } from "lucide-react";
+import { JumpToCurrent } from "@/components/ui/JumpToCurrent";
 import { pickLatinText, type ResolvedPrayerEntry } from "@/lib/rosary/packs";
 import type {
   BilingualTextInput,
@@ -153,6 +156,7 @@ function LitanyView({
   showChantMarkers: boolean;
 }) {
   const [activePetition, setActivePetition] = useState(-1);
+  const controllerRef = useRef<CueAudioController | null>(null);
   const petitionOffsets = litany.sections.map((_, i) =>
     litany.sections.slice(0, i).reduce((a, sec) => a + sec.petitions.length, 0),
   );
@@ -164,6 +168,9 @@ function LitanyView({
         mode="steps"
         title="Litany of Loreto"
         onActiveStep={setActivePetition}
+        onControllerChange={(controller) => {
+          controllerRef.current = controller;
+        }}
       />
       {litany.rubric ? (
         <p className="text-sm">
@@ -192,13 +199,34 @@ function LitanyView({
                 key={`${litany.id}-sec-${sectionIdx}-p-${idx}`}
                 data-active-line={globalIdx === activePetition || undefined}
                 className={cn(
-                  "border-b border-hairline/50 pb-2 last:border-b-0 last:pb-0",
-                  globalIdx === activePetition && "rounded bg-elevated px-1 -mx-1",
+                  "reading-line relative border-b border-hairline/50 py-1.5 pl-8 last:border-b-0 last:pb-0",
+                  globalIdx === activePetition && "bg-liturgical-soft/60",
                   languageMode === "parallel"
                     ? "grid gap-2 md:grid-cols-2 md:gap-6"
                     : "flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4",
                 )}
               >
+                <button
+                  type="button"
+                  aria-label={`Play petition ${globalIdx + 1}`}
+                  onClick={() => void controllerRef.current?.playRow(globalIdx)}
+                  className="line-play absolute left-0 top-1.5 inline-flex min-h-[44px] w-8 items-center justify-center rounded-full text-muted hover:text-ink"
+                >
+                  {globalIdx === activePetition ? (
+                    <span className="audio-bars text-liturgical" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </span>
+                  ) : (
+                    <Play
+                      className="h-[13px] w-[13px]"
+                      strokeWidth={2}
+                      fill="currentColor"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
                 {languageMode === "parallel" ? (
                   <>
                     <p lang="en" className="prayer-prose">
@@ -279,6 +307,8 @@ function LitanyView({
           />
         </div>
       ) : null}
+
+      <JumpToCurrent activeKey={activePetition >= 0 ? activePetition : null} />
     </div>
   );
 }

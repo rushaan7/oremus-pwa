@@ -10,8 +10,8 @@ interface PaperCardProps {
 }
 
 /**
- * Editorial surface card with crisp 1px hairline border, flat surface contrast,
- * zero gradients, and optional 3px liturgical color ribbon indicator.
+ * Editorial codex surface: warm paper, a hairline rule, soft layered shadow,
+ * and an optional liturgical ribbon.
  */
 export function PaperCard({
   children,
@@ -23,11 +23,11 @@ export function PaperCard({
   return (
     <Component
       className={cn(
-        "relative rounded-lg border border-hairline bg-card",
+        "codex-card relative rounded-[18px]",
         padding === "sm" && "p-4",
         padding === "md" && "p-5 sm:p-6",
         padding === "lg" && "p-6 sm:p-8",
-        liturgicalRibbon && "border-l-[3px] border-l-liturgical",
+        liturgicalRibbon && "codex-card--ribbon pl-7 sm:pl-9",
         className,
       )}
     >

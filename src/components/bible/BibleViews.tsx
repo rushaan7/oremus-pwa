@@ -6,15 +6,17 @@ const EXPECTED_CHAPTERS = (catalogData.books ?? []).reduce((n,b)=>n+(b.chapters|
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   Bookmark,
   BookOpen,
   Check,
+  CheckCircle2,
   Copy,
   Download,
   HardDrive,
   Link2,
+  RotateCcw,
   StickyNote,
   Trash2,
 } from "lucide-react";
@@ -39,6 +41,15 @@ import {
   psalmBridgeLabel,
 } from "@/lib/bible/psalm-bridge";
 import { CROSS_REFS, READING_PLANS } from "@/lib/bible/study";
+import {
+  EMPTY_BIBLE_PROGRESS,
+  isChapterRead,
+  markChapterRead,
+  readBibleProgress,
+  rememberBiblePosition,
+  resetBibleProgress,
+  subscribeBibleProgress,
+} from "@/lib/bible/progress";
 import { getDb } from "@/lib/db/schema";
 import { useSettingsStore } from "@/lib/store/settings";
 import { PaperCard } from "@/components/ui/PaperCard";
@@ -87,6 +98,26 @@ export function BibleHome() {
   const [planProgress, setPlanProgress] = useState<Map<string, number[]>>(
     new Map(),
   );
+  const bibleProgress = useSyncExternalStore(
+    subscribeBibleProgress,
+    readBibleProgress,
+    () => EMPTY_BIBLE_PROGRESS,
+  );
+  const lastRead = bibleProgress.last;
+  const lastReadBook = lastRead ? BOOK_BY_ID.get(lastRead.bookId) : null;
+  const lastReadTotalChapters = lastRead
+    ? ((catalogData.books ?? []).find((b) => b.id === lastRead.bookId)?.chapters ?? 0)
+    : 0;
+  const lastReadBookRead = lastRead
+    ? Object.values(bibleProgress.chapters).filter(
+        (entry) =>
+          entry.version === lastRead.version && entry.bookId === lastRead.bookId,
+      ).length
+    : 0;
+  const totalChaptersRead = Object.keys(bibleProgress.chapters).length;
+  const lastReadVersionName = lastRead
+    ? VERSION_BY_CODE.get(lastRead.version)?.name ?? lastRead.version
+    : "";
 
   const refresh = () => {
     packStats().then(setStats).catch(() => {});
@@ -112,19 +143,27 @@ export function BibleHome() {
   const totalMb = [...stats.values()].reduce((a, s) => a + s.sizeBytes, 0);
 
   return (
-    <div className="space-y-6">
-      <header className="space-y-2 border-b border-hairline pb-5">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-          Sacred Scripture · Public Domain
-        </p>
-        <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-          Bible Reader
-        </h1>
-        <p lang="la" className="italic text-muted">
-          Biblia Sacra · Vulgata Clementina &amp; Douay-Rheims
-        </p>
+    <div className="space-y-7">
+      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-9">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 200 200"
+          className="pointer-events-none absolute -right-8 -top-10 h-56 w-56 text-liturgical opacity-[0.07]"
+        >
+          <path d="M40 48h56v104H40zM104 48h56v104h-56zM96 48v104" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M100 28v20M90 38h20" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+        <div className="relative space-y-2.5">
+          <p className="eyebrow text-rubric">Sacred Scripture · Public Domain</p>
+          <h1 className="display-title font-serif text-[2.25rem] font-medium leading-[1.04] text-ink sm:text-5xl">
+            Bible Reader
+          </h1>
+          <p lang="la" className="font-serif text-lg italic text-muted">
+            Biblia Sacra · Vulgata Clementina &amp; Douay-Rheims
+          </p>
+        </div>
         <form
-          className="flex flex-wrap gap-2 pt-1"
+          className="relative mt-5 flex flex-wrap gap-2"
           onSubmit={(e) => {
             e.preventDefault();
             const input = new FormData(e.currentTarget).get("ref");
@@ -139,17 +178,83 @@ export function BibleHome() {
           <input
             name="ref"
             placeholder="Jump to reference — John 3:16, Ps 50, Sir 2:1-5"
-            className="min-h-[44px] min-w-64 flex-1 rounded-md border border-hairline bg-page px-3 text-sm text-ink placeholder:text-muted"
+            className="min-h-[48px] min-w-64 flex-1 rounded-full border border-hairline bg-page/70 px-5 text-sm text-ink placeholder:text-muted focus:border-liturgical focus:outline-none"
             aria-label="Bible reference"
           />
           <button
             type="submit"
-            className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-4 text-sm font-medium text-ink hover:bg-card"
+            className="inline-flex min-h-[48px] items-center rounded-full border border-liturgical bg-liturgical-soft px-6 text-sm font-medium text-ink hover:bg-elevated"
           >
             Open
           </button>
         </form>
       </header>
+
+      {lastRead && lastReadBook ? (
+        <PaperCard liturgicalRibbon padding="lg" className="space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-1.5">
+              <p className="eyebrow text-rubric">Continue reading</p>
+              <h2 className="font-serif text-2xl font-medium text-ink sm:text-3xl">
+                {lastRead.bookId === "PSA" ? "Psalm" : lastReadBook.nameEn} {lastRead.chapter}
+              </h2>
+              <p className="text-sm text-muted">
+                {lastReadVersionName}
+                {lastReadTotalChapters > 0
+                  ? ` · ${lastReadBookRead} of ${lastReadTotalChapters} chapters marked read`
+                  : ""}
+              </p>
+            </div>
+            <Link
+              href={bibleHref(lastRead.version, lastRead.bookId, lastRead.chapter)}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-liturgical bg-page px-5 text-sm font-medium text-ink hover:bg-elevated"
+            >
+              <BookOpen className="h-4 w-4 text-liturgical" strokeWidth={1.5} />
+              <span>Open chapter</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          {lastReadTotalChapters > 0 ? (
+            <div>
+              <div className="h-1.5 overflow-hidden rounded-full bg-ink/10">
+                <div
+                  className="h-full rounded-full bg-liturgical transition-[width] duration-500"
+                  style={{
+                    width: `${Math.min(100, Math.round((lastReadBookRead / lastReadTotalChapters) * 100))}%`,
+                  }}
+                />
+              </div>
+            </div>
+          ) : null}
+        </PaperCard>
+      ) : null}
+
+      <PaperCard padding="md" className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="eyebrow text-faint">Reading progress</p>
+            <p className="mt-1 text-sm text-ink">
+              {totalChaptersRead === 0
+                ? "No chapters marked read yet — open any chapter and tap Mark read."
+                : `${totalChaptersRead} chapter${totalChaptersRead === 1 ? "" : "s"} marked read on this device`}
+            </p>
+          </div>
+          {totalChaptersRead > 0 ? (
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm("Reset Bible reading progress on this device?")) {
+                  resetBibleProgress();
+                }
+              }}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-page/60 px-4 text-xs font-medium text-muted hover:border-rubric hover:text-rubric"
+            >
+              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
+              Reset progress
+            </button>
+          ) : null}
+        </div>
+      </PaperCard>
 
       <section className="space-y-3" aria-label="Translations">
         <h2 className="font-serif text-2xl font-normal text-ink">Translations</h2>
@@ -214,6 +319,16 @@ export function BibleHome() {
                   {counts.get(book.id) ? (
                     <span className="text-[11px] text-muted">
                       {counts.get(book.id)} ch
+                    </span>
+                  ) : null}
+                  {Object.values(bibleProgress.chapters).some(
+                    (entry) => entry.version === version && entry.bookId === book.id,
+                  ) ? (
+                    <span
+                      aria-label="Chapters marked read"
+                      className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-liturgical-soft text-liturgical"
+                    >
+                      <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
                     </span>
                   ) : null}
                 </Link>
@@ -425,6 +540,16 @@ export function BibleReader({
   useEffect(() => { const t=setTimeout(()=>setLoadTimedOut(true),9000); return ()=>clearTimeout(t); }, [version, bookId, chapter]);
   const book = BOOK_BY_ID.get(bookId);
   const versionMeta = VERSION_BY_CODE.get(version);
+  const progress = useSyncExternalStore(
+    subscribeBibleProgress,
+    readBibleProgress,
+    () => EMPTY_BIBLE_PROGRESS,
+  );
+  const chapterRead = isChapterRead(progress, version, bookId, chapter);
+
+  useEffect(() => {
+    rememberBiblePosition(version, bookId, chapter);
+  }, [version, bookId, chapter]);
 
   useEffect(() => {
     let active = true;
@@ -479,6 +604,11 @@ export function BibleReader({
     [bookId, chapter, selected],
   );
   const totalChapters = counts.get(bookId) ?? chapter;
+  const bookTotalChapters =
+    (catalogData.books ?? []).find((b) => b.id === bookId)?.chapters ?? totalChapters;
+  const bookReadCount = Object.values(progress.chapters).filter(
+    (entry) => entry.version === version && entry.bookId === bookId,
+  ).length;
   const additionNote = DEUTEROCANONICAL_ADDITIONS[`${bookId}.${chapter}`];
 
   const saveHighlight = async (verse: number, tone: HighlightTone) => {
@@ -505,28 +635,75 @@ export function BibleReader({
 
   return (
     <div className={`space-y-6 ${slideClass}`}>
-      <header className="space-y-3 border-b border-hairline pb-5">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-          {book?.group}
-          {book?.deuterocanonical ? " · Deuterocanonical" : ""}
-        </p>
-        <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-          {bookId === "PSA" ? "Psalm" : (book?.nameEn ?? bookId)} {chapter}
-        </h1>
-        <p lang="la" className="italic text-muted">
-          {book?.nameLa} · {versionMeta?.name}
-        </p>
-        <VersionBadges code={version} />
-        {bookId === "PSA" && versionMeta ? (
-          <p className="inline-flex rounded-full border border-liturgical px-3 py-1 text-xs font-medium text-ink">
-            {psalmBridgeLabel(chapter, versionMeta.psalmNumbering)}
+      <header className="relative space-y-4 rounded-[26px] border border-hairline bg-card/70 px-5 py-6 shadow-[var(--shadow-card)] sm:px-8 sm:py-8">
+        <div className="space-y-2">
+          <p className="eyebrow text-muted">
+            {book?.group}
+            {book?.deuterocanonical ? " · Deuterocanonical" : ""}
           </p>
-        ) : null}
-        {additionNote ? <RubricText className="block">{additionNote}</RubricText> : null}
-        <div className="flex items-center gap-2">
-          <button type="button" onClick={() => setSheet("chapters")} className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-page px-4 text-sm font-medium text-ink">Ch. {chapter} ▾</button>
+          <h1 className="display-title font-serif text-[2.15rem] font-medium leading-[1.05] text-ink sm:text-[2.8rem]">
+            {bookId === "PSA" ? "Psalm" : (book?.nameEn ?? bookId)} {chapter}
+          </h1>
+          <p lang="la" className="font-serif text-lg italic text-muted">
+            {book?.nameLa} · {versionMeta?.name}
+          </p>
+          <VersionBadges code={version} />
+          {bookId === "PSA" && versionMeta ? (
+            <p className="inline-flex rounded-full border border-liturgical bg-liturgical-soft px-3 py-1 text-xs font-medium text-ink">
+              {psalmBridgeLabel(chapter, versionMeta.psalmNumbering)}
+            </p>
+          ) : null}
+          {additionNote ? <RubricText className="block">{additionNote}</RubricText> : null}
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-3 text-[11px] text-muted">
+            <span>
+              {book?.nameEn ?? bookId} progress · {bookReadCount}/{bookTotalChapters} chapters read
+            </span>
+            <span className="tabular">{Math.round(bookTotalChapters > 0 ? (bookReadCount / bookTotalChapters) * 100 : 0)}%</span>
+          </div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-ink/10">
+            <div
+              className="h-full rounded-full bg-liturgical transition-[width] duration-500"
+              style={{
+                width: `${bookTotalChapters > 0 ? Math.min(100, Math.round((bookReadCount / bookTotalChapters) * 100)) : 0}%`,
+              }}
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSheet("chapters")}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-page px-4 text-sm font-medium text-ink hover:bg-elevated"
+          >
+            Ch. {chapter} ▾
+          </button>
+          <button
+            type="button"
+            aria-pressed={chapterRead}
+            onClick={() => markChapterRead(version, bookId, chapter, !chapterRead)}
+            className={cn(
+              "inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
+              chapterRead
+                ? "completed-state"
+                : "border-hairline bg-page text-ink hover:bg-elevated",
+            )}
+          >
+            <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
+            {chapterRead ? "Read" : "Mark read"}
+          </button>
           <span className="flex-1" />
-          <button type="button" aria-label="Reading options" onClick={() => setSheet("options")} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page font-serif text-sm text-ink">Aa</button>
+          <button
+            type="button"
+            aria-label="Reading options"
+            onClick={() => setSheet("options")}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page font-serif text-sm text-ink hover:bg-elevated"
+          >
+            Aa
+          </button>
         </div>
         <BottomSheet open={sheet === "options"} onClose={() => setSheet(null)} title="Reading options">
         <div className="flex flex-wrap items-center gap-2">
@@ -595,22 +772,53 @@ export function BibleReader({
         </BottomSheet>
         <BottomSheet open={sheet === "chapters"} onClose={() => setSheet(null)} title={`${book?.nameEn ?? bookId} — chapters`}>
         <nav aria-label="Chapters" className="mt-2 flex flex-wrap gap-1.5">
-          {Array.from({ length: totalChapters }, (_, i) => i + 1).map((ch) => (
+          {Array.from({ length: totalChapters }, (_, i) => i + 1).map((ch) => {
+            const chRead = isChapterRead(progress, version, bookId, ch);
+            return (
             <Link
               key={ch}
               href={bibleHref(version, bookId, ch)}
               aria-current={ch === chapter ? "page" : undefined}
               className={cn(
-                "inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md border px-2 text-sm tabular-nums",
+                "relative inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border px-2 text-sm tabular-nums transition-colors",
                 ch === chapter
-                  ? "border-liturgical bg-card font-medium text-ink"
-                  : "border-hairline bg-page text-muted hover:text-ink",
+                  ? "border-liturgical bg-liturgical-soft font-semibold text-ink"
+                  : chRead
+                    ? "border-liturgical/50 bg-page font-medium text-ink"
+                    : "border-hairline bg-page text-muted hover:text-ink",
               )}
             >
               {ch}
+              {chRead && ch !== chapter ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute right-1 top-1 h-1 w-1 rounded-full bg-liturgical"
+                />
+              ) : null}
             </Link>
-          ))}
+            );
+          })}
         </nav>
+        {Object.keys(progress.chapters).length > 0 ? (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline bg-page/50 p-3">
+            <p className="text-xs text-muted">
+              {Object.keys(progress.chapters).length} chapter
+              {Object.keys(progress.chapters).length === 1 ? "" : "s"} marked read on this device.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm("Reset Bible reading progress on this device?")) {
+                  resetBibleProgress();
+                }
+              }}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-hairline px-3 text-xs font-medium text-muted hover:border-rubric hover:text-rubric"
+            >
+              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
+              Reset
+            </button>
+          </div>
+        ) : null}
         </BottomSheet>
       </header>
 
@@ -652,11 +860,12 @@ export function BibleReader({
                     setNoteDraft(notes.get(verse) ?? "");
                   }}
                   className={cn(
-                    "grid w-full gap-1 rounded-md px-2 py-1.5 text-left",
+                    "reading-line grid w-full gap-1 rounded-xl px-3 py-2 text-left",
                     compareMode === "compare" && "md:grid-cols-2 md:gap-6",
                     tone
                       ? TONES.find((t) => t.tone === tone)?.className
-                      : "hover:bg-card",
+                      : "hover:bg-card/70",
+                    selected === verse && "bg-elevated/70 ring-1 ring-liturgical/40",
                   )}
                 >
                   <span className="prayer-prose">

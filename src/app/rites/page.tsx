@@ -13,6 +13,8 @@ export default function RitesPage() {
       titleEn="Blessings & Rites"
       titleLa="Rituale Romanum"
       basePath="/rites"
+      eyebrow="Rituale Romanum · 1614 & later"
+      description="Public-domain blessings, prayers for the sick and dying, the Office of the Dead, and the Rite of Major Exorcism — in English and Ecclesiastical Latin, with offline audio."
       filterGroups={[
         {
           label: "Blessings",

@@ -9,6 +9,7 @@ import {
   BookOpenText,
   CircleDot,
   Flame,
+  Headphones,
   Landmark,
   ScrollText,
 } from "lucide-react";
@@ -27,6 +28,12 @@ import { LiturgicalBadge } from "@/components/ui/LiturgicalBadge";
 import { CardOrnament } from "@/components/ui/CardOrnament";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { SegmentedToggle, type SegmentedOption } from "@/components/ui/SegmentedToggle";
+import { BOOK_BY_ID, VERSION_BY_CODE, bibleHref } from "@/lib/bible/catalog";
+import {
+  EMPTY_BIBLE_PROGRESS,
+  readBibleProgress,
+  subscribeBibleProgress,
+} from "@/lib/bible/progress";
 
 const LANGUAGE_OPTIONS: readonly SegmentedOption<LanguageMode>[] = [
   { value: "en", label: "English" },
@@ -56,8 +63,7 @@ export function TodayView() {
     getClientDateBucket,
     () => "ssr",
   );
-  const today =
-    clientDateBucket === "ssr" ? null : formatCivilDate(new Date());
+  const today = clientDateBucket === "ssr" ? null : formatCivilDate(new Date());
 
   const [activeSession, setActiveSession] = useState<RosarySession | null>(null);
   const [liturgicalDay, setLiturgicalDay] = useState<LiturgicalDayInfo | null>(null);
@@ -70,26 +76,46 @@ export function TodayView() {
     return loaded.packs.rosary.sets[setId].title.en;
   }, [clientDateBucket]);
 
+  const bibleProgress = useSyncExternalStore(
+    subscribeBibleProgress,
+    readBibleProgress,
+    () => EMPTY_BIBLE_PROGRESS,
+  );
+  const lastRead = bibleProgress.last;
+  const lastReadBook = lastRead ? BOOK_BY_ID.get(lastRead.bookId) : null;
+
   useEffect(() => {
     let active = true;
     getLiturgicalDay(new Date())
-      .then((d) => { if (active) setLiturgicalDay(d); })
+      .then((d) => {
+        if (active) setLiturgicalDay(d);
+      })
       .catch(() => {});
     getLatestActiveRosarySession()
-      .then((session) => { if (active) setActiveSession(session); })
-      .catch(() => { if (active) setActiveSession(null); });
+      .then((session) => {
+        if (active) setActiveSession(session);
+      })
+      .catch(() => {
+        if (active) setActiveSession(null);
+      });
     try {
       getDb()
         .rosaryLogs.count()
-        .then((count) => { if (active) setPrayerLogCount(count); })
+        .then((count) => {
+          if (active) setPrayerLogCount(count);
+        })
         .catch(() => {});
     } catch {
       /* IndexedDB unavailable */
     }
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
 
   const isEastertide = liturgicalDay?.season.toLowerCase().includes("easter");
+  const nextHour = HOURS.find((h) => h.id === suggestedHour()) ?? HOURS[0];
+
   const tiles = [
     {
       href: "/missal",
@@ -118,6 +144,18 @@ export function TodayView() {
       detail: "Treasury, litanies, blessings & Stations",
     },
     {
+      href: "/rites",
+      icon: Landmark,
+      title: "Rituale Romanum",
+      detail: "Blessings, the sick & dying, and the Rite of Major Exorcism",
+    },
+    {
+      href: "/settings/audio",
+      icon: Headphones,
+      title: "Offline Audio",
+      detail: "9 bilingual voice packs · 2,198 verified MP3s",
+    },
+    {
       href: "/rosary",
       icon: Flame,
       title: "History",
@@ -129,96 +167,168 @@ export function TodayView() {
   ];
 
   return (
-    <div className="oremus-stagger space-y-8">
-      <header className="space-y-5 border-b border-hairline pb-6">
-        <div className="flex flex-wrap items-start gap-4">
-          <LiturgicalBadge
-            color={liturgicalDay?.color ?? "green"}
-            label={liturgicalDay?.seasonNameEn ?? "Today"}
-            detail={liturgicalDay ? `Psalter Week ${["I","II","III","IV"][liturgicalDay.psalterWeek-1]}` : "Offline"}
-          />
-        </div>
-        <div className="space-y-1.5">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-            {today ? today.weekday : "Daily Sanctuary"}
-          </p>
-          <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
-            {today ? today.monthDayYear : "Today"}
-          </h1>
-          <p className="text-sm text-muted">
-            {liturgicalDay
-              ? `${liturgicalDay.nameEn} · ${liturgicalDay.rankNameEn}`
-              : "Sacred Editorial Minimalism · English & Ecclesiastical Latin"}
-          </p>
-        </div>
-        <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-          <div role="radiogroup" aria-label="Theme surface" className="inline-flex flex-wrap items-center gap-2">
-            {THEME_OPTIONS.map((option) => {
-              const active = theme === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => setTheme(option.id as ThemeMode)}
-                  className={cn(
-                    "inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors",
-                    active
-                      ? "border-liturgical bg-card font-medium text-ink"
-                      : "border-hairline bg-page text-muted hover:bg-card hover:text-ink",
-                  )}
-                >
-                  <span aria-hidden="true" className="theme-swatch h-3.5 w-3.5 rounded-full" style={{ backgroundColor: option.background }} />
-                  <span>{option.label}</span>
-                </button>
-              );
-            })}
+    <div className="oremus-stagger space-y-7">
+      <header className="relative overflow-hidden rounded-[28px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-10">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 220 220"
+          className="pointer-events-none absolute -right-10 -top-12 h-64 w-64 text-gilt opacity-[0.13]"
+        >
+          <circle cx="110" cy="110" r="88" fill="none" stroke="currentColor" strokeWidth="1" />
+          <circle cx="110" cy="110" r="68" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 6" />
+          <path d="M110 44v132M70 84h80" stroke="currentColor" strokeWidth="1.6" fill="none" />
+          <circle cx="110" cy="84" r="5" fill="var(--rubric)" opacity="0.8" />
+        </svg>
+        <div className="relative space-y-5">
+          <div className="flex flex-wrap items-center gap-3">
+            <LiturgicalBadge
+              color={liturgicalDay?.color ?? "green"}
+              label={liturgicalDay?.seasonNameEn ?? "Today"}
+              detail={
+                liturgicalDay
+                  ? `Psalter Week ${["I", "II", "III", "IV"][liturgicalDay.psalterWeek - 1]}`
+                  : "Offline"
+              }
+            />
+            <span className="gilt-text text-[11px] uppercase tracking-[0.2em]">
+              {APP_CONFIG.whisper.accented}
+            </span>
           </div>
-          <SegmentedToggle label="Language display mode" value={languageMode} options={LANGUAGE_OPTIONS} onChange={setLanguageMode} />
+          <div className="space-y-2">
+            <p className="eyebrow text-muted">
+              {today ? today.weekday : "Daily Sanctuary"}
+            </p>
+            <h1 className="display-title font-serif text-[2.5rem] font-medium leading-[0.98] text-ink sm:text-6xl">
+              {today ? today.monthDayYear : "Today"}
+            </h1>
+            <p className="max-w-xl text-sm leading-relaxed text-muted">
+              {liturgicalDay
+                ? `${liturgicalDay.nameEn} · ${liturgicalDay.rankNameEn}`
+                : "Sacred Editorial Minimalism · English & Ecclesiastical Latin"}
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+            <div
+              role="radiogroup"
+              aria-label="Theme surface"
+              className="inline-flex flex-wrap items-center gap-2"
+            >
+              {THEME_OPTIONS.map((option) => {
+                const active = theme === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setTheme(option.id as ThemeMode)}
+                    className={cn(
+                      "inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] transition-all",
+                      active
+                        ? "border-liturgical bg-card font-medium text-ink shadow-[0_8px_20px_-16px_var(--liturgical-active)]"
+                        : "border-hairline bg-page/60 text-muted hover:bg-card hover:text-ink",
+                    )}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="theme-swatch h-3.5 w-3.5 rounded-full"
+                      style={{ backgroundColor: option.background }}
+                    />
+                    <span>{option.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <SegmentedToggle
+              label="Language display mode"
+              value={languageMode}
+              options={LANGUAGE_OPTIONS}
+              onChange={setLanguageMode}
+            />
+          </div>
         </div>
       </header>
 
-      <PaperCard liturgicalRibbon padding="md" className="space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1">
-            <CardOrnament /><p className="eyebrow text-rubric">Pray Right Now</p>
-            <h2 className="font-serif text-2xl font-normal text-ink">
-              {HOURS.find((h) => h.id === suggestedHour())?.titleEn ?? "Liturgy of the Hours"}
+      <PaperCard liturgicalRibbon padding="lg" className="relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="oremus-halo pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-liturgical/10 blur-2xl"
+        />
+        <div className="relative flex flex-wrap items-start justify-between gap-5">
+          <div className="space-y-2">
+            <CardOrnament />
+            <p className="eyebrow text-rubric">Pray Right Now</p>
+            <h2 className="font-serif text-[2rem] font-medium leading-tight text-ink sm:text-4xl">
+              {nextHour?.titleEn ?? "Liturgy of the Hours"}
             </h2>
-            <p className="text-sm text-muted">
+            <p className="text-sm leading-relaxed text-muted">
               {liturgicalDay
-                ? `${liturgicalDay.seasonNameEn} · Violet vestments` .replace("Violet", liturgicalDay.color === "violet" ? "Violet" : liturgicalDay.colorNameEn.charAt(0).toUpperCase() + liturgicalDay.colorNameEn.slice(1))
+                ? `${liturgicalDay.seasonNameEn} · ${liturgicalDay.colorNameEn.charAt(0).toUpperCase() + liturgicalDay.colorNameEn.slice(1)}`
                 : "All canonical hours, English & Ecclesiastical Latin."}
             </p>
           </div>
-          <Link href="/office" className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-elevated">
-            <BookOpenText className="h-4 w-4" strokeWidth={1.5} />
+          <Link
+            href="/office"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-liturgical bg-page px-5 py-2 text-sm font-medium text-ink hover:bg-elevated"
+          >
+            <BookOpenText className="h-4 w-4 text-liturgical" strokeWidth={1.5} />
             <span>Pray the Office</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </Link>
         </div>
       </PaperCard>
 
-      <PaperCard padding="md" className="space-y-4">
+      {lastRead && lastReadBook ? (
+        <PaperCard padding="lg" className="relative overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="min-w-0 space-y-1.5">
+              <p className="eyebrow text-rubric">Continue reading</p>
+              <h2 className="font-serif text-2xl font-medium text-ink">
+                {lastRead.bookId === "PSA" ? "Psalm" : lastReadBook.nameEn} {lastRead.chapter}
+              </h2>
+              <p className="text-sm text-muted">
+                {VERSION_BY_CODE.get(lastRead.version)?.name ?? lastRead.version}
+                {lastReadBook.nameLa ? (
+                  <span lang="la" className="ml-2 font-serif italic">
+                    {lastReadBook.nameLa}
+                  </span>
+                ) : null}
+              </p>
+            </div>
+            <Link
+              href={bibleHref(lastRead.version, lastRead.bookId, lastRead.chapter)}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-hairline bg-page px-5 py-2 text-sm font-medium text-ink hover:bg-elevated"
+            >
+              <BookMarked className="h-4 w-4 text-liturgical" strokeWidth={1.5} />
+              <span>Continue</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </Link>
+          </div>
+        </PaperCard>
+      ) : null}
+
+      <PaperCard padding="lg" className="relative overflow-hidden">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-rubric">
+          <div className="space-y-1.5">
+            <p className="eyebrow text-rubric">
               {activeSession ? "Resume Your Prayer" : "Today's Rosary"}
             </p>
-            <h2 className="font-serif text-2xl font-normal text-ink">
+            <h2 className="font-serif text-2xl font-medium text-ink">
               {activeSession
                 ? activeSession.stepSummary ?? "Unfinished chaplet"
                 : recommendedSetLabel ?? "The Holy Rosary"}
             </h2>
-            <p className="tabular-nums text-sm text-muted">
+            <p className="tabular text-sm text-muted">
               {activeSession
                 ? `Step ${activeSession.beadIndex + 1}${activeSession.totalSteps ? ` of ${activeSession.totalSteps}` : ""} · saved on this device`
                 : "Mysteries for today, with Divine Mercy and Seven Sorrows chaplets."}
             </p>
           </div>
-          <Link href="/rosary" className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-elevated">
-            <CircleDot className="h-4 w-4" strokeWidth={1.5} />
+          <Link
+            href="/rosary"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-hairline bg-page px-5 py-2 text-sm font-medium text-ink hover:bg-elevated"
+          >
+            <CircleDot className="h-4 w-4 text-liturgical" strokeWidth={1.5} />
             <span>{activeSession ? "Resume" : "Pray the Rosary"}</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
           </Link>
@@ -226,14 +336,29 @@ export function TodayView() {
       </PaperCard>
 
       <section aria-label="Quick tiles" className="space-y-3">
-        <h2 className="font-serif text-2xl font-normal text-ink">Contents</h2>
-        <div className="divide-y divide-hairline border-t border-hairline">
-          {tiles.map((tile) => (
-            <Link key={tile.title} href={tile.href} className="block">
-              <div className="flex items-baseline gap-4 py-4 transition-colors hover:bg-elevated">
-                <tile.icon className="h-5 w-5 text-rubric" strokeWidth={1.5} />
-                <h3 className="font-serif text-lg text-ink">{tile.title}</h3>
-                <p className="text-sm text-muted">{tile.detail}</p>
+        <div className="flex items-center gap-3">
+          <h2 className="font-serif text-2xl font-medium text-ink">Contents</h2>
+          <span className="section-rule flex-1" aria-hidden="true" />
+        </div>
+        <div className="divide-y divide-hairline overflow-hidden rounded-[18px] border border-hairline bg-card/50">
+          {tiles.map((tile, idx) => (
+            <Link key={tile.title} href={tile.href} className="group block">
+              <div className="flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-elevated/50 sm:px-5">
+                <span className="tabular w-5 shrink-0 text-[10px] font-semibold tracking-[0.12em] text-faint">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hairline bg-page/70 text-rubric">
+                  <tile.icon className="h-4 w-4" strokeWidth={1.5} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-serif text-lg font-medium leading-snug text-ink transition-colors group-hover:text-rubric">
+                    {tile.title}
+                  </span>
+                  <span className="mt-0.5 block text-[13px] leading-snug text-muted">
+                    {tile.detail}
+                  </span>
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink" strokeWidth={1.5} />
               </div>
             </Link>
           ))}

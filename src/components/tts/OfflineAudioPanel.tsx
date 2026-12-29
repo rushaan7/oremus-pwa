@@ -300,26 +300,36 @@ export default function OfflineAudioPanel() {
 
   return (
     <div
-      className="space-y-3 border-t border-hairline pt-4"
+      className="space-y-6"
       data-testid="offline-audio-panel"
     >
-      <p className="text-xs text-muted" role="status">
-        Total installed audio: {formatMiB(totalInstalledBytes)}
-        {storageEstimate ? ` · Device storage used: ${storageEstimate}` : ""}
-      </p>
-
-      <div>
-        <p className="text-sm font-medium text-ink">Rosary Core</p>
-        <p className="mt-0.5 text-xs text-muted">
-          Download a voice pack once for offline playback.
-          {totalInstalledBytes > 0
-            ? ` Installed: ${formatMiB(totalInstalledBytes)}.`
-            : ""}
-        </p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="codex-card rounded-[18px] p-5">
+          <p className="eyebrow text-faint">Installed on this device</p>
+          <p className="mt-2 font-serif text-3xl font-medium text-ink">
+            {formatMiB(totalInstalledBytes)}
+          </p>
+          <p className="mt-1 text-xs text-muted" role="status">
+            Total installed audio: {formatMiB(totalInstalledBytes)}
+            {storageEstimate ? ` · Device storage used: ${storageEstimate}` : ""}
+          </p>
+        </div>
+        <div className="codex-card rounded-[18px] p-5">
+          <p className="eyebrow text-faint">How it works</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink">
+            Download a voice pack once for offline playback. Verified clips are
+            kept across interruptions and shared across packs.
+          </p>
+          {totalInstalledBytes > 0 ? (
+            <p className="mt-2 text-xs text-muted">
+              Installed: {formatMiB(totalInstalledBytes)}.
+            </p>
+          ) : null}
+        </div>
       </div>
 
       {showIosTip ? (
-        <p className="flex items-start gap-2 rounded-md border border-hairline bg-page/40 p-2.5 text-xs leading-snug text-muted">
+        <p className="flex items-start gap-2 rounded-2xl border border-hairline bg-card/60 p-3.5 text-xs leading-relaxed text-muted">
           <span className="flex-1">
             Tip: adding Oremus to your Home Screen helps keep downloaded audio
             offline past Safari’s 7-day cap.
@@ -328,62 +338,93 @@ export default function OfflineAudioPanel() {
             type="button"
             aria-label="Dismiss tip"
             onClick={dismissIosTip}
-            className="min-h-[44px] shrink-0 px-2 text-muted"
+            className="min-h-[44px] shrink-0 rounded-full px-3 text-muted hover:text-ink"
           >
             Dismiss
           </button>
         </p>
       ) : null}
 
-      <div>
-        <p className="mb-1.5 text-xs text-muted">Spoken language / voice</p>
-        <div className="flex gap-2">
-          {LANGUAGES.map((language) => (
-            <button
-              key={language}
-              type="button"
-              aria-pressed={audioLanguage === language}
-              onClick={() => selectLanguage(language)}
-              className={`min-h-[44px] flex-1 rounded-md border px-2 text-sm ${
-                audioLanguage === language
-                  ? "border-liturgical bg-elevated font-semibold text-ink shadow-[inset_0_0_0_1px_var(--liturgical-active)]"
-                  : "border-hairline bg-page/40 text-muted"
-              }`}
-            >
-              {TTS_PACKS[language].label}
-              <span className="block text-[11px] font-normal text-muted">
-                {TTS_PACKS[language].voice}
-              </span>
-            </button>
-          ))}
+      <section className="codex-card space-y-5 rounded-[20px] p-5 sm:p-6">
+        <div>
+          <h2 className="font-serif text-xl font-medium text-ink">
+            Spoken language &amp; voice
+          </h2>
+          <p className="mt-1 text-xs text-muted">
+            Choose the voice used for playback on this device.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
+          {LANGUAGES.map((language) => {
+            const active = audioLanguage === language;
+            return (
+              <button
+                key={language}
+                type="button"
+                aria-pressed={active}
+                onClick={() => selectLanguage(language)}
+                className={`relative flex min-h-[76px] flex-col items-start justify-between rounded-2xl border p-3.5 text-left transition-all ${
+                  active
+                    ? "border-liturgical bg-page shadow-[inset_0_0_0_1px_var(--liturgical-active),0_10px_24px_-20px_var(--liturgical-active)]"
+                    : "border-hairline bg-page/40 hover:bg-card"
+                }`}
+              >
+                <span className="text-sm font-medium text-ink">
+                  {TTS_PACKS[language].label}
+                </span>
+                <span className="text-[11px] leading-snug text-muted">
+                  {TTS_PACKS[language].voice}
+                </span>
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-3 top-3 h-2 w-2 rounded-full bg-liturgical"
+                  />
+                ) : null}
+              </button>
+            );
+          })}
         </div>
         {languageMode === "parallel" ? (
-          <p className="mt-1 text-[11px] text-muted">
+          <p className="text-[11px] text-muted">
             Parallel reading stays bilingual; this chooses the spoken language.
           </p>
         ) : null}
-      </div>
 
-      <div>
-        <p className="mb-1.5 text-xs text-muted">Playback speed</p>
-        <div className="flex gap-2">
-          {RATES.map((rate) => (
-            <button
-              key={rate}
-              type="button"
-              aria-pressed={ttsSpeed === rate}
-              onClick={() => selectRate(rate)}
-              className={`min-h-[44px] flex-1 rounded-md border text-sm ${
-                ttsSpeed === rate
-                  ? "border-liturgical bg-elevated font-semibold text-ink shadow-[inset_0_0_0_1px_var(--liturgical-active)]"
-                  : "border-hairline bg-page/40 text-muted"
-              }`}
-            >
-              {rate}×
-            </button>
-          ))}
+        <div>
+          <p className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-faint">
+            Playback speed
+          </p>
+          <div className="flex gap-2">
+            {RATES.map((rate) => (
+              <button
+                key={rate}
+                type="button"
+                aria-pressed={ttsSpeed === rate}
+                onClick={() => selectRate(rate)}
+                className={`min-h-[44px] flex-1 rounded-full border text-sm tabular-nums transition-colors ${
+                  ttsSpeed === rate
+                    ? "border-liturgical bg-liturgical-soft font-semibold text-ink"
+                    : "border-hairline bg-page/40 text-muted"
+                }`}
+              >
+                {rate}×
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
+
+      <div className="space-y-2.5">
+        <div className="flex items-baseline justify-between gap-3 px-1">
+          <div>
+            <h2 className="font-serif text-xl font-medium text-ink">Rosary Core</h2>
+            <p className="mt-0.5 text-xs text-muted">
+              Download a voice pack once for offline playback.
+            </p>
+          </div>
+          <span className="text-[11px] text-faint">2 voices</span>
+        </div>
 
       <div className="space-y-2.5">
         {orderedLanguages.map((language) => {
@@ -405,13 +446,25 @@ export default function OfflineAudioPanel() {
             <section
               key={language}
               data-testid={`voice-pack-${language}`}
-              className="rounded-md border border-hairline p-3"
+              className="codex-card rounded-[18px] p-4 sm:p-5"
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-ink">
-                    {pack.label} · {pack.voice}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm font-medium text-ink">
+                      {pack.label} · {pack.voice}
+                    </p>
+                    <span
+                      className={`inline-block h-2 w-2 rounded-full ${
+                        status?.state === "installed"
+                          ? "bg-liturgical"
+                          : status?.state === "partial"
+                            ? "bg-gilt"
+                            : "bg-hairline"
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </div>
                   <p className="text-xs leading-snug text-muted" role="status">
                     {isDownloading && packProgress
                       ? `Downloading and verifying · ${packProgress.done}/${packProgress.total} clips`
@@ -430,7 +483,7 @@ export default function OfflineAudioPanel() {
                     data-testid={`remove-pack-${language}`}
                     disabled={isBusy}
                     onClick={() => void remove(language)}
-                    className="min-h-[44px] min-w-[104px] shrink-0 rounded-md border border-hairline px-4 text-sm text-muted disabled:opacity-45"
+                    className="min-h-[44px] min-w-[104px] shrink-0 rounded-full border border-hairline bg-page/60 px-4 text-sm text-muted hover:text-ink disabled:opacity-45"
                   >
                     {isBusy ? "Removing…" : "Remove"}
                   </button>
@@ -440,7 +493,7 @@ export default function OfflineAudioPanel() {
                     data-testid={`download-pack-${language}`}
                     disabled={!status || isBusy}
                     onClick={() => void download(language)}
-                    className="min-h-[44px] min-w-[104px] shrink-0 rounded-md border border-liturgical px-4 text-sm font-medium text-ink disabled:opacity-45"
+                    className="min-h-[44px] min-w-[104px] shrink-0 rounded-full border border-liturgical bg-liturgical-soft px-4 text-sm font-medium text-ink hover:bg-elevated disabled:opacity-45"
                   >
                     {isDownloading
                       ? "Downloading…"
@@ -458,7 +511,7 @@ export default function OfflineAudioPanel() {
                     aria-label={`${pack.label} audio download progress`}
                     value={packProgress.done}
                     max={packProgress.total}
-                    className="w-full"
+                    className="mt-3 h-2 w-full accent-[var(--liturgical-active)]"
                   />
                   <p className="mt-1 text-xs text-muted" role="status">
                     Downloading and verifying {packProgress.done}/{packProgress.total} clips ({percent}%)
@@ -495,6 +548,7 @@ export default function OfflineAudioPanel() {
       <PackGroup label="Litanies" packIds={{ en: "litanies-en", la: "litanies-la" }} />
       <PackGroup label="Blessings & Rites" packIds={{ en: "rites-en", la: "rites-la" }} />
       <PackGroup label="Rite of Major Exorcism" packIds={{ en: "exorcism-en", la: "exorcism-la" }} />
+      </div>
     </div>
   );
 }
@@ -562,8 +616,12 @@ function PackGroup({
   };
 
   return (
-    <div className="space-y-2.5 border-t border-hairline pt-4">
-      <p className="text-sm font-medium text-ink">{label}</p>
+    <div className="codex-card space-y-3 rounded-[18px] p-4 sm:p-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="font-serif text-lg font-medium text-ink">{label}</p>
+        <span className="text-[11px] text-faint">2 voices</span>
+      </div>
+      <div className="grid gap-2.5 sm:grid-cols-2">
       {LANGUAGES.map((language) => {
         const status = statuses[language];
         const packProgress = progress[language];
@@ -572,7 +630,7 @@ function PackGroup({
           <section
             key={language}
             data-testid={`voice-pack-${packIds[language]}`}
-            className="rounded-md border border-hairline p-3"
+            className="rounded-2xl border border-hairline bg-page/45 p-3.5"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0 flex-1">
@@ -597,7 +655,7 @@ function PackGroup({
                   data-testid={`remove-pack-${packIds[language]}`}
                   disabled={isBusy}
                   onClick={() => void remove(language)}
-                  className="min-h-[44px] min-w-[104px] shrink-0 rounded-md border border-hairline px-4 text-sm text-muted disabled:opacity-45"
+                  className="min-h-[44px] min-w-[104px] shrink-0 rounded-full border border-hairline bg-page/60 px-4 text-sm text-muted hover:text-ink disabled:opacity-45"
                 >
                   {isBusy ? "Removing…" : "Remove"}
                 </button>
@@ -607,7 +665,7 @@ function PackGroup({
                   data-testid={`download-pack-${packIds[language]}`}
                   disabled={!status || isBusy}
                   onClick={() => void download(language)}
-                  className="min-h-[44px] min-w-[104px] shrink-0 rounded-md border border-liturgical px-4 text-sm font-medium text-ink disabled:opacity-45"
+                  className="min-h-[44px] min-w-[104px] shrink-0 rounded-full border border-liturgical bg-liturgical-soft px-4 text-sm font-medium text-ink hover:bg-elevated disabled:opacity-45"
                 >
                   {packProgress
                     ? "Downloading…"
@@ -623,14 +681,15 @@ function PackGroup({
                 aria-label={`${label} ${language} download progress`}
                 value={packProgress.done}
                 max={packProgress.total}
-                className="mt-3 w-full"
+                className="mt-3 h-2 w-full accent-[var(--liturgical-active)]"
               />
             ) : null}
           </section>
         );
       })}
+      </div>
       {error ? (
-        <p role="alert" className="rounded-md border border-rubric/50 p-3 text-sm text-rubric">
+        <p role="alert" className="rounded-xl border border-rubric/40 bg-rubric/5 p-3 text-sm text-rubric">
           {error}
         </p>
       ) : null}

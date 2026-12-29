@@ -198,7 +198,16 @@ export default function RosaryAudioControls({
   return (
     <ListenBar
       toggleTestId="rosary-audio-button"
+      dismissible={false}
       session={{
+        title: plan.chapletId === "rosary" ? "The Holy Rosary" : "Chaplet",
+        subtitle: `${label} voice · step ${Math.min(currentIndex + 1, plan.steps.length)} of ${plan.steps.length}`,
+        stepIndex: currentIndex,
+        stepCount: plan.steps.length,
+        progress:
+          plan.steps.length > 0
+            ? Math.min(1, (currentIndex + 1) / plan.steps.length)
+            : null,
         toggleLabel: buttonText,
         isPlaying,
         isPreparing: !packStatus || isPreparing,
@@ -210,6 +219,7 @@ export default function RosaryAudioControls({
         error,
         language,
         rate: ttsSpeed,
+        onDismiss: () => stopTtsPlayback(),
         onToggle: () => void togglePlayback(),
         onPrevious,
         onNext,
