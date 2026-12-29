@@ -195,7 +195,7 @@ describe("Rite of Major Exorcism alignment", () => {
     expect(section("Prayer to Saint Michael").lines.la).toHaveLength(4);
   });
 
-  it("preserves curated spellings and the six male-base gender variants", () => {
+  it("preserves curated spellings and the eight male-base gender variants", () => {
     const allText = rite.sections.flatMap((item) => {
       const sets = item.variants ? Object.values(item.variants) : [item.lines];
       return [item.titleEn, item.titleLa, ...sets.flatMap((lines) => [...lines.en, ...lines.la])];
@@ -205,7 +205,7 @@ describe("Rite of Major Exorcism alignment", () => {
     }
     expect(allText).toMatch(/Spiritus Sancte/);
     expect(allText).toMatch(/Holy Spirit/);
-    expect(rite.sections.filter((item) => item.variants)).toHaveLength(6);
+    expect(rite.sections.filter((item) => item.variants)).toHaveLength(8);
     for (const item of rite.sections.filter((entry) => entry.variants))
       expect(item.lines).toEqual(item.variants!.male);
   });

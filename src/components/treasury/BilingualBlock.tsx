@@ -32,12 +32,13 @@ export function BilingualBlock({ lines, activeLine = -1 }: { lines: BilingualLin
   const showChantMarkers = useSettingsStore((s) => s.showChantMarkers);
   const la = (t: string) => (showLatinAccents ? t : stripAccents(t));
   const clean = (t: string) =>
-    showChantMarkers ? t : t.replace(/[*†‡]/g, "");
+    showChantMarkers ? t.replace(/~/g, "") : t.replace(/[*†‡~]/g, "");
 
+  const isPlaceholderOnly = (t: string) => !/[^\s~*†‡]/u.test(t);
   if (languageMode === "en") {
     return (
       <div className="space-y-2.5">
-        {(lines.en.length ? lines.en : lines.la).map((line, i) => line ? (
+        {(lines.en.length ? lines.en : lines.la).map((line, i) => line && !isPlaceholderOnly(line) ? (
           <p key={i} lang="en" data-active-line={i === activeLine || undefined} className={`prayer-prose ${i === activeLine ? "rounded bg-elevated px-1 -mx-1" : ""}`}>
             <ChantText text={clean(line)} />
           </p>
@@ -48,7 +49,7 @@ export function BilingualBlock({ lines, activeLine = -1 }: { lines: BilingualLin
   if (languageMode === "la") {
     return (
       <div className="space-y-2.5">
-        {lines.la.map((line, i) => line ? (
+        {lines.la.map((line, i) => line && !isPlaceholderOnly(line) ? (
           <p key={i} lang="la" data-active-line={i === activeLine || undefined} className={`prayer-prose ${i === activeLine ? "rounded bg-elevated px-1 -mx-1" : ""}`}>
             <ChantText text={clean(la(line))} />
           </p>
@@ -61,7 +62,8 @@ export function BilingualBlock({ lines, activeLine = -1 }: { lines: BilingualLin
   const count = Math.max(enLines.length, laLines.length);
   return (
     <div className="space-y-3">
-      {Array.from({ length: count }, (_, i) => (
+      {Array.from({ length: count }, (_, i) =>
+        isPlaceholderOnly(enLines[i] ?? "") && isPlaceholderOnly(laLines[i] ?? "") ? null : (
         <div key={i} data-active-line={i === activeLine || undefined} className={`grid gap-1.5 md:grid-cols-2 md:gap-6 ${i === activeLine ? "rounded bg-elevated px-1 -mx-1" : ""}`}>
           <p lang="en" className="prayer-prose">
             <ChantText text={clean(enLines[i] ?? "")} />
