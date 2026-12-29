@@ -319,15 +319,8 @@ test("dark theme selection and scrollbar rules resolve at 390x664", async ({
     /^(rgba\(\s*240,\s*235,\s*224,\s*0\.24\s*\)|#f0ebe03d)$/,
   );
   expect(audit.selectionRules.length).toBeGreaterThan(0);
-  const pseudoBg = audit.pseudo?.backgroundColor ?? "";
-  if (
-    pseudoBg &&
-    pseudoBg !== "rgba(0, 0, 0, 0)" &&
-    pseudoBg !== "transparent"
-  ) {
-    expect(pseudoBg).toMatch(/92,\s*75,\s*42|#5c4b2a/i);
-    expect(audit.pseudo?.color ?? "").toMatch(/244,\s*239,\s*228|#f4efe4/i);
-  }
+  expect(audit.pseudo?.backgroundColor).toBe("rgb(92, 75, 42)");
+  expect(audit.pseudo?.color).toBe("rgb(244, 239, 228)");
   const selectionStyle = audit.selectionRules
     .map((rule) => `${rule.background} ${rule.color}`)
     .join(" ");
@@ -369,4 +362,6 @@ test("dark theme selection and scrollbar rules resolve at 390x664", async ({
   console.log("PROSE_AUDIT " + JSON.stringify(proseAudit));
   expect(proseAudit.hasProse).toBe(true);
   expect(proseAudit.selectionVar).toMatch(/^#5c4b2a$/i);
+  expect(proseAudit.pseudo?.backgroundColor).toBe("rgb(92, 75, 42)");
+  expect(proseAudit.pseudo?.color).toBe("rgb(244, 239, 228)");
 });
