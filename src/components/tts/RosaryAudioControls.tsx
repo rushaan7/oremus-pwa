@@ -15,12 +15,12 @@ import {
   stopTtsPlayback,
   setTtsPlaybackRate,
   setTtsStepChangeHandler,
-  packIdForLanguage,
   subscribeTtsPlayback,
   TTS_PACKS,
   type TtsLanguage,
   type TtsRate,
 } from "@/lib/tts/controller";
+import { applyAudioLanguage, resolveAudioLanguage } from "@/lib/tts/language-sync";
 
 interface RosaryAudioControlsProps {
   plan: ChapletPlan;
@@ -37,15 +37,14 @@ export default function RosaryAudioControls({
   onPrevious,
   onNext,
 }: RosaryAudioControlsProps) {
-  const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
-  const setTtsParallelLanguage = useSettingsStore((s) => s.setTtsParallelLanguage);
-  const setTtsVoiceId = useSettingsStore((s) => s.setTtsVoiceId);
   const setTtsSpeed = useSettingsStore((s) => s.setTtsSpeed);
   const languageMode = useSettingsStore((s) => s.languageMode);
   const ttsParallelLanguage = useSettingsStore((s) => s.ttsParallelLanguage ?? "en");
   const ttsSpeed = useSettingsStore((s) => s.ttsSpeed ?? 1) as TtsRate;
-  const language: TtsLanguage =
-    languageMode === "parallel" ? ttsParallelLanguage : languageMode;
+  const language: TtsLanguage = resolveAudioLanguage(
+    languageMode,
+    ttsParallelLanguage,
+  );
 
   const playback = useSyncExternalStore(
     subscribeTtsPlayback,
@@ -224,9 +223,7 @@ export default function RosaryAudioControls({
         onPrevious,
         onNext,
         onLanguageChange: (next) => {
-          setTtsParallelLanguage(next);
-          setTtsVoiceId(packIdForLanguage(next));
-          if (languageMode !== "parallel") setLanguageMode(next);
+          applyAudioLanguage(next);
         },
         onRateChange: (rate) => {
           setTtsSpeed(rate);

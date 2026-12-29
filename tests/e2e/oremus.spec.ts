@@ -12,6 +12,9 @@ test("theme and language toggle", async ({ page }) => {
   await expect(
     page.getByRole("radiogroup", { name: "Theme surface" }),
   ).toHaveCount(0);
+  await expect(
+    page.getByRole("radiogroup", { name: "Language display mode" }),
+  ).toHaveCount(0);
   await page.getByLabel("Aa reading sheet").first().click();
   const dialog = page.getByRole("dialog", { name: "Reading" });
   await dialog.getByRole("button", { name: "parchment" }).click();
@@ -23,9 +26,12 @@ test("theme and language toggle", async ({ page }) => {
   await expect(
     page.locator('link[rel="apple-touch-icon"]').first(),
   ).toHaveAttribute("href", /apple-touch-icon-dark\.png/);
+  await dialog.getByRole("button", { name: "Latin", exact: true }).click();
+  await expect(
+    dialog.getByRole("button", { name: "Latin", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Close sheet").click();
   await page.waitForTimeout(350);
-  await page.getByRole("radio", { name: "Latine" }).click();
 });
 
 test("rosary decade advance and resume after reload", async ({ page }) => {

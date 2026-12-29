@@ -27,8 +27,8 @@
   --selection-fg: #1a1815;
   --selection-input-bg: #eddbb4;
   --selection-input-fg: #1a1815;
-  --scrollbar-thumb: rgb(26 24 21 / 0.24);
-  --scrollbar-thumb-hover: rgb(26 24 21 / 0.42);
+  --scrollbar-thumb: rgba(26, 24, 21, 0.24);
+  --scrollbar-thumb-hover: rgba(26, 24, 21, 0.42);
   --scrollbar-track: transparent;
   color-scheme: light;
 }
@@ -53,8 +53,8 @@
   --selection-fg: #291e15;
   --selection-input-bg: #e8d4ac;
   --selection-input-fg: #291e15;
-  --scrollbar-thumb: rgb(41 30 21 / 0.26);
-  --scrollbar-thumb-hover: rgb(41 30 21 / 0.45);
+  --scrollbar-thumb: rgba(41, 30, 21, 0.26);
+  --scrollbar-thumb-hover: rgba(41, 30, 21, 0.45);
   --scrollbar-track: transparent;
   color-scheme: light;
 }
@@ -79,8 +79,8 @@
   --selection-fg: #f4efe4;
   --selection-input-bg: #4a4030;
   --selection-input-fg: #f4efe4;
-  --scrollbar-thumb: rgb(240 235 224 / 0.24);
-  --scrollbar-thumb-hover: rgb(240 235 224 / 0.44);
+  --scrollbar-thumb: rgba(240, 235, 224, 0.24);
+  --scrollbar-thumb-hover: rgba(240, 235, 224, 0.44);
   --scrollbar-track: transparent;
   color-scheme: dark;
 }
@@ -96,8 +96,8 @@
   --selection-fg: #f7f2e7;
   --selection-input-bg: #111110;
   --selection-input-fg: #f7f2e7;
-  --scrollbar-thumb: rgb(17 17 16 / 0.58);
-  --scrollbar-thumb-hover: rgb(17 17 16 / 0.82);
+  --scrollbar-thumb: rgba(17, 17, 16, 0.58);
+  --scrollbar-thumb-hover: rgba(17, 17, 16, 0.82);
 }
 
 [data-theme="vellum"][data-contrast="high"] {
@@ -110,8 +110,8 @@
   --selection-fg: #efe3cd;
   --selection-input-bg: #1e160f;
   --selection-input-fg: #efe3cd;
-  --scrollbar-thumb: rgb(30 22 15 / 0.58);
-  --scrollbar-thumb-hover: rgb(30 22 15 / 0.82);
+  --scrollbar-thumb: rgba(30, 22, 15, 0.58);
+  --scrollbar-thumb-hover: rgba(30, 22, 15, 0.82);
 }
 
 [data-theme="nocturne"][data-contrast="high"] {
@@ -124,8 +124,8 @@
   --selection-fg: #090a0d;
   --selection-input-bg: #f8f4ec;
   --selection-input-fg: #090a0d;
-  --scrollbar-thumb: rgb(248 244 236 / 0.55);
-  --scrollbar-thumb-hover: rgb(248 244 236 / 0.8);
+  --scrollbar-thumb: rgba(248, 244, 236, 0.55);
+  --scrollbar-thumb-hover: rgba(248, 244, 236, 0.8);
 }
 
 /* Liturgical Color System */
@@ -218,29 +218,231 @@ textarea {
   font-kerning: normal;
 }
 
+/* Selection is declared unlayered with direct per-theme colors (no var() or
+   color-mix()) so WebKit/Safari resolves it even above Tailwind v4's layered
+   preflight and never drops the rule on a custom-property lookup. */
 ::selection {
-  background: var(--selection-bg);
-  color: var(--selection-fg);
+  background-color: #e6cf9d;
+  color: #1a1815;
 }
 
 ::-moz-selection {
-  background: var(--selection-bg);
-  color: var(--selection-fg);
+  background-color: #e6cf9d;
+  color: #1a1815;
+}
+
+::-webkit-selection {
+  background-color: #e6cf9d;
+  color: #1a1815;
+}
+
+html[data-theme="parchment"]::selection,
+html[data-theme="parchment"] ::selection {
+  background-color: #e6cf9d;
+  color: #1a1815;
+}
+html[data-theme="parchment"]::-moz-selection,
+html[data-theme="parchment"] ::-moz-selection {
+  background-color: #e6cf9d;
+  color: #1a1815;
+}
+html[data-theme="parchment"]::-webkit-selection,
+html[data-theme="parchment"] ::-webkit-selection {
+  background-color: #e6cf9d;
+  color: #1a1815;
+}
+
+html[data-theme="vellum"]::selection,
+html[data-theme="vellum"] ::selection {
+  background-color: #ddc289;
+  color: #291e15;
+}
+html[data-theme="vellum"]::-moz-selection,
+html[data-theme="vellum"] ::-moz-selection {
+  background-color: #ddc289;
+  color: #291e15;
+}
+html[data-theme="vellum"]::-webkit-selection,
+html[data-theme="vellum"] ::-webkit-selection {
+  background-color: #ddc289;
+  color: #291e15;
+}
+
+html[data-theme="nocturne"]::selection,
+html[data-theme="nocturne"] ::selection {
+  background-color: #5c4b2a;
+  color: #f4efe4;
+}
+html[data-theme="nocturne"]::-moz-selection,
+html[data-theme="nocturne"] ::-moz-selection {
+  background-color: #5c4b2a;
+  color: #f4efe4;
+}
+html[data-theme="nocturne"]::-webkit-selection,
+html[data-theme="nocturne"] ::-webkit-selection {
+  background-color: #5c4b2a;
+  color: #f4efe4;
+}
+
+html[data-theme="parchment"][data-contrast="high"]::selection,
+html[data-theme="parchment"][data-contrast="high"] ::selection {
+  background-color: #111110;
+  color: #f7f2e7;
+}
+html[data-theme="parchment"][data-contrast="high"]::-moz-selection,
+html[data-theme="parchment"][data-contrast="high"] ::-moz-selection {
+  background-color: #111110;
+  color: #f7f2e7;
+}
+html[data-theme="parchment"][data-contrast="high"]::-webkit-selection,
+html[data-theme="parchment"][data-contrast="high"] ::-webkit-selection {
+  background-color: #111110;
+  color: #f7f2e7;
+}
+
+html[data-theme="vellum"][data-contrast="high"]::selection,
+html[data-theme="vellum"][data-contrast="high"] ::selection {
+  background-color: #1e160f;
+  color: #efe3cd;
+}
+html[data-theme="vellum"][data-contrast="high"]::-moz-selection,
+html[data-theme="vellum"][data-contrast="high"] ::-moz-selection {
+  background-color: #1e160f;
+  color: #efe3cd;
+}
+html[data-theme="vellum"][data-contrast="high"]::-webkit-selection,
+html[data-theme="vellum"][data-contrast="high"] ::-webkit-selection {
+  background-color: #1e160f;
+  color: #efe3cd;
+}
+
+html[data-theme="nocturne"][data-contrast="high"]::selection,
+html[data-theme="nocturne"][data-contrast="high"] ::selection {
+  background-color: #f8f4ec;
+  color: #090a0d;
+}
+html[data-theme="nocturne"][data-contrast="high"]::-moz-selection,
+html[data-theme="nocturne"][data-contrast="high"] ::-moz-selection {
+  background-color: #f8f4ec;
+  color: #090a0d;
+}
+html[data-theme="nocturne"][data-contrast="high"]::-webkit-selection,
+html[data-theme="nocturne"][data-contrast="high"] ::-webkit-selection {
+  background-color: #f8f4ec;
+  color: #090a0d;
 }
 
 /* Keep form fields legible when highlighted inside any theme. */
 input::selection,
 textarea::selection,
 [contenteditable="true"]::selection {
-  background: var(--selection-input-bg);
-  color: var(--selection-input-fg);
+  background-color: #eddbb4;
+  color: #1a1815;
 }
-
 input::-moz-selection,
 textarea::-moz-selection,
 [contenteditable="true"]::-moz-selection {
-  background: var(--selection-input-bg);
-  color: var(--selection-input-fg);
+  background-color: #eddbb4;
+  color: #1a1815;
+}
+input::-webkit-selection,
+textarea::-webkit-selection,
+[contenteditable="true"]::-webkit-selection {
+  background-color: #eddbb4;
+  color: #1a1815;
+}
+
+html[data-theme="vellum"] input::selection,
+html[data-theme="vellum"] textarea::selection,
+html[data-theme="vellum"] [contenteditable="true"]::selection {
+  background-color: #e8d4ac;
+  color: #291e15;
+}
+html[data-theme="vellum"] input::-moz-selection,
+html[data-theme="vellum"] textarea::-moz-selection,
+html[data-theme="vellum"] [contenteditable="true"]::-moz-selection {
+  background-color: #e8d4ac;
+  color: #291e15;
+}
+html[data-theme="vellum"] input::-webkit-selection,
+html[data-theme="vellum"] textarea::-webkit-selection,
+html[data-theme="vellum"] [contenteditable="true"]::-webkit-selection {
+  background-color: #e8d4ac;
+  color: #291e15;
+}
+
+html[data-theme="nocturne"] input::selection,
+html[data-theme="nocturne"] textarea::selection,
+html[data-theme="nocturne"] [contenteditable="true"]::selection {
+  background-color: #4a4030;
+  color: #f4efe4;
+}
+html[data-theme="nocturne"] input::-moz-selection,
+html[data-theme="nocturne"] textarea::-moz-selection,
+html[data-theme="nocturne"] [contenteditable="true"]::-moz-selection {
+  background-color: #4a4030;
+  color: #f4efe4;
+}
+html[data-theme="nocturne"] input::-webkit-selection,
+html[data-theme="nocturne"] textarea::-webkit-selection,
+html[data-theme="nocturne"] [contenteditable="true"]::-webkit-selection {
+  background-color: #4a4030;
+  color: #f4efe4;
+}
+
+html[data-theme="parchment"][data-contrast="high"] input::selection,
+html[data-theme="parchment"][data-contrast="high"] textarea::selection,
+html[data-theme="parchment"][data-contrast="high"] [contenteditable="true"]::selection {
+  background-color: #111110;
+  color: #f7f2e7;
+}
+html[data-theme="vellum"][data-contrast="high"] input::selection,
+html[data-theme="vellum"][data-contrast="high"] textarea::selection,
+html[data-theme="vellum"][data-contrast="high"] [contenteditable="true"]::selection {
+  background-color: #1e160f;
+  color: #efe3cd;
+}
+html[data-theme="nocturne"][data-contrast="high"] input::selection,
+html[data-theme="nocturne"][data-contrast="high"] textarea::selection,
+html[data-theme="nocturne"][data-contrast="high"] [contenteditable="true"]::selection {
+  background-color: #f8f4ec;
+  color: #090a0d;
+}
+html[data-theme="parchment"][data-contrast="high"] input::-moz-selection,
+html[data-theme="parchment"][data-contrast="high"] textarea::-moz-selection,
+html[data-theme="parchment"][data-contrast="high"] [contenteditable="true"]::-moz-selection {
+  background-color: #111110;
+  color: #f7f2e7;
+}
+html[data-theme="vellum"][data-contrast="high"] input::-moz-selection,
+html[data-theme="vellum"][data-contrast="high"] textarea::-moz-selection,
+html[data-theme="vellum"][data-contrast="high"] [contenteditable="true"]::-moz-selection {
+  background-color: #1e160f;
+  color: #efe3cd;
+}
+html[data-theme="nocturne"][data-contrast="high"] input::-moz-selection,
+html[data-theme="nocturne"][data-contrast="high"] textarea::-moz-selection,
+html[data-theme="nocturne"][data-contrast="high"] [contenteditable="true"]::-moz-selection {
+  background-color: #f8f4ec;
+  color: #090a0d;
+}
+html[data-theme="parchment"][data-contrast="high"] input::-webkit-selection,
+html[data-theme="parchment"][data-contrast="high"] textarea::-webkit-selection,
+html[data-theme="parchment"][data-contrast="high"] [contenteditable="true"]::-webkit-selection {
+  background-color: #111110;
+  color: #f7f2e7;
+}
+html[data-theme="vellum"][data-contrast="high"] input::-webkit-selection,
+html[data-theme="vellum"][data-contrast="high"] textarea::-webkit-selection,
+html[data-theme="vellum"][data-contrast="high"] [contenteditable="true"]::-webkit-selection {
+  background-color: #1e160f;
+  color: #efe3cd;
+}
+html[data-theme="nocturne"][data-contrast="high"] input::-webkit-selection,
+html[data-theme="nocturne"][data-contrast="high"] textarea::-webkit-selection,
+html[data-theme="nocturne"][data-contrast="high"] [contenteditable="true"]::-webkit-selection {
+  background-color: #f8f4ec;
+  color: #090a0d;
 }
 
 /* EB Garamond / Crimson Pro language rules */
@@ -254,42 +456,134 @@ textarea::-moz-selection,
   border-radius: 4px;
 }
 
-/* Theme-matched thin editorial scrollbars (light, sepia, night, high contrast) */
+/* Theme-matched thin editorial scrollbars (light, sepia, night, high contrast).
+   Colors are direct rgba tokens per theme, independent of var() support, while
+   the --scrollbar-* custom properties stay available for inspection. Native
+   scrolling is untouched (no JS overlay scrollbar). */
 html {
   scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-color: rgba(26, 24, 21, 0.24) transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-  }
+* {
+  scrollbar-width: thin;
+}
 
-  *::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
 
-  *::-webkit-scrollbar-track {
-    background: var(--scrollbar-track);
-  }
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
 
-  *::-webkit-scrollbar-thumb {
-    background-color: var(--scrollbar-thumb);
-    border: 2px solid transparent;
-    border-radius: 999px;
-    background-clip: content-box;
-  }
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(26, 24, 21, 0.24);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
 
-  *::-webkit-scrollbar-thumb:hover,
-  *::-webkit-scrollbar-thumb:active {
-    background-color: var(--scrollbar-thumb-hover);
-  }
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:active {
+  background-color: rgba(26, 24, 21, 0.42);
+}
 
-  *::-webkit-scrollbar-corner {
-    background: transparent;
-  }
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html[data-theme="parchment"],
+html[data-theme="parchment"] * {
+  scrollbar-color: rgba(26, 24, 21, 0.24) transparent;
+}
+html[data-theme="vellum"],
+html[data-theme="vellum"] * {
+  scrollbar-color: rgba(41, 30, 21, 0.26) transparent;
+}
+html[data-theme="nocturne"],
+html[data-theme="nocturne"] * {
+  scrollbar-color: rgba(240, 235, 224, 0.24) transparent;
+}
+
+html[data-theme="parchment"]::-webkit-scrollbar-thumb,
+html[data-theme="parchment"] *::-webkit-scrollbar-thumb {
+  background-color: rgba(26, 24, 21, 0.24);
+}
+html[data-theme="parchment"]::-webkit-scrollbar-thumb:hover,
+html[data-theme="parchment"]::-webkit-scrollbar-thumb:active,
+html[data-theme="parchment"] *::-webkit-scrollbar-thumb:hover,
+html[data-theme="parchment"] *::-webkit-scrollbar-thumb:active {
+  background-color: rgba(26, 24, 21, 0.42);
+}
+
+html[data-theme="vellum"]::-webkit-scrollbar-thumb,
+html[data-theme="vellum"] *::-webkit-scrollbar-thumb {
+  background-color: rgba(41, 30, 21, 0.26);
+}
+html[data-theme="vellum"]::-webkit-scrollbar-thumb:hover,
+html[data-theme="vellum"]::-webkit-scrollbar-thumb:active,
+html[data-theme="vellum"] *::-webkit-scrollbar-thumb:hover,
+html[data-theme="vellum"] *::-webkit-scrollbar-thumb:active {
+  background-color: rgba(41, 30, 21, 0.45);
+}
+
+html[data-theme="nocturne"]::-webkit-scrollbar-thumb,
+html[data-theme="nocturne"] *::-webkit-scrollbar-thumb {
+  background-color: rgba(240, 235, 224, 0.24);
+}
+html[data-theme="nocturne"]::-webkit-scrollbar-thumb:hover,
+html[data-theme="nocturne"]::-webkit-scrollbar-thumb:active,
+html[data-theme="nocturne"] *::-webkit-scrollbar-thumb:hover,
+html[data-theme="nocturne"] *::-webkit-scrollbar-thumb:active {
+  background-color: rgba(240, 235, 224, 0.44);
+}
+
+html[data-theme="parchment"][data-contrast="high"],
+html[data-theme="parchment"][data-contrast="high"] * {
+  scrollbar-color: rgba(17, 17, 16, 0.58) transparent;
+}
+html[data-theme="vellum"][data-contrast="high"],
+html[data-theme="vellum"][data-contrast="high"] * {
+  scrollbar-color: rgba(30, 22, 15, 0.58) transparent;
+}
+html[data-theme="nocturne"][data-contrast="high"],
+html[data-theme="nocturne"][data-contrast="high"] * {
+  scrollbar-color: rgba(248, 244, 236, 0.55) transparent;
+}
+
+html[data-theme="parchment"][data-contrast="high"]::-webkit-scrollbar-thumb,
+html[data-theme="parchment"][data-contrast="high"] *::-webkit-scrollbar-thumb {
+  background-color: rgba(17, 17, 16, 0.58);
+}
+html[data-theme="parchment"][data-contrast="high"]::-webkit-scrollbar-thumb:hover,
+html[data-theme="parchment"][data-contrast="high"]::-webkit-scrollbar-thumb:active,
+html[data-theme="parchment"][data-contrast="high"] *::-webkit-scrollbar-thumb:hover,
+html[data-theme="parchment"][data-contrast="high"] *::-webkit-scrollbar-thumb:active {
+  background-color: rgba(17, 17, 16, 0.82);
+}
+
+html[data-theme="vellum"][data-contrast="high"]::-webkit-scrollbar-thumb,
+html[data-theme="vellum"][data-contrast="high"] *::-webkit-scrollbar-thumb {
+  background-color: rgba(30, 22, 15, 0.58);
+}
+html[data-theme="vellum"][data-contrast="high"]::-webkit-scrollbar-thumb:hover,
+html[data-theme="vellum"][data-contrast="high"]::-webkit-scrollbar-thumb:active,
+html[data-theme="vellum"][data-contrast="high"] *::-webkit-scrollbar-thumb:hover,
+html[data-theme="vellum"][data-contrast="high"] *::-webkit-scrollbar-thumb:active {
+  background-color: rgba(30, 22, 15, 0.82);
+}
+
+html[data-theme="nocturne"][data-contrast="high"]::-webkit-scrollbar-thumb,
+html[data-theme="nocturne"][data-contrast="high"] *::-webkit-scrollbar-thumb {
+  background-color: rgba(248, 244, 236, 0.55);
+}
+html[data-theme="nocturne"][data-contrast="high"]::-webkit-scrollbar-thumb:hover,
+html[data-theme="nocturne"][data-contrast="high"]::-webkit-scrollbar-thumb:active,
+html[data-theme="nocturne"][data-contrast="high"] *::-webkit-scrollbar-thumb:hover,
+html[data-theme="nocturne"][data-contrast="high"] *::-webkit-scrollbar-thumb:active {
+  background-color: rgba(248, 244, 236, 0.8);
 }
 
 /* ==========================================================================
@@ -651,8 +945,85 @@ html[data-motion="full"] h1 {
 .oremus-pop { transition: transform 180ms var(--ease-tactile); }
 .oremus-pop:active { transform: scale(1.12); }
 
+/* Search palette motion: opacity + translate3d only, reusing the solid
+   sheet-scrim above; no backdrop-filter animation. */
+.search-panel {
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+@keyframes search-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes search-panel-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.search-panel--pre {
+  opacity: 0;
+  transform: translate3d(0, -12px, 0);
+}
+
+.search-panel--entering {
+  animation: search-panel-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.search-panel--open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.search-panel--exiting {
+  animation: search-panel-out 220ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+[data-motion="subtle"] .search-panel--entering {
+  animation-duration: 180ms;
+}
+
+[data-motion="subtle"] .search-panel--exiting {
+  animation-duration: 130ms;
+}
+
+[data-motion="off"] .search-panel--entering,
+[data-motion="off"] .search-panel--exiting {
+  animation: none;
+}
+
+[data-motion="off"] .search-panel--pre {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-panel--entering,
+  .search-panel--exiting {
+    animation: none;
+  }
+  .search-panel--pre {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Search result stagger */
-@keyframes oremus-result { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes oremus-result { from { opacity: 0; transform: translate3d(0, 4px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 .oremus-results > * { animation: oremus-result 220ms var(--ease-editorial) both; }
 .oremus-results > *:nth-child(2) { animation-delay: 20ms; }
 .oremus-results > *:nth-child(3) { animation-delay: 40ms; }

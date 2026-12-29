@@ -21,24 +21,17 @@ import { getLiturgicalDay, type LiturgicalDayInfo } from "@/lib/liturgy/calendar
 import { HOURS, suggestedHour } from "@/lib/liturgy/office-engine";
 import { useSettingsStore } from "@/lib/store/settings";
 import { formatCivilDate } from "@/lib/utils/date";
-import type { LanguageMode, RosarySession } from "@/types";
+import type { RosarySession } from "@/types";
 import { LiturgicalBadge } from "@/components/ui/LiturgicalBadge";
 import { CardOrnament } from "@/components/ui/CardOrnament";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { LiturgicalDial } from "@/components/ui/LiturgicalDial";
-import { SegmentedToggle, type SegmentedOption } from "@/components/ui/SegmentedToggle";
 import { BOOK_BY_ID, VERSION_BY_CODE, bibleHref } from "@/lib/bible/catalog";
 import {
   EMPTY_BIBLE_PROGRESS,
   readBibleProgress,
   subscribeBibleProgress,
 } from "@/lib/bible/progress";
-
-const LANGUAGE_OPTIONS: readonly SegmentedOption<LanguageMode>[] = [
-  { value: "en", label: "English" },
-  { value: "la", label: "Latine" },
-  { value: "parallel", label: "Parallel" },
-];
 
 function subscribeMinuteTick(callback: () => void): () => void {
   const intervalId = window.setInterval(callback, 60_000);
@@ -51,8 +44,6 @@ function getClientDateBucket(): string {
 }
 
 export function TodayView() {
-  const languageMode = useSettingsStore((s) => s.languageMode);
-  const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
   const primaryBibleVersion = useSettingsStore((s) => s.primaryBibleVersion);
 
   const clientDateBucket = useSyncExternalStore(
@@ -169,7 +160,7 @@ export function TodayView() {
 
   return (
     <div className="oremus-stagger space-y-8">
-      <header className="folio-hero folio-hero--today relative overflow-hidden px-5 pb-7 pt-7 sm:px-9 sm:pb-9 sm:pt-10">
+      <header className="folio-hero folio-hero--today relative overflow-hidden px-5 pb-6 pt-7 sm:px-9 sm:pb-8 sm:pt-9">
         <svg
           aria-hidden="true"
           viewBox="0 0 220 220"
@@ -225,16 +216,6 @@ export function TodayView() {
                 ? `${liturgicalDay.nameEn} · ${liturgicalDay.rankNameEn}`
                 : "Sacred Editorial Minimalism · English & Ecclesiastical Latin"}
             </p>
-          </div>
-          <div className="gilt-hairline" aria-hidden="true" />
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="eyebrow text-[10px] text-muted">Reading language</p>
-            <SegmentedToggle
-              label="Language display mode"
-              value={languageMode}
-              options={LANGUAGE_OPTIONS}
-              onChange={setLanguageMode}
-            />
           </div>
         </div>
       </header>

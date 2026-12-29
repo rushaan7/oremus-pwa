@@ -6,12 +6,12 @@ import { useSettingsStore } from "@/lib/store/settings";
 import type { PackStatus } from "@/lib/tts/packs";
 import {
   getCachedPackStatus,
-  packIdForLanguage,
   setTtsPlaybackRate,
   TTS_PACKS,
   type TtsLanguage,
   type TtsRate,
 } from "@/lib/tts/controller";
+import { applyAudioLanguage, resolveAudioLanguage } from "@/lib/tts/language-sync";
 
 const RATES: TtsRate[] = [0.85, 1, 1.25];
 const LANGUAGES: TtsLanguage[] = ["en", "la"];
@@ -22,14 +22,13 @@ const LANGUAGES: TtsLanguage[] = ["en", "la"];
  */
 export default function VoicePanel({ onNavigate }: { onNavigate?: () => void }) {
   const languageMode = useSettingsStore((s) => s.languageMode);
-  const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
   const ttsParallelLanguage = useSettingsStore((s) => s.ttsParallelLanguage ?? "en");
-  const setTtsParallelLanguage = useSettingsStore((s) => s.setTtsParallelLanguage);
-  const setTtsVoiceId = useSettingsStore((s) => s.setTtsVoiceId);
   const ttsSpeed = useSettingsStore((s) => s.ttsSpeed ?? 1);
   const setTtsSpeed = useSettingsStore((s) => s.setTtsSpeed);
-  const audioLanguage: TtsLanguage =
-    languageMode === "parallel" ? ttsParallelLanguage : languageMode;
+  const audioLanguage: TtsLanguage = resolveAudioLanguage(
+    languageMode,
+    ttsParallelLanguage,
+  );
   const [status, setStatus] = useState<PackStatus | null>(null);
 
   useEffect(() => {
@@ -49,9 +48,7 @@ export default function VoicePanel({ onNavigate }: { onNavigate?: () => void }) 
   }, [audioLanguage]);
 
   const selectLanguage = (language: TtsLanguage) => {
-    setTtsParallelLanguage(language);
-    setTtsVoiceId(packIdForLanguage(language));
-    if (languageMode !== "parallel") setLanguageMode(language);
+    applyAudioLanguage(language);
   };
   const selectRate = (rate: TtsRate) => {
     setTtsSpeed(rate);

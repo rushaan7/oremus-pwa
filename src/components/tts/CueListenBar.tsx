@@ -22,6 +22,7 @@ import {
 } from "@/lib/tts/controller";
 import { useSettingsStore } from "@/lib/store/settings";
 import { useAudioDockStore, type DockSession } from "@/lib/tts/dock";
+import { applyAudioLanguage, resolveAudioLanguage } from "@/lib/tts/language-sync";
 
 export interface CueAudioController {
   /** Start playback at a display row (line, verse, or occurrence). */
@@ -64,9 +65,11 @@ export default function CueListenBar({
   onPlayableKeysChange?: (keys: ReadonlySet<string> | null) => void;
 }) {
   const languageMode = useSettingsStore((s) => s.languageMode);
+  const ttsParallelLanguage = useSettingsStore((s) => s.ttsParallelLanguage ?? "en");
   const sessionId = useId();
-  const [language, setLanguage] = useState<TtsLanguage>(
-    languageMode === "la" ? "la" : "en",
+  const language: TtsLanguage = resolveAudioLanguage(
+    languageMode,
+    ttsParallelLanguage,
   );
   const [rate, setRate] = useState<TtsRate>(1);
   const [installed, setInstalled] = useState(false);
@@ -132,6 +135,13 @@ export default function CueListenBar({
     applyPlaying(false);
     applyPrepared(false);
   }, [applyPlaying, applyPrepared]);
+
+  const previousLanguageRef = useRef(language);
+  useEffect(() => {
+    if (previousLanguageRef.current === language) return;
+    previousLanguageRef.current = language;
+    stop();
+  }, [language, stop]);
 
   // A persistent reading session intentionally keeps playing if the route
   // changes; the dock stays reachable and the next source dismisses it.
@@ -301,6 +311,10 @@ export default function CueListenBar({
         });
       };
       await player.prepare(timeline, clipsById);
+      // Switching audio language reparses the queue in the new language but
+      // keeps the reader on the same passage/cue position.
+      const resumeStep = Math.max(0, Math.min(stepRef.current, steps.length - 1));
+      if (resumeStep > 0) player.seekToStep(resumeStep);
       player.setPlaybackRate(rateRef.current);
       if ("mediaSession" in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({
@@ -468,8 +482,7 @@ export default function CueListenBar({
         },
         onLanguageChange: (next) => {
           stop();
-          onActiveStepRef.current?.(-1);
-          setLanguage(next);
+          applyAudioLanguage(next);
         },
         onRateChange: (next) => {
           setRate(next);

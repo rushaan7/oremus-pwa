@@ -10,7 +10,6 @@ import {
   getPackStatusById,
   removePackById,
   getCachedPackStatus,
-  packIdForLanguage,
   removeTtsPack,
   setTtsPlaybackRate,
   TTS_MANIFEST,
@@ -18,6 +17,7 @@ import {
   type TtsLanguage,
   type TtsRate,
 } from "@/lib/tts/controller";
+import { applyAudioLanguage, resolveAudioLanguage } from "@/lib/tts/language-sync";
 
 const RATES: TtsRate[] = [0.85, 1, 1.25];
 const LANGUAGES: TtsLanguage[] = ["en", "la"];
@@ -42,15 +42,14 @@ function friendlyDownloadError(error: unknown): string {
 
 export default function OfflineAudioPanel() {
   const languageMode = useSettingsStore((s) => s.languageMode);
-  const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
   const ttsParallelLanguage = useSettingsStore((s) => s.ttsParallelLanguage ?? "en");
-  const setTtsParallelLanguage = useSettingsStore((s) => s.setTtsParallelLanguage);
-  const setTtsVoiceId = useSettingsStore((s) => s.setTtsVoiceId);
   const ttsSpeed = useSettingsStore((s) => s.ttsSpeed ?? 1);
   const setTtsSpeed = useSettingsStore((s) => s.setTtsSpeed);
 
-  const audioLanguage: TtsLanguage =
-    languageMode === "parallel" ? ttsParallelLanguage : languageMode;
+  const audioLanguage: TtsLanguage = resolveAudioLanguage(
+    languageMode,
+    ttsParallelLanguage,
+  );
   const audioLanguageRef = useRef(audioLanguage);
   useEffect(() => {
     audioLanguageRef.current = audioLanguage;
@@ -186,9 +185,7 @@ export default function OfflineAudioPanel() {
   }, [statuses]);
 
   const selectLanguage = (language: TtsLanguage) => {
-    setTtsParallelLanguage(language);
-    setTtsVoiceId(packIdForLanguage(language));
-    if (languageMode !== "parallel") setLanguageMode(language);
+    applyAudioLanguage(language);
     setErrors((prev) => ({ ...prev, [language]: undefined }));
     setMessages((prev) => ({
       ...prev,

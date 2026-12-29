@@ -23,10 +23,26 @@ describe("theme-matched selection and scrollbar styles", () => {
     }
     expect(css).toContain("::selection");
     expect(css).toContain("::-moz-selection");
+    expect(css).toContain("::-webkit-selection");
     expect(css).toContain("input::selection");
     expect(css).toContain("scrollbar-width: thin");
     expect(css).toContain("::-webkit-scrollbar-thumb");
     expect(css).toContain("::-webkit-scrollbar-thumb:hover");
+  });
+
+  it("uses direct per-theme colors for selection and scrollbars (no var/color-mix)", () => {
+    expect(css).toMatch(
+      /html\[data-theme="nocturne"\] ::selection\s*\{\s*background-color:\s*#5c4b2a;\s*color:\s*#f4efe4;/,
+    );
+    expect(css).toMatch(
+      /html\[data-theme="parchment"\]\[data-contrast="high"\] ::selection\s*\{\s*background-color:\s*#111110;\s*color:\s*#f7f2e7;/,
+    );
+    expect(css).toMatch(
+      /html\[data-theme="nocturne"\] \*::-webkit-scrollbar-thumb\s*\{\s*background-color:\s*rgba\(240, 235, 224, 0\.24\);/,
+    );
+    expect(css).toMatch(
+      /html\[data-theme="parchment"\]\[data-contrast="high"\][\s\S]*scrollbar-color:\s*rgba\(17, 17, 16, 0\.58\) transparent;/,
+    );
   });
 });
 
@@ -75,5 +91,41 @@ describe("rosary horizontal swipe classification", () => {
     const today = readFileSync("src/components/home/TodayView.tsx", "utf8");
     expect(bible).not.toContain("Close verse actions");
     expect(today).not.toContain("Theme surface");
+    expect(today).not.toContain("Language display mode");
+  });
+
+  it("renders a single round Rosary jump row with Open, 1–5 and Close", () => {
+    const beadRing = readFileSync(
+      "src/components/rosary/BeadRingSVG.tsx",
+      "utf8",
+    );
+    const workspace = readFileSync(
+      "src/components/rosary/RosaryWorkspace.tsx",
+      "utf8",
+    );
+    expect(beadRing).not.toContain(">Open<");
+    expect(beadRing).not.toContain(">Close<");
+    expect(beadRing).not.toContain("rounded-md border px-2");
+    expect(workspace).toContain('data-testid="rosary-jump-row"');
+    expect(workspace).toContain("flex-nowrap");
+    expect(workspace).toContain("rounded-full");
+    expect(workspace).toContain("border-gilt");
+    expect(workspace).toContain("Jump to opening prayers");
+    expect(workspace).toContain("Jump to closing prayers");
+    expect(workspace).toMatch(/\[1, 2, 3, 4, 5\]\.map/);
+  });
+
+  it("removes inline page-level language switchers outside Aa and Settings", () => {
+    for (const file of [
+      "src/components/home/TodayView.tsx",
+      "src/components/rosary/RosaryWorkspace.tsx",
+      "src/components/office/OfficeWorkspace.tsx",
+      "src/components/treasury/TreasuryViews.tsx",
+    ]) {
+      const source = readFileSync(file, "utf8");
+      expect(source, file).not.toContain("Language display mode");
+      expect(source, file).not.toContain("Language mode");
+      expect(source, file).not.toContain("LanguageBar");
+    }
   });
 });

@@ -3,18 +3,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, Eraser, Pin, PinOff, Volume2 } from "lucide-react";
-import { useSettingsStore } from "@/lib/store/settings";
 import { loadTreasury } from "@/lib/treasury/load";
 import type { TreasuryItem, TreasuryPack } from "@/lib/treasury/schema";
 import { getLiturgicalDay } from "@/lib/liturgy/calendar";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { RubricText } from "@/components/ui/RubricText";
-import {
-  SegmentedToggle,
-  type SegmentedOption,
-} from "@/components/ui/SegmentedToggle";
-import type { LanguageMode } from "@/types";
+import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
 import { resolveSectionLines, type RiteGender } from "@/lib/treasury/gender";
 import { BilingualBlock } from "./BilingualBlock";
 import CueListenBar, {
@@ -75,12 +70,6 @@ function readingHref(ref: string): string {
     : "/bible";
 }
 
-const LANGUAGE_OPTIONS: readonly SegmentedOption<LanguageMode>[] = [
-  { value: "en", label: "English" },
-  { value: "la", label: "Latine" },
-  { value: "parallel", label: "Parallel" },
-];
-
 export const CATEGORY_LABELS: Record<TreasuryItem["category"], string> = {
   essential: "Essential & Daily",
   litany: "Litanies",
@@ -103,19 +92,6 @@ function useTreasury() {
     };
   }, []);
   return pack;
-}
-
-function LanguageBar() {
-  const languageMode = useSettingsStore((s) => s.languageMode);
-  const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
-  return (
-    <SegmentedToggle
-      label="Language display mode"
-      value={languageMode}
-      options={LANGUAGE_OPTIONS}
-      onChange={setLanguageMode}
-    />
-  );
 }
 
 const PIN_KEY = "oremus_pinned_prayers";
@@ -245,24 +221,21 @@ export function TreasuryIndex({
           <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" strokeWidth="1" />
           <path d="M100 38v124M68 72h64" stroke="currentColor" strokeWidth="2" fill="none" />
         </svg>
-        <div className="relative flex flex-wrap items-start justify-between gap-6">
-          <div className="max-w-2xl space-y-2.5">
-            <p className="eyebrow text-rubric">
-              {eyebrow ?? "Treasury · Public Domain"}
+        <div className="relative max-w-2xl space-y-2.5">
+          <p className="eyebrow text-rubric">
+            {eyebrow ?? "Treasury · Public Domain"}
+          </p>
+          <h1 className="display-title font-serif text-[clamp(2.4rem,10.5vw,3.6rem)] font-medium text-ink">
+            {titleEn}
+          </h1>
+          <p lang="la" className="font-serif text-lg italic text-muted">
+            {titleLa}
+          </p>
+          {description ? (
+            <p className="max-w-xl pt-1 text-sm leading-relaxed text-muted">
+              {description}
             </p>
-            <h1 className="display-title font-serif text-[clamp(2.4rem,10.5vw,3.6rem)] font-medium text-ink">
-              {titleEn}
-            </h1>
-            <p lang="la" className="font-serif text-lg italic text-muted">
-              {titleLa}
-            </p>
-            {description ? (
-              <p className="max-w-xl pt-1 text-sm leading-relaxed text-muted">
-                {description}
-              </p>
-            ) : null}
-          </div>
-          <LanguageBar />
+          ) : null}
         </div>
         <div className="gilt-hairline mt-6" aria-hidden="true" />
         <p className="mt-3 flex items-center gap-2 text-[10.5px] uppercase tracking-[0.16em] text-faint">
@@ -418,43 +391,40 @@ export function TreasuryDetail({ slug }: { slug: string }) {
   return (
     <div className="space-y-6">
       <header className="folio-hero relative px-5 pb-6 pt-6 sm:px-8 sm:pb-9 sm:pt-9">
-        <div className="flex flex-wrap items-start justify-between gap-5">
-          <div className="max-w-2xl space-y-2">
-            <Link
-              href={backHref}
-              className="editorial-link inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted hover:text-ink"
-            >
-              ← {backLabel}
-            </Link>
-            <p className="eyebrow text-rubric">
-              {item ? CATEGORY_LABELS[item.category] : "Treasury"}
+        <div className="max-w-2xl space-y-2">
+          <Link
+            href={backHref}
+            className="editorial-link inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted hover:text-ink"
+          >
+            ← {backLabel}
+          </Link>
+          <p className="eyebrow text-rubric">
+            {item ? CATEGORY_LABELS[item.category] : "Treasury"}
+          </p>
+          <h1 className="display-title font-serif text-[clamp(2.25rem,10vw,3rem)] font-medium text-ink">
+            {item?.titleEn ?? "Loading…"}
+          </h1>
+          {item ? (
+            <p lang="la" className="font-serif text-lg italic text-muted">
+              {item.titleLa}
             </p>
-            <h1 className="display-title font-serif text-[clamp(2.25rem,10vw,3rem)] font-medium text-ink">
-              {item?.titleEn ?? "Loading…"}
-            </h1>
-            {item ? (
-              <p lang="la" className="font-serif text-lg italic text-muted">
-                {item.titleLa}
-              </p>
-            ) : null}
-            {item?.descriptionEn ? (
-              <p className="max-w-2xl pt-1 text-sm leading-relaxed text-muted">
-                {item.descriptionEn}
-              </p>
-            ) : null}
-            {item ? (
-              <div className="flex flex-wrap items-center gap-2 pt-2 text-[11px] text-muted">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-page/60 px-2.5 py-1">
-                  <Volume2 className="h-3 w-3 text-liturgical" strokeWidth={1.75} />
-                  {hasAudio ? "Audio available offline" : "Text only"}
-                </span>
-                <span className="rounded-full border border-hairline bg-page/60 px-2.5 py-1">
-                  {item.sections.length} sections
-                </span>
-              </div>
-            ) : null}
-          </div>
-          <LanguageBar />
+          ) : null}
+          {item?.descriptionEn ? (
+            <p className="max-w-2xl pt-1 text-sm leading-relaxed text-muted">
+              {item.descriptionEn}
+            </p>
+          ) : null}
+          {item ? (
+            <div className="flex flex-wrap items-center gap-2 pt-2 text-[11px] text-muted">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-page/60 px-2.5 py-1">
+                <Volume2 className="h-3 w-3 text-liturgical" strokeWidth={1.75} />
+                {hasAudio ? "Audio available offline" : "Text only"}
+              </span>
+              <span className="rounded-full border border-hairline bg-page/60 px-2.5 py-1">
+                {item.sections.length} sections
+              </span>
+            </div>
+          ) : null}
         </div>
       </header>
 
@@ -816,7 +786,7 @@ export function MissalView() {
   const reading = pack?.readingsIndex.find((r) => r.key === readingKey);
   return (
     <div className="space-y-6">
-      <header className="folio-hero relative flex flex-wrap items-start justify-between gap-4 px-5 pb-7 pt-7 sm:px-8">
+      <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8">
         <div className="space-y-1.5">
           <p className="eyebrow text-muted">
             Missal Companion · Public Domain
@@ -828,7 +798,6 @@ export function MissalView() {
             Ordo Missae · Lectionarium
           </p>
         </div>
-        <LanguageBar />
       </header>
 
       <PaperCard liturgicalRibbon padding="lg" className="space-y-3">
