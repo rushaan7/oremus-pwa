@@ -274,6 +274,7 @@ export default function CueListenBar({
   }, [prepare]);
 
   const toggle = useCallback(async () => {
+    useAudioDockStore.getState().reviveSession(sessionIdRef.current);
     if (!installedRef.current) {
       const message =
         "Audio isn’t downloaded yet. Open Offline Audio to install it.";
@@ -299,6 +300,7 @@ export default function CueListenBar({
 
   const controllerRef = useRef<CueAudioController>({
     playRow: async (rowIndex: number) => {
+      useAudioDockStore.getState().reviveSession(sessionIdRef.current);
       if (!installedRef.current) {
         const message = "Download this voice pack to play from any line.";
         if (mountedRef.current) setError(message);
@@ -340,7 +342,7 @@ export default function CueListenBar({
 
   return (
     <ListenBar
-      persistent
+      persistent={prepared || playing || preparing || stepIndex > 0}
       toggleTestId="cue-listen-button"
       session={{
         sessionId,

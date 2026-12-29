@@ -55,7 +55,7 @@ export function AudioDock() {
   const session = useAudioDockStore((s) => s.session);
   const expanded = useAudioDockStore((s) => s.expanded);
   const setExpanded = useAudioDockStore((s) => s.setExpanded);
-  const clearSession = useAudioDockStore((s) => s.clearSession);
+  const dismissSession = useAudioDockStore((s) => s.dismissSession);
 
   useEffect(() => {
     document.body.classList.toggle("has-audio-dock", Boolean(session));
@@ -66,8 +66,7 @@ export function AudioDock() {
 
   const ratio = progressRatio(session);
   const dismiss = () => {
-    session.onDismiss?.();
-    clearSession(session.id);
+    dismissSession(session.id);
   };
 
   return (
@@ -180,14 +179,16 @@ export function AudioDock() {
                         (session.installed ? "Offline audio · verified" : "Download the voice pack to listen offline")}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    aria-label="Close audio player"
-                    onClick={dismiss}
-                    className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full text-muted hover:bg-elevated/70 hover:text-ink"
-                  >
-                    <X className="h-4 w-4" strokeWidth={1.75} />
-                  </button>
+                  {session.dismissible !== false ? (
+                    <button
+                      type="button"
+                      aria-label="Close audio player"
+                      onClick={dismiss}
+                      className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full text-muted hover:bg-elevated/70 hover:text-ink"
+                    >
+                      <X className="h-4 w-4" strokeWidth={1.75} />
+                    </button>
+                  ) : null}
                 </div>
 
                 {ratio !== null ? (

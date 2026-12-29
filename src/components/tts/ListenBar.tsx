@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { TtsLanguage, TtsRate } from "@/lib/tts/controller";
 import { useAudioDockStore } from "@/lib/tts/dock";
 
@@ -35,17 +35,24 @@ export default function ListenBar({
   toggleTestId = "listen-bar-button",
   offlineAudioHref = "/settings/audio",
   persistent = false,
+  dismissible = true,
 }: {
   session: ListenBarSession;
   toggleTestId?: string;
   offlineAudioHref?: string;
   /** Keep the dock session alive when the source component unmounts. */
   persistent?: boolean;
+  /** Allow dismissing the dock from its expanded panel. */
+  dismissible?: boolean;
 }) {
   const generatedId = useId();
   const sessionId = session.sessionId ?? generatedId;
   const registerSession = useAudioDockStore((s) => s.registerSession);
   const clearSession = useAudioDockStore((s) => s.clearSession);
+  const persistentRef = useRef(persistent);
+  persistentRef.current = persistent;
+  const sessionIdRef = useRef(sessionId);
+  sessionIdRef.current = sessionId;
 
   useEffect(() => {
     registerSession({
@@ -64,6 +71,7 @@ export default function ListenBar({
       stepIndex: session.stepIndex,
       stepCount: session.stepCount,
       progress: session.progress,
+      dismissible,
       onToggle: session.onToggle,
       onPrevious: session.onPrevious,
       onNext: session.onNext,
@@ -77,9 +85,9 @@ export default function ListenBar({
 
   useEffect(() => {
     return () => {
-      if (!persistent) clearSession(sessionId);
+      if (!persistentRef.current) clearSession(sessionIdRef.current);
     };
-  }, [clearSession, persistent, sessionId]);
+  }, [clearSession]);
 
   // The visible player lives in AppShell's AudioDock.
   return null;

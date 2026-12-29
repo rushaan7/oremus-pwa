@@ -263,7 +263,7 @@ export function TodayView() {
             </h2>
             <p className="text-sm leading-relaxed text-muted">
               {liturgicalDay
-                ? `${liturgicalDay.seasonNameEn} · ${liturgicalDay.colorNameEn.charAt(0).toUpperCase() + liturgicDayColorRest(liturgicalDay.colorNameEn)}`
+                ? `${liturgicalDay.seasonNameEn} · ${liturgicalDay.colorNameEn.charAt(0).toUpperCase() + liturgicalDay.colorNameEn.slice(1)}`
                 : "All canonical hours, English & Ecclesiastical Latin."}
             </p>
           </div>
@@ -371,8 +371,4 @@ export function TodayView() {
       </footer>
     </div>
   );
-}
-
-function liturgicDayColorRest(name: string): string {
-  return name.slice(1);
 }

@@ -268,7 +268,7 @@ export function TreasuryIndex({
         </p>
       </header>
 
-      <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter prayers">
+      <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter entries">
         {filters.map((cat) => {
           const active = filter === cat;
           return (
