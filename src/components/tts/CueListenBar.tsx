@@ -183,7 +183,7 @@ export default function CueListenBar({
       const steps = occurrenceQueue
         ? occurrenceQueue.map((step) => [step.clipId])
         : mode === "lines"
-          ? matching[0]!.map((clipId) => [clipId])
+          ? matching[0]![1].map((clipId) => [clipId])
           : matching.map(([, clipIds]) => clipIds);
       stepCountRef.current = steps.length;
       if (mountedRef.current) setStepCount(steps.length);
@@ -274,7 +274,14 @@ export default function CueListenBar({
   }, [prepare]);
 
   const toggle = useCallback(async () => {
-    if (!installedRef.current) return;
+    if (!installedRef.current) {
+      const message =
+        "Audio isn’t downloaded yet. Open Offline Audio to install it.";
+      if (mountedRef.current) setError(message);
+      patchDock({ error: message });
+      useAudioDockStore.getState().setExpanded(true);
+      return;
+    }
     const player =
       preparedRef.current && playerRef.current
         ? playerRef.current
@@ -282,7 +289,7 @@ export default function CueListenBar({
     if (!player) return;
     if (playingRef.current) player.pause();
     else await player.play().catch(() => undefined);
-  }, []);
+  }, [patchDock]);
 
   const rowToStep = useCallback((rowIndex: number): number => {
     const queue = occurrenceQueueRef.current;
@@ -296,6 +303,7 @@ export default function CueListenBar({
         const message = "Download this voice pack to play from any line.";
         if (mountedRef.current) setError(message);
         patchDock({ error: message });
+        useAudioDockStore.getState().setExpanded(true);
         return;
       }
       let player = playerRef.current;

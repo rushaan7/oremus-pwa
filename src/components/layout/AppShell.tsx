@@ -252,12 +252,12 @@ export function AppShell({ children }: AppShellProps) {
               <span className="px-1">Library</span>
             </div>
             <div className="mt-3 space-y-1 text-sm">
-              {[
+              {([
                 ["/rites", "Blessings & Rites"],
                 ["/missal", "Missal Companion"],
                 ["/calendar", "Calendar"],
                 ["/progress", "Progress & Prayer Log"],
-              ].map(([href, label]) => (
+              ] as const).map(([href, label]) => (
                 <Link
                   key={href}
                   href={href}
