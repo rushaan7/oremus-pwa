@@ -31,7 +31,8 @@ test("fresh state prompts download in Aa and offline request errors cleanly", as
   await context.setOffline(true);
   await page.reload();
   await expect(audioButton).toHaveText("Download English audio to play");
-  await page.getByRole("link", { name: "Open Offline Audio" }).click();
+  await page.getByRole("button", { name: "Expand audio player" }).click();
+    await page.getByRole("link", { name: "Open Offline Audio" }).click();
   await expect(page).toHaveURL(/\/settings\/audio/);
   await expect(page.getByTestId("offline-audio-panel")).toBeVisible();
   await page.getByTestId("download-pack-en").click();

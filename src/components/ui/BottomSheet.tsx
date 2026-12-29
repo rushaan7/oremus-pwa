@@ -169,9 +169,9 @@ export function BottomSheet({
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0.05, bottom: 0.55 }}
             dragSnapToOrigin
-            initial={{ y: 56, opacity: 0, scale: 0.985 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 72, opacity: 0, scale: 0.985 }}
+            initial={{ y: 56, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 72, opacity: 0 }}
             transition={fullMotion ? SPRING_SHEET : { duration: 0.18, ease: EASE_OUT }}
             onDragEnd={(_, info) => {
               if (info.offset.y > 96 || info.velocity.y > 560) close();
