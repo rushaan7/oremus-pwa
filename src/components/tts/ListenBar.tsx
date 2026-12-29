@@ -50,9 +50,12 @@ export default function ListenBar({
   const registerSession = useAudioDockStore((s) => s.registerSession);
   const clearSession = useAudioDockStore((s) => s.clearSession);
   const persistentRef = useRef(persistent);
-  persistentRef.current = persistent;
   const sessionIdRef = useRef(sessionId);
-  sessionIdRef.current = sessionId;
+
+  useEffect(() => {
+    persistentRef.current = persistent;
+    sessionIdRef.current = sessionId;
+  }, [persistent, sessionId]);
 
   useEffect(() => {
     registerSession({

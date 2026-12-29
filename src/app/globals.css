@@ -142,6 +142,10 @@ html {
 body {
   overflow-x: clip;
   background-color: var(--bg-page);
+  background-image:
+    radial-gradient(120% 55% at 50% -12%, color-mix(in srgb, var(--gilt) 13%, transparent), transparent 62%),
+    radial-gradient(70% 45% at 100% 8%, color-mix(in srgb, var(--liturgical-active) 8%, transparent), transparent 70%),
+    radial-gradient(60% 40% at 0% 100%, color-mix(in srgb, var(--rubric) 5%, transparent), transparent 72%);
   color: var(--ink-primary);
   font-family: var(--font-sans);
   letter-spacing: 0;
@@ -154,20 +158,8 @@ body {
 }
 
 /* Ambient liturgical light — a quiet wash of colour behind the folio */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(120% 55% at 50% -12%, color-mix(in srgb, var(--gilt) 13%, transparent), transparent 62%),
-    radial-gradient(70% 45% at 100% 8%, color-mix(in srgb, var(--liturgical-active) 8%, transparent), transparent 70%),
-    radial-gradient(60% 40% at 0% 100%, color-mix(in srgb, var(--rubric) 5%, transparent), transparent 72%);
-}
-
-[data-theme="nocturne"] body::before {
-  background:
+[data-theme="nocturne"] body {
+  background-image:
     radial-gradient(110% 50% at 50% -10%, color-mix(in srgb, var(--gilt) 11%, transparent), transparent 60%),
     radial-gradient(75% 50% at 100% 0%, color-mix(in srgb, var(--liturgical-active) 12%, transparent), transparent 68%),
     radial-gradient(60% 40% at 0% 100%, color-mix(in srgb, var(--rubric) 7%, transparent), transparent 72%);
