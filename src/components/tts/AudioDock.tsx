@@ -72,7 +72,7 @@ export function AudioDock() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-3 bottom-[calc(5.1rem+env(safe-area-inset-bottom))] z-[46] mx-auto flex max-w-lg justify-center lg:inset-x-auto lg:bottom-6 lg:right-6 lg:mx-0 lg:w-[390px] lg:max-w-none lg:justify-end"
+      className="pointer-events-none fixed inset-x-3 bottom-[calc(5.1rem_+_env(safe-area-inset-bottom))] z-[46] mx-auto flex max-w-lg justify-center lg:inset-x-auto lg:bottom-6 lg:right-6 lg:mx-0 lg:w-[390px] lg:max-w-none lg:justify-end"
     >
       <motion.div
         layout

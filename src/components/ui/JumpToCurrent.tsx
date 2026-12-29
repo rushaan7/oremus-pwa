@@ -37,16 +37,12 @@ export function JumpToCurrent({
   }, [activeKey, query]);
 
   useEffect(() => {
-    if (activeKey === null || activeKey < 0) {
-      setVisible(false);
-      return;
-    }
     const schedule = () => {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = requestAnimationFrame(check);
     };
-    check();
-    const timers = [setTimeout(check, 160), setTimeout(check, 520)];
+    schedule();
+    const timers = [setTimeout(schedule, 160), setTimeout(schedule, 520)];
     const main = document.querySelector("main");
     main?.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
@@ -72,7 +68,7 @@ export function JumpToCurrent({
 
   return (
     <AnimatePresence>
-      {visible ? (
+      {visible && activeKey !== null && activeKey >= 0 ? (
         <motion.button
           key="jump-to-current"
           type="button"
@@ -81,7 +77,7 @@ export function JumpToCurrent({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8, scale: 0.96 }}
           transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.8 }}
-          className="audio-dock fixed bottom-[calc(10.6rem+env(safe-area-inset-bottom))] left-0 right-0 z-[45] mx-auto inline-flex w-fit items-center gap-2 rounded-full px-4 py-2.5 text-[12px] font-medium text-ink lg:bottom-28 lg:left-auto lg:right-8 lg:mx-0"
+          className="audio-dock fixed bottom-[calc(10.6rem_+_env(safe-area-inset-bottom))] left-0 right-0 z-[45] mx-auto inline-flex w-fit items-center gap-2 rounded-full px-4 py-2.5 text-[12px] font-medium text-ink lg:bottom-28 lg:left-auto lg:right-8 lg:mx-0"
         >
           <ArrowDown className="h-3.5 w-3.5 text-liturgical" strokeWidth={1.75} />
           <span>{label}</span>

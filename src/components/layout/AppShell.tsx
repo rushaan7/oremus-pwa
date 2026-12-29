@@ -313,8 +313,8 @@ export function AppShell({ children }: AppShellProps) {
         className={cn(
           "surface-glass fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 border-b border-hairline/80 px-3.5 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow,min-height] duration-300 motion-reduce:transition-none lg:hidden",
           condensed
-            ? "min-h-[calc(3.5rem+env(safe-area-inset-top))] shadow-[0_10px_30px_-26px_rgba(40,28,12,0.55)]"
-            : "min-h-[calc(4rem+env(safe-area-inset-top))]",
+            ? "min-h-[calc(3.5rem_+_env(safe-area-inset-top))] shadow-[0_10px_30px_-26px_rgba(40,28,12,0.55)]"
+            : "min-h-[calc(4rem_+_env(safe-area-inset-top))]",
         )}
       >
         <Link href="/" className="inline-flex min-h-[44px] items-center rounded-lg">
