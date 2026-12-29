@@ -397,7 +397,7 @@ export function OfficeWorkspace() {
 
   return (
     <div className="space-y-6">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-6 shadow-[var(--shadow-card)] sm:px-8 sm:py-8">
+      <header className="folio-hero relative px-5 pb-6 pt-6 sm:px-8 sm:pb-8 sm:pt-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
             <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
@@ -409,7 +409,7 @@ export function OfficeWorkspace() {
                 ? `${day.seasonNameEn} · Psalter Week ${["I", "II", "III", "IV"][day.psalterWeek - 1]}`
                 : "Liturgy of the Hours"}
             </p>
-            <h1 className="display-title font-serif text-[2.15rem] font-medium leading-[1.05] text-ink sm:text-[2.8rem]">
+            <h1 className="display-title font-serif text-[clamp(2.2rem,9.8vw,3.1rem)] font-medium text-ink">
               {day ? day.nameEn : "Divine Office"}
             </h1>
             {day ? (

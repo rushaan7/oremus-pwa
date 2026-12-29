@@ -185,7 +185,7 @@ export function TreasuryIndex({
     >
       <Link href={`${basePath}/${item.slug}`} className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span className="tabular text-[10px] font-semibold tracking-[0.16em] text-faint">
+          <span className="tabular font-serif text-[13px] italic text-gilt">
             {String(position + 1).padStart(2, "0")}
           </span>
           <span className="h-px w-4 bg-hairline" aria-hidden="true" />
@@ -233,7 +233,7 @@ export function TreasuryIndex({
 
   return (
     <div className="space-y-7">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-10">
+      <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8 sm:pb-10 sm:pt-10">
         <svg
           aria-hidden="true"
           viewBox="0 0 200 200"
@@ -248,7 +248,7 @@ export function TreasuryIndex({
             <p className="eyebrow text-rubric">
               {eyebrow ?? "Treasury · Public Domain"}
             </p>
-            <h1 className="display-title font-serif text-[2.25rem] font-medium leading-[1.04] text-ink sm:text-5xl">
+            <h1 className="display-title font-serif text-[clamp(2.4rem,10.5vw,3.6rem)] font-medium text-ink">
               {titleEn}
             </h1>
             <p lang="la" className="font-serif text-lg italic text-muted">
@@ -263,7 +263,11 @@ export function TreasuryIndex({
           <LanguageBar />
         </div>
         <div className="gilt-hairline mt-6" aria-hidden="true" />
-        <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-faint">
+        <p className="mt-3 flex items-center gap-2 text-[10.5px] uppercase tracking-[0.16em] text-faint">
+          <span
+            aria-hidden="true"
+            className="inline-block h-1.5 w-1.5 rounded-full bg-liturgical shadow-[0_0_0_3px_var(--liturgical-soft)]"
+          />
           {pack ? `${items.length} entries` : "Opening the codex…"} · English &amp; Ecclesiastical Latin · Offline
         </p>
       </header>
@@ -280,7 +284,7 @@ export function TreasuryIndex({
               className={cn(
                 "inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-4 text-[13px] transition-all duration-300",
                 active
-                  ? "border-liturgical bg-liturgical-soft font-medium text-ink shadow-[inset_0_0_0_1px_var(--liturgical-active)]"
+                  ? "border-liturgical bg-card font-medium text-ink shadow-[inset_0_1px_0_var(--codex-edge),0_10px_22px_-18px_var(--liturgical-active)]"
                   : "border-hairline bg-page/60 text-muted hover:bg-card hover:text-ink",
               )}
             >
@@ -375,7 +379,7 @@ export function TreasuryDetail({ slug }: { slug: string }) {
 
   return (
     <div className="space-y-6">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-6 shadow-[var(--shadow-card)] sm:px-8 sm:py-9">
+      <header className="folio-hero relative px-5 pb-6 pt-6 sm:px-8 sm:pb-9 sm:pt-9">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="max-w-2xl space-y-2">
             <Link
@@ -387,7 +391,7 @@ export function TreasuryDetail({ slug }: { slug: string }) {
             <p className="eyebrow text-rubric">
               {item ? CATEGORY_LABELS[item.category] : "Treasury"}
             </p>
-            <h1 className="display-title font-serif text-[2.15rem] font-medium leading-[1.05] text-ink sm:text-[2.8rem]">
+            <h1 className="display-title font-serif text-[clamp(2.25rem,10vw,3rem)] font-medium text-ink">
               {item?.titleEn ?? "Loading…"}
             </h1>
             {item ? (
@@ -508,9 +512,17 @@ export function TreasuryDetail({ slug }: { slug: string }) {
           ) : null}
 
           {hasAudio ? (
-            <p className="px-1 text-[11px] leading-relaxed text-muted">
-              Tap the play mark beside any line to listen from there. The player
-              can be collapsed into the mini-bar while you read.
+            <p className="flex items-center gap-2.5 px-1 text-[11.5px] leading-relaxed text-muted">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-hairline bg-page/60 text-liturgical"
+              >
+                <Volume2 className="h-3 w-3" strokeWidth={1.75} />
+              </span>
+              <span>
+                Tap the play mark beside any line to listen from there. The player
+                can be collapsed into the mini-bar while you read.
+              </span>
             </p>
           ) : null}
 
@@ -520,7 +532,7 @@ export function TreasuryDetail({ slug }: { slug: string }) {
             const heading = (
               <div className="border-b border-hairline pb-3">
                 <div className="flex items-baseline gap-2.5">
-                  <span className="tabular text-[10px] font-semibold tracking-[0.16em] text-faint">
+                  <span className="tabular font-serif text-[13px] italic text-gilt">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h2 className="font-serif text-xl font-medium text-ink">
@@ -545,12 +557,12 @@ export function TreasuryDetail({ slug }: { slug: string }) {
               />
             );
             return (
-              <PaperCard key={i} padding="lg" className="space-y-5">
+              <PaperCard key={i} padding="lg" className="reading-folio space-y-5">
                 {section.collapsible ? (
                   <details data-optional-section="true" className="group/section">
                     <summary className="font-serif text-xl font-medium text-ink">
                       <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                        <span className="tabular text-[10px] font-semibold tracking-[0.16em] text-faint">
+                        <span className="tabular font-serif text-[13px] italic text-gilt">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span>{section.titleEn}</span>
@@ -664,9 +676,9 @@ export function Examination() {
     });
   return (
     <div className="space-y-6">
-      <header className="space-y-2 rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8">
+      <header className="folio-hero relative space-y-2 px-5 pb-7 pt-7 sm:px-8">
         <p className="eyebrow text-rubric">Confession · Private</p>
-        <h1 className="display-title font-serif text-[2.1rem] font-medium leading-tight text-ink sm:text-4xl">
+        <h1 className="display-title font-serif text-[clamp(2.2rem,9.5vw,2.9rem)] font-medium text-ink">
           Examination of Conscience
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted">
@@ -752,12 +764,12 @@ export function MissalView() {
   const reading = pack?.readingsIndex.find((r) => r.key === readingKey);
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-4 rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8">
+      <header className="folio-hero relative flex flex-wrap items-start justify-between gap-4 px-5 pb-7 pt-7 sm:px-8">
         <div className="space-y-1.5">
           <p className="eyebrow text-muted">
             Missal Companion · Public Domain
           </p>
-          <h1 className="display-title font-serif text-[2.1rem] font-medium leading-tight text-ink sm:text-4xl">
+          <h1 className="display-title font-serif text-[clamp(2.2rem,9.5vw,3rem)] font-medium text-ink">
             Order of Mass &amp; Readings
           </h1>
           <p lang="la" className="font-serif italic text-muted">

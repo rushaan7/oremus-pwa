@@ -22,6 +22,7 @@ import type {
 } from "@/types";
 import { Accordion } from "@/components/ui/Accordion";
 import { PaperCard } from "@/components/ui/PaperCard";
+import { ThemeMiniature } from "@/components/ui/ThemeMiniature";
 import { DataPrivacySection } from "./DataPrivacySection";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { RubricText } from "@/components/ui/RubricText";
@@ -43,7 +44,7 @@ const LINE_HEIGHT_OPTIONS: readonly SegmentedOption<LineHeightPreset>[] = [
 ];
 
 const FONT_FAMILY_OPTIONS: readonly SegmentedOption<FontFamilyPreset>[] = [
-  { value: "serif", label: "EB Garamond" },
+  { value: "serif", label: "Crimson Pro" },
   { value: "sans", label: "Inter" },
   { value: "accessible", label: "Hyperlegible" },
 ];
@@ -145,10 +146,16 @@ export function SettingsView() {
 
   return (
     <div className="space-y-8">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-9">
+      <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8 sm:pb-9 sm:pt-9">
         <div className="space-y-2">
-          <p className="eyebrow text-rubric">Preferences &amp; Typography</p>
-          <h1 className="display-title font-serif text-[2.25rem] font-medium leading-[1.04] text-ink sm:text-5xl">
+          <p className="eyebrow flex items-center gap-2 text-rubric">
+            <span
+              aria-hidden="true"
+              className="inline-block h-1.5 w-1.5 rounded-full bg-liturgical shadow-[0_0_0_3px_var(--liturgical-soft)]"
+            />
+            Preferences &amp; Typography
+          </p>
+          <h1 className="display-title font-serif text-[clamp(2.4rem,10.5vw,3.7rem)] font-medium text-ink">
             Settings
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-muted">
@@ -188,34 +195,27 @@ export function SettingsView() {
                 aria-checked={active}
                 onClick={() => settings.setTheme(option.id as ThemeMode)}
                 className={cn(
-                  "flex min-h-[78px] cursor-pointer items-center justify-between rounded-2xl border p-4 text-left transition-all",
+                  "group flex min-h-[108px] cursor-pointer flex-col justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all",
                   active
-                    ? "border-liturgical bg-page shadow-[0_10px_28px_-22px_var(--liturgical-active)]"
+                    ? "border-liturgical bg-page shadow-[0_12px_28px_-22px_var(--liturgical-active),inset_0_1px_0_var(--codex-edge)]"
                     : "border-hairline bg-page/60 hover:bg-page",
                 )}
               >
-                <div className="flex items-center gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="theme-swatch h-8 w-8 shrink-0 rounded-md"
-                    style={{
-                      backgroundColor: option.background,
-                      borderColor: option.border,
-                    }}
-                  />
+                <ThemeMiniature theme={option.id} className="h-[48px]" />
+                <div className="flex items-end justify-between gap-2">
                   <div>
                     <p className="text-sm font-medium text-ink">
                       {option.label}
                     </p>
-                    <p className="text-xs text-muted">{option.subtitle}</p>
+                    <p className="mt-0.5 text-[11px] text-muted">{option.subtitle}</p>
                   </div>
+                  {active ? (
+                    <Check
+                      className="mb-0.5 h-4 w-4 shrink-0 text-liturgical"
+                      strokeWidth={2}
+                    />
+                  ) : null}
                 </div>
-                {active ? (
-                  <Check
-                    className="h-4 w-4 shrink-0 text-liturgical"
-                    strokeWidth={2}
-                  />
-                ) : null}
               </button>
             );
           })}

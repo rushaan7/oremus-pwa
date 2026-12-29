@@ -24,10 +24,10 @@ const MODULES = [
 export default function MorePage() {
   return (
     <div className="space-y-8">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-9">
+      <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8 sm:pb-9 sm:pt-9">
         <div className="space-y-2">
           <p className="eyebrow text-rubric">Library · Index</p>
-          <h1 className="display-title font-serif text-[2.25rem] font-medium leading-[1.04] text-ink sm:text-5xl">
+          <h1 className="display-title font-serif text-[clamp(2.4rem,10.5vw,3.6rem)] font-medium text-ink">
             More &amp; Library
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-muted">
@@ -66,7 +66,7 @@ export default function MorePage() {
             href={item.href}
             className="group codex-card relative overflow-hidden rounded-[18px] p-5 transition-transform duration-300 hover:-translate-y-0.5"
           >
-            <span className="tabular text-[10px] font-semibold tracking-[0.16em] text-faint">
+            <span className="tabular font-serif text-[13px] italic text-gilt">
               {String(idx + 1).padStart(2, "0")}
             </span>
             <div className="mt-2 flex items-center justify-between gap-3">

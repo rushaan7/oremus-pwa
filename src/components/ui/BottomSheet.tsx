@@ -12,7 +12,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useDragControls, useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
 
-const SPRING_SHEET = { type: "spring" as const, stiffness: 360, damping: 36, mass: 0.82 };
+const SPRING_SHEET = { type: "spring" as const, stiffness: 420, damping: 38, mass: 0.82 };
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export function BottomSheet({
@@ -158,8 +158,8 @@ export function BottomSheet({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.24, ease: EASE_OUT }}
-            className="absolute inset-0 bg-ink/35 backdrop-blur-[6px]"
+            transition={{ duration: 0.28, ease: EASE_OUT }}
+            className="absolute inset-0 bg-ink/40 backdrop-blur-[8px]"
           />
           <motion.div
             data-testid="bottom-sheet-panel"
@@ -167,11 +167,11 @@ export function BottomSheet({
             dragListener={false}
             dragControls={dragControls}
             dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0.05, bottom: 0.55 }}
+            dragElastic={{ top: 0.03, bottom: 0.46 }}
             dragSnapToOrigin
-            initial={{ y: 56, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 72, opacity: 0 }}
+            initial={{ y: 72, opacity: 0, scale: 0.985 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 88, opacity: 0, scale: 0.99 }}
             transition={fullMotion ? SPRING_SHEET : { duration: 0.18, ease: EASE_OUT }}
             onDragEnd={(_, info) => {
               if (info.offset.y > 96 || info.velocity.y > 560) close();
@@ -181,27 +181,31 @@ export function BottomSheet({
                 "min(88dvh, 720px, calc(100dvh - env(safe-area-inset-top, 0px) - 24px))",
               willChange: "transform, opacity",
             }}
-            className="oremus-sheet-surface relative flex w-full flex-col overflow-hidden rounded-t-[28px] border-x-0 border-b-0 border-t border-hairline md:max-w-lg md:rounded-[26px] md:border"
+            className="oremus-sheet-surface relative flex w-full flex-col overflow-hidden rounded-t-[30px] border-x-0 border-b-0 border-t border-hairline md:max-w-lg md:rounded-[28px] md:border"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-12 top-0 z-10 h-px bg-gradient-to-r from-transparent via-gilt/60 to-transparent"
+            />
             <div
               data-testid="bottom-sheet-header"
               onPointerDown={startDrag}
               style={{ touchAction: fullMotion ? "none" : undefined }}
-              className="shrink-0 px-5 pb-3 pt-2.5"
+              className="shrink-0 px-5 pb-3 pt-3"
             >
               <div
                 aria-hidden="true"
-                className="mx-auto mb-2.5 h-1 w-11 rounded-full bg-ink/20"
+                className="sheet-handle mx-auto mb-3"
               />
               <div className="flex items-center justify-between gap-3">
-                <h2 className="font-serif text-[1.4rem] font-medium leading-tight text-ink">
+                <h2 className="font-serif text-[1.45rem] font-medium leading-tight text-ink">
                   {title}
                 </h2>
                 <button
                   type="button"
                   aria-label="Close sheet"
                   onClick={close}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-muted hover:bg-elevated/70 hover:text-ink"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-transparent text-muted hover:border-hairline hover:bg-elevated/70 hover:text-ink"
                 >
                   <X className="h-5 w-5" strokeWidth={1.5} />
                 </button>

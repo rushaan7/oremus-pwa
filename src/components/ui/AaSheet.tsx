@@ -5,20 +5,21 @@ import dynamic from "next/dynamic";
 import { motion } from "motion/react";
 import { Check, Minus, Plus } from "lucide-react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { ThemeMiniature } from "@/components/ui/ThemeMiniature";
 import { useSettingsStore } from "@/lib/store/settings";
 import { APP_CONFIG } from "@/config/app";
 import { cn } from "@/lib/utils/cn";
-import type { LineHeightPreset } from "@/types";
+import type { LineHeightPreset, ThemeMode } from "@/types";
 
 const VoicePanel = dynamic(() => import("@/components/tts/VoicePanel"), {
   ssr: false,
 });
 
-const THEME_CHOICES = [
-  { id: "parchment", label: "Parchment", swatch: "#f8f4eb", ink: "#1b1916" },
-  { id: "vellum", label: "Vellum", swatch: "#f1e7d4", ink: "#2a2017" },
-  { id: "nocturne", label: "Nocturne", swatch: "#0b0c0f", ink: "#ede8dd" },
-] as const;
+const THEME_CHOICES: { id: ThemeMode; label: string }[] = [
+  { id: "parchment", label: "Parchment" },
+  { id: "vellum", label: "Vellum" },
+  { id: "nocturne", label: "Nocturne" },
+];
 
 const LINE_HEIGHTS: { value: LineHeightPreset; label: string }[] = [
   { value: "compact", label: "Compact" },
@@ -26,9 +27,11 @@ const LINE_HEIGHTS: { value: LineHeightPreset; label: string }[] = [
   { value: "airy", label: "Airy" },
 ];
 
+const SPRING_PILL = { type: "spring" as const, stiffness: 410, damping: 36, mass: 0.76 };
+
 function optionClass(selected: boolean): string {
   return cn(
-    "min-h-[44px] flex-1 rounded-full border px-2 text-[13px] transition-all duration-300",
+    "relative isolate min-h-[44px] flex-1 overflow-hidden rounded-full border px-2 text-[13px] transition-all duration-300",
     selected
       ? "border-liturgical bg-card font-medium text-ink shadow-[inset_0_0_0_1px_var(--liturgical-active),0_4px_14px_-8px_var(--liturgical-active)]"
       : "border-hairline bg-page/40 font-normal text-muted hover:text-ink",
@@ -71,17 +74,23 @@ export function AaButton() {
         Aa
       </button>
       <BottomSheet open={open} onClose={() => setOpen(false)} title="Reading">
-        <div className="space-y-6 pb-2">
+        <div className="space-y-5 pb-2">
           {/* Live page preview */}
-          <div className="relative overflow-hidden rounded-2xl border border-hairline bg-page/70 px-5 py-4">
-            <div
+          <div className="aa-preview relative overflow-hidden rounded-[22px] border border-hairline px-5 pb-5 pt-4">
+            <span aria-hidden="true" className="aa-preview__rule" />
+            <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-liturgical/70 to-transparent"
+              className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-gilt/70 to-transparent"
             />
-            <p className="eyebrow mb-2 text-faint">Live preview</p>
+            <div className="relative mb-3 flex items-center justify-between">
+              <p className="eyebrow text-[10px] text-faint">Live preview</p>
+              <span className="font-serif text-[11px] italic tracking-[0.06em] text-gilt">
+                Orémus
+              </span>
+            </div>
             <div
               key={`${fontSize}-${languageMode}-${lineHeight}`}
-              className="oremus-settle-in"
+              className="oremus-settle-in relative"
               style={{
                 fontSize: `${Math.min(fontSize, 23)}px`,
                 lineHeight:
@@ -93,7 +102,10 @@ export function AaButton() {
                   <p lang="en" className="prayer-prose text-[inherit] leading-[inherit]">
                     {previewEnglish}
                   </p>
-                  <p lang="la" className="prayer-prose text-[inherit] italic leading-[inherit] text-ink/85">
+                  <p
+                    lang="la"
+                    className="prayer-prose border-l border-hairline pl-3 text-[inherit] italic leading-[inherit] text-ink/85"
+                  >
                     {previewLatin}
                   </p>
                 </div>
@@ -103,6 +115,7 @@ export function AaButton() {
                   className={cn(
                     "prayer-prose text-[inherit] leading-[inherit]",
                     languageMode === "la" && "italic",
+                    languageMode === "en" && "drop-cap",
                   )}
                 >
                   {languageMode === "la" ? previewLatin : previewEnglish}
@@ -127,28 +140,17 @@ export function AaButton() {
                     aria-pressed={selected}
                     onClick={() => setTheme(choice.id)}
                     className={cn(
-                      "group relative flex min-h-[74px] flex-col items-start justify-between gap-2 rounded-2xl border p-3 text-left transition-all duration-300",
+                      "group relative flex min-h-[92px] flex-col items-stretch justify-between gap-2 rounded-2xl border p-2.5 text-left transition-all duration-300",
                       selected
-                        ? "border-liturgical bg-card shadow-[0_8px_24px_-18px_var(--liturgical-active)]"
+                        ? "border-liturgical bg-card shadow-[0_10px_26px_-18px_var(--liturgical-active),inset_0_1px_0_var(--codex-edge)]"
                         : "border-hairline bg-page/40 hover:bg-card/70",
                     )}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="theme-swatch inline-flex h-7 w-7 items-center justify-center rounded-full"
-                      style={{ backgroundColor: choice.swatch }}
-                    >
+                    <ThemeMiniature theme={choice.id} className="h-[46px]" />
+                    <span className="flex w-full items-center justify-between gap-1 px-0.5">
+                      <span className="text-[12.5px] capitalize text-ink">{choice.id}</span>
                       {selected ? (
-                        <span
-                          className="h-1.5 w-1.5 rounded-full"
-                          style={{ backgroundColor: choice.ink }}
-                        />
-                      ) : null}
-                    </span>
-                    <span className="flex w-full items-center justify-between gap-1">
-                      <span className="text-[13px] capitalize text-ink">{choice.id}</span>
-                      {selected ? (
-                        <Check className="h-3.5 w-3.5 text-liturgical" strokeWidth={2} />
+                        <Check className="h-3.5 w-3.5 text-liturgical" strokeWidth={2.2} />
                       ) : null}
                     </span>
                   </button>
@@ -167,22 +169,34 @@ export function AaButton() {
                   ["la", "Latin"],
                   ["parallel", "Parallel"],
                 ] as const
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={languageMode === value}
-                  onClick={() => setLanguageMode(value)}
-                  className={optionClass(languageMode === value)}
-                >
-                  {label}
-                </button>
-              ))}
+              ).map(([value, label]) => {
+                const selected = languageMode === value;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setLanguageMode(value)}
+                    className={optionClass(selected)}
+                  >
+                    {selected ? (
+                      <motion.span
+                        layoutId="aa-language-pill"
+                        initial={false}
+                        transition={SPRING_PILL}
+                        aria-hidden="true"
+                        className="absolute inset-0 -z-10 rounded-full border border-liturgical/60 bg-card shadow-[inset_0_1px_0_var(--codex-edge),0_5px_14px_-8px_var(--liturgical-active)]"
+                      />
+                    ) : null}
+                    <span className="relative">{label}</span>
+                  </button>
+                );
+              })}
             </div>
           </section>
 
           {/* Type size */}
-          <section className="rounded-2xl border border-hairline bg-page/50 p-4">
+          <section className="rounded-[20px] border border-hairline bg-page/50 p-4 shadow-[inset_0_1px_0_var(--codex-edge)]">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-medium text-ink">Type size</p>
@@ -194,13 +208,13 @@ export function AaButton() {
                   aria-label="Decrease font size"
                   disabled={fontSize <= APP_CONFIG.typography.fontSizeMin}
                   onClick={() => setFontSize(fontSize - 1)}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink disabled:opacity-35"
+                  className="aa-step inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink disabled:opacity-35"
                 >
                   <Minus className="h-4 w-4" strokeWidth={1.75} />
                 </button>
                 <motion.span
                   key={fontSize}
-                  initial={{ scale: 0.86, opacity: 0.5 }}
+                  initial={{ scale: 0.84, opacity: 0.45 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: "spring", stiffness: 480, damping: 30 }}
                   aria-label={`Font size ${fontSize}`}
@@ -213,7 +227,7 @@ export function AaButton() {
                   aria-label="Increase font size"
                   disabled={fontSize >= APP_CONFIG.typography.fontSizeMax}
                   onClick={() => setFontSize(fontSize + 1)}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink disabled:opacity-35"
+                  className="aa-step inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-ink disabled:opacity-35"
                 >
                   <Plus className="h-4 w-4" strokeWidth={1.75} />
                 </button>
@@ -226,7 +240,7 @@ export function AaButton() {
                   className={cn(
                     "w-full rounded-full transition-all duration-300",
                     fontSize >= size
-                      ? "bg-liturgical/80"
+                      ? "bg-gradient-to-t from-liturgical to-gilt"
                       : "bg-hairline",
                   )}
                   style={{ height: `${Math.max(3, (size - 12) * 0.9)}px` }}
@@ -239,17 +253,29 @@ export function AaButton() {
           <section>
             <p className="eyebrow mb-2.5 text-faint">Rhythm</p>
             <div className="flex gap-2">
-              {LINE_HEIGHTS.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  aria-pressed={lineHeight === option.value}
-                  onClick={() => setLineHeight(option.value)}
-                  className={optionClass(lineHeight === option.value)}
-                >
-                  {option.label}
-                </button>
-              ))}
+              {LINE_HEIGHTS.map((option) => {
+                const selected = lineHeight === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setLineHeight(option.value)}
+                    className={optionClass(selected)}
+                  >
+                    {selected ? (
+                      <motion.span
+                        layoutId="aa-rhythm-pill"
+                        initial={false}
+                        transition={SPRING_PILL}
+                        aria-hidden="true"
+                        className="absolute inset-0 -z-10 rounded-full border border-liturgical/60 bg-card shadow-[inset_0_1px_0_var(--codex-edge),0_5px_14px_-8px_var(--liturgical-active)]"
+                      />
+                    ) : null}
+                    <span className="relative">{option.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </section>
 

@@ -306,7 +306,7 @@ export default function OfflineAudioPanel() {
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="codex-card rounded-[18px] p-5">
           <p className="eyebrow text-faint">Installed on this device</p>
-          <p className="mt-2 font-serif text-3xl font-medium text-ink">
+          <p className="mt-2 font-serif text-[2.3rem] font-medium leading-none text-ink">
             {formatMiB(totalInstalledBytes)}
           </p>
           <p className="mt-1 text-xs text-muted" role="status">
@@ -418,7 +418,10 @@ export default function OfflineAudioPanel() {
       <div className="space-y-2.5">
         <div className="flex items-baseline justify-between gap-3 px-1">
           <div>
-            <h2 className="font-serif text-xl font-medium text-ink">Rosary Core</h2>
+            <h2 className="flex items-baseline gap-2.5 font-serif text-xl font-medium text-ink">
+              <span className="font-serif text-[13px] italic text-gilt">01</span>
+              <span>Rosary Core</span>
+            </h2>
             <p className="mt-0.5 text-xs text-muted">
               Download a voice pack once for offline playback.
             </p>
@@ -446,36 +449,41 @@ export default function OfflineAudioPanel() {
             <section
               key={language}
               data-testid={`voice-pack-${language}`}
-              className="codex-card rounded-[18px] p-4 sm:p-5"
+              className="voice-pack-shell codex-card rounded-[18px] p-4 sm:p-5"
             >
               <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-medium text-ink">
-                      {pack.label} · {pack.voice}
+                <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                  <span className="voice-seal" aria-hidden="true">
+                    {language.toUpperCase()}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-sm font-medium text-ink">
+                        {pack.label} · {pack.voice}
+                      </p>
+                      <span
+                        className={`inline-block h-2 w-2 rounded-full ${
+                          status?.state === "installed"
+                            ? "bg-liturgical shadow-[0_0_0_3px_var(--liturgical-soft)]"
+                            : status?.state === "partial"
+                              ? "bg-gilt"
+                              : "bg-hairline"
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <p className="text-xs leading-snug text-muted" role="status">
+                      {isDownloading && packProgress
+                        ? `Downloading and verifying · ${packProgress.done}/${packProgress.total} clips`
+                        : !status
+                          ? "Checking installed audio…"
+                          : status.state === "installed"
+                            ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
+                            : status.state === "partial"
+                              ? `Shared core clips installed · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
+                              : `Not downloaded · ${status.total} clips · ${formatMiB(status.totalBytes)}`}
                     </p>
-                    <span
-                      className={`inline-block h-2 w-2 rounded-full ${
-                        status?.state === "installed"
-                          ? "bg-liturgical"
-                          : status?.state === "partial"
-                            ? "bg-gilt"
-                            : "bg-hairline"
-                      }`}
-                      aria-hidden="true"
-                    />
                   </div>
-                  <p className="text-xs leading-snug text-muted" role="status">
-                    {isDownloading && packProgress
-                      ? `Downloading and verifying · ${packProgress.done}/${packProgress.total} clips`
-                      : !status
-                        ? "Checking installed audio…"
-                        : status.state === "installed"
-                          ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
-                          : status.state === "partial"
-                            ? `Shared core clips installed · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
-                            : `Not downloaded · ${status.total} clips · ${formatMiB(status.totalBytes)}`}
-                  </p>
                 </div>
                 {status?.state === "installed" ? (
                   <button
@@ -511,7 +519,7 @@ export default function OfflineAudioPanel() {
                     aria-label={`${pack.label} audio download progress`}
                     value={packProgress.done}
                     max={packProgress.total}
-                    className="mt-3 h-2 w-full accent-[var(--liturgical-active)]"
+                    className="voice-progress mt-3"
                   />
                   <p className="mt-1 text-xs text-muted" role="status">
                     Downloading and verifying {packProgress.done}/{packProgress.total} clips ({percent}%)
@@ -538,25 +546,28 @@ export default function OfflineAudioPanel() {
       </div>
 
       <PackGroup
+        index="02"
         label="Rosary Extras (Litany of Loreto)"
         packIds={{ en: "rosary-extras-en", la: "rosary-extras-la" }}
       />
-      <PackGroup label="Essential Prayers" packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }} />
-      <PackGroup label="Confession" packIds={{ en: "confession-en", la: "confession-la" }} />
-      <PackGroup label="Eucharistic Adoration" packIds={{ en: "eucharistic-en", la: "eucharistic-la" }} />
-      <PackGroup label="Stations of the Cross" packIds={{ en: "stations-en", la: "stations-la" }} />
-      <PackGroup label="Litanies" packIds={{ en: "litanies-en", la: "litanies-la" }} />
-      <PackGroup label="Blessings & Rites" packIds={{ en: "rites-en", la: "rites-la" }} />
-      <PackGroup label="Rite of Major Exorcism" packIds={{ en: "exorcism-en", la: "exorcism-la" }} />
+      <PackGroup index="03" label="Essential Prayers" packIds={{ en: "prayers-essential-en", la: "prayers-essential-la" }} />
+      <PackGroup index="04" label="Confession" packIds={{ en: "confession-en", la: "confession-la" }} />
+      <PackGroup index="05" label="Eucharistic Adoration" packIds={{ en: "eucharistic-en", la: "eucharistic-la" }} />
+      <PackGroup index="06" label="Stations of the Cross" packIds={{ en: "stations-en", la: "stations-la" }} />
+      <PackGroup index="07" label="Litanies" packIds={{ en: "litanies-en", la: "litanies-la" }} />
+      <PackGroup index="08" label="Blessings & Rites" packIds={{ en: "rites-en", la: "rites-la" }} />
+      <PackGroup index="09" label="Rite of Major Exorcism" packIds={{ en: "exorcism-en", la: "exorcism-la" }} />
       </div>
     </div>
   );
 }
 
 function PackGroup({
+  index,
   label,
   packIds,
 }: {
+  index: string;
   label: string;
   packIds: Record<TtsLanguage, string>;
 }) {
@@ -618,7 +629,10 @@ function PackGroup({
   return (
     <div className="codex-card space-y-3 rounded-[18px] p-4 sm:p-5">
       <div className="flex items-baseline justify-between gap-3">
-        <p className="font-serif text-lg font-medium text-ink">{label}</p>
+        <p className="flex items-baseline gap-2.5 font-serif text-lg font-medium text-ink">
+          <span className="font-serif text-[13px] italic text-gilt">{index}</span>
+          <span>{label}</span>
+        </p>
         <span className="text-[11px] text-faint">2 voices</span>
       </div>
       <div className="grid gap-2.5 sm:grid-cols-2">
@@ -630,24 +644,29 @@ function PackGroup({
           <section
             key={language}
             data-testid={`voice-pack-${packIds[language]}`}
-            className="rounded-2xl border border-hairline bg-page/45 p-3.5"
+            className="voice-pack-shell rounded-2xl border border-hairline bg-page/45 p-3.5"
           >
             <div className="flex items-center justify-between gap-3">
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-ink">
-                  {TTS_PACKS[language].label} · {TTS_PACKS[language].voice}
-                </p>
-                <p className="text-xs leading-snug text-muted" role="status">
-                  {packProgress
-                    ? `Downloading and verifying · ${packProgress.done}/${packProgress.total} clips`
-                    : !status
-                      ? "Checking installed audio…"
-                      : status.state === "installed"
-                        ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
-                        : status.state === "partial"
-                          ? `Shared core clips installed · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
-                          : `Not downloaded · ${status.total} clips · ${formatMiB(status.totalBytes)}`}
-                </p>
+              <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                <span className="voice-seal" aria-hidden="true">
+                  {language.toUpperCase()}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium text-ink">
+                    {TTS_PACKS[language].label} · {TTS_PACKS[language].voice}
+                  </p>
+                  <p className="text-xs leading-snug text-muted" role="status">
+                    {packProgress
+                      ? `Downloading and verifying · ${packProgress.done}/${packProgress.total} clips`
+                      : !status
+                        ? "Checking installed audio…"
+                        : status.state === "installed"
+                          ? `Installed and verified · ${status.verified}/${status.total} clips · ${formatMiB(status.bytes)}`
+                          : status.state === "partial"
+                            ? `Shared core clips installed · ${status.verified}/${status.total} verified clips · ${formatMiB(status.bytes)} of ${formatMiB(status.totalBytes)}`
+                            : `Not downloaded · ${status.total} clips · ${formatMiB(status.totalBytes)}`}
+                  </p>
+                </div>
               </div>
               {status?.state === "installed" ? (
                 <button
@@ -681,7 +700,7 @@ function PackGroup({
                 aria-label={`${label} ${language} download progress`}
                 value={packProgress.done}
                 max={packProgress.total}
-                className="mt-3 h-2 w-full accent-[var(--liturgical-active)]"
+                className="voice-progress mt-3"
               />
             ) : null}
           </section>

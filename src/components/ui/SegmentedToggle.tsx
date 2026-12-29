@@ -64,7 +64,7 @@ export function SegmentedToggle<T extends string>({
                 initial={false}
                 transition={SPRING_PILL}
                 aria-hidden="true"
-                className="absolute inset-0 rounded-full border border-hairline bg-card shadow-[0_2px_8px_-4px_rgba(50,35,15,0.35),inset_0_1px_0_rgba(255,255,255,0.5)]"
+                className="absolute inset-0 rounded-full border border-hairline bg-gradient-to-b from-card to-page/90 shadow-[0_3px_10px_-5px_rgba(50,35,15,0.4),inset_0_1px_0_var(--codex-edge)]"
               />
             ) : null}
             <span className="relative truncate">{option.label}</span>

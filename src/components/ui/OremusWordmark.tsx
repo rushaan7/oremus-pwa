@@ -38,33 +38,44 @@ export function OremusWordmark({
           <circle
             cx="32"
             cy="32"
-            r="22"
+            r="27.5"
             stroke="currentColor"
-            strokeWidth="2.5"
+            strokeWidth="0.8"
+            strokeDasharray="1.2 4.4"
+            opacity="0.42"
           />
-          <line
-            x1="32"
-            y1="17"
-            x2="32"
-            y2="47"
+          <circle
+            cx="32"
+            cy="32"
+            r="21"
             stroke="currentColor"
-            strokeWidth="2.25"
+            strokeWidth="2.1"
           />
-          <line
-            x1="22"
-            y1="27"
-            x2="42"
-            y2="27"
+          <circle
+            cx="32"
+            cy="32"
+            r="16.5"
+            stroke="var(--gilt)"
+            strokeWidth="0.7"
+            opacity="0.55"
+          />
+          <path
+            d="M32 15.5V48.5M21.5 26.5H42.5"
             stroke="currentColor"
-            strokeWidth="2.25"
+            strokeWidth="2"
+            strokeLinecap="round"
           />
-          <circle cx="32" cy="27" r="2.2" fill="var(--rubric)" />
+          <circle cx="32" cy="26.5" r="2.1" fill="var(--rubric)" />
+          <circle cx="32" cy="9.5" r="1.15" fill="var(--gilt)" />
+          <circle cx="54.5" cy="32" r="1" fill="var(--gilt)" opacity="0.72" />
+          <circle cx="32" cy="54.5" r="1" fill="var(--gilt)" opacity="0.72" />
+          <circle cx="9.5" cy="32" r="1" fill="var(--gilt)" opacity="0.72" />
         </svg>
       )}
       <div className="flex flex-col">
         <span
           className={cn(
-            "font-sans font-semibold uppercase tracking-[0.18em] text-ink",
+            "font-sans font-semibold uppercase leading-none tracking-[0.2em] text-ink",
             size === "lg" && "text-base",
             size === "md" && "text-sm",
             size === "sm" && "text-xs",

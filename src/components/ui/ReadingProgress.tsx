@@ -3,10 +3,12 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-/** 2px liturgical-accent reading progress ribbon on long reading routes. */
+/** Gilded reading progress ribbon on long reading routes. */
 export function ReadingProgress() {
   const pathname = usePathname();
-  const ref = useRef<HTMLDivElement>(null);
+  const portRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const headRef = useRef<HTMLSpanElement>(null);
   const active =
     pathname.startsWith("/bible") ||
     pathname.startsWith("/office") ||
@@ -18,14 +20,17 @@ export function ReadingProgress() {
     if (!active) return;
     let raf = 0;
     const update = () => {
-      const el = ref.current;
-      if (!el) return;
+      const port = portRef.current;
+      const bar = barRef.current;
+      const head = headRef.current;
+      if (!port || !bar || !head) return;
       const m = document.querySelector("main");
       const max = (m?.scrollHeight ?? 0) - (m?.clientHeight ?? 0);
-      const ratio =
-        max > 0 ? Math.min(1, (m?.scrollTop ?? 0) / max) : 0;
-      el.style.transform = `scaleX(${ratio})`;
-      el.style.opacity = ratio > 0.005 ? "1" : "0";
+      const ratio = max > 0 ? Math.min(1, (m?.scrollTop ?? 0) / max) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+      head.style.left = `${(ratio * 100).toFixed(2)}%`;
+      port.style.opacity = ratio > 0.004 ? "1" : "0";
+      head.style.opacity = ratio > 0.015 && ratio < 0.995 ? "1" : "0";
     };
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -44,10 +49,16 @@ export function ReadingProgress() {
   if (!active) return null;
   return (
     <div
-      ref={ref}
+      ref={portRef}
       aria-hidden="true"
-      className="reading-ribbon pointer-events-none fixed inset-x-0 top-0 z-[45] h-[2.5px] origin-left opacity-0 transition-opacity duration-200"
-      style={{ transform: "scaleX(0)" }}
-    />
+      className="reading-ribbon-port pointer-events-none fixed inset-x-0 top-0 z-[45] h-[2.5px] opacity-0 transition-opacity duration-300"
+    >
+      <div
+        ref={barRef}
+        className="reading-ribbon h-full origin-left"
+        style={{ transform: "scaleX(0)" }}
+      />
+      <span ref={headRef} className="reading-ribbon-head" />
+    </div>
   );
 }

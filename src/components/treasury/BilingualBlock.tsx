@@ -57,17 +57,19 @@ export function BilingualBlock({
         type="button"
         aria-label={`${playLabel} ${index + 1}`}
         onClick={() => onPlayLine(index)}
-        className="line-play absolute left-0 top-1 inline-flex min-h-[44px] w-8 items-center justify-center rounded-full text-muted hover:text-ink"
+        className="line-play absolute left-0 top-0 inline-flex min-h-[44px] w-8 items-center justify-center text-muted hover:text-ink"
       >
-        {active ? (
-          <span className="audio-bars text-liturgical" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-        ) : (
-          <Play className="h-[13px] w-[13px]" strokeWidth={2} fill="currentColor" aria-hidden="true" />
-        )}
+        <span className="line-play__chip">
+          {active ? (
+            <span className="audio-bars text-current" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          ) : (
+            <Play className="ml-[1px] h-[11px] w-[11px]" strokeWidth={2.1} fill="currentColor" aria-hidden="true" />
+          )}
+        </span>
       </button>
     );
   };

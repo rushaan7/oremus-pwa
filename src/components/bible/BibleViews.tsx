@@ -144,7 +144,7 @@ export function BibleHome() {
 
   return (
     <div className="space-y-7">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-9">
+      <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8 sm:pb-9 sm:pt-9">
         <svg
           aria-hidden="true"
           viewBox="0 0 200 200"
@@ -155,7 +155,7 @@ export function BibleHome() {
         </svg>
         <div className="relative space-y-2.5">
           <p className="eyebrow text-rubric">Sacred Scripture · Public Domain</p>
-          <h1 className="display-title font-serif text-[2.25rem] font-medium leading-[1.04] text-ink sm:text-5xl">
+          <h1 className="display-title font-serif text-[clamp(2.4rem,10.5vw,3.6rem)] font-medium text-ink">
             Bible Reader
           </h1>
           <p lang="la" className="font-serif text-lg italic text-muted">
@@ -178,12 +178,12 @@ export function BibleHome() {
           <input
             name="ref"
             placeholder="Jump to reference — John 3:16, Ps 50, Sir 2:1-5"
-            className="min-h-[48px] min-w-64 flex-1 rounded-full border border-hairline bg-page/70 px-5 text-sm text-ink placeholder:text-muted focus:border-liturgical focus:outline-none"
+            className="min-h-[48px] min-w-64 flex-1 rounded-full border border-hairline bg-page/70 px-5 text-sm text-ink shadow-[inset_0_1px_2px_rgba(60,40,20,0.05)] placeholder:text-muted focus:border-liturgical focus:outline-none"
             aria-label="Bible reference"
           />
           <button
             type="submit"
-            className="inline-flex min-h-[48px] items-center rounded-full border border-liturgical bg-liturgical-soft px-6 text-sm font-medium text-ink hover:bg-elevated"
+            className="btn-ink min-w-[88px]"
           >
             Open
           </button>
@@ -207,9 +207,9 @@ export function BibleHome() {
             </div>
             <Link
               href={bibleHref(lastRead.version, lastRead.bookId, lastRead.chapter)}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-liturgical bg-page px-5 text-sm font-medium text-ink hover:bg-elevated"
+              className="btn-ink w-full sm:w-auto"
             >
-              <BookOpen className="h-4 w-4 text-liturgical" strokeWidth={1.5} />
+              <BookOpen className="h-4 w-4 text-gilt" strokeWidth={1.6} />
               <span>Open chapter</span>
               <span aria-hidden="true">→</span>
             </Link>
@@ -218,7 +218,7 @@ export function BibleHome() {
             <div>
               <div className="h-1.5 overflow-hidden rounded-full bg-ink/10">
                 <div
-                  className="h-full rounded-full bg-liturgical transition-[width] duration-500"
+                  className="progress-gilt h-full rounded-full transition-[width] duration-500"
                   style={{
                     width: `${Math.min(100, Math.round((lastReadBookRead / lastReadTotalChapters) * 100))}%`,
                   }}
@@ -635,13 +635,23 @@ export function BibleReader({
 
   return (
     <div className={`space-y-6 ${slideClass}`}>
-      <header className="relative space-y-4 rounded-[26px] border border-hairline bg-card/70 px-5 py-6 shadow-[var(--shadow-card)] sm:px-8 sm:py-8">
+      <header className="folio-hero relative space-y-4 px-5 pb-6 pt-6 sm:px-8 sm:pb-8 sm:pt-8">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 180 180"
+          className="pointer-events-none absolute -right-10 -top-12 h-52 w-52 text-gilt opacity-[0.12]"
+        >
+          <circle cx="90" cy="90" r="68" fill="none" stroke="currentColor" strokeWidth="0.8" />
+          <circle cx="90" cy="90" r="48" fill="none" stroke="currentColor" strokeWidth="0.7" strokeDasharray="1.5 6" />
+          <path d="M90 10v22M90 148v22M10 90h22M148 90h22" stroke="currentColor" strokeWidth="0.9" />
+          <path d="M60 72h60v36H60zM90 72v36" fill="none" stroke="currentColor" strokeWidth="1" />
+        </svg>
         <div className="space-y-2">
-          <p className="eyebrow text-muted">
+          <p className="eyebrow text-rubric">
             {book?.group}
             {book?.deuterocanonical ? " · Deuterocanonical" : ""}
           </p>
-          <h1 className="display-title font-serif text-[2.15rem] font-medium leading-[1.05] text-ink sm:text-[2.8rem]">
+          <h1 className="display-title font-serif text-[clamp(2.25rem,10vw,3.1rem)] font-medium text-ink">
             {bookId === "PSA" ? "Psalm" : (book?.nameEn ?? bookId)} {chapter}
           </h1>
           <p lang="la" className="font-serif text-lg italic text-muted">
@@ -665,7 +675,7 @@ export function BibleReader({
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-ink/10">
             <div
-              className="h-full rounded-full bg-liturgical transition-[width] duration-500"
+              className="progress-gilt h-full rounded-full transition-[width] duration-500"
               style={{
                 width: `${bookTotalChapters > 0 ? Math.min(100, Math.round((bookReadCount / bookTotalChapters) * 100)) : 0}%`,
               }}
@@ -832,15 +842,17 @@ export function BibleReader({
           </p>
         </PaperCard>
       ) : (
-        <div className="space-y-1">
-          <p className="pb-2 text-xs text-muted">
-            {VERSION_BY_CODE.get(version)?.name ?? version}
-            {compareMode === "compare"
-              ? ` · ${VERSION_BY_CODE.get(parallelVersion)?.name ?? parallelVersion}`
-              : ""}{" "}
-            — tap a verse
-            for highlights, notes, bookmarks and cross-references.
-          </p>
+        <div className="scripture-reader space-y-1.5">
+          <div className="flex items-center gap-3 px-2 pb-1">
+            <p className="text-[11.5px] leading-relaxed text-muted">
+              {VERSION_BY_CODE.get(version)?.name ?? version}
+              {compareMode === "compare"
+                ? ` · ${VERSION_BY_CODE.get(parallelVersion)?.name ?? parallelVersion}`
+                : ""}{" "}
+              — tap a verse for highlights, notes, bookmarks and cross-references.
+            </p>
+            <span className="gilt-hairline hidden flex-1 sm:block" aria-hidden="true" />
+          </div>
           {compareMode === "compare" && bookId === "PSA" &&
           [50, 51, 53, 59, 141].includes(chapter) ? (
             <p className="pb-2 text-xs italic text-muted">
@@ -855,12 +867,13 @@ export function BibleReader({
               <div key={verse} id={`v${verse}`}>
                 <button
                   type="button"
+                  data-selected={selected === verse ? "true" : undefined}
                   onClick={() => {
                     setSelected(selected === verse ? null : verse);
                     setNoteDraft(notes.get(verse) ?? "");
                   }}
                   className={cn(
-                    "reading-line grid w-full gap-1 rounded-xl px-3 py-2 text-left",
+                    "scripture-verse reading-line grid w-full gap-1 rounded-2xl px-3 py-2.5 text-left",
                     compareMode === "compare" && "md:grid-cols-2 md:gap-6",
                     tone
                       ? TONES.find((t) => t.tone === tone)?.className
@@ -1041,15 +1054,39 @@ export function BibleReader({
           })}
         </div>
       )}
-      <nav aria-label="Chapter navigation" className="flex flex-wrap items-center gap-2 pb-24 pt-2">
+      <nav aria-label="Chapter navigation" className="grid grid-cols-2 gap-3 pb-24 pt-3">
         {chapter > 1 ? (
-          <HapticTrigger kind="transition" ariaLabel={`Previous chapter ${chapter - 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "prev"); router.push(bibleHref(version, bookId, chapter - 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
-            ← Ch. {chapter - 1}
+          <HapticTrigger
+            kind="transition"
+            ariaLabel={`Previous chapter ${chapter - 1}`}
+            onAction={() => {
+              sessionStorage.setItem("oremus_ch_dir", "prev");
+              router.push(bibleHref(version, bookId, chapter - 1));
+            }}
+            className="chapter-turn flex w-full min-h-[64px] flex-col items-start justify-center gap-0.5 rounded-2xl border border-hairline bg-card px-4 py-3 text-left text-ink shadow-[inset_0_1px_0_var(--codex-edge)] sm:px-5"
+          >
+            <span className="eyebrow text-[9.5px] text-faint">← Previous</span>
+            <span className="font-serif text-[1.05rem] font-medium leading-tight">
+              Chapter {chapter - 1}
+            </span>
           </HapticTrigger>
-        ) : null}
+        ) : (
+          <span aria-hidden="true" />
+        )}
         {chapter < totalChapters ? (
-          <HapticTrigger kind="transition" ariaLabel={`Next chapter ${chapter + 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "next"); router.push(bibleHref(version, bookId, chapter + 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
-            Ch. {chapter + 1} →
+          <HapticTrigger
+            kind="transition"
+            ariaLabel={`Next chapter ${chapter + 1}`}
+            onAction={() => {
+              sessionStorage.setItem("oremus_ch_dir", "next");
+              router.push(bibleHref(version, bookId, chapter + 1));
+            }}
+            className="chapter-turn flex w-full min-h-[64px] flex-col items-end justify-center gap-0.5 rounded-2xl border border-hairline bg-card px-4 py-3 text-right text-ink shadow-[inset_0_1px_0_var(--codex-edge)] sm:px-5"
+          >
+            <span className="eyebrow text-[9.5px] text-faint">Next →</span>
+            <span className="font-serif text-[1.05rem] font-medium leading-tight">
+              Chapter {chapter + 1}
+            </span>
           </HapticTrigger>
         ) : null}
       </nav>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { RouteFolio } from "@/components/ui/RouteFolio";
 import { LaunchCurtain } from "@/components/ui/LaunchCurtain";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
+import { VesperAtmosphere } from "@/components/ui/VesperAtmosphere";
 import {
   Atkinson_Hyperlegible,
   Crimson_Pro,
@@ -133,6 +134,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-dvh bg-page font-sans text-ink antialiased">
+        <VesperAtmosphere />
         <AppShell>{children}</AppShell>
         <LaunchCurtain />
         <RouteFolio />

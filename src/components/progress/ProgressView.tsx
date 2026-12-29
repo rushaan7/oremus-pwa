@@ -53,10 +53,10 @@ export function ProgressView() {
   ];
   return (
     <div className="space-y-6">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-9">
+      <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8 sm:pb-9 sm:pt-9">
         <div className="space-y-2">
           <p className="eyebrow text-rubric">Private · On this device</p>
-          <h1 className="display-title font-serif text-[2.25rem] font-medium leading-[1.04] text-ink sm:text-5xl">
+          <h1 className="display-title font-serif text-[clamp(2.2rem,9.8vw,3.4rem)] font-medium text-ink">
             Progress &amp; Prayer Log
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-muted">
