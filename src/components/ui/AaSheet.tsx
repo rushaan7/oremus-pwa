@@ -1,20 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
 import { motion } from "motion/react";
 import { Check, Minus, Plus } from "lucide-react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { ThemeMiniature } from "@/components/ui/ThemeMiniature";
+import VoicePanel from "@/components/tts/VoicePanel";
 import { useSettingsStore } from "@/lib/store/settings";
 import { APP_CONFIG } from "@/config/app";
 import { systemThemeLabel } from "@/lib/theme/system";
 import { cn } from "@/lib/utils/cn";
-import type { LineHeightPreset, ThemeMode } from "@/types";
-
-const VoicePanel = dynamic(() => import("@/components/tts/VoicePanel"), {
-  ssr: false,
-});
+import type { LanguageMode, LineHeightPreset, ThemeMode } from "@/types";
 
 const THEME_CHOICES: { id: ThemeMode; label: string }[] = [
   { id: "parchment", label: "Parchment" },
@@ -28,14 +24,67 @@ const LINE_HEIGHTS: { value: LineHeightPreset; label: string }[] = [
   { value: "airy", label: "Airy" },
 ];
 
-const SPRING_PILL = { type: "spring" as const, stiffness: 410, damping: 36, mass: 0.76 };
+const LANGUAGE_CHOICES: { value: LanguageMode; label: string }[] = [
+  { value: "en", label: "English" },
+  { value: "la", label: "Latin" },
+  { value: "parallel", label: "Parallel" },
+];
 
-function optionClass(selected: boolean): string {
-  return cn(
-    "relative isolate min-h-[44px] flex-1 overflow-hidden rounded-full border px-2 text-[13px] transition-all duration-300",
-    selected
-      ? "border-liturgical bg-card font-medium text-ink shadow-[inset_0_0_0_1px_var(--liturgical-active),0_4px_14px_-8px_var(--liturgical-active)]"
-      : "border-hairline bg-page/40 font-normal text-muted hover:text-ink",
+/**
+ * Equal-width segmented pills with a CSS transform pill. The indicator is
+ * positioned arithmetically (no Framer layout measurement) so opening the
+ * drawer never blocks its first slide-in frame on mobile WebKit.
+ */
+function PillGroup<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: readonly { value: T; label: string }[];
+  onChange: (value: T) => void;
+}) {
+  const count = Math.max(1, options.length);
+  const activeIndex = Math.max(
+    0,
+    options.findIndex((option) => option.value === value),
+  );
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="relative flex gap-1 rounded-full border border-hairline bg-page/40 p-1"
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-1 left-1 top-1 rounded-full border border-liturgical/60 bg-card shadow-[inset_0_1px_0_var(--codex-edge)] transition-transform duration-300 [transition-timing-function:var(--ease-calm)]"
+        style={{
+          width: `calc((100% - 1rem) / ${count})`,
+          transform: `translate3d(calc(${activeIndex} * (100% + 0.25rem)), 0, 0)`,
+        }}
+      />
+      {options.map((option) => {
+        const selected = option.value === value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onChange(option.value)}
+            className={cn(
+              "relative z-10 min-h-[44px] flex-1 rounded-full px-2 text-[13px] transition-colors duration-200",
+              selected
+                ? "font-medium text-ink"
+                : "text-muted hover:text-ink",
+            )}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -148,7 +197,7 @@ export function AaButton() {
                     className={cn(
                       "group relative flex min-h-[92px] flex-col items-stretch justify-between gap-2 rounded-2xl border p-2.5 text-left transition-all duration-300",
                       selected
-                        ? "border-liturgical bg-card shadow-[0_10px_26px_-18px_var(--liturgical-active),inset_0_1px_0_var(--codex-edge)]"
+                        ? "border-liturgical bg-card shadow-[inset_0_0_0_1px_var(--liturgical-active),inset_0_1px_0_var(--codex-edge)]"
                         : "border-hairline bg-page/40 hover:bg-card/70",
                     )}
                   >
@@ -168,37 +217,12 @@ export function AaButton() {
           {/* Language */}
           <section>
             <p className="eyebrow mb-2.5 text-faint">Language</p>
-            <div className="flex gap-2">
-              {(
-                [
-                  ["en", "English"],
-                  ["la", "Latin"],
-                  ["parallel", "Parallel"],
-                ] as const
-              ).map(([value, label]) => {
-                const selected = languageMode === value;
-                return (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setLanguageMode(value)}
-                    className={optionClass(selected)}
-                  >
-                    {selected ? (
-                      <motion.span
-                        layoutId="aa-language-pill"
-                        initial={false}
-                        transition={SPRING_PILL}
-                        aria-hidden="true"
-                        className="absolute inset-0 -z-10 rounded-full border border-liturgical/60 bg-card shadow-[inset_0_1px_0_var(--codex-edge),0_5px_14px_-8px_var(--liturgical-active)]"
-                      />
-                    ) : null}
-                    <span className="relative">{label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <PillGroup
+              label="Reading language"
+              value={languageMode}
+              options={LANGUAGE_CHOICES}
+              onChange={setLanguageMode}
+            />
           </section>
 
           {/* Type size */}
@@ -258,31 +282,12 @@ export function AaButton() {
           {/* Line height */}
           <section>
             <p className="eyebrow mb-2.5 text-faint">Rhythm</p>
-            <div className="flex gap-2">
-              {LINE_HEIGHTS.map((option) => {
-                const selected = lineHeight === option.value;
-                return (
-                  <button
-                    key={option.value}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => setLineHeight(option.value)}
-                    className={optionClass(selected)}
-                  >
-                    {selected ? (
-                      <motion.span
-                        layoutId="aa-rhythm-pill"
-                        initial={false}
-                        transition={SPRING_PILL}
-                        aria-hidden="true"
-                        className="absolute inset-0 -z-10 rounded-full border border-liturgical/60 bg-card shadow-[inset_0_1px_0_var(--codex-edge),0_5px_14px_-8px_var(--liturgical-active)]"
-                      />
-                    ) : null}
-                    <span className="relative">{option.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <PillGroup
+              label="Reading rhythm"
+              value={lineHeight}
+              options={LINE_HEIGHTS}
+              onChange={setLineHeight}
+            />
           </section>
 
           <VoicePanel onNavigate={() => setOpen(false)} />

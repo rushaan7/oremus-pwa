@@ -1639,33 +1639,50 @@ details[data-optional-section][open] > summary::after {
   animation: none;
 }
 
-/* Shared sheet scrim: backdrop-filter stays fixed on its own layer and only
-   opacity is animated, avoiding WebKit's blur(0px) → blur(Xpx) flash. */
+/* Shared sheet scrim: a theme-matched opaque ink veil with NO backdrop-filter.
+   Animating only opacity keeps WebKit from flashing a blurred white wash over
+   the live VesperAtmosphere layer. */
 .sheet-scrim {
-  background: color-mix(in srgb, var(--ink-primary) 38%, transparent);
-  -webkit-backdrop-filter: blur(8px) saturate(1.15);
-  backdrop-filter: blur(8px) saturate(1.15);
-  transform: translateZ(0);
+  background: rgba(22, 18, 14, 0.36);
+  border: 0;
+  box-shadow: none !important;
+  transition: none !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   will-change: opacity;
+}
+
+[data-theme="nocturne"] .sheet-scrim {
+  background: rgba(6, 6, 8, 0.58);
+}
+
+[data-contrast="high"] .sheet-scrim {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.sheet-scrim:active {
+  transform: none !important;
+}
+
+body.sheet-open .vesper-atmosphere__aurora,
+body.sheet-open .vesper-atmosphere__corona,
+body.sheet-open .vesper-mote {
+  animation-play-state: paused;
 }
 
 /* Sheet surfaces --------------------------------------------------------- */
 .oremus-sheet-surface {
-  background:
-    radial-gradient(100% 80% at 50% 0%, color-mix(in srgb, var(--liturgical-active) 7%, transparent), transparent 52%),
-    linear-gradient(180deg, color-mix(in srgb, var(--bg-card) 90%, white 10%), var(--bg-card) 34%);
+  background: var(--bg-card);
   box-shadow:
-    0 -28px 70px -32px rgb(0 0 0 / 0.5),
-    inset 0 1px 0 rgb(255 255 255 / 0.55);
+    0 -16px 32px -26px rgb(0 0 0 / 0.34),
+    inset 0 1px 0 rgb(255 255 255 / 0.45);
 }
 
 [data-theme="nocturne"] .oremus-sheet-surface {
-  background:
-    radial-gradient(100% 80% at 50% 0%, color-mix(in srgb, var(--liturgical-active) 10%, transparent), transparent 54%),
-    linear-gradient(180deg, color-mix(in srgb, var(--bg-card) 93%, white 4%), var(--bg-card) 36%);
+  background: var(--bg-card);
   box-shadow:
-    0 -30px 76px -30px rgb(0 0 0 / 0.88),
-    inset 0 1px 0 rgb(255 255 255 / 0.07);
+    0 -18px 36px -26px rgb(0 0 0 / 0.78),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
 .sheet-handle {

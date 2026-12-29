@@ -12,10 +12,11 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useDragControls, useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
 
-const SPRING_SHEET = { type: "spring" as const, stiffness: 420, damping: 38, mass: 0.82 };
-const SHEET_EXIT = { duration: 0.26, ease: [0.22, 1, 0.36, 1] as const };
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
-const SHEET_REDUCED = { duration: 0.16, ease: EASE_OUT };
+const SCRIM_ENTER = { duration: 0.2, ease: [0.22, 1, 0.36, 1] as const };
+const SCRIM_EXIT = { duration: 0.17, ease: [0.4, 0, 0.2, 1] as const };
+const PANEL_ENTER = { duration: 0.26, ease: [0.16, 1, 0.3, 1] as const };
+const PANEL_EXIT = { duration: 0.18, ease: [0.4, 0, 0.2, 1] as const };
+const REDUCED_MOTION = { duration: 0.12, ease: [0.22, 1, 0.36, 1] as const };
 
 function SheetScrim({
   onClose,
@@ -33,9 +34,9 @@ function SheetScrim({
       animate={{ opacity: 1 }}
       exit={{
         opacity: 0,
-        transition: reducedMotion ? SHEET_REDUCED : SHEET_EXIT,
+        transition: reducedMotion ? REDUCED_MOTION : SCRIM_EXIT,
       }}
-      transition={reducedMotion ? SHEET_REDUCED : SPRING_SHEET}
+      transition={reducedMotion ? REDUCED_MOTION : SCRIM_ENTER}
       className="sheet-scrim fixed inset-0 z-[79]"
     />
   );
@@ -192,21 +193,24 @@ export function BottomSheet({
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0.03, bottom: 0.46 }}
             dragSnapToOrigin
-            initial={{ y: 72, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{
-              y: 88,
-              opacity: 0,
-              transition: fullMotion ? SHEET_EXIT : SHEET_REDUCED,
+            transformTemplate={(latest) => {
+              const y = Number(latest.y);
+              return `translate3d(0, ${Number.isFinite(y) ? y : 0}px, 0)`;
             }}
-            transition={fullMotion ? SPRING_SHEET : SHEET_REDUCED}
+            initial={{ y: 72 }}
+            animate={{ y: 0 }}
+            exit={{
+              y: 96,
+              transition: fullMotion ? PANEL_EXIT : REDUCED_MOTION,
+            }}
+            transition={fullMotion ? PANEL_ENTER : REDUCED_MOTION}
             onDragEnd={(_, info) => {
               if (info.offset.y > 96 || info.velocity.y > 560) close();
             }}
             style={{
               maxHeight:
                 "min(88dvh, 720px, calc(100dvh - env(safe-area-inset-top, 0px) - 24px))",
-              willChange: "transform, opacity",
+              willChange: "transform",
             }}
             className="oremus-sheet-surface fixed inset-x-0 bottom-0 z-[80] mx-auto flex w-full flex-col overflow-hidden rounded-t-[30px] border-x-0 border-b-0 border-t border-hairline md:inset-y-0 md:my-auto md:h-fit md:max-w-lg md:rounded-[28px] md:border"
           >
