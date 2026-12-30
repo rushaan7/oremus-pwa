@@ -29,6 +29,7 @@ import { PaperCard } from "@/components/ui/PaperCard";
 import { LiturgicalDial } from "@/components/ui/LiturgicalDial";
 import { SearchLauncher } from "@/components/search/SearchLauncher";
 import { BOOK_BY_ID, VERSION_BY_CODE, bibleHref } from "@/lib/bible/catalog";
+import { vulgateToHebrew } from "@/lib/bible/psalm-bridge";
 import {
   EMPTY_BIBLE_PROGRESS,
   readBibleProgress,
@@ -104,6 +105,10 @@ export function TodayView() {
   }, []);
 
   const isEastertide = liturgicalDay?.season.toLowerCase().includes("easter");
+  const primaryPsalmNumbering =
+    VERSION_BY_CODE.get(primaryBibleVersion)?.psalmNumbering ?? "vulgate";
+  const miserereChapter =
+    primaryPsalmNumbering === "hebrew" ? (vulgateToHebrew(50)[0] ?? 50) : 50;
   const nextHour =
     clientDateBucket === "ssr"
       ? null
@@ -393,7 +398,7 @@ export function TodayView() {
               </p>
             </div>
             <Link
-              href={bibleHref(primaryBibleVersion, "PSA", 50)}
+              href={bibleHref(primaryBibleVersion, "PSA", miserereChapter)}
               data-testid="begin-psalm-50"
               className="btn-ink w-full sm:w-auto"
             >

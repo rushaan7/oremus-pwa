@@ -18,6 +18,7 @@ describe("Awwwards-informed wayfinding and ease of use", () => {
     expect(today).toContain('href="/progress"');
     expect(today).toContain("Begin with Scripture");
     expect(today).toContain("Open Psalm 50");
+    expect(today).toContain("vulgateToHebrew(50)");
     expect(today).toContain('title: "Prayer History"');
   });
 
