@@ -127,16 +127,16 @@ describe("Wave 1 Office data and engine", () => {
     expect(officePack.hymns["compline-lent"]?.en.length).toBeGreaterThan(0);
     expect(officePack.hymns["lauds-christmas"]?.en.length).toBeGreaterThan(0);
     expect(officePack.hymns["vespers-christmas"]?.en.length).toBeGreaterThan(0);
-    expect(officePack.hymns.matins?.en.length).toBeGreaterThan(0);
-    expect(officePack.collects.ordinary?.en.length).toBeGreaterThan(0);
-    expect(officePack.ordinary.invitatory?.en.join(" ")).not.toMatch(/[_^+=]/);
+    expect(officePack.hymns["matins"]?.en.length).toBeGreaterThan(0);
+    expect(officePack.collects["ordinary"]?.en.length).toBeGreaterThan(0);
+    expect(officePack.ordinary["invitatory"]?.en.join(" ")).not.toMatch(/[_^+=]/);
     expect(officePack.ordinary["divinum-auxilium"]?.la).toHaveLength(2);
-    const teDeum = officePack.ordinary["te-deum"];
-    expect(teDeum?.en.join(" ")).not.toContain("~");
-    expect(teDeum?.la.join(" ")).not.toContain("~");
-    expect(teDeum?.la.filter((line) => /^Et laudámus/i.test(line))).toHaveLength(1);
-    expect(teDeum?.la.join(" ")).toContain("numerári");
-    expect(teDeum?.la.join(" ")).not.toContain("munerári");
+    const teDeum = officePack.ordinary["te-deum"]!;
+    expect(teDeum.en.join(" ")).not.toContain("~");
+    expect(teDeum.la.join(" ")).not.toContain("~");
+    expect(teDeum.la.filter((line) => /^Et laudámus/i.test(line))).toHaveLength(1);
+    expect(teDeum.la.join(" ")).toContain("numerári");
+    expect(teDeum.la.join(" ")).not.toContain("munerári");
     for (const hour of Object.values(officePack.assignments)) {
       for (const day of Object.values(hour)) {
         for (const assignment of day) {
@@ -204,8 +204,8 @@ describe("Wave 1 Bible starter and catalog", () => {
 
   it("keeps DRC and Clementine Vulgate verse counts equal in all starter chapters", () => {
     for (const book of ["MAT", "MRK", "LUK", "JHN", "PSA"]) {
-      const drcBook = bible.versions.DRC[book]!;
-      const vulgBook = bible.versions.VulgClementine[book]!;
+      const drcBook = bible.versions.DRC![book]!;
+      const vulgBook = bible.versions.VulgClementine![book]!;
       for (const chapter of Object.keys(drcBook)) {
         expect(
           vulgBook[chapter]?.length,
