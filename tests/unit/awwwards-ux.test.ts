@@ -12,7 +12,7 @@ describe("Awwwards-informed wayfinding and ease of use", () => {
 
   it("surfaces one-tap shortcuts and a first-reading path on Today", () => {
     expect(today).toContain('aria-label="Quick access"');
-    expect(today).toContain('data-testid="home-quick-search"');
+    expect(today).toContain('testId="home-quick-search"');
     expect(today).toContain('href="/settings/audio"');
     expect(today).toContain('href="/rosary?pocket=1"');
     expect(today).toContain('href="/progress"');
@@ -36,8 +36,8 @@ describe("Awwwards-informed wayfinding and ease of use", () => {
       expect(more, label).toContain(label);
     }
     expect(more).toContain("SearchLauncher");
-    expect(more).toContain('href="/settings/audio"');
-    expect(more).toContain('href="/progress"');
+    expect(more).toContain('href: "/settings/audio"');
+    expect(more).toContain('href: "/progress"');
   });
 
   it("adds search suggestions and category filters without changing quick jumps", () => {
