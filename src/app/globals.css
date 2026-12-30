@@ -2570,15 +2570,24 @@ body[data-overlay="pocket"] .back-to-top {
   transform: none;
 }
 
+[data-motion="off"] .quick-action:hover,
+[data-motion="off"] .quick-action:hover .quick-action__icon {
+  transform: none;
+}
+
 [data-motion="subtle"] .back-to-top {
   transition-duration: 140ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .back-to-top,
+  .back-to-top.is-visible,
+  .back-to-top:active,
   .quick-action,
-  .quick-action__icon {
+  .quick-action:hover,
+  .quick-action:hover .quick-action__icon {
     transition: none;
     transform: none;
+    will-change: auto;
   }
 }

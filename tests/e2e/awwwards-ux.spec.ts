@@ -28,7 +28,10 @@ test("home quick access opens search and Pocket Rosary at 390x664", async ({ pag
   await expect(pocket).toBeHidden();
 });
 
-test("search offers recovery suggestions and category filters", async ({ page }) => {
+test("search offers recovery suggestions and category filters at 390x664", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 664 });
   await page.goto("/");
   await page.getByRole("button", { name: "Search", exact: true }).first().click();
   const dialog = page.getByRole("dialog", { name: "Search Oremus" });
@@ -56,7 +59,7 @@ test("search offers recovery suggestions and category filters", async ({ page })
   ).toBeVisible();
 });
 
-test("back-to-top appears on a long chapter and returns to the beginning", async ({
+test("back-to-top appears on a long chapter and returns to the beginning at 390x664", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 664 });
@@ -82,9 +85,10 @@ test("back-to-top appears on a long chapter and returns to the beginning", async
     .toBeLessThan(50);
 });
 
-test("library groups the volumes and opens the palette from its search card", async ({
+test("library groups the volumes and opens the palette from its search card at 390x664", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
   await page.goto("/more");
   for (const eyebrow of [
     "Prayer & Liturgy",
@@ -111,7 +115,10 @@ test("library groups the volumes and opens the palette from its search card", as
   await expect(page.getByRole("link", { name: "Browse voice packs" })).toBeVisible();
 });
 
-test("Rosary exposes Pocket Mode directly next to Format", async ({ page }) => {
+test("Rosary exposes Pocket Mode directly next to Format at 390x664", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 664 });
   await page.goto("/rosary");
   await expect(page.getByTestId("rosary-workspace")).toBeVisible();
   await page.getByTestId("pocket-mode-launch").click();
