@@ -1034,7 +1034,7 @@ export function BibleReader({
             const verse = idx + 1;
             const tone = highlights.get(verse);
             return (
-              <div key={verse} id={`v${verse}`}>
+              <div key={`${bookId}:${chapter}:${verse}`} id={`v${verse}`} className={verse <= 5 ? "verse-arrival" : undefined}>
                 <button
                   type="button"
                   data-selected={selected === verse ? "true" : undefined}

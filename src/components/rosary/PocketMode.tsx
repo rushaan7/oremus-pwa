@@ -209,7 +209,7 @@ onClick={() => { fireRipple(); onAdvance(); }}
           {groupTitle}
         </p>
 
-        <div className="my-8 font-serif text-6xl font-normal tracking-tight text-ink tabular-nums sm:text-7xl">
+        <div key={largeCountText} className="pocket-count my-8 font-serif text-6xl font-normal tracking-tight text-ink tabular-nums sm:text-7xl">
           {largeCountText}
         </div>
 
