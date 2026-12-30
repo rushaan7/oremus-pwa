@@ -66,12 +66,16 @@ test("back-to-top appears on a long chapter and returns to the beginning at 390x
   await page.goto("/bible/read?v=DRC&b=PSA&c=119");
   await expect(page.getByRole("heading", { level: 1, name: "Psalm 119" })).toBeVisible();
 
-  await page.evaluate(() => {
+  const scrolled = await page.evaluate(() => {
     const main = document.querySelector("main");
     if (!main) throw new Error("main scroller missing");
-    main.scrollTop = 900;
+    const max = main.scrollHeight - main.clientHeight;
+    main.scrollTop = Math.min(900, Math.max(450, Math.round(max * 0.55)));
     main.dispatchEvent(new Event("scroll"));
+    return { scrollTop: main.scrollTop, max };
   });
+  expect(scrolled.max).toBeGreaterThan(400);
+  expect(scrolled.scrollTop).toBeGreaterThanOrEqual(360);
 
   const button = page.getByTestId("back-to-top");
   await expect(button).toHaveAttribute("data-visible", "true");

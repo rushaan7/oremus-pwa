@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 
-const REVEAL_AFTER_PX = 520;
+const REVEAL_AFTER_PX = 360;
 
 /**
  * A quiet one-thumb return control for long readers on phones.
