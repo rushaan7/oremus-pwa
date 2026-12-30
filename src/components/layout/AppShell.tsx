@@ -29,6 +29,7 @@ import { OremusWordmark } from "@/components/ui/OremusWordmark";
 import { ThemeSync } from "@/components/ui/ThemeSync";
 import { RegisterPWA } from "@/components/pwa/RegisterPWA";
 import { AudioDock } from "@/components/tts/AudioDock";
+import { BackToTop } from "@/components/layout/BackToTop";
 
 interface NavItem {
   href: string;
@@ -495,6 +496,7 @@ export function AppShell({ children }: AppShellProps) {
       </nav>
 
       <AudioDock />
+      <BackToTop />
     </div>
   );
 }

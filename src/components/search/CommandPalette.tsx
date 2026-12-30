@@ -85,6 +85,8 @@ const QUICK_JUMPS: SearchResult[] = [
   },
 ];
 
+const EMPTY_SUGGESTIONS = ["Exorcism", "Psalm 50", "Rosary", "Vespers"];
+
 function getSearchTiming(
   reducedMotion: boolean,
   motionPreference: string,
@@ -113,6 +115,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [docs, setDocs] = useState<SearchDoc[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [categoryFilter, setCategoryFilter] = useState<SearchCategory | "All">("All");
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -134,6 +137,7 @@ export function CommandPalette() {
     setOpen(false);
     setQuery("");
     setActiveIndex(0);
+    setCategoryFilter("All");
     const previous = (
       window as unknown as { __oremusPrevFocus?: HTMLElement }
     ).__oremusPrevFocus;
@@ -146,6 +150,7 @@ export function CommandPalette() {
       window as unknown as { __oremusPrevFocus?: HTMLElement }
     ).__oremusPrevFocus = document.activeElement as HTMLElement;
     setPhase("pre");
+    setCategoryFilter("All");
     setOpen(true);
   }, [open]);
 
@@ -453,9 +458,31 @@ export function CommandPalette() {
     return found;
   }, [index, query, primaryBibleVersion]);
 
+  const availableCategories = useMemo(
+    () => Array.from(new Set(results.map((result) => result.category))),
+    [results],
+  );
+
+  useEffect(() => {
+    if (
+      categoryFilter !== "All" &&
+      !availableCategories.includes(categoryFilter)
+    ) {
+      setCategoryFilter("All");
+    }
+  }, [availableCategories, categoryFilter]);
+
+  const filteredResults = useMemo(
+    () =>
+      categoryFilter === "All"
+        ? results
+        : results.filter((result) => result.category === categoryFilter),
+    [categoryFilter, results],
+  );
+
   const clampedActiveIndex = Math.min(
     activeIndex,
-    Math.max(0, results.length - 1),
+    Math.max(0, filteredResults.length - 1),
   );
 
   useEffect(() => {
@@ -464,13 +491,14 @@ export function CommandPalette() {
       '[role="option"][aria-selected="true"]',
     );
     active?.scrollIntoView({ block: "nearest" });
-  }, [clampedActiveIndex, open, query, results.length]);
+  }, [clampedActiveIndex, open, query, filteredResults.length]);
 
   const go = useCallback(
     (href: string) => {
       setOpen(false);
       setQuery("");
       setActiveIndex(0);
+      setCategoryFilter("All");
       router.push(href);
     },
     [router],
@@ -526,27 +554,31 @@ export function CommandPalette() {
               onChange={(e) => {
                 setQuery(e.target.value);
                 setActiveIndex(0);
+                setCategoryFilter("All");
               }}
               onKeyDown={(e) => {
                 if (e.key === "ArrowDown") {
                   e.preventDefault();
                   setActiveIndex((i) =>
                     Math.min(
-                      Math.min(i, Math.max(0, results.length - 1)) + 1,
-                      Math.max(0, results.length - 1),
+                      Math.min(i, Math.max(0, filteredResults.length - 1)) + 1,
+                      Math.max(0, filteredResults.length - 1),
                     ),
                   );
                 } else if (e.key === "ArrowUp") {
                   e.preventDefault();
                   setActiveIndex((i) =>
                     Math.max(
-                      Math.min(i, Math.max(0, results.length - 1)) - 1,
+                      Math.min(i, Math.max(0, filteredResults.length - 1)) - 1,
                       0,
                     ),
                   );
-                } else if (e.key === "Enter" && results[clampedActiveIndex]) {
+                } else if (
+                  e.key === "Enter" &&
+                  filteredResults[clampedActiveIndex]
+                ) {
                   e.preventDefault();
-                  go(results[clampedActiveIndex].href);
+                  go(filteredResults[clampedActiveIndex].href);
                 }
               }}
               placeholder="Search prayers, rites, Bible…"
@@ -557,8 +589,8 @@ export function CommandPalette() {
               aria-autocomplete="list"
               aria-controls="oremus-search-listbox"
               aria-activedescendant={
-                results[clampedActiveIndex]
-                  ? `oremus-opt-${results[clampedActiveIndex].id}`
+                filteredResults[clampedActiveIndex]
+                  ? `oremus-opt-${filteredResults[clampedActiveIndex].id}`
                   : undefined
               }
               enterKeyHint="search"
@@ -575,6 +607,7 @@ export function CommandPalette() {
                 onClick={() => {
                   setQuery("");
                   setActiveIndex(0);
+                  setCategoryFilter("All");
                   inputRef.current?.focus({ preventScroll: true });
                 }}
                 className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-muted hover:bg-elevated/60 hover:text-ink"
@@ -596,7 +629,7 @@ export function CommandPalette() {
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-2.5 sm:px-3">
-            {results.length === 0 ? (
+            {filteredResults.length === 0 ? (
               <div className="flex flex-col items-center gap-2 px-4 py-10 text-center">
                 <span
                   aria-hidden="true"
@@ -610,10 +643,33 @@ export function CommandPalette() {
                     : "Indexing offline library…"}
                 </p>
                 {docs.length ? (
-                  <p className="max-w-sm text-xs leading-relaxed text-muted">
-                    Try a prayer, a rite such as “Exorcism”, a feast, or a
-                    Bible reference like “John 3:16”.
-                  </p>
+                  <>
+                    <p className="max-w-sm text-xs leading-relaxed text-muted">
+                      Try a prayer, a rite such as “Exorcism”, a feast, or a
+                      Bible reference like “John 3:16”.
+                    </p>
+                    <div
+                      role="group"
+                      aria-label="Search suggestions"
+                      className="flex flex-wrap items-center justify-center gap-2 pt-2"
+                    >
+                      {EMPTY_SUGGESTIONS.map((term) => (
+                        <button
+                          key={term}
+                          type="button"
+                          onClick={() => {
+                            setQuery(term);
+                            setCategoryFilter("All");
+                            setActiveIndex(0);
+                            inputRef.current?.focus({ preventScroll: true });
+                          }}
+                          className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-page/60 px-3.5 text-xs font-medium text-ink transition-colors hover:border-liturgical hover:bg-elevated"
+                        >
+                          {term}
+                        </button>
+                      ))}
+                    </div>
+                  </>
                 ) : null}
               </div>
             ) : (
@@ -624,10 +680,41 @@ export function CommandPalette() {
                   </p>
                   {trimmedQuery ? (
                     <span className="tabular rounded-full border border-hairline bg-page/50 px-2 py-0.5 text-[10px] text-muted">
-                      {results.length}
+                      {filteredResults.length}
                     </span>
                   ) : null}
                 </div>
+                {trimmedQuery && availableCategories.length > 0 ? (
+                  <div
+                    role="group"
+                    aria-label="Filter results by category"
+                    className="flex flex-wrap gap-1.5 px-2 pb-2.5"
+                  >
+                    {(["All", ...availableCategories] as const).map((category) => {
+                      const selected = categoryFilter === category;
+                      return (
+                        <button
+                          key={category}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => {
+                            setCategoryFilter(category);
+                            setActiveIndex(0);
+                            inputRef.current?.focus({ preventScroll: true });
+                          }}
+                          className={cn(
+                            "inline-flex min-h-[44px] items-center rounded-full border px-3.5 text-[11px] font-medium transition-colors",
+                            selected
+                              ? "border-liturgical bg-liturgical-soft text-ink"
+                              : "border-hairline bg-page/50 text-muted hover:bg-elevated hover:text-ink",
+                          )}
+                        >
+                          {category}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : null}
                 <ul
                   ref={listRef}
                   id="oremus-search-listbox"
@@ -635,7 +722,7 @@ export function CommandPalette() {
                   aria-label="Search results"
                   className="oremus-results space-y-1"
                 >
-                  {results.map((result, i) => {
+                  {filteredResults.map((result, i) => {
                     const active = i === clampedActiveIndex;
                     return (
                       <li key={result.id} role="presentation">

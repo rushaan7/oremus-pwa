@@ -8,8 +8,9 @@ import {
   BookMarked,
   BookOpenText,
   CircleDot,
-  Flame,
+  Eye,
   Headphones,
+  History,
   Landmark,
   ScrollText,
 } from "lucide-react";
@@ -26,6 +27,7 @@ import { LiturgicalBadge } from "@/components/ui/LiturgicalBadge";
 import { CardOrnament } from "@/components/ui/CardOrnament";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { LiturgicalDial } from "@/components/ui/LiturgicalDial";
+import { SearchLauncher } from "@/components/search/SearchLauncher";
 import { BOOK_BY_ID, VERSION_BY_CODE, bibleHref } from "@/lib/bible/catalog";
 import {
   EMPTY_BIBLE_PROGRESS,
@@ -132,8 +134,8 @@ export function TodayView() {
     {
       href: "/prayers",
       icon: Landmark,
-      title: "Prayers & Rites",
-      detail: "Treasury, litanies, blessings & Stations",
+      title: "Treasury of Prayers",
+      detail: "Essential prayers, litanies, Stations & Examination",
     },
     {
       href: "/rites",
@@ -148,9 +150,9 @@ export function TodayView() {
       detail: "9 bilingual voice packs · 2,198 verified MP3s",
     },
     {
-      href: "/rosary",
-      icon: Flame,
-      title: "History",
+      href: "/progress",
+      icon: History,
+      title: "Prayer History",
       detail:
         prayerLogCount === null
           ? "Private streaks & history on this device"
@@ -219,6 +221,82 @@ export function TodayView() {
           </div>
         </div>
       </header>
+
+      <section aria-label="Quick access" data-testid="quick-access" className="space-y-3">
+        <div className="flex items-center justify-between gap-3 px-1">
+          <p className="eyebrow text-faint">At your fingertips</p>
+          <span className="text-[10px] uppercase tracking-[0.16em] text-faint">
+            One tap
+          </span>
+        </div>
+        <div className="quick-access-grid grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <SearchLauncher
+            label="Search library"
+            hint="Prayers · rites · Bible"
+            testId="home-quick-search"
+          />
+          <Link
+            href="/settings/audio"
+            data-testid="quick-offline-audio"
+            className="quick-action group flex min-h-[68px] items-center gap-3 rounded-2xl border border-hairline bg-card/85 px-3.5 py-2.5 text-ink shadow-[inset_0_1px_0_var(--codex-edge)]"
+          >
+            <span
+              aria-hidden="true"
+              className="quick-action__icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-page/70 text-rubric shadow-[inset_0_1px_0_var(--codex-edge)]"
+            >
+              <Headphones className="h-[17px] w-[17px]" strokeWidth={1.65} />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[13px] font-medium leading-tight text-ink">
+                Offline audio
+              </span>
+              <span className="mt-0.5 block text-[11px] leading-snug text-muted">
+                9 voice packs
+              </span>
+            </span>
+          </Link>
+          <Link
+            href="/rosary?pocket=1"
+            data-testid="quick-pocket-rosary"
+            className="quick-action group flex min-h-[68px] items-center gap-3 rounded-2xl border border-hairline bg-card/85 px-3.5 py-2.5 text-ink shadow-[inset_0_1px_0_var(--codex-edge)]"
+          >
+            <span
+              aria-hidden="true"
+              className="quick-action__icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-page/70 text-rubric shadow-[inset_0_1px_0_var(--codex-edge)]"
+            >
+              <Eye className="h-[17px] w-[17px]" strokeWidth={1.65} />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[13px] font-medium leading-tight text-ink">
+                Pocket Rosary
+              </span>
+              <span className="mt-0.5 block text-[11px] leading-snug text-muted">
+                Eyes-free beads
+              </span>
+            </span>
+          </Link>
+          <Link
+            href="/progress"
+            data-testid="quick-prayer-history"
+            className="quick-action group flex min-h-[68px] items-center gap-3 rounded-2xl border border-hairline bg-card/85 px-3.5 py-2.5 text-ink shadow-[inset_0_1px_0_var(--codex-edge)]"
+          >
+            <span
+              aria-hidden="true"
+              className="quick-action__icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-page/70 text-rubric shadow-[inset_0_1px_0_var(--codex-edge)]"
+            >
+              <History className="h-[17px] w-[17px]" strokeWidth={1.65} />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[13px] font-medium leading-tight text-ink">
+                Prayer history
+              </span>
+              <span className="mt-0.5 block text-[11px] leading-snug text-muted">
+                Streaks &amp; log
+              </span>
+            </span>
+          </Link>
+        </div>
+      </section>
 
       <PaperCard liturgicalRibbon padding="lg" className="office-spotlight relative overflow-hidden">
         <div
@@ -294,7 +372,37 @@ export function TodayView() {
             </Link>
           </div>
         </PaperCard>
-      ) : null}
+      ) : (
+        <PaperCard padding="lg" className="relative overflow-hidden">
+          <span
+            aria-hidden="true"
+            className="absolute bottom-6 left-0 top-6 w-[3px] rounded-r-full bg-gradient-to-b from-liturgical via-gilt/70 to-transparent"
+          />
+          <div className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-gilt/10 blur-2xl" aria-hidden="true" />
+          <div className="relative flex flex-wrap items-center justify-between gap-4">
+            <div className="min-w-0 space-y-1.5">
+              <p className="eyebrow flex items-center gap-2 text-rubric">
+                <BookMarked className="h-3.5 w-3.5" strokeWidth={1.7} />
+                Begin with Scripture
+              </p>
+              <h2 className="font-serif text-[1.7rem] font-medium leading-tight text-ink sm:text-3xl">
+                Psalm 50 · Miserere
+              </h2>
+              <p className="text-sm text-muted">
+                A short psalm to begin your reading habit. Progress is saved privately on this device.
+              </p>
+            </div>
+            <Link
+              href={bibleHref(primaryBibleVersion, "PSA", 50)}
+              data-testid="begin-psalm-50"
+              className="btn-ink w-full sm:w-auto"
+            >
+              <span>Open Psalm 50</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
+            </Link>
+          </div>
+        </PaperCard>
+      )}
 
       <PaperCard padding="lg" className="relative overflow-hidden">
         <div className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-rubric/5 blur-3xl" aria-hidden="true" />

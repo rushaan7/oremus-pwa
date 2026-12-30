@@ -1,0 +1,117 @@
+import { expect, test } from "@playwright/test";
+
+test("home quick access opens search and Pocket Rosary at 390x664", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto("/");
+
+  const quick = page.getByTestId("quick-access");
+  await expect(quick).toBeVisible();
+  const overflow = await page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: document.documentElement.clientWidth,
+  }));
+  expect(overflow.documentWidth).toBeLessThanOrEqual(overflow.viewportWidth + 1);
+
+  await page.getByTestId("home-quick-search").click();
+  const dialog = page.getByRole("dialog", { name: "Search Oremus" });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+
+  await page.getByTestId("quick-pocket-rosary").click();
+  const pocket = page.getByRole("dialog", {
+    name: "Pocket Eyes-Free Prayer Mode",
+  });
+  await expect(pocket).toBeVisible();
+  await expect(page).toHaveURL(/\/rosary(?:\?.*)?$/);
+  await pocket.getByRole("button", { name: /Exit/ }).click();
+  await expect(pocket).toBeHidden();
+});
+
+test("search offers recovery suggestions and category filters", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Search", exact: true }).first().click();
+  const dialog = page.getByRole("dialog", { name: "Search Oremus" });
+  const input = dialog.getByRole("combobox", { name: "Search" });
+
+  await input.fill("qzxqzx");
+  await expect(dialog.getByText(/No matches for/)).toBeVisible();
+  const suggestions = dialog.getByRole("group", { name: "Search suggestions" });
+  await expect(suggestions).toBeVisible();
+  await suggestions.getByRole("button", { name: "Exorcism" }).click();
+  await expect(input).toHaveValue("Exorcism");
+  await expect(
+    dialog.getByRole("option", { name: /Rite of Major Exorcism/i }).first(),
+  ).toBeVisible();
+
+  const filters = dialog.getByRole("group", {
+    name: "Filter results by category",
+  });
+  await expect(filters).toBeVisible();
+  const rites = filters.getByRole("button", { name: "Rites", exact: true });
+  await rites.click();
+  await expect(rites).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    dialog.getByRole("option", { name: /Rite of Major Exorcism/i }).first(),
+  ).toBeVisible();
+});
+
+test("back-to-top appears on a long chapter and returns to the beginning", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto("/bible/read?v=DRC&b=PSA&c=119");
+  await expect(page.getByRole("heading", { level: 1, name: "Psalm 119" })).toBeVisible();
+
+  await page.evaluate(() => {
+    const main = document.querySelector("main");
+    if (!main) throw new Error("main scroller missing");
+    main.scrollTop = 900;
+    main.dispatchEvent(new Event("scroll"));
+  });
+
+  const button = page.getByTestId("back-to-top");
+  await expect(button).toHaveAttribute("data-visible", "true");
+  await button.click();
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(() => document.querySelector("main")?.scrollTop ?? 0),
+      { timeout: 5000 },
+    )
+    .toBeLessThan(50);
+});
+
+test("library groups the volumes and opens the palette from its search card", async ({
+  page,
+}) => {
+  await page.goto("/more");
+  for (const heading of [
+    "Prayer & Liturgy",
+    "Sacred Reading & Audio",
+    "Your Practice",
+  ]) {
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+  }
+
+  await page.getByTestId("library-search").click();
+  const dialog = page.getByRole("dialog", { name: "Search Oremus" });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+
+  await page.getByText("Three gentle ways to begin").click();
+  await expect(page.getByRole("link", { name: "Browse voice packs" })).toBeVisible();
+});
+
+test("Rosary exposes Pocket Mode directly next to Format", async ({ page }) => {
+  await page.goto("/rosary");
+  await expect(page.getByTestId("rosary-workspace")).toBeVisible();
+  await page.getByTestId("pocket-mode-launch").click();
+  const pocket = page.getByRole("dialog", {
+    name: "Pocket Eyes-Free Prayer Mode",
+  });
+  await expect(pocket).toBeVisible();
+  await pocket.getByRole("button", { name: /Exit/ }).click();
+  await expect(pocket).toBeHidden();
+});
