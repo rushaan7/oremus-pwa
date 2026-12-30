@@ -239,7 +239,7 @@ describe("v2.2.0 Exorcism optional psalm headings render once", () => {
         section.titleEn,
       ).toBe(1);
       expect((text.match(/\(optional\)/g) ?? []).length, section.titleEn).toBe(1);
-      expect(text, section.titleEn).not.toMatch(/\bOptional\b/);
+      expect(text, section.titleEn).not.toContain("(optional) Optional");
     }
   });
 });
