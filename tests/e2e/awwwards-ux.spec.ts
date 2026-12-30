@@ -86,10 +86,17 @@ test("library groups the volumes and opens the palette from its search card", as
   page,
 }) => {
   await page.goto("/more");
-  for (const heading of [
+  for (const eyebrow of [
     "Prayer & Liturgy",
     "Sacred Reading & Audio",
     "Your Practice",
+  ]) {
+    await expect(page.getByText(eyebrow, { exact: true })).toBeVisible();
+  }
+  for (const heading of [
+    "Enter the rhythm",
+    "Read, listen, return",
+    "Keep a quiet record",
   ]) {
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
   }
