@@ -240,10 +240,12 @@ export function CommandPalette() {
     if (!open) return;
     document.body.classList.add("sheet-open");
     const main = document.querySelector<HTMLElement>("main");
-    const previousOverflow = main?.style.overflowY ?? "";
     const lockCount = Number(document.body.dataset.sheetLockCount ?? "0") + 1;
     document.body.dataset.sheetLockCount = String(lockCount);
-    if (main) main.style.overflowY = "hidden";
+    if (lockCount === 1 && main) {
+      document.body.dataset.sheetPrevOverflow = main.style.overflowY;
+      main.style.overflowY = "hidden";
+    }
     return () => {
       const nextCount = Math.max(
         0,
@@ -252,7 +254,11 @@ export function CommandPalette() {
       if (nextCount === 0) {
         delete document.body.dataset.sheetLockCount;
         document.body.classList.remove("sheet-open");
-        if (main) main.style.overflowY = previousOverflow;
+        if (main) {
+          main.style.overflowY =
+            document.body.dataset.sheetPrevOverflow ?? "";
+          delete document.body.dataset.sheetPrevOverflow;
+        }
       } else {
         document.body.dataset.sheetLockCount = String(nextCount);
       }
@@ -538,64 +544,66 @@ export function CommandPalette() {
           className={`search-panel pointer-events-auto flex max-h-[min(78dvh,680px)] w-full max-w-xl flex-col overflow-hidden rounded-[24px] border border-hairline bg-card text-ink shadow-[var(--shadow-float)] ${panelPhaseClass}`}
         >
           <div className="flex items-center gap-2 border-b border-hairline px-3 py-2 sm:px-4">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hairline bg-page/60 text-rubric"
-            >
-              <Search className="h-4 w-4" strokeWidth={1.7} />
-            </span>
-            <input
-              ref={inputRef}
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setActiveIndex(0);
-                setCategoryFilter("All");
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowDown") {
-                  e.preventDefault();
-                  setActiveIndex((i) =>
-                    Math.min(
-                      Math.min(i, Math.max(0, filteredResults.length - 1)) + 1,
-                      Math.max(0, filteredResults.length - 1),
-                    ),
-                  );
-                } else if (e.key === "ArrowUp") {
-                  e.preventDefault();
-                  setActiveIndex((i) =>
-                    Math.max(
-                      Math.min(i, Math.max(0, filteredResults.length - 1)) - 1,
-                      0,
-                    ),
-                  );
-                } else if (
-                  e.key === "Enter" &&
+            <div className="search-field flex min-h-[48px] min-w-0 flex-1 items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hairline bg-page/60 text-rubric"
+              >
+                <Search className="h-4 w-4" strokeWidth={1.7} />
+              </span>
+              <input
+                ref={inputRef}
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActiveIndex(0);
+                  setCategoryFilter("All");
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    setActiveIndex((i) =>
+                      Math.min(
+                        Math.min(i, Math.max(0, filteredResults.length - 1)) + 1,
+                        Math.max(0, filteredResults.length - 1),
+                      ),
+                    );
+                  } else if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    setActiveIndex((i) =>
+                      Math.max(
+                        Math.min(i, Math.max(0, filteredResults.length - 1)) - 1,
+                        0,
+                      ),
+                    );
+                  } else if (
+                    e.key === "Enter" &&
+                    filteredResults[clampedActiveIndex]
+                  ) {
+                    e.preventDefault();
+                    go(filteredResults[clampedActiveIndex].href);
+                  }
+                }}
+                placeholder="Search prayers, rites, Bible…"
+                className="search-input min-h-[48px] min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted"
+                aria-label="Search"
+                role="combobox"
+                aria-expanded="true"
+                aria-autocomplete="list"
+                aria-controls="oremus-search-listbox"
+                aria-activedescendant={
                   filteredResults[clampedActiveIndex]
-                ) {
-                  e.preventDefault();
-                  go(filteredResults[clampedActiveIndex].href);
+                    ? `oremus-opt-${filteredResults[clampedActiveIndex].id}`
+                    : undefined
                 }
-              }}
-              placeholder="Search prayers, rites, Bible…"
-              className="min-h-[48px] min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted"
-              aria-label="Search"
-              role="combobox"
-              aria-expanded="true"
-              aria-autocomplete="list"
-              aria-controls="oremus-search-listbox"
-              aria-activedescendant={
-                filteredResults[clampedActiveIndex]
-                  ? `oremus-opt-${filteredResults[clampedActiveIndex].id}`
-                  : undefined
-              }
-              enterKeyHint="search"
-              inputMode="search"
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="off"
-              spellCheck={false}
-            />
+                enterKeyHint="search"
+                inputMode="search"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+              />
+            </div>
             {query ? (
               <button
                 type="button"
@@ -733,7 +741,7 @@ export function CommandPalette() {
                           className={cn(
                             "flex min-h-[54px] w-full items-center gap-3 rounded-2xl px-3 py-2 text-left transition-colors",
                             active
-                              ? "bg-elevated text-ink shadow-[inset_2px_0_0_var(--ink-primary),inset_0_1px_0_var(--codex-edge)]"
+                              ? "bg-elevated text-ink shadow-[inset_1px_0_0_var(--gilt),inset_0_1px_0_var(--codex-edge)]"
                               : "text-ink hover:bg-card/70",
                           )}
                         >

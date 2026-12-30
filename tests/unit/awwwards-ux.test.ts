@@ -56,8 +56,20 @@ describe("Awwwards-informed wayfinding and ease of use", () => {
     expect(search).toContain("filteredResults");
   });
 
+  it("replaces the heavy search input outline with a 1px gilt hairline", () => {
+    expect(search).toContain('className="search-field');
+    expect(search).toContain("search-input");
+    expect(search).toContain("inset_1px_0_0_var(--gilt)");
+    expect(search).not.toContain("inset_2px_0_0_var(--ink-primary)");
+    expect(css).toContain(".search-panel .search-field:focus-within");
+    expect(css).toContain(".search-panel .search-input:focus-visible");
+    expect(css).toMatch(/\.search-panel \.search-input:focus-visible\s*\{\s*outline: none;/);
+    expect(css).toContain('[data-contrast="high"] .search-panel .search-field:focus-within');
+  });
+
   it("deep-links Pocket Mode and exposes its launch beside Format", () => {
     expect(rosary).toContain('params?.get("pocket") === "1"');
+    expect(rosary).toContain("window.history.state");
     expect(rosary).toContain('data-testid="pocket-mode-launch"');
     expect(rosary).toContain('setActiveTab("pray")');
     expect(rosary).toContain("setPocketOpen(true)");

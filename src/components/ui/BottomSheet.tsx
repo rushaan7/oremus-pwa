@@ -99,27 +99,33 @@ export function BottomSheet({
         : "exiting";
 
   useEffect(() => {
-    document.body.classList.toggle("sheet-open", open);
     if (!open) return;
+    document.body.classList.add("sheet-open");
 
     // The locked shell scrolls in <main>, not document.body. Lock that
     // scroller while a sheet is open; the sheet body remains independently
     // scrollable with overscroll containment.
     const main = document.querySelector<HTMLElement>("main");
-    const previousOverflow = main?.style.overflowY ?? "";
     const lockCount = Number(document.body.dataset.sheetLockCount ?? "0") + 1;
     document.body.dataset.sheetLockCount = String(lockCount);
-    if (main) main.style.overflowY = "hidden";
+    if (lockCount === 1 && main) {
+      document.body.dataset.sheetPrevOverflow = main.style.overflowY;
+      main.style.overflowY = "hidden";
+    }
 
     return () => {
-      document.body.classList.remove("sheet-open");
       const nextCount = Math.max(
         0,
         Number(document.body.dataset.sheetLockCount ?? "1") - 1,
       );
       if (nextCount === 0) {
         delete document.body.dataset.sheetLockCount;
-        if (main) main.style.overflowY = previousOverflow;
+        document.body.classList.remove("sheet-open");
+        if (main) {
+          main.style.overflowY =
+            document.body.dataset.sheetPrevOverflow ?? "";
+          delete document.body.dataset.sheetPrevOverflow;
+        }
       } else {
         document.body.dataset.sheetLockCount = String(nextCount);
       }

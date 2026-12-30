@@ -36,6 +36,20 @@ test("search offers recovery suggestions and category filters at 390x664", async
   await page.getByRole("button", { name: "Search", exact: true }).first().click();
   const dialog = page.getByRole("dialog", { name: "Search Oremus" });
   const input = dialog.getByRole("combobox", { name: "Search" });
+  await input.focus();
+  const focusStyle = await dialog.locator(".search-field").evaluate((element) => {
+    const field = getComputedStyle(element);
+    const inputEl = element.querySelector("input");
+    const inputStyle = inputEl ? getComputedStyle(inputEl) : null;
+    return {
+      borderWidth: field.borderTopWidth,
+      borderColor: field.borderTopColor,
+      outlineStyle: inputStyle?.outlineStyle ?? null,
+    };
+  });
+  expect(focusStyle.borderWidth).toBe("1px");
+  expect(focusStyle.borderColor).not.toBe("rgba(0, 0, 0, 0)");
+  expect(focusStyle.outlineStyle).toBe("none");
 
   await input.fill("qzxqzx");
   await expect(dialog.getByText(/No matches for/)).toBeVisible();

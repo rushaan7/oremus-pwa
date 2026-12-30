@@ -1022,6 +1022,31 @@ html[data-motion="full"] h1 {
   }
 }
 
+/* Search field focus: one Vesper-weight muted gilt hairline instead of the
+   global 2px outline on the inner field. High Contrast promotes it to ink. */
+.search-panel .search-field {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition:
+    border-color 180ms var(--ease-calm),
+    box-shadow 180ms var(--ease-calm);
+}
+
+.search-panel .search-field:focus-within {
+  border-color: color-mix(in srgb, var(--gilt) 58%, var(--border-hairline));
+  box-shadow: inset 0 1px 0 var(--codex-edge);
+}
+
+.search-panel .search-input:focus-visible {
+  outline: none;
+  border-radius: 0;
+}
+
+[data-contrast="high"] .search-panel .search-field:focus-within {
+  border-color: var(--ink-primary);
+  box-shadow: inset 0 1px 0 var(--codex-edge);
+}
+
 /* Search result stagger */
 @keyframes oremus-result { from { opacity: 0; transform: translate3d(0, 4px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 .oremus-results > * { animation: oremus-result 220ms var(--ease-editorial) both; }

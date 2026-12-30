@@ -306,6 +306,15 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
         const requestedTab = params?.get("tab");
         const startToday = params?.get("start") === "today";
         const openPocket = params?.get("pocket") === "1";
+        if (params?.has("pocket")) {
+          params.delete("pocket");
+          const remaining = params.toString();
+          window.history.replaceState(
+            window.history.state,
+            "",
+            `${window.location.pathname}${remaining ? `?${remaining}` : ""}${window.location.hash}`,
+          );
+        }
 
         const [latestSession, loadedIntentions, loadedLogs] = await Promise.all([
           getLatestActiveRosarySession(),
@@ -377,15 +386,8 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
           setActiveTab("pray");
           setPocketOpen(true);
         }
-        if (params?.has("pocket")) {
-          params.delete("pocket");
-          const remaining = params.toString();
-          window.history.replaceState(
-            null,
-            "",
-            `${window.location.pathname}${remaining ? `?${remaining}` : ""}${window.location.hash}`,
-          );
-        }
+      } catch {
+        /* keep local defaults if IndexedDB is unavailable */
       } finally {
         if (active) {
           setDbHydrated(true);
