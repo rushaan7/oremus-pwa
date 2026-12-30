@@ -65,6 +65,12 @@ test("back-to-top appears on a long chapter and returns to the beginning at 390x
   await page.setViewportSize({ width: 390, height: 664 });
   await page.goto("/bible/read?v=DRC&b=PSA&c=119");
   await expect(page.getByRole("heading", { level: 1, name: "Psalm 119" })).toBeVisible();
+  await expect(page.locator(".scripture-reader")).toHaveAttribute(
+    "data-chapter",
+    "119",
+  );
+  await expect(page.locator(".scripture-verse").first()).toBeVisible();
+  await page.waitForTimeout(300);
 
   const scrolled = await page.evaluate(() => {
     const main = document.querySelector("main");
