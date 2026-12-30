@@ -133,7 +133,7 @@ export function invitatoryAntiphon(
 
 function parseRef(ref: string): { id: number; from?: number; to?: number } {
   const m = ref.match(
-    /^(\d+)(?:\(\s*['"]?(\d+)[a-z]?['"]?\s*[-–]\s*['"]?(\d+)[a-z]?['"]?\s*\)?/i,
+    /^(\d+)(?:\(\s*['"]?(\d+)[a-z]?['"]?\s*[-–]\s*['"]?(\d+)[a-z]?['"]?\s*\)?)?/i,
   );
   if (!m) return { id: 0 };
   return {
