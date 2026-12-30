@@ -1,0 +1,25 @@
+name: Create v2.1.0 tag
+
+on:
+  push:
+    branches:
+      - chore/v210-tag
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: baf2979f67bff97b56ae303a0579668d3697a349
+      - name: Create and push annotated tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a v2.1.0 -m "Oremus v2.1.0" baf2979f67bff97b56ae303a0579668d3697a349
+          git push origin refs/tags/v2.1.0
