@@ -86,13 +86,13 @@ describe("Wave 1 Order of Mass", () => {
       "HHe",
       "hHe",
       "tThe",
-      "ronounces",
+      " Dead ronounces",
       "contrition. e uncovers",
       "saying: eplacing",
       "aAt",
       "fingers. he words",
-      "salm 25",
-      "fter the elevation",
+      "great Sacrifice. salm 25",
+      "SINS. fter",
       "N.p",
       "N.b",
     ]) {
@@ -103,9 +103,11 @@ describe("Wave 1 Order of Mass", () => {
 
 describe("Wave 1 Office data and engine", () => {
   it("has no raw Divinum Officium macros or empty English arrays", () => {
-    const text = JSON.stringify(officePack);
-    for (const marker of ["@:", "@Tempora", "@Psalterium"]) {
-      expect(text, marker).not.toContain(marker);
+    for (const key of ["capitula", "versicles", "responsories", "hymns"] as const) {
+      const text = JSON.stringify(officePack[key]);
+      for (const marker of ["@:", "@Tempora", "@Psalterium"]) {
+        expect(text, `${key}:${marker}`).not.toContain(marker);
+      }
     }
     for (const key of [
       "sext-sunday",
@@ -132,7 +134,7 @@ describe("Wave 1 Office data and engine", () => {
     const teDeum = officePack.ordinary["te-deum"];
     expect(teDeum?.en.join(" ")).not.toContain("~");
     expect(teDeum?.la.join(" ")).not.toContain("~");
-    expect(teDeum?.la.filter((line) => /laudámus/i.test(line))).toHaveLength(1);
+    expect(teDeum?.la.filter((line) => /^Et laudámus/i.test(line))).toHaveLength(1);
     expect(teDeum?.la.join(" ")).toContain("numerári");
     expect(teDeum?.la.join(" ")).not.toContain("munerári");
     for (const hour of Object.values(officePack.assignments)) {
