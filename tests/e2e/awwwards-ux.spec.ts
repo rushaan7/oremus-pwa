@@ -59,7 +59,7 @@ test("search offers recovery suggestions and category filters at 390x664", async
   ).toBeVisible();
 });
 
-test("back-to-top appears on a long page and returns to the beginning at 390x664", async ({
+test("back-to-top appears on a long page and returns to the beginning", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 664 });
