@@ -21,13 +21,14 @@ class ExorcismPrepGuardTest(unittest.TestCase):
         builder = (ROOT / "scripts/tts/build-new-pack-units.ts").read_text()
         for text in (synth, importer, builder):
             self.assertIn("manifest-rites.json", text) if text is not importer else None
+        self.assertIn("manifest-exorcism.json", synth)
         self.assertIn("- exorcism", synth)
         self.assertIn("EXPECTED_TOTAL_NEW_UNITS = 809", synth)
         self.assertIn("exorcism: 809", synth)
         self.assertIn("rite-major-exorcism", synth)
         self.assertIn("latinIpaWithFallback", synth)
-        self.assertIn("1389", importer)
-        self.assertIn("1431", importer)
+        self.assertIn("2198", importer)
+        self.assertIn("2240", importer)
         self.assertIn("exorcism", importer)
         self.assertNotIn("1091", synth + importer)
         self.assertNotIn("1133", synth + importer)

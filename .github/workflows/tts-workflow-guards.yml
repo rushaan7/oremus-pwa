@@ -44,8 +44,11 @@ jobs:
           synth = pathlib.Path(files[0]).read_text()
           importer = pathlib.Path(files[1]).read_text()
           assert "- exorcism" in synth and "exorcism: 809" in synth
-          assert "manifest-rites.json" in synth
-          assert "1389" in importer and "1431" in importer and "exorcism" in importer
+          assert "manifest-rites.json" in synth and "manifest-exorcism.json" in synth
+          assert "EXPECTED_COMMITTED_RAW_ENTRIES = 2240" in synth
+          assert "EXPECTED_COMMITTED_UNIQUE_CLIPS = 2198" in synth
+          assert "2198" in importer and "2240" in importer and "across 9 manifests" in importer
+          assert "manifest-exorcism.json" in importer and "exorcism" in importer
           assert "1091" not in synth + importer and "1133" not in synth + importer
           if compiled == 0:
               sys.exit("no embedded Python blocks found to py_compile")
