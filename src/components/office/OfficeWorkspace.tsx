@@ -13,7 +13,7 @@ import {
   Clock,
   Upload,
 } from "lucide-react";
-import type { CanonicalHour, LanguageMode } from "@/types";
+import type { CanonicalHour } from "@/types";
 import { useSettingsStore } from "@/lib/store/settings";
 import {
   getLiturgicalDay,
@@ -41,10 +41,6 @@ import {
 } from "@/lib/db/office";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { RubricText } from "@/components/ui/RubricText";
-import {
-  SegmentedToggle,
-  type SegmentedOption,
-} from "@/components/ui/SegmentedToggle";
 import { cn } from "@/lib/utils/cn";
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";
 
@@ -56,12 +52,6 @@ function scriptureHref(ref: string): string {
     ? bibleHref("DRC", parsed.bookId, parsed.chapter, parsed.verse)
     : "/bible";
 }
-
-const LANGUAGE_OPTIONS: readonly SegmentedOption<LanguageMode>[] = [
-  { value: "en", label: "English" },
-  { value: "la", label: "Latine" },
-  { value: "parallel", label: "Parallel" },
-];
 
 function stripAccents(text: string): string {
   return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -88,7 +78,6 @@ function ChantText({ text }: { text: string }) {
 
 export function OfficeWorkspace() {
   const languageMode = useSettingsStore((s) => s.languageMode);
-  const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
   const showLatinAccents = useSettingsStore((s) => s.showLatinAccents);
   const showRubrics = useSettingsStore((s) => s.showRubrics);
   const showChantMarkers = useSettingsStore((s) => s.showChantMarkers);
@@ -397,44 +386,36 @@ export function OfficeWorkspace() {
 
   return (
     <div className="space-y-6">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-6 shadow-[var(--shadow-card)] sm:px-8 sm:py-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1.5">
-            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
-              <span
-                aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 rounded-full bg-liturgical shadow-[0_0_0_3px_var(--liturgical-soft)]"
-              />
-              {day
-                ? `${day.seasonNameEn} · Psalter Week ${["I", "II", "III", "IV"][day.psalterWeek - 1]}`
-                : "Liturgy of the Hours"}
+      <header className="folio-hero relative px-5 pb-6 pt-6 sm:px-8 sm:pb-8 sm:pt-8">
+        <div className="space-y-1.5">
+          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+            <span
+              aria-hidden="true"
+              className="inline-block h-2.5 w-2.5 rounded-full bg-liturgical shadow-[0_0_0_3px_var(--liturgical-soft)]"
+            />
+            {day
+              ? `${day.seasonNameEn} · Psalter Week ${["I", "II", "III", "IV"][day.psalterWeek - 1]}`
+              : "Liturgy of the Hours"}
+          </p>
+          <h1 className="display-title font-serif text-[clamp(2.2rem,9.8vw,3.1rem)] font-medium text-ink">
+            {day ? day.nameEn : "Divine Office"}
+          </h1>
+          {day ? (
+            <p className="text-sm text-muted">
+              <span lang="la" className="italic">{day.nameLa}</span> ·{" "}
+              {day.rankNameEn}
+              {day.isHolyDayOfObligation ? " · Holy Day of Obligation" : ""}
+              {day.commons.length
+                ? ` · Common: ${day.commons.join(", ")}`
+                : ""}
             </p>
-            <h1 className="display-title font-serif text-[2.15rem] font-medium leading-[1.05] text-ink sm:text-[2.8rem]">
-              {day ? day.nameEn : "Divine Office"}
-            </h1>
-            {day ? (
-              <p className="text-sm text-muted">
-                <span lang="la" className="italic">{day.nameLa}</span> ·{" "}
-                {day.rankNameEn}
-                {day.isHolyDayOfObligation ? " · Holy Day of Obligation" : ""}
-                {day.commons.length
-                  ? ` · Common: ${day.commons.join(", ")}`
-                  : ""}
-              </p>
-            ) : null}
-            {day?.commemorations.length ? (
-              <p className="text-xs text-muted">
-                Commemoration:{" "}
-                {day.commemorations.map((c) => c.nameEn).join("; ")}
-              </p>
-            ) : null}
-          </div>
-          <SegmentedToggle
-            label="Language display mode"
-            value={languageMode}
-            options={LANGUAGE_OPTIONS}
-            onChange={setLanguageMode}
-          />
+          ) : null}
+          {day?.commemorations.length ? (
+            <p className="text-xs text-muted">
+              Commemoration:{" "}
+              {day.commemorations.map((c) => c.nameEn).join("; ")}
+            </p>
+          ) : null}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

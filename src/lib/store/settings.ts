@@ -3,6 +3,11 @@
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 import { APP_CONFIG } from "@/config/app";
+import {
+  resolveStoredTheme,
+  resolveThemePreference,
+  systemPrefersDark,
+} from "@/lib/theme/system";
 import { clampFontSize } from "@/lib/theme/tokens";
 import type {
   AppSettingsPreferences,
@@ -10,6 +15,7 @@ import type {
   LanguageMode,
   LineHeightPreset,
   ThemeMode,
+  ThemePreference,
 } from "@/types";
 
 export type BooleanSettingKey = "showLatinAccents"|"showRubrics"|"showChantMarkers"|"showVerseNumbers"|"showDualPsalmNumbers"|"keepScreenAwake"|"hapticsEnabled"|"audioChimeEnabled"|"readingFocusMode"|"highContrast";
@@ -18,6 +24,8 @@ export interface SettingsStoreState extends AppSettingsPreferences {
   hasHydrated: boolean;
   setHasHydrated: (hydrated: boolean) => void;
   setTheme: (theme: ThemeMode) => void;
+  setThemePreference: (preference: ThemePreference) => void;
+  syncSystemTheme: (prefersDark?: boolean) => void;
   setLanguageMode: (languageMode: LanguageMode) => void;
   setFontSize: (fontSize: number) => void;
   setLineHeight: (lineHeight: LineHeightPreset) => void;
@@ -34,6 +42,7 @@ export interface SettingsStoreState extends AppSettingsPreferences {
 
 export const DEFAULT_SETTINGS: AppSettingsPreferences = {
   theme: APP_CONFIG.defaults.theme,
+  themePreference: APP_CONFIG.defaults.themePreference,
   languageMode: APP_CONFIG.defaults.languageMode,
   fontSize: APP_CONFIG.defaults.fontSize,
   lineHeight: APP_CONFIG.defaults.lineHeight,
@@ -68,7 +77,21 @@ export const useSettingsStore = create<SettingsStoreState>()(
       ...DEFAULT_SETTINGS,
       hasHydrated: false,
       setHasHydrated: (hydrated) => set({ hasHydrated: hydrated }),
-      setTheme: (theme) => set({ theme }),
+      setTheme: (theme) => set({ theme, themePreference: theme }),
+      setThemePreference: (themePreference) =>
+        set({
+          themePreference,
+          theme: resolveThemePreference(themePreference, systemPrefersDark()),
+        }),
+      syncSystemTheme: (prefersDark) =>
+        set((state) => {
+          if (state.themePreference !== "system") return {};
+          const nextTheme = resolveThemePreference(
+            "system",
+            prefersDark ?? systemPrefersDark(),
+          );
+          return state.theme === nextTheme ? {} : { theme: nextTheme };
+        }),
       setLanguageMode: (languageMode) => set({ languageMode }),
       setFontSize: (fontSize) => set({ fontSize: clampFontSize(fontSize) }),
       setLineHeight: (lineHeight) => set({ lineHeight }),
@@ -81,13 +104,21 @@ export const useSettingsStore = create<SettingsStoreState>()(
       setBooleanPreference: (key, value) => set({ [key]: value }),
       toggleBooleanPreference: (key) =>
         set((state) => ({ [key]: !state[key] })),
-      resetPreferences: () => set({ ...DEFAULT_SETTINGS }),
+      resetPreferences: () => {
+        const themePreference: ThemePreference = "system";
+        set({
+          ...DEFAULT_SETTINGS,
+          themePreference,
+          theme: resolveThemePreference(themePreference, systemPrefersDark()),
+        });
+      },
     }),
     {
       name: APP_CONFIG.settingsStorageKey,
       storage: safeLocalStorage,
       partialize: (state): AppSettingsPreferences => ({
         theme: state.theme,
+        themePreference: state.themePreference,
         languageMode: state.languageMode,
         fontSize: state.fontSize,
         lineHeight: state.lineHeight,
@@ -111,8 +142,13 @@ export const useSettingsStore = create<SettingsStoreState>()(
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Record<string, unknown>;
         const ok = <T,>(v: unknown, allowed: readonly T[], d: T): T => allowed.includes(v as T) ? (v as T) : d;
+        const resolvedTheme = resolveStoredTheme(
+          { theme: p.theme, themePreference: p.themePreference },
+          systemPrefersDark(),
+        );
         return { ...current, ...(p as object),
-          theme: ok(p.theme, ["parchment","vellum","nocturne"] as const, current.theme),
+          theme: resolvedTheme.theme,
+          themePreference: resolvedTheme.themePreference,
           languageMode: ok(p.languageMode, ["en","la","parallel"] as const, current.languageMode),
           motionPreference: ok(p.motionPreference, ["full","subtle","off"] as const, current.motionPreference),
           ttsSpeed: ok(p.ttsSpeed, [0.85,1,1.25] as const, current.ttsSpeed ?? 1),

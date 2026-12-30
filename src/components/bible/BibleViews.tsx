@@ -12,6 +12,7 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
+  ChevronDown,
   Copy,
   Download,
   HardDrive,
@@ -90,6 +91,7 @@ export function BibleHome() {
   const version = useSettingsStore((s) => s.primaryBibleVersion);
   const setVersion = useSettingsStore((s) => s.setPrimaryBibleVersion);
   const [counts, setCounts] = useState<Map<string, number>>(new Map());
+  const [translationsOpen, setTranslationsOpen] = useState(false);
   const [stats, setStats] = useState<
     Map<string, { verses: number; chapters: number; sizeBytes: number; installedAt: string }>
   >(new Map());
@@ -118,6 +120,11 @@ export function BibleHome() {
   const lastReadVersionName = lastRead
     ? VERSION_BY_CODE.get(lastRead.version)?.name ?? lastRead.version
     : "";
+  const activeVersion = VERSION_BY_CODE.get(version);
+  const activeVersionCode =
+    activeVersion?.code === "VulgClementine"
+      ? "VULG"
+      : activeVersion?.code ?? version;
 
   const refresh = () => {
     packStats().then(setStats).catch(() => {});
@@ -144,7 +151,7 @@ export function BibleHome() {
 
   return (
     <div className="space-y-7">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-9">
+      <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8 sm:pb-9 sm:pt-9">
         <svg
           aria-hidden="true"
           viewBox="0 0 200 200"
@@ -155,7 +162,7 @@ export function BibleHome() {
         </svg>
         <div className="relative space-y-2.5">
           <p className="eyebrow text-rubric">Sacred Scripture · Public Domain</p>
-          <h1 className="display-title font-serif text-[2.25rem] font-medium leading-[1.04] text-ink sm:text-5xl">
+          <h1 className="display-title font-serif text-[clamp(2.4rem,10.5vw,3.6rem)] font-medium text-ink">
             Bible Reader
           </h1>
           <p lang="la" className="font-serif text-lg italic text-muted">
@@ -178,12 +185,12 @@ export function BibleHome() {
           <input
             name="ref"
             placeholder="Jump to reference — John 3:16, Ps 50, Sir 2:1-5"
-            className="min-h-[48px] min-w-64 flex-1 rounded-full border border-hairline bg-page/70 px-5 text-sm text-ink placeholder:text-muted focus:border-liturgical focus:outline-none"
+            className="min-h-[48px] min-w-64 flex-1 rounded-full border border-hairline bg-page/70 px-5 text-sm text-ink shadow-[inset_0_1px_2px_rgba(60,40,20,0.05)] placeholder:text-muted focus:border-liturgical focus:outline-none"
             aria-label="Bible reference"
           />
           <button
             type="submit"
-            className="inline-flex min-h-[48px] items-center rounded-full border border-liturgical bg-liturgical-soft px-6 text-sm font-medium text-ink hover:bg-elevated"
+            className="btn-ink min-w-[88px]"
           >
             Open
           </button>
@@ -207,9 +214,9 @@ export function BibleHome() {
             </div>
             <Link
               href={bibleHref(lastRead.version, lastRead.bookId, lastRead.chapter)}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-liturgical bg-page px-5 text-sm font-medium text-ink hover:bg-elevated"
+              className="btn-ink w-full sm:w-auto"
             >
-              <BookOpen className="h-4 w-4 text-liturgical" strokeWidth={1.5} />
+              <BookOpen className="h-4 w-4 text-gilt" strokeWidth={1.6} />
               <span>Open chapter</span>
               <span aria-hidden="true">→</span>
             </Link>
@@ -218,7 +225,7 @@ export function BibleHome() {
             <div>
               <div className="h-1.5 overflow-hidden rounded-full bg-ink/10">
                 <div
-                  className="h-full rounded-full bg-liturgical transition-[width] duration-500"
+                  className="progress-gilt h-full rounded-full transition-[width] duration-500"
                   style={{
                     width: `${Math.min(100, Math.round((lastReadBookRead / lastReadTotalChapters) * 100))}%`,
                   }}
@@ -256,42 +263,106 @@ export function BibleHome() {
         </div>
       </PaperCard>
 
-      <section className="space-y-3" aria-label="Translations">
-        <h2 className="font-serif text-2xl font-normal text-ink">Translations</h2>
-        <div className="grid gap-3 lg:grid-cols-2">
-          {BIBLE_VERSIONS.map((v) => (
-            <PaperCard
-              key={v.code === "VulgClementine" ? "VULG" : v.code}
-              padding="md"
-              className={cn(
-                "space-y-2",
-                version === v.code && "border-liturgical",
-              )}
-            >
-              <button
-                type="button"
-                onClick={() => setVersion(v.code)}
-                className="w-full text-left"
-                aria-pressed={version === v.code}
-              >
-                <span className="font-serif text-lg text-ink">{v.name}</span>
-                <span className="ml-2 text-xs font-medium uppercase tracking-[0.14em] text-rubric">
-                  {v.code}
-                </span>
-              </button>
-              <VersionBadges code={v.code} />
-              {v.note ? (
-                <p className="text-xs leading-relaxed text-muted">{v.note}</p>
-              ) : null}
-            </PaperCard>
-          ))}
+      <section
+        className="codex-card reading-folio overflow-hidden rounded-[22px]"
+        aria-label="Translations"
+      >
+        <button
+          type="button"
+          aria-expanded={translationsOpen}
+          aria-controls="bible-translations-panel"
+          onClick={() => setTranslationsOpen((open) => !open)}
+          className="flex min-h-[68px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left sm:px-5"
+        >
+          <span className="min-w-0">
+            <span className="eyebrow block text-faint">Translations</span>
+            <span className="mt-1 flex flex-wrap items-center gap-2 font-serif text-lg font-medium leading-tight text-ink sm:text-xl">
+              <span className="truncate">
+                {activeVersion?.name ?? version}
+              </span>
+              <span className="inline-flex shrink-0 items-center rounded-full border border-liturgical bg-liturgical-soft px-2 py-0.5 font-sans text-[10px] font-semibold tracking-[0.12em] text-ink">
+                {activeVersionCode}
+              </span>
+            </span>
+          </span>
+          <span
+            aria-hidden="true"
+            className={cn(
+              "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hairline bg-page/60 text-muted transition-transform duration-300 [transition-timing-function:var(--ease-calm)]",
+              translationsOpen && "rotate-180 text-ink",
+            )}
+          >
+            <ChevronDown className="h-4 w-4" strokeWidth={1.75} />
+          </span>
+        </button>
+        <div
+          id="bible-translations-panel"
+          aria-hidden={!translationsOpen}
+          inert={!translationsOpen}
+          className="grid transition-[grid-template-rows,opacity] duration-300 [transition-timing-function:var(--ease-calm)] motion-reduce:transition-none"
+          style={{
+            gridTemplateRows: translationsOpen ? "1fr" : "0fr",
+            opacity: translationsOpen ? 1 : 0,
+            willChange: "grid-template-rows, opacity",
+          }}
+        >
+          <div className="overflow-hidden">
+            <div className="space-y-3 px-4 pb-5 sm:px-5">
+              <div className="gilt-hairline" aria-hidden="true" />
+              <div className="grid gap-3 lg:grid-cols-2">
+                {BIBLE_VERSIONS.map((v) => {
+                  const selected = version === v.code;
+                  const code =
+                    v.code === "VulgClementine" ? "VULG" : v.code;
+                  return (
+                    <PaperCard
+                      key={code}
+                      padding="md"
+                      className={cn(
+                        "relative space-y-2 transition-colors duration-300",
+                        selected &&
+                          "border-liturgical bg-liturgical-soft/60 shadow-[0_14px_30px_-24px_var(--liturgical-active),inset_0_1px_0_var(--codex-edge)]",
+                      )}
+                    >
+                      {selected ? (
+                        <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full border border-liturgical bg-card px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-liturgical shadow-[inset_0_1px_0_var(--codex-edge)]">
+                          <Check className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
+                          Active
+                        </span>
+                      ) : null}
+                      <button
+                        type="button"
+                        onClick={() => setVersion(v.code)}
+                        className="w-full pr-20 text-left"
+                        aria-pressed={selected}
+                        aria-current={selected ? "true" : undefined}
+                      >
+                        <span className="font-serif text-lg text-ink">
+                          {v.name}
+                        </span>
+                        <span className="ml-2 text-xs font-medium uppercase tracking-[0.14em] text-rubric">
+                          {code}
+                        </span>
+                      </button>
+                      <VersionBadges code={v.code} />
+                      {v.note ? (
+                        <p className="text-xs leading-relaxed text-muted">
+                          {v.note}
+                        </p>
+                      ) : null}
+                    </PaperCard>
+                  );
+                })}
+              </div>
+              <p className="text-xs leading-relaxed text-muted">
+                No copyrighted translations are bundled or offered (no NABRE,
+                RSV-2CE, NRSV, NIV, ESV or Nova Vulgata). Gospels + Psalms in DRC
+                and Clementine Vulgate ship offline in the starter subset; other
+                chapters load on demand or as full downloaded packs below.
+              </p>
+            </div>
+          </div>
         </div>
-        <p className="text-xs text-muted">
-          No copyrighted translations are bundled or offered (no NABRE,
-          RSV-2CE, NRSV, NIV, ESV or Nova Vulgata). Gospels + Psalms in DRC
-          and Clementine Vulgate ship offline in the starter subset; other
-          chapters load on demand or as full downloaded packs below.
-        </p>
       </section>
 
       <section className="space-y-3" aria-label="Book drawer">
@@ -486,6 +557,158 @@ const TONES: { tone: HighlightTone; label: string; className: string }[] = [
   { tone: "rose", label: "Rose", className: "bg-[#E3C4C4]/70" },
 ];
 
+/**
+ * The Bible reader's own Aa sheet lives in its own component so opening it
+ * only re-renders this small control surface, never the chapter's verse list.
+ */
+function BibleOptionsSheet({
+  version,
+  bookId,
+  chapter,
+  totalChapters,
+  compareMode,
+  onModeChange,
+  parallelVersion,
+  onParallelVersionChange,
+  onParallelReset,
+  onPreferredChange,
+}: {
+  version: string;
+  bookId: string;
+  chapter: number;
+  totalChapters: number;
+  compareMode: "single" | "compare";
+  onModeChange: (mode: "single" | "compare") => void;
+  parallelVersion: string;
+  onParallelVersionChange: (version: string) => void;
+  onParallelReset: () => void;
+  onPreferredChange: (code: string) => void;
+}) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="Reading options"
+        onClick={() => setOpen(true)}
+        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page font-serif text-sm text-ink hover:bg-elevated"
+      >
+        Aa
+      </button>
+      <BottomSheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Reading options"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="flex min-h-[44px] w-full min-w-0 max-w-full items-center gap-2 text-sm text-muted sm:w-auto">
+            Version
+            <select
+              value={version}
+              aria-label="Primary Bible version"
+              className="min-h-[44px] w-full min-w-0 max-w-full flex-1 overflow-hidden text-ellipsis rounded-md border border-hairline bg-page px-3 text-sm text-ink"
+              onChange={(e) => {
+                onPreferredChange(e.target.value);
+                router.push(bibleHref(e.target.value, bookId, chapter));
+              }}
+            >
+              {BIBLE_VERSIONS.map((v) => (
+                <option key={v.code} value={v.code} disabled={!v.helloaoId}>
+                  {v.name}
+                  {!v.helloaoId ? " — Import required" : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="flex w-full justify-center">
+            <div
+              className="grid w-full max-w-[260px] grid-cols-2 gap-1 rounded-full border border-hairline bg-page/60 p-1 shadow-[inset_0_1px_2px_rgba(60,40,20,0.06)]"
+              role="group"
+              aria-label="Bible reading mode"
+            >
+              {(["single", "compare"] as const).map((m) => (
+                <HapticTrigger
+                  key={m}
+                  ariaLabel={m}
+                  onAction={() => onModeChange(m)}
+                  className={cn(
+                    "flex min-h-[40px] w-full items-center justify-center rounded-full px-4 text-center text-sm capitalize transition-all",
+                    compareMode === m
+                      ? "bg-card font-medium text-ink shadow-[inset_0_1px_0_var(--codex-edge)]"
+                      : "text-muted hover:text-ink",
+                  )}
+                >
+                  {m}
+                </HapticTrigger>
+              ))}
+            </div>
+          </div>
+          {compareMode === "compare" ? (
+            <label className="flex min-h-[44px] w-full min-w-0 max-w-full items-center gap-2 text-sm text-muted sm:w-auto">
+              Compare
+              <select
+                value={parallelVersion}
+                onChange={(e) => {
+                  if (e.target.value === "none") {
+                    onModeChange("single");
+                    return;
+                  }
+                  onModeChange("compare");
+                  onParallelReset();
+                  onParallelVersionChange(e.target.value);
+                }}
+                className="min-h-[44px] w-full min-w-0 flex-1 rounded-md border border-hairline bg-page px-3 text-sm text-ink sm:w-auto"
+                aria-label="Parallel version"
+              >
+                <option value="none">None (Single version)</option>
+                {BIBLE_VERSIONS.map((v) => (
+                  <option key={v.code} value={v.code} disabled={v.code === version}>
+                    {v.name}
+                    {v.code === version ? " — current" : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+          {chapter > 1 ? (
+            <HapticTrigger
+              kind="transition"
+              ariaLabel={`Previous chapter ${chapter - 1}`}
+              onAction={() => {
+                sessionStorage.setItem("oremus_ch_dir", "prev");
+                router.push(bibleHref(version, bookId, chapter - 1));
+              }}
+              className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
+            >
+              ← Ch. {chapter - 1}
+            </HapticTrigger>
+          ) : null}
+          {chapter < totalChapters ? (
+            <HapticTrigger
+              kind="transition"
+              ariaLabel={`Next chapter ${chapter + 1}`}
+              onAction={() => {
+                sessionStorage.setItem("oremus_ch_dir", "next");
+                router.push(bibleHref(version, bookId, chapter + 1));
+              }}
+              className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
+            >
+              Ch. {chapter + 1} →
+            </HapticTrigger>
+          ) : null}
+          <Link
+            href="/bible"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
+          >
+            <BookOpen className="h-4 w-4" strokeWidth={1.5} /> All books
+          </Link>
+        </div>
+      </BottomSheet>
+    </>
+  );
+}
+
 export function BibleReader({
   version,
   bookId,
@@ -505,7 +728,7 @@ export function BibleReader({
   });
   const setPreferred = useSettingsStore((s) => s.setPrimaryBibleVersion);
   const totalChaptersRef=useRef((catalogData.books??[]).find((b)=>b.id===bookId)?.chapters ?? chapter); const [primary, setPrimary] = useState<ChapterData | null>(null);
-  const [sheet, setSheet] = useState<null | "chapters" | "options">(null);
+  const [sheet, setSheet] = useState<null | "chapters">(null);
   const [parallelVersion, setParallelVersion] = useState(
     version === "VulgClementine" ? "DRC" : "VulgClementine",
   );
@@ -549,6 +772,11 @@ export function BibleReader({
 
   useEffect(() => {
     rememberBiblePosition(version, bookId, chapter);
+  }, [version, bookId, chapter]);
+
+  useEffect(() => {
+    const main = document.querySelector("main");
+    if (main && !window.location.hash) main.scrollTop = 0;
   }, [version, bookId, chapter]);
 
   useEffect(() => {
@@ -603,9 +831,12 @@ export function BibleReader({
         : [],
     [bookId, chapter, selected],
   );
-  const totalChapters = counts.get(bookId) ?? chapter;
+  const catalogChapters =
+    (catalogData.books ?? []).find((b) => b.id === bookId)?.chapters ?? 0;
+  const totalChapters =
+    counts.get(bookId) ?? (catalogChapters > 0 ? catalogChapters : chapter);
   const bookTotalChapters =
-    (catalogData.books ?? []).find((b) => b.id === bookId)?.chapters ?? totalChapters;
+    catalogChapters > 0 ? catalogChapters : totalChapters;
   const bookReadCount = Object.values(progress.chapters).filter(
     (entry) => entry.version === version && entry.bookId === bookId,
   ).length;
@@ -635,13 +866,23 @@ export function BibleReader({
 
   return (
     <div className={`space-y-6 ${slideClass}`}>
-      <header className="relative space-y-4 rounded-[26px] border border-hairline bg-card/70 px-5 py-6 shadow-[var(--shadow-card)] sm:px-8 sm:py-8">
+      <header className="folio-hero relative space-y-4 px-5 pb-6 pt-6 sm:px-8 sm:pb-8 sm:pt-8">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 180 180"
+          className="pointer-events-none absolute -right-10 -top-12 h-52 w-52 text-gilt opacity-[0.12]"
+        >
+          <circle cx="90" cy="90" r="68" fill="none" stroke="currentColor" strokeWidth="0.8" />
+          <circle cx="90" cy="90" r="48" fill="none" stroke="currentColor" strokeWidth="0.7" strokeDasharray="1.5 6" />
+          <path d="M90 10v22M90 148v22M10 90h22M148 90h22" stroke="currentColor" strokeWidth="0.9" />
+          <path d="M60 72h60v36H60zM90 72v36" fill="none" stroke="currentColor" strokeWidth="1" />
+        </svg>
         <div className="space-y-2">
-          <p className="eyebrow text-muted">
+          <p className="eyebrow text-rubric">
             {book?.group}
             {book?.deuterocanonical ? " · Deuterocanonical" : ""}
           </p>
-          <h1 className="display-title font-serif text-[2.15rem] font-medium leading-[1.05] text-ink sm:text-[2.8rem]">
+          <h1 className="display-title font-serif text-[clamp(2.25rem,10vw,3.1rem)] font-medium text-ink">
             {bookId === "PSA" ? "Psalm" : (book?.nameEn ?? bookId)} {chapter}
           </h1>
           <p lang="la" className="font-serif text-lg italic text-muted">
@@ -665,7 +906,7 @@ export function BibleReader({
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-ink/10">
             <div
-              className="h-full rounded-full bg-liturgical transition-[width] duration-500"
+              className="progress-gilt h-full rounded-full transition-[width] duration-500"
               style={{
                 width: `${bookTotalChapters > 0 ? Math.min(100, Math.round((bookReadCount / bookTotalChapters) * 100)) : 0}%`,
               }}
@@ -696,80 +937,19 @@ export function BibleReader({
             {chapterRead ? "Read" : "Mark read"}
           </button>
           <span className="flex-1" />
-          <button
-            type="button"
-            aria-label="Reading options"
-            onClick={() => setSheet("options")}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page font-serif text-sm text-ink hover:bg-elevated"
-          >
-            Aa
-          </button>
+          <BibleOptionsSheet
+            version={version}
+            bookId={bookId}
+            chapter={chapter}
+            totalChapters={totalChapters}
+            compareMode={compareMode}
+            onModeChange={setMode}
+            parallelVersion={parallelVersion}
+            onParallelVersionChange={setParallelVersion}
+            onParallelReset={() => setParallel(null)}
+            onPreferredChange={setPreferred}
+          />
         </div>
-        <BottomSheet open={sheet === "options"} onClose={() => setSheet(null)} title="Reading options">
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="flex min-h-[44px] w-full min-w-0 max-w-full items-center gap-2 text-sm text-muted sm:w-auto">
-            Version
-            <select
-              value={version}
-              aria-label="Primary Bible version"
-              className="min-h-[44px] w-full min-w-0 max-w-full flex-1 overflow-hidden text-ellipsis rounded-md border border-hairline bg-page px-3 text-sm text-ink"
-              onChange={(e) => {
-                setPreferred(e.target.value);
-                router.push(bibleHref(e.target.value, bookId, chapter));
-              }}
-            >
-              {BIBLE_VERSIONS.map((v) => (
-                <option key={v.code} value={v.code} disabled={!v.helloaoId}>
-                  {v.name}{!v.helloaoId ? " — Import required" : ""}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="flex overflow-hidden rounded-md border border-hairline" role="group" aria-label="Bible reading mode">
-            {(["single", "compare"] as const).map((m) => (
-              <HapticTrigger key={m} ariaLabel={m}
-                onAction={() => setMode(m)}
-                className={cn("min-h-[44px] px-3 text-sm capitalize", compareMode === m ? "bg-card font-medium text-ink" : "text-muted")}>
-                {m}
-              </HapticTrigger>
-            ))}
-          </div>
-          {compareMode === "compare" ? (
-          <label className="flex min-h-[44px] w-full min-w-0 max-w-full items-center gap-2 text-sm text-muted sm:w-auto">
-            Compare
-            <select
-              value={parallelVersion}
-              onChange={(e) => { if (e.target.value === "none") { setMode("single"); return; } setMode("compare"); setParallel(null); setParallelVersion(e.target.value); }}
-              className="min-h-[44px] w-full min-w-0 flex-1 rounded-md border border-hairline bg-page px-3 text-sm text-ink sm:w-auto"
-              aria-label="Parallel version"
-            >
-              <option value="none">None (Single version)</option>
-              {BIBLE_VERSIONS.map((v) => (
-                <option key={v.code} value={v.code} disabled={v.code === version}>
-                  {v.name}{v.code === version ? " — current" : ""}
-                </option>
-              ))}
-            </select>
-          </label>
-          ) : null}
-          {chapter > 1 ? (
-            <HapticTrigger kind="transition" ariaLabel={`Previous chapter ${chapter - 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "prev"); router.push(bibleHref(version, bookId, chapter - 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
-              ← Ch. {chapter - 1}
-            </HapticTrigger>
-          ) : null}
-          {chapter < totalChapters ? (
-            <HapticTrigger kind="transition" ariaLabel={`Next chapter ${chapter + 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "next"); router.push(bibleHref(version, bookId, chapter + 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
-              Ch. {chapter + 1} →
-            </HapticTrigger>
-          ) : null}
-          <Link
-            href="/bible"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
-          >
-            <BookOpen className="h-4 w-4" strokeWidth={1.5} /> All books
-          </Link>
-        </div>
-        </BottomSheet>
         <BottomSheet open={sheet === "chapters"} onClose={() => setSheet(null)} title={`${book?.nameEn ?? bookId} — chapters`}>
         <nav aria-label="Chapters" className="mt-2 flex flex-wrap gap-1.5">
           {Array.from({ length: totalChapters }, (_, i) => i + 1).map((ch) => {
@@ -832,15 +1012,17 @@ export function BibleReader({
           </p>
         </PaperCard>
       ) : (
-        <div className="space-y-1">
-          <p className="pb-2 text-xs text-muted">
-            {VERSION_BY_CODE.get(version)?.name ?? version}
-            {compareMode === "compare"
-              ? ` · ${VERSION_BY_CODE.get(parallelVersion)?.name ?? parallelVersion}`
-              : ""}{" "}
-            — tap a verse
-            for highlights, notes, bookmarks and cross-references.
-          </p>
+        <div className="scripture-reader space-y-1.5" data-chapter={chapter}>
+          <div className="flex items-center gap-3 px-2 pb-1">
+            <p className="text-[11.5px] leading-relaxed text-muted">
+              {VERSION_BY_CODE.get(version)?.name ?? version}
+              {compareMode === "compare"
+                ? ` · ${VERSION_BY_CODE.get(parallelVersion)?.name ?? parallelVersion}`
+                : ""}{" "}
+              — tap a verse for highlights, notes, bookmarks and cross-references.
+            </p>
+            <span className="gilt-hairline hidden flex-1 sm:block" aria-hidden="true" />
+          </div>
           {compareMode === "compare" && bookId === "PSA" &&
           [50, 51, 53, 59, 141].includes(chapter) ? (
             <p className="pb-2 text-xs italic text-muted">
@@ -855,12 +1037,13 @@ export function BibleReader({
               <div key={verse} id={`v${verse}`}>
                 <button
                   type="button"
+                  data-selected={selected === verse ? "true" : undefined}
                   onClick={() => {
                     setSelected(selected === verse ? null : verse);
                     setNoteDraft(notes.get(verse) ?? "");
                   }}
                   className={cn(
-                    "reading-line grid w-full gap-1 rounded-xl px-3 py-2 text-left",
+                    "scripture-verse reading-line grid w-full gap-1 rounded-2xl px-3 py-2.5 text-left",
                     compareMode === "compare" && "md:grid-cols-2 md:gap-6",
                     tone
                       ? TONES.find((t) => t.tone === tone)?.className
@@ -901,10 +1084,7 @@ export function BibleReader({
                 ) : null}
                 {selected === verse ? (
                   <BottomSheet open onClose={() => setSelected(null)} title="Verse actions"><div className="space-y-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="text-sm font-medium text-ink">{book?.nameEn} {chapter}:{verse} ({version})</p>
-                      <button type="button" aria-label="Close verse actions" onClick={() => setSelected(null)} className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md text-muted hover:text-ink">×</button>
-                    </div>
+                    <p className="text-sm font-medium text-ink">{book?.nameEn} {chapter}:{verse} ({version})</p>
                     <div className="flex flex-wrap gap-2">
                       {TONES.map(({ tone: t, label, className }) => (
                         <button
@@ -1041,15 +1221,39 @@ export function BibleReader({
           })}
         </div>
       )}
-      <nav aria-label="Chapter navigation" className="flex flex-wrap items-center gap-2 pb-24 pt-2">
+      <nav aria-label="Chapter navigation" className="grid grid-cols-2 gap-3 pb-24 pt-3">
         {chapter > 1 ? (
-          <HapticTrigger kind="transition" ariaLabel={`Previous chapter ${chapter - 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "prev"); router.push(bibleHref(version, bookId, chapter - 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
-            ← Ch. {chapter - 1}
+          <HapticTrigger
+            kind="transition"
+            ariaLabel={`Previous chapter ${chapter - 1}`}
+            onAction={() => {
+              sessionStorage.setItem("oremus_ch_dir", "prev");
+              router.push(bibleHref(version, bookId, chapter - 1));
+            }}
+            className="chapter-turn flex w-full min-h-[64px] flex-col items-start justify-center gap-0.5 rounded-2xl border border-hairline bg-card px-4 py-3 text-left text-ink shadow-[inset_0_1px_0_var(--codex-edge)] sm:px-5"
+          >
+            <span className="eyebrow text-[9.5px] text-faint">← Previous</span>
+            <span className="font-serif text-[1.05rem] font-medium leading-tight">
+              Chapter {chapter - 1}
+            </span>
           </HapticTrigger>
-        ) : null}
+        ) : (
+          <span aria-hidden="true" />
+        )}
         {chapter < totalChapters ? (
-          <HapticTrigger kind="transition" ariaLabel={`Next chapter ${chapter + 1}`} onAction={() => { sessionStorage.setItem("oremus_ch_dir", "next"); router.push(bibleHref(version, bookId, chapter + 1)); }} className="min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card">
-            Ch. {chapter + 1} →
+          <HapticTrigger
+            kind="transition"
+            ariaLabel={`Next chapter ${chapter + 1}`}
+            onAction={() => {
+              sessionStorage.setItem("oremus_ch_dir", "next");
+              router.push(bibleHref(version, bookId, chapter + 1));
+            }}
+            className="chapter-turn flex w-full min-h-[64px] flex-col items-end justify-center gap-0.5 rounded-2xl border border-hairline bg-card px-4 py-3 text-right text-ink shadow-[inset_0_1px_0_var(--codex-edge)] sm:px-5"
+          >
+            <span className="eyebrow text-[9.5px] text-faint">Next →</span>
+            <span className="font-serif text-[1.05rem] font-medium leading-tight">
+              Chapter {chapter + 1}
+            </span>
           </HapticTrigger>
         ) : null}
       </nav>

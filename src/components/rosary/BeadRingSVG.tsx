@@ -16,7 +16,6 @@ interface BeadRingSVGProps {
   plan: ChapletPlan;
   currentIndex: number;
   onSelectStep: (index: number) => void;
-  onSelectGroup: (groupNumber: number) => void;
   className?: string;
 }
 
@@ -106,16 +105,10 @@ export function BeadRingSVG({
   plan,
   currentIndex,
   onSelectStep,
-  onSelectGroup,
   className,
 }: BeadRingSVGProps) {
   const positions = computeBeadLayout(plan.steps);
   const currentStep = plan.steps[currentIndex];
-
-  const groupNumbers = Array.from(
-    { length: plan.groupCount },
-    (_, i) => i + 1,
-  );
 
   return (
     <div className={cn("flex flex-col items-center gap-3", className)}>
@@ -292,67 +285,6 @@ export function BeadRingSVG({
             : `${currentIndex + 1} / ${plan.totalSteps}`}
         </text>
       </svg>
-
-      {/* Thumb-friendly decade/sorrow jump buttons */}
-      <div
-        role="group"
-        aria-label={
-          plan.chapletId === "seven-sorrows"
-            ? "Jump to sorrow"
-            : "Jump to decade"
-        }
-        className="flex flex-wrap items-center justify-center gap-1.5"
-      >
-        <button
-          type="button"
-          onClick={() => onSelectStep(0)}
-          className={cn(
-            "min-h-[38px] cursor-pointer rounded-md border px-2.5 text-xs tabular-nums transition-colors",
-            currentStep?.section === "opening"
-              ? "border-liturgical bg-page font-medium text-ink"
-              : "border-hairline bg-card text-muted hover:text-ink",
-          )}
-        >
-          Open
-        </button>
-
-        {groupNumbers.map((num) => {
-          const isCurrentGroup = currentStep?.groupNumber === num;
-          return (
-            <button
-              key={num}
-              type="button"
-              onClick={() => onSelectGroup(num)}
-              aria-label={`Jump to ${plan.chapletId === "seven-sorrows" ? "Sorrow" : "Decade"} ${num}`}
-              aria-current={isCurrentGroup ? "step" : undefined}
-              className={cn(
-                "min-h-[38px] min-w-[38px] cursor-pointer rounded-md border px-2 text-xs tabular-nums transition-colors",
-                isCurrentGroup
-                  ? "border-liturgical bg-page font-medium text-ink"
-                  : "border-hairline bg-card text-muted hover:text-ink",
-              )}
-            >
-              {num}
-            </button>
-          );
-        })}
-
-        <button
-          type="button"
-          onClick={() => {
-            const firstClosing = plan.steps.find((s) => s.section === "closing");
-            if (firstClosing) onSelectStep(firstClosing.index);
-          }}
-          className={cn(
-            "min-h-[38px] cursor-pointer rounded-md border px-2.5 text-xs tabular-nums transition-colors",
-            currentStep?.section === "closing"
-              ? "border-liturgical bg-page font-medium text-ink"
-              : "border-hairline bg-card text-muted hover:text-ink",
-          )}
-        >
-          Close
-        </button>
-      </div>
     </div>
   );
 }

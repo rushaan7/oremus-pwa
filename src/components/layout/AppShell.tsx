@@ -51,7 +51,7 @@ function isRouteActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-const SPRING_NAV = { type: "spring" as const, stiffness: 320, damping: 32, mass: 0.72 };
+const SPRING_NAV = { type: "spring" as const, stiffness: 460, damping: 42, mass: 0.68 };
 
 interface AppShellProps {
   children: ReactNode;
@@ -191,8 +191,19 @@ export function AppShell({ children }: AppShellProps) {
       {/* Desktop Sidebar Rail (>=1024px) */}
       <aside
         aria-label="Primary navigation"
-        className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[17rem] lg:flex-col lg:border-r lg:border-hairline lg:bg-card/70 lg:backdrop-blur-xl"
+        className="oremus-rail hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[17rem] lg:flex-col lg:border-r lg:border-hairline"
       >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 160 160"
+          className="rail-seal-watermark"
+          fill="none"
+        >
+          <circle cx="80" cy="80" r="66" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="80" cy="80" r="50" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 6" />
+          <path d="M80 36v88M52 64h56" stroke="currentColor" strokeWidth="2" />
+          <circle cx="80" cy="64" r="4" fill="currentColor" />
+        </svg>
         <div className="relative px-6 pb-5 pt-7">
           <Link href="/" className="inline-block rounded-sm focus-visible:outline-offset-4">
             <OremusWordmark size="md" showWhisper />
@@ -200,14 +211,14 @@ export function AppShell({ children }: AppShellProps) {
           <div className="gilt-hairline mt-5" aria-hidden="true" />
         </div>
 
-        <div ref={desktopNavRef} className="relative flex-1 px-4 py-2">
+        <div ref={desktopNavRef} className="relative flex flex-1 flex-col px-4 py-2">
           {desktopMark ? (
             <motion.span
               aria-hidden="true"
               initial={false}
               animate={{ y: desktopMark.y, height: desktopMark.height, opacity: 1 }}
               transition={SPRING_NAV}
-              className="pointer-events-none absolute left-0 top-0 w-[3px] rounded-r-full bg-liturgical"
+              className="pointer-events-none absolute left-0 top-0 w-[3px] rounded-r-full bg-liturgical shadow-[0_0_16px_var(--liturgical-active)]"
             />
           ) : null}
           <nav className="space-y-1.5" aria-label="Sections">
@@ -273,6 +284,16 @@ export function AppShell({ children }: AppShellProps) {
               ))}
             </div>
           </div>
+
+          <div className="mt-auto px-3 pb-4 pt-8">
+            <div className="gilt-hairline mb-3" aria-hidden="true" />
+            <p lang="la" className="font-serif text-[12.5px] italic leading-relaxed text-muted">
+              In silentio et spe erit fortitudo vestra.
+            </p>
+            <p className="mt-1.5 text-[9.5px] uppercase tracking-[0.18em] text-faint">
+              Isaias 30:15 · Vulgata
+            </p>
+          </div>
         </div>
 
         <div className="space-y-3 border-t border-hairline px-4 py-4">
@@ -311,7 +332,7 @@ export function AppShell({ children }: AppShellProps) {
       {/* Mobile Top Header (<1024px) */}
       <header
         className={cn(
-          "surface-glass fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 border-b border-hairline/80 px-3.5 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow,min-height] duration-300 motion-reduce:transition-none lg:hidden",
+          "oremus-mobile-header fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 border-b border-hairline/80 px-3.5 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow,min-height] duration-300 motion-reduce:transition-none lg:hidden",
           condensed
             ? "min-h-[calc(3.5rem_+_env(safe-area-inset-top))] shadow-[0_10px_30px_-26px_rgba(40,28,12,0.55)]"
             : "min-h-[calc(4rem_+_env(safe-area-inset-top))]",
@@ -336,6 +357,7 @@ export function AppShell({ children }: AppShellProps) {
           <button
             type="button"
             aria-label="Search"
+            aria-haspopup="dialog"
             onClick={() => window.dispatchEvent(new Event("oremus:search"))}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-transparent text-muted hover:bg-elevated/60 hover:text-ink"
           >
@@ -368,7 +390,7 @@ export function AppShell({ children }: AppShellProps) {
       </header>
 
       {/* Main Editorial Workspace */}
-      <div className="lg:pl-[17rem]">
+      <div className="relative z-10 lg:pl-[17rem]">
         <main id="main-content" tabIndex={-1} className="focus:outline-none">
           <div
             key={pathname}
@@ -386,15 +408,15 @@ export function AppShell({ children }: AppShellProps) {
       >
         <ul
           ref={bottomNavRef}
-          className="surface-glass pointer-events-auto relative grid w-full max-w-md grid-cols-5 rounded-[26px] border border-hairline/80 p-1.5 shadow-[var(--shadow-float)]"
+          className="oremus-bottom-dock pointer-events-auto relative grid w-full max-w-md grid-cols-5 rounded-[30px] p-1.5"
         >
           {bottomDash !== null ? (
             <motion.span
               aria-hidden="true"
               initial={false}
-              animate={{ x: bottomDash - 14, opacity: 1 }}
+              animate={{ x: bottomDash - 13, opacity: 1 }}
               transition={SPRING_NAV}
-              className="pointer-events-none absolute left-0 top-[5px] h-[2.5px] w-7 rounded-full bg-liturgical"
+              className="oremus-dash pointer-events-none absolute left-0 top-[5px] h-[2.5px] w-6 rounded-full"
             />
           ) : null}
           {PRIMARY_NAV_ITEMS.map((item) => {

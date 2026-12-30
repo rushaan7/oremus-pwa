@@ -19,6 +19,7 @@ export function HapticTrigger({
   kind = "bead",
   className,
   ariaLabel,
+  ariaPressed,
   disabled,
   children,
 }: {
@@ -26,6 +27,7 @@ export function HapticTrigger({
   kind?: HapticKind;
   className?: string;
   ariaLabel?: string;
+  ariaPressed?: boolean;
   disabled?: boolean;
   children: ReactNode;
 }) {
@@ -37,6 +39,7 @@ export function HapticTrigger({
       <button
         type="button"
         aria-label={ariaLabel}
+        aria-pressed={ariaPressed}
         disabled={disabled}
         className={className}
         onClick={() => {
@@ -57,6 +60,7 @@ export function HapticTrigger({
       <input
         type="checkbox"
         aria-label={ariaLabel}
+        aria-checked={ariaPressed}
         disabled={disabled}
         {...({ switch: "" } as Record<string, string>)}
         onChange={onAction}

@@ -53,6 +53,7 @@ import {
 } from "@/lib/rosary/packs";
 import type { BilingualTextInput } from "@/lib/rosary/schemas";
 import { useSettingsStore } from "@/lib/store/settings";
+import { useSwipeNavigation } from "@/lib/hooks/useSwipeNavigation";
 import { cn } from "@/lib/utils/cn";
 import Link from "next/link";
 import { bibleHref } from "@/lib/bible/catalog";
@@ -114,12 +115,6 @@ const CHAPLET_OPTIONS: readonly SegmentedOption<ChapletId>[] = [
   { value: "rosary", label: "Rosary" },
   { value: "divine-mercy", label: "Mercy" },
   { value: "seven-sorrows", label: "Sorrows" },
-];
-
-const LANGUAGE_OPTIONS: readonly SegmentedOption<LanguageMode>[] = [
-  { value: "en", label: "English" },
-  { value: "la", label: "Latine" },
-  { value: "parallel", label: "Parallel" },
 ];
 
 const MYSTERY_SET_LIST: readonly {
@@ -227,7 +222,6 @@ export function RosaryWorkspace() {
 
 function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
   const languageMode = useSettingsStore((s) => s.languageMode);
-  const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
   const showLatinAccents = useSettingsStore((s) => s.showLatinAccents);
   const showRubrics = useSettingsStore((s) => s.showRubrics);
   const showChantMarkers = useSettingsStore((s) => s.showChantMarkers);
@@ -540,6 +534,14 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
     }
   }, [completedSummary, safeIndex, audioChimeEnabled, hapticsEnabled]);
 
+  const swipeRef = useRef<HTMLDivElement | null>(null);
+  useSwipeNavigation({
+    ref: swipeRef,
+    enabled: activeTab === "pray" && !completedSummary && !pocketOpen,
+    onSwipeLeft: handleAdvance,
+    onSwipeRight: handleRewind,
+  });
+
   const handleJumpToStep = useCallback(
     (index: number) => {
       const clamped = clampStepIndex(index, plan.totalSteps);
@@ -633,7 +635,12 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
   const isLastStep = safeIndex >= plan.totalSteps - 1;
 
   return (
-    <div style={liturgicalStyle} className="space-y-6">
+    <div
+      ref={swipeRef}
+      data-testid="rosary-workspace"
+      style={liturgicalStyle}
+      className="space-y-6"
+    >
       {/* Pocket Eyes-Free Overlay */}
       {pocketOpen && !completedSummary ? (
         <PocketMode
@@ -652,33 +659,23 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
 
       {/* Header */}
       <header className="space-y-4 border-b border-hairline pb-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <LiturgicalBadge
-            color={plan.liturgicalColor}
-            label={
-              plan.chapletId === "rosary"
-                ? plan.title.en
-                : plan.chapletId === "divine-mercy"
-                  ? "Divine Mercy"
-                  : "Seven Sorrows"
-            }
-            detail={
-              plan.chapletId === "rosary"
-                ? options.traditional15
-                  ? "Traditional 15-Decade"
-                  : "4-Mystery Cycle"
-                : `${plan.groupCount} Groups`
-            }
-          />
-
-          <SegmentedToggle
-            label="Language mode"
-            value={languageMode}
-            options={LANGUAGE_OPTIONS}
-            onChange={setLanguageMode}
-            compact
-          />
-        </div>
+        <LiturgicalBadge
+          color={plan.liturgicalColor}
+          label={
+            plan.chapletId === "rosary"
+              ? plan.title.en
+              : plan.chapletId === "divine-mercy"
+                ? "Divine Mercy"
+                : "Seven Sorrows"
+          }
+          detail={
+            plan.chapletId === "rosary"
+              ? options.traditional15
+                ? "Traditional 15-Decade"
+                : "4-Mystery Cycle"
+              : `${plan.groupCount} Groups`
+          }
+        />
 
         <div className="space-y-1">
           <h1 className="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
@@ -1069,19 +1066,98 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
                   plan={plan}
                   currentIndex={safeIndex}
                   onSelectStep={handleJumpToStep}
-                  onSelectGroup={(groupNum) =>
-                    handleJumpToStep(getGroupStartIndex(plan.steps, groupNum))
-                  }
                 />
-                <div className="flex flex-wrap justify-center gap-1.5" aria-label="Rosary decades">
-                  {[1, 2, 3, 4, 5].map((d) => (
-                    <HapticTrigger key={d} kind="transition" ariaLabel={`Decade ${d}`}
-                      onAction={() => handleJumpToStep(getGroupStartIndex(plan.steps, d))}
-                      className="relative min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page px-2 text-xs text-ink transition-colors">
-                      {currentStep.groupContext?.number === d ? <motion.span layoutId="decade-pill" transition={SPRING_PILL} className="absolute inset-0 rounded-full border border-liturgical bg-card" /> : null}
-                      <span className="relative">{d}</span>
-                    </HapticTrigger>
-                  ))}
+                <div
+                  role="group"
+                  aria-label={
+                    plan.chapletId === "seven-sorrows"
+                      ? "Rosary sorrows"
+                      : "Rosary decades"
+                  }
+                  data-testid="rosary-jump-row"
+                  className="flex w-full flex-nowrap items-center justify-center gap-1 rounded-full"
+                >
+                  <HapticTrigger
+                    kind="transition"
+                    ariaLabel="Jump to opening prayers"
+                    ariaPressed={currentStep.section === "opening"}
+                    onAction={() => handleJumpToStep(0)}
+                    className={cn(
+                      "relative h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-2 text-[11px] font-medium text-ink transition-colors",
+                      currentStep.section === "opening"
+                        ? "border-gilt bg-card shadow-[inset_0_0_0_1px_var(--gilt)]"
+                        : "border-hairline bg-page hover:bg-card",
+                    )}
+                  >
+                    {currentStep.section === "opening" ? (
+                      <motion.span
+                        layoutId="decade-pill"
+                        transition={SPRING_PILL}
+                        className="absolute inset-0 rounded-full border border-gilt bg-card"
+                      />
+                    ) : null}
+                    <span className="relative">Open</span>
+                  </HapticTrigger>
+                  {[1, 2, 3, 4, 5].map((d) => {
+                    const active = currentStep.groupContext?.number === d;
+                    return (
+                      <HapticTrigger
+                        key={d}
+                        kind="transition"
+                        ariaLabel={`Jump to ${
+                          plan.chapletId === "seven-sorrows"
+                            ? "Sorrow"
+                            : "Decade"
+                        } ${d}`}
+                        ariaPressed={active}
+                        onAction={() =>
+                          handleJumpToStep(getGroupStartIndex(plan.steps, d))
+                        }
+                        className={cn(
+                          "relative h-10 w-9 shrink-0 items-center justify-center rounded-full border text-xs tabular-nums transition-colors",
+                          active
+                            ? "border-gilt bg-card font-medium text-ink shadow-[inset_0_0_0_1px_var(--gilt)]"
+                            : "border-hairline bg-page text-muted hover:bg-card hover:text-ink",
+                        )}
+                      >
+                        {active ? (
+                          <motion.span
+                            layoutId="decade-pill"
+                            transition={SPRING_PILL}
+                            className="absolute inset-0 rounded-full border border-gilt bg-card"
+                          />
+                        ) : null}
+                        <span className="relative">{d}</span>
+                      </HapticTrigger>
+                    );
+                  })}
+                  <HapticTrigger
+                    kind="transition"
+                    ariaLabel="Jump to closing prayers"
+                    ariaPressed={currentStep.section === "closing"}
+                    disabled={!plan.steps.some((s) => s.section === "closing")}
+                    onAction={() => {
+                      const firstClosing = plan.steps.find(
+                        (s) => s.section === "closing",
+                      );
+                      if (firstClosing) handleJumpToStep(firstClosing.index);
+                    }}
+                    className={cn(
+                      "relative h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-2 text-[11px] font-medium text-ink transition-colors",
+                      currentStep.section === "closing"
+                        ? "border-gilt bg-card shadow-[inset_0_0_0_1px_var(--gilt)]"
+                        : "border-hairline bg-page hover:bg-card",
+                    )}
+                  >
+                    {currentStep.section === "closing" ? (
+                      <motion.span
+                        layoutId="decade-pill"
+                        transition={SPRING_PILL}
+                        className="absolute inset-0 rounded-full border border-gilt bg-card"
+                      />
+                    ) : null}
+                    <span className="relative">Close</span>
+                  </HapticTrigger>
                 </div>
 
                 {/* Attached Intention Quick Bar */}

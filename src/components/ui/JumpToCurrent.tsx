@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowDown } from "lucide-react";
+import { useAudioDockStore } from "@/lib/tts/dock";
 
 /**
  * A quiet floating control that appears only when the actively spoken
@@ -18,6 +19,7 @@ export function JumpToCurrent({
   label?: string;
 }) {
   const [visible, setVisible] = useState(false);
+  const dockExpanded = useAudioDockStore((s) => s.expanded);
   const rafRef = useRef(0);
 
   const check = useCallback(() => {
@@ -66,20 +68,24 @@ export function JumpToCurrent({
     });
   };
 
+  const show = visible && !dockExpanded && activeKey !== null && activeKey >= 0;
+
   return (
     <AnimatePresence>
-      {visible && activeKey !== null && activeKey >= 0 ? (
+      {show ? (
         <motion.button
           key="jump-to-current"
           type="button"
           onClick={jump}
-          initial={{ opacity: 0, y: 10, scale: 0.96 }}
+          initial={{ opacity: 0, y: 12, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 8, scale: 0.96 }}
-          transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.8 }}
-          className="audio-dock fixed bottom-[calc(10.6rem_+_env(safe-area-inset-bottom))] left-0 right-0 z-[45] mx-auto inline-flex w-fit items-center gap-2 rounded-full px-4 py-2.5 text-[12px] font-medium text-ink lg:bottom-28 lg:left-auto lg:right-8 lg:mx-0"
+          exit={{ opacity: 0, y: 8, scale: 0.95 }}
+          transition={{ type: "spring", stiffness: 440, damping: 34, mass: 0.76 }}
+          className="jump-current fixed bottom-[calc(10.7rem_+_env(safe-area-inset-bottom))] left-0 right-0 z-[45] mx-auto inline-flex w-fit items-center gap-2 rounded-full py-2 pl-2 pr-4 text-[12px] font-medium text-ink lg:bottom-28 lg:left-auto lg:right-8 lg:mx-0"
         >
-          <ArrowDown className="h-3.5 w-3.5 text-liturgical" strokeWidth={1.75} />
+          <span className="jump-current__orb" aria-hidden="true">
+            <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.9} />
+          </span>
           <span>{label}</span>
         </motion.button>
       ) : null}

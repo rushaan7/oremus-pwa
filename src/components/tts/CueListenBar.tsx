@@ -22,10 +22,13 @@ import {
 } from "@/lib/tts/controller";
 import { useSettingsStore } from "@/lib/store/settings";
 import { useAudioDockStore, type DockSession } from "@/lib/tts/dock";
+import { applyAudioLanguage, resolveAudioLanguage } from "@/lib/tts/language-sync";
 
 export interface CueAudioController {
   /** Start playback at a display row (line, verse, or occurrence). */
   playRow: (rowIndex: number) => Promise<void>;
+  /** Start playback at an occurrence addressed by section and local line. */
+  playKey: (section: number, line: number) => Promise<void>;
   /** Seek to a display row without changing play/pause state. */
   seekRow: (rowIndex: number) => void;
   isInstalled: () => boolean;
@@ -45,6 +48,7 @@ export default function CueListenBar({
   onActiveStep,
   occurrence,
   onControllerChange,
+  onPlayableKeysChange,
 }: {
   packIds: Record<TtsLanguage, string>;
   cuePrefix: (language: TtsLanguage) => string;
@@ -57,11 +61,15 @@ export default function CueListenBar({
   title: string;
   onActiveStep?: (step: number) => void;
   onControllerChange?: (controller: CueAudioController | null) => void;
+  /** Reports the section:line keys with a resolved cue/clip for this queue. */
+  onPlayableKeysChange?: (keys: ReadonlySet<string> | null) => void;
 }) {
   const languageMode = useSettingsStore((s) => s.languageMode);
+  const ttsParallelLanguage = useSettingsStore((s) => s.ttsParallelLanguage ?? "en");
   const sessionId = useId();
-  const [language, setLanguage] = useState<TtsLanguage>(
-    languageMode === "la" ? "la" : "en",
+  const language: TtsLanguage = resolveAudioLanguage(
+    languageMode,
+    ttsParallelLanguage,
   );
   const [rate, setRate] = useState<TtsRate>(1);
   const [installed, setInstalled] = useState(false);
@@ -128,6 +136,13 @@ export default function CueListenBar({
     applyPrepared(false);
   }, [applyPlaying, applyPrepared]);
 
+  const previousLanguageRef = useRef(language);
+  useEffect(() => {
+    if (previousLanguageRef.current === language) return;
+    previousLanguageRef.current = language;
+    stop();
+  }, [language, stop]);
+
   // A persistent reading session intentionally keeps playing if the route
   // changes; the dock stays reachable and the next source dismisses it.
 
@@ -141,6 +156,62 @@ export default function CueListenBar({
       active = false;
     };
   }, [applyInstalled, language, packIds]);
+
+  // Resolve the playable occurrence keys from the exact same queue builder
+  // used for playback so line/grid play affordances never appear for rows
+  // without a resolved cue/clip (including placeholder rows and unmatched
+  // lines). This is deliberately not an index- or empty-string fallback.
+  const occurrencePack = occurrence?.pack;
+  const occurrenceSlug = occurrence?.slug;
+  const occurrenceRows = occurrence?.rows[language];
+  const occurrencePackId = packIds[language];
+  useEffect(() => {
+    if (
+      mode !== "occurrence" ||
+      !occurrencePack ||
+      !occurrenceSlug ||
+      !occurrenceRows
+    ) {
+      onPlayableKeysChange?.(null);
+      return;
+    }
+    let active = true;
+    loadTtsManifest()
+      .then((manifest) => {
+        if (!active) return;
+        const pack = manifest.packs[occurrencePackId];
+        if (!pack) {
+          onPlayableKeysChange?.(new Set<string>());
+          return;
+        }
+        const queue = buildOccurrenceQueue({
+          pack: occurrencePack,
+          slug: occurrenceSlug,
+          lang: language,
+          rows: occurrenceRows,
+          clips: pack.clips,
+          cues: pack.cues,
+          texts: pack.texts,
+        });
+        onPlayableKeysChange?.(
+          new Set(queue.map((step) => `${step.section}:${step.line}`)),
+        );
+      })
+      .catch(() => {
+        if (active) onPlayableKeysChange?.(new Set<string>());
+      });
+    return () => {
+      active = false;
+    };
+  }, [
+    language,
+    mode,
+    occurrencePack,
+    occurrencePackId,
+    occurrenceRows,
+    occurrenceSlug,
+    onPlayableKeysChange,
+  ]);
 
   const prepare = useCallback(async (): Promise<TtsPlayer | null> => {
     const generation = ++generationRef.current;
@@ -240,6 +311,10 @@ export default function CueListenBar({
         });
       };
       await player.prepare(timeline, clipsById);
+      // Switching audio language reparses the queue in the new language but
+      // keeps the reader on the same passage/cue position.
+      const resumeStep = Math.max(0, Math.min(stepRef.current, steps.length - 1));
+      if (resumeStep > 0) player.seekToStep(resumeStep);
       player.setPlaybackRate(rateRef.current);
       if ("mediaSession" in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({
@@ -294,9 +369,9 @@ export default function CueListenBar({
 
   const rowToStep = useCallback((rowIndex: number): number => {
     const queue = occurrenceQueueRef.current;
-    if (!queue) return rowIndex;
-    return queue.findIndex((step) => step.rowIndex === rowIndex);
-  }, []);
+    if (queue) return queue.findIndex((step) => step.rowIndex === rowIndex);
+    return mode === "occurrence" ? -1 : rowIndex;
+  }, [mode]);
 
   const controllerRef = useRef<CueAudioController>({
     playRow: async (rowIndex: number) => {
@@ -314,6 +389,31 @@ export default function CueListenBar({
         if (!player) return;
       }
       const step = rowToStep(rowIndex);
+      if (step < 0) return;
+      const count = stepCountRef.current;
+      if (count !== null && step >= count) return;
+      player.seekToStep(step);
+      await player.play().catch(() => undefined);
+    },
+    playKey: async (section: number, line: number) => {
+      useAudioDockStore.getState().reviveSession(sessionIdRef.current);
+      if (!installedRef.current) {
+        const message = "Download this voice pack to play from any line.";
+        if (mountedRef.current) setError(message);
+        patchDock({ error: message });
+        useAudioDockStore.getState().setExpanded(true);
+        return;
+      }
+      let player = playerRef.current;
+      if (!preparedRef.current || !player) {
+        player = await prepareRef.current();
+        if (!player) return;
+      }
+      const queue = occurrenceQueueRef.current;
+      if (!queue) return;
+      const step = queue.findIndex(
+        (entry) => entry.section === section && entry.line === line,
+      );
       if (step < 0) return;
       const count = stepCountRef.current;
       if (count !== null && step >= count) return;
@@ -382,8 +482,7 @@ export default function CueListenBar({
         },
         onLanguageChange: (next) => {
           stop();
-          onActiveStepRef.current?.(-1);
-          setLanguage(next);
+          applyAudioLanguage(next);
         },
         onRateChange: (next) => {
           setRate(next);

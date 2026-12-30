@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { getDb } from "@/lib/db/schema";
 import { DEFAULT_SETTINGS, useSettingsStore } from "@/lib/store/settings";
+import { resolveStoredTheme, systemPrefersDark } from "@/lib/theme/system";
 import type { AppBackupV1 } from "@/types";
 
 export const BackupSchema = z.object({
@@ -10,6 +11,7 @@ export const BackupSchema = z.object({
   settings: z
     .object({
       theme: z.enum(["parchment","vellum","nocturne"]),
+      themePreference: z.enum(["system","parchment","vellum","nocturne"]).optional(),
       languageMode: z.enum(["en","la","parallel"]),
       fontSize: z.number(),
       lineHeight: z.enum(["compact","normal","book","airy"]).catch("normal"),
@@ -44,6 +46,7 @@ export async function exportBackup(): Promise<AppBackupV1> {
   const s = useSettingsStore.getState();
   const settings = {
     theme: s.theme,
+    themePreference: s.themePreference,
     languageMode: s.languageMode,
     fontSize: s.fontSize,
     lineHeight: s.lineHeight,
@@ -128,9 +131,19 @@ export async function importBackup(
   for (const key of Object.keys(data) as (keyof typeof data)[]) {
     await put(key, data[key] as never[]);
   }
+  const importedSettings = parsed.settings as unknown as typeof DEFAULT_SETTINGS;
+  const resolvedTheme = resolveStoredTheme(
+    {
+      theme: importedSettings.theme,
+      themePreference: importedSettings.themePreference,
+    },
+    systemPrefersDark(),
+  );
   useSettingsStore.setState({
     ...DEFAULT_SETTINGS,
-    ...(parsed.settings as unknown as typeof DEFAULT_SETTINGS),
+    ...importedSettings,
+    theme: resolvedTheme.theme,
+    themePreference: resolvedTheme.themePreference,
   });
   return { imported };
 }

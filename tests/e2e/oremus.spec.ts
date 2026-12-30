@@ -9,10 +9,29 @@ test("today dashboard has quick tiles and no dev specimen", async ({ page }) => 
 
 test("theme and language toggle", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("radio", { name: /Parchment/i }).click();
-  await page.getByRole("radio", { name: /Nocturne/i }).click();
+  await expect(
+    page.getByRole("radiogroup", { name: "Theme surface" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("radiogroup", { name: "Language display mode" }),
+  ).toHaveCount(0);
+  await page.getByLabel("Aa reading sheet").first().click();
+  const dialog = page.getByRole("dialog", { name: "Reading" });
+  await dialog.getByRole("button", { name: "parchment" }).click();
+  await dialog.getByRole("button", { name: "nocturne" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "nocturne");
-  await page.getByRole("radio", { name: "Latine" }).click();
+  await expect(
+    page.locator('link[rel="icon"][type="image/svg+xml"]').first(),
+  ).toHaveAttribute("href", /favicon-dark\.svg/);
+  await expect(
+    page.locator('link[rel="apple-touch-icon"]').first(),
+  ).toHaveAttribute("href", /apple-touch-icon-dark\.png/);
+  await dialog.getByRole("button", { name: "Latin", exact: true }).click();
+  await expect(
+    dialog.getByRole("button", { name: "Latin", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel("Close sheet").click();
+  await page.waitForTimeout(350);
 });
 
 test("rosary decade advance and resume after reload", async ({ page }) => {
@@ -73,6 +92,31 @@ test("psalm 50 single default then compare alignment", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.getByText(/In finem\. Psalmus David/)).toBeVisible();
   await expect(page.getByText(/Miserere mei, Deus/)).toBeVisible();
+});
+
+test("bible next chapter updates URL, heading and rendered content", async ({ page }) => {
+  await page.goto("/bible/read?v=DRC&b=PSA&c=50");
+  await expect(page.getByRole("heading", { level: 1, name: "Psalm 50" })).toBeVisible();
+  const reader = page.locator(".scripture-reader");
+  await expect(reader).toHaveAttribute("data-chapter", "50");
+  const before = await reader.innerText();
+  await page.getByLabel("Next chapter 51").click();
+  await expect(page).toHaveURL(/b=PSA&c=51/);
+  await expect(page.getByRole("heading", { level: 1, name: "Psalm 51" })).toBeVisible();
+  await expect(page.locator(".scripture-reader")).toHaveAttribute("data-chapter", "51");
+  await expect(page.locator(".scripture-reader")).not.toHaveText(before);
+});
+
+test("bible translations section starts collapsed, opens and highlights active", async ({ page }) => {
+  await page.goto("/bible");
+  const toggle = page.getByRole("button", { name: /Translations/i });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#bible-translations-panel")).toHaveCSS("opacity", "0");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  const active = page.getByRole("button", { name: /Douay-Rheims/i });
+  await expect(active).toHaveAttribute("aria-pressed", "true");
+  await expect(active).toHaveAttribute("aria-current", "true");
 });
 
 test("main single child after navs", async ({ page }) => {

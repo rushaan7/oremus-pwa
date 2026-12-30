@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ChevronDown,
   ChevronUp,
@@ -15,11 +15,20 @@ import {
 } from "lucide-react";
 import { useAudioDockStore, type DockSession } from "@/lib/tts/dock";
 import type { TtsLanguage, TtsRate } from "@/lib/tts/controller";
+import { useSettingsStore } from "@/lib/store/settings";
 import { cn } from "@/lib/utils/cn";
 
 const RATES: TtsRate[] = [0.85, 1, 1.25];
-const SPRING = { type: "spring" as const, stiffness: 420, damping: 38, mass: 0.82 };
+const SPRING_EXPAND = {
+  type: "spring" as const,
+  stiffness: 380,
+  damping: 34,
+  mass: 0.86,
+};
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const EASE_COLLAPSE = [0.4, 0, 0.2, 1] as const;
+const RING_CIRCUMFERENCE = 2 * Math.PI * 23.5;
+const ORB_ANCHOR = "calc(100% - 42px) calc(100% - 42px)";
 
 function progressRatio(session: DockSession): number | null {
   if (typeof session.progress === "number" && Number.isFinite(session.progress)) {
@@ -33,6 +42,39 @@ function progressRatio(session: DockSession): number | null {
     return Math.max(0, Math.min(1, (session.stepIndex + 1) / session.stepCount));
   }
   return null;
+}
+
+function ProgressRing({ ratio }: { ratio: number | null }) {
+  if (ratio === null) return null;
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 48 48"
+      className="audio-dock__play-ring pointer-events-none absolute -inset-[3px] h-[calc(100%+6px)] w-[calc(100%+6px)]"
+    >
+      <circle
+        cx="24"
+        cy="24"
+        r="23.5"
+        fill="none"
+        stroke="var(--gilt)"
+        strokeOpacity="0.24"
+        strokeWidth="1.2"
+      />
+      <circle
+        cx="24"
+        cy="24"
+        r="23.5"
+        fill="none"
+        stroke="var(--liturgical-active)"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeDasharray={RING_CIRCUMFERENCE}
+        strokeDashoffset={RING_CIRCUMFERENCE * (1 - ratio)}
+        className="audio-dock__play-ring-value"
+      />
+    </svg>
+  );
 }
 
 function PlayGlyph({ playing, preparing }: { playing: boolean; preparing: boolean }) {
@@ -56,6 +98,8 @@ export function AudioDock() {
   const expanded = useAudioDockStore((s) => s.expanded);
   const setExpanded = useAudioDockStore((s) => s.setExpanded);
   const dismissSession = useAudioDockStore((s) => s.dismissSession);
+  const prefersReducedMotion = useReducedMotion();
+  const motionPreference = useSettingsStore((s) => s.motionPreference);
 
   useEffect(() => {
     document.body.classList.toggle("has-audio-dock", Boolean(session));
@@ -68,21 +112,200 @@ export function AudioDock() {
   const dismiss = () => {
     dismissSession(session.id);
   };
+  const instant = Boolean(prefersReducedMotion) || motionPreference === "off";
+  const subtle = motionPreference === "subtle";
+  const expandTransition = instant
+    ? { duration: 0.001 }
+    : subtle
+      ? { duration: 0.18, ease: EASE_OUT }
+      : SPRING_EXPAND;
+  const collapseTransition = instant
+    ? { duration: 0.001 }
+    : { duration: subtle ? 0.15 : 0.24, ease: EASE_COLLAPSE };
 
   return (
-    <div
-      className="pointer-events-none fixed inset-x-3 bottom-[calc(5.1rem_+_env(safe-area-inset-bottom))] z-[46] mx-auto flex max-w-lg justify-center lg:inset-x-auto lg:bottom-6 lg:right-6 lg:mx-0 lg:w-[390px] lg:max-w-none lg:justify-end"
-    >
+    <div className="pointer-events-none fixed bottom-[calc(5.15rem_+_env(safe-area-inset-bottom))] right-3 z-[46] lg:bottom-6 lg:right-6">
       <motion.div
-        layout
         data-testid="listen-bar"
         data-expanded={expanded ? "true" : "false"}
-        transition={SPRING}
-        style={{ willChange: "transform" }}
-        className="audio-dock pointer-events-auto w-full overflow-hidden rounded-[22px]"
+        data-playing={session.isPlaying ? "true" : "false"}
+        className="pointer-events-none relative w-[min(92vw,360px)]"
       >
-        {/* Collapsed mini-player */}
-        <div className="relative flex items-center gap-2.5 px-2.5 py-2">
+        {/* Full play bar — scales outward from / inward into the orb corner */}
+        <motion.div
+          aria-hidden={!expanded}
+          inert={!expanded}
+          data-playing={session.isPlaying ? "true" : "false"}
+          animate={
+            expanded
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0, scale: 0.14 }
+          }
+          initial={false}
+          transition={expanded ? expandTransition : collapseTransition}
+          style={{
+            transformOrigin: ORB_ANCHOR,
+            pointerEvents: expanded ? "auto" : "none",
+            willChange: "transform, opacity",
+          }}
+          className="audio-dock relative w-full overflow-hidden rounded-[26px]"
+        >
+          <div className="audio-dock__halo" aria-hidden="true" />
+
+          <div className="flex items-start justify-between gap-3 px-4 pb-2 pt-3.5">
+            <div className="min-w-0">
+              <p className="eyebrow mb-1 flex items-center gap-2 text-[10px] text-gilt">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "inline-block h-1.5 w-1.5 rounded-full",
+                    session.isPlaying ? "bg-liturgical" : "bg-gilt/60",
+                  )}
+                />
+                Now listening
+              </p>
+              <p className="truncate font-serif text-[18px] font-medium leading-snug text-ink">
+                {session.title}
+              </p>
+              <p className="mt-0.5 text-[11px] text-muted">
+                {session.subtitle ??
+                  (session.installed
+                    ? "Offline audio · verified"
+                    : "Download the voice pack to listen offline")}
+              </p>
+            </div>
+            {session.dismissible !== false ? (
+              <button
+                type="button"
+                aria-label="Close audio player"
+                onClick={dismiss}
+                className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full border border-transparent text-muted hover:border-hairline hover:bg-elevated/70 hover:text-ink"
+              >
+                <X className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+            ) : null}
+          </div>
+
+          {ratio !== null ? (
+            <div className="px-4">
+              <div className="h-[5px] overflow-hidden rounded-full bg-ink/10">
+                <motion.div
+                  className="progress-gilt h-full rounded-full"
+                  initial={false}
+                  animate={{ scaleX: ratio }}
+                  style={{ transformOrigin: "left" }}
+                  transition={{ duration: 0.5, ease: EASE_OUT }}
+                />
+              </div>
+              {typeof session.stepIndex === "number" && session.stepCount ? (
+                <p className="tabular mt-1.5 text-right text-[10px] text-faint">
+                  {Math.min(session.stepIndex + 1, session.stepCount)} / {session.stepCount}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+
+          <div className="mt-2 grid grid-cols-2 gap-3 px-4">
+            <div>
+              <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-faint">
+                Speed
+              </p>
+              <div className="flex gap-1.5" aria-label="Playback speed">
+                {RATES.map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={session.rate === value}
+                    onClick={() => session.onRateChange(value)}
+                    className={cn(
+                      "min-h-[40px] flex-1 rounded-full border text-[12px] tabular-nums transition-all",
+                      session.rate === value
+                        ? "border-liturgical bg-card font-semibold text-ink shadow-[inset_0_0_0_1px_var(--liturgical-active)]"
+                        : "border-hairline bg-page/40 text-muted",
+                    )}
+                  >
+                    {value}×
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-faint">
+                Voice
+              </p>
+              <div className="flex gap-1.5" aria-label="Spoken language">
+                {(["en", "la"] as TtsLanguage[]).map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={session.language === value}
+                    onClick={() => session.onLanguageChange(value)}
+                    className={cn(
+                      "min-h-[40px] flex-1 rounded-full border text-[12px] uppercase tracking-[0.08em] transition-all",
+                      session.language === value
+                        ? "border-liturgical bg-card font-semibold text-ink shadow-[inset_0_0_0_1px_var(--liturgical-active)]"
+                        : "border-hairline bg-page/40 text-muted",
+                    )}
+                  >
+                    {value === "en" ? "EN" : "LA"}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {!session.installed ? (
+            <p className="mt-3 flex items-center gap-1.5 px-4 text-[11px] leading-snug text-muted" role="status">
+              <Volume2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
+              <span>
+                Audio isn’t downloaded yet.{" "}
+                <Link
+                  href={session.offlineAudioHref ?? "/settings/audio"}
+                  className="font-medium text-ink underline decoration-hairline underline-offset-2"
+                >
+                  Open Offline Audio
+                </Link>
+              </span>
+            </p>
+          ) : session.statusText ? (
+            <p className="mt-3 px-4 text-[11px] text-muted" role="status">
+              {session.statusText}
+            </p>
+          ) : null}
+
+          {session.error ? (
+            <p
+              role="alert"
+              className="mx-4 mt-3 rounded-xl border border-rubric/40 bg-rubric/5 px-3 py-2 text-xs leading-relaxed text-rubric"
+            >
+              {session.error}
+            </p>
+          ) : null}
+
+          <div className="flex items-center gap-2 px-4 pb-4 pt-3 pr-[78px]">
+            <button
+              type="button"
+              aria-label="Previous"
+              disabled={!session.onPrevious || session.prevNextDisabled}
+              onClick={session.onPrevious}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page/50 text-ink shadow-[inset_0_1px_0_var(--codex-edge)] disabled:opacity-35"
+            >
+              <SkipBack className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+            <button
+              type="button"
+              aria-label="Next"
+              disabled={!session.onNext || session.prevNextDisabled}
+              onClick={session.onNext}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page/50 text-ink shadow-[inset_0_1px_0_var(--codex-edge)] disabled:opacity-35"
+            >
+              <SkipForward className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+          </div>
+        </motion.div>
+
+        {/* Persistent floating orb + compact expand/collapse affordance */}
+        <div className="pointer-events-auto absolute bottom-3 right-3 z-20 h-[60px] w-[60px]">
           <button
             type="button"
             data-testid={session.toggleTestId ?? "dock-toggle"}
@@ -91,241 +314,36 @@ export function AudioDock() {
             disabled={session.isPreparing}
             onClick={session.onToggle}
             className={cn(
-              "inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-55",
+              "audio-dock__orb inline-flex h-[60px] w-[60px] items-center justify-center rounded-full transition-[transform,background-color,color] active:scale-95 disabled:opacity-55",
               session.isPlaying
-                ? "bg-liturgical text-[#faf8f3] shadow-[0_8px_18px_-10px_var(--liturgical-active)]"
-                : "border border-hairline bg-card text-ink hover:bg-elevated",
+                ? "audio-orb-button"
+                : "border border-hairline bg-card text-ink shadow-[var(--shadow-float),inset_0_1px_0_var(--codex-edge)] hover:bg-elevated",
             )}
           >
+            <ProgressRing ratio={ratio} />
             <PlayGlyph playing={session.isPlaying} preparing={session.isPreparing} />
             <span className="sr-only">{session.toggleLabel}</span>
           </button>
-
           <button
             type="button"
+            data-testid="audio-dock-expand"
             onClick={() => setExpanded(!expanded)}
             aria-expanded={expanded}
             aria-label={expanded ? "Collapse audio player" : "Expand audio player"}
-            className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 rounded-xl px-1 text-left"
+            className="absolute bottom-0 right-[56px] z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full"
           >
-            <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-2">
-                <span className="truncate font-serif text-[15px] font-medium leading-tight text-ink">
-                  {session.title}
-                </span>
-                {session.isPlaying ? (
-                  <span className="audio-bars shrink-0 text-liturgical" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </span>
-                ) : null}
-              </span>
-              <span className="mt-0.5 block truncate text-[11px] text-muted">
-                {session.isPreparing
-                  ? "Preparing audio…"
-                  : session.isPlaying
-                    ? session.statusText ?? "Now playing"
-                    : session.installed
-                      ? session.toggleLabel
-                      : "Audio not downloaded"}
-              </span>
-            </span>
             <span
               aria-hidden="true"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-card text-ink shadow-[0_4px_12px_-6px_rgba(0,0,0,0.45),inset_0_1px_0_var(--codex-edge)]"
             >
               {expanded ? (
-                <ChevronDown className="h-4 w-4" strokeWidth={1.75} />
+                <ChevronDown className="h-3.5 w-3.5" strokeWidth={2} />
               ) : (
-                <ChevronUp className="h-4 w-4" strokeWidth={1.75} />
+                <ChevronUp className="h-3.5 w-3.5" strokeWidth={2} />
               )}
             </span>
           </button>
         </div>
-
-        {/* Thin progress hairline on the collapsed dock */}
-        {ratio !== null ? (
-          <div className="absolute inset-x-3 bottom-0 h-[2px] overflow-hidden rounded-full bg-ink/10" aria-hidden="true">
-            <motion.div
-              className="h-full rounded-full bg-liturgical"
-              initial={false}
-              animate={{ scaleX: ratio }}
-              style={{ transformOrigin: "left" }}
-              transition={{ duration: 0.4, ease: EASE_OUT }}
-            />
-          </div>
-        ) : null}
-
-        {/* Expanded controls */}
-        <AnimatePresence initial={false}>
-          {expanded ? (
-            <motion.div
-              key="dock-expanded"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.34, ease: EASE_OUT }}
-              className="overflow-hidden"
-            >
-              <div className="border-t border-hairline/80 px-4 pb-4 pt-3.5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="truncate font-serif text-[17px] font-medium leading-snug text-ink">
-                      {session.title}
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-muted">
-                      {session.subtitle ??
-                        (session.installed ? "Offline audio · verified" : "Download the voice pack to listen offline")}
-                    </p>
-                  </div>
-                  {session.dismissible !== false ? (
-                    <button
-                      type="button"
-                      aria-label="Close audio player"
-                      onClick={dismiss}
-                      className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full text-muted hover:bg-elevated/70 hover:text-ink"
-                    >
-                      <X className="h-4 w-4" strokeWidth={1.75} />
-                    </button>
-                  ) : null}
-                </div>
-
-                {ratio !== null ? (
-                  <div className="mt-3 space-y-1.5">
-                    <div className="h-1.5 overflow-hidden rounded-full bg-ink/10">
-                      <motion.div
-                        className="h-full rounded-full bg-liturgical"
-                        initial={false}
-                        animate={{ scaleX: ratio }}
-                        style={{ transformOrigin: "left" }}
-                        transition={{ duration: 0.4, ease: EASE_OUT }}
-                      />
-                    </div>
-                    {typeof session.stepIndex === "number" && session.stepCount ? (
-                      <p className="tabular text-right text-[10px] text-faint">
-                        {Math.min(session.stepIndex + 1, session.stepCount)} / {session.stepCount}
-                      </p>
-                    ) : null}
-                  </div>
-                ) : null}
-
-                <div className="mt-3 flex items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    aria-label="Previous"
-                    disabled={!session.onPrevious || session.prevNextDisabled}
-                    onClick={session.onPrevious}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page/60 text-ink disabled:opacity-35"
-                  >
-                    <SkipBack className="h-4 w-4" strokeWidth={1.75} />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={session.toggleLabel}
-                    aria-pressed={session.isPlaying}
-                    disabled={session.isPreparing}
-                    onClick={session.onToggle}
-                    className={cn(
-                      "inline-flex min-h-[52px] min-w-[52px] items-center justify-center rounded-full transition-colors disabled:opacity-55",
-                      session.isPlaying
-                        ? "bg-liturgical text-[#faf8f3] shadow-[0_10px_24px_-12px_var(--liturgical-active)]"
-                        : "border border-hairline bg-card text-ink",
-                    )}
-                  >
-                    <PlayGlyph playing={session.isPlaying} preparing={session.isPreparing} />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next"
-                    disabled={!session.onNext || session.prevNextDisabled}
-                    onClick={session.onNext}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page/60 text-ink disabled:opacity-35"
-                  >
-                    <SkipForward className="h-4 w-4" strokeWidth={1.75} />
-                  </button>
-                </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  <div>
-                    <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-faint">
-                      Speed
-                    </p>
-                    <div className="flex gap-1.5" aria-label="Playback speed">
-                      {RATES.map((value) => (
-                        <button
-                          key={value}
-                          type="button"
-                          aria-pressed={session.rate === value}
-                          onClick={() => session.onRateChange(value)}
-                          className={cn(
-                            "min-h-[40px] flex-1 rounded-full border text-[12px] tabular-nums",
-                            session.rate === value
-                              ? "border-liturgical bg-card font-semibold text-ink"
-                              : "border-hairline bg-page/40 text-muted",
-                          )}
-                        >
-                          {value}×
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-faint">
-                      Voice
-                    </p>
-                    <div className="flex gap-1.5" aria-label="Spoken language">
-                      {(["en", "la"] as TtsLanguage[]).map((value) => (
-                        <button
-                          key={value}
-                          type="button"
-                          aria-pressed={session.language === value}
-                          onClick={() => session.onLanguageChange(value)}
-                          className={cn(
-                            "min-h-[40px] flex-1 rounded-full border text-[12px] uppercase tracking-[0.08em]",
-                            session.language === value
-                              ? "border-liturgical bg-card font-semibold text-ink"
-                              : "border-hairline bg-page/40 text-muted",
-                          )}
-                        >
-                          {value === "en" ? "EN" : "LA"}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {!session.installed ? (
-                  <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] leading-snug text-muted" role="status">
-                    <Volume2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-                    <span>
-                      Audio isn’t downloaded yet.{" "}
-                      <Link
-                        href={session.offlineAudioHref ?? "/settings/audio"}
-                        className="font-medium text-ink underline decoration-hairline underline-offset-2"
-                      >
-                        Open Offline Audio
-                      </Link>
-                    </span>
-                  </p>
-                ) : session.statusText ? (
-                  <p className="mt-3 text-center text-[11px] text-muted" role="status">
-                    {session.statusText}
-                  </p>
-                ) : null}
-
-                {session.error ? (
-                  <p
-                    role="alert"
-                    className="mt-3 rounded-xl border border-rubric/40 bg-rubric/5 px-3 py-2 text-xs leading-relaxed text-rubric"
-                  >
-                    {session.error}
-                  </p>
-                ) : null}
-              </div>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
       </motion.div>
     </div>
   );

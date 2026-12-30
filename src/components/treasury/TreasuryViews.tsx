@@ -3,18 +3,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, Eraser, Pin, PinOff, Volume2 } from "lucide-react";
-import { useSettingsStore } from "@/lib/store/settings";
 import { loadTreasury } from "@/lib/treasury/load";
 import type { TreasuryItem, TreasuryPack } from "@/lib/treasury/schema";
 import { getLiturgicalDay } from "@/lib/liturgy/calendar";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { RubricText } from "@/components/ui/RubricText";
-import {
-  SegmentedToggle,
-  type SegmentedOption,
-} from "@/components/ui/SegmentedToggle";
-import type { LanguageMode } from "@/types";
+import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
 import { resolveSectionLines, type RiteGender } from "@/lib/treasury/gender";
 import { BilingualBlock } from "./BilingualBlock";
 import CueListenBar, {
@@ -30,6 +25,8 @@ export const TREASURY_AUDIO_PACKS: Record<string, string> = {
   rite: "rites",
   "rite-major-exorcism": "exorcism",
 };
+
+const EMPTY_PLAYABLE_LINES: ReadonlySet<number> = new Set();
 
 const CORE_PRAYER_SLUGS = new Set([
   "sign-of-cross",
@@ -73,12 +70,6 @@ function readingHref(ref: string): string {
     : "/bible";
 }
 
-const LANGUAGE_OPTIONS: readonly SegmentedOption<LanguageMode>[] = [
-  { value: "en", label: "English" },
-  { value: "la", label: "Latine" },
-  { value: "parallel", label: "Parallel" },
-];
-
 export const CATEGORY_LABELS: Record<TreasuryItem["category"], string> = {
   essential: "Essential & Daily",
   litany: "Litanies",
@@ -101,19 +92,6 @@ function useTreasury() {
     };
   }, []);
   return pack;
-}
-
-function LanguageBar() {
-  const languageMode = useSettingsStore((s) => s.languageMode);
-  const setLanguageMode = useSettingsStore((s) => s.setLanguageMode);
-  return (
-    <SegmentedToggle
-      label="Language display mode"
-      value={languageMode}
-      options={LANGUAGE_OPTIONS}
-      onChange={setLanguageMode}
-    />
-  );
 }
 
 const PIN_KEY = "oremus_pinned_prayers";
@@ -185,7 +163,7 @@ export function TreasuryIndex({
     >
       <Link href={`${basePath}/${item.slug}`} className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span className="tabular text-[10px] font-semibold tracking-[0.16em] text-faint">
+          <span className="tabular font-serif text-[13px] italic text-gilt">
             {String(position + 1).padStart(2, "0")}
           </span>
           <span className="h-px w-4 bg-hairline" aria-hidden="true" />
@@ -233,7 +211,7 @@ export function TreasuryIndex({
 
   return (
     <div className="space-y-7">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-10">
+      <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8 sm:pb-10 sm:pt-10">
         <svg
           aria-hidden="true"
           viewBox="0 0 200 200"
@@ -243,27 +221,28 @@ export function TreasuryIndex({
           <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" strokeWidth="1" />
           <path d="M100 38v124M68 72h64" stroke="currentColor" strokeWidth="2" fill="none" />
         </svg>
-        <div className="relative flex flex-wrap items-start justify-between gap-6">
-          <div className="max-w-2xl space-y-2.5">
-            <p className="eyebrow text-rubric">
-              {eyebrow ?? "Treasury · Public Domain"}
+        <div className="relative max-w-2xl space-y-2.5">
+          <p className="eyebrow text-rubric">
+            {eyebrow ?? "Treasury · Public Domain"}
+          </p>
+          <h1 className="display-title font-serif text-[clamp(2.4rem,10.5vw,3.6rem)] font-medium text-ink">
+            {titleEn}
+          </h1>
+          <p lang="la" className="font-serif text-lg italic text-muted">
+            {titleLa}
+          </p>
+          {description ? (
+            <p className="max-w-xl pt-1 text-sm leading-relaxed text-muted">
+              {description}
             </p>
-            <h1 className="display-title font-serif text-[2.25rem] font-medium leading-[1.04] text-ink sm:text-5xl">
-              {titleEn}
-            </h1>
-            <p lang="la" className="font-serif text-lg italic text-muted">
-              {titleLa}
-            </p>
-            {description ? (
-              <p className="max-w-xl pt-1 text-sm leading-relaxed text-muted">
-                {description}
-              </p>
-            ) : null}
-          </div>
-          <LanguageBar />
+          ) : null}
         </div>
         <div className="gilt-hairline mt-6" aria-hidden="true" />
-        <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-faint">
+        <p className="mt-3 flex items-center gap-2 text-[10.5px] uppercase tracking-[0.16em] text-faint">
+          <span
+            aria-hidden="true"
+            className="inline-block h-1.5 w-1.5 rounded-full bg-liturgical shadow-[0_0_0_3px_var(--liturgical-soft)]"
+          />
           {pack ? `${items.length} entries` : "Opening the codex…"} · English &amp; Ecclesiastical Latin · Offline
         </p>
       </header>
@@ -280,7 +259,7 @@ export function TreasuryIndex({
               className={cn(
                 "inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-4 text-[13px] transition-all duration-300",
                 active
-                  ? "border-liturgical bg-liturgical-soft font-medium text-ink shadow-[inset_0_0_0_1px_var(--liturgical-active)]"
+                  ? "border-liturgical bg-card font-medium text-ink shadow-[inset_0_1px_0_var(--codex-edge),0_10px_22px_-18px_var(--liturgical-active)]"
                   : "border-hairline bg-page/60 text-muted hover:bg-card hover:text-ink",
               )}
             >
@@ -363,6 +342,42 @@ export function TreasuryDetail({ slug }: { slug: string }) {
   }, [gender, item, personName]);
 
   const activeRow = displayRows.en[activeLine] ?? displayRows.la[activeLine];
+  const occurrence = useMemo(
+    () =>
+      audioPack && item
+        ? { pack: audioPack, slug: item.slug, rows: displayRows }
+        : undefined,
+    [audioPack, displayRows, item],
+  );
+  const isOccurrenceAudio = hasAudio && Boolean(audioPack);
+  const playableKey = item
+    ? `${item.slug}:${gender}:${audioPack ?? ""}`
+    : "";
+  const [playableState, setPlayableState] = useState<{
+    key: string;
+    keys: ReadonlySet<string>;
+  } | null>(null);
+  const handlePlayableKeysChange = useCallback(
+    (keys: ReadonlySet<string> | null) => {
+      setPlayableState(keys ? { key: playableKey, keys } : null);
+    },
+    [playableKey],
+  );
+  const playableBySection = useMemo(() => {
+    if (!playableState || playableState.key !== playableKey) return null;
+    const bySection = new Map<number, Set<number>>();
+    for (const key of playableState.keys) {
+      const separator = key.indexOf(":");
+      if (separator <= 0) continue;
+      const section = Number(key.slice(0, separator));
+      const line = Number(key.slice(separator + 1));
+      if (!Number.isInteger(section) || !Number.isInteger(line)) continue;
+      const lineSet = bySection.get(section) ?? new Set<number>();
+      lineSet.add(line);
+      bySection.set(section, lineSet);
+    }
+    return bySection;
+  }, [playableKey, playableState]);
   const handleController = useCallback((controller: CueAudioController | null) => {
     controllerRef.current = controller;
   }, []);
@@ -375,44 +390,41 @@ export function TreasuryDetail({ slug }: { slug: string }) {
 
   return (
     <div className="space-y-6">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-6 shadow-[var(--shadow-card)] sm:px-8 sm:py-9">
-        <div className="flex flex-wrap items-start justify-between gap-5">
-          <div className="max-w-2xl space-y-2">
-            <Link
-              href={backHref}
-              className="editorial-link inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted hover:text-ink"
-            >
-              ← {backLabel}
-            </Link>
-            <p className="eyebrow text-rubric">
-              {item ? CATEGORY_LABELS[item.category] : "Treasury"}
+      <header className="folio-hero relative px-5 pb-6 pt-6 sm:px-8 sm:pb-9 sm:pt-9">
+        <div className="max-w-2xl space-y-2">
+          <Link
+            href={backHref}
+            className="editorial-link inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted hover:text-ink"
+          >
+            ← {backLabel}
+          </Link>
+          <p className="eyebrow text-rubric">
+            {item ? CATEGORY_LABELS[item.category] : "Treasury"}
+          </p>
+          <h1 className="display-title font-serif text-[clamp(2.25rem,10vw,3rem)] font-medium text-ink">
+            {item?.titleEn ?? "Loading…"}
+          </h1>
+          {item ? (
+            <p lang="la" className="font-serif text-lg italic text-muted">
+              {item.titleLa}
             </p>
-            <h1 className="display-title font-serif text-[2.15rem] font-medium leading-[1.05] text-ink sm:text-[2.8rem]">
-              {item?.titleEn ?? "Loading…"}
-            </h1>
-            {item ? (
-              <p lang="la" className="font-serif text-lg italic text-muted">
-                {item.titleLa}
-              </p>
-            ) : null}
-            {item?.descriptionEn ? (
-              <p className="max-w-2xl pt-1 text-sm leading-relaxed text-muted">
-                {item.descriptionEn}
-              </p>
-            ) : null}
-            {item ? (
-              <div className="flex flex-wrap items-center gap-2 pt-2 text-[11px] text-muted">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-page/60 px-2.5 py-1">
-                  <Volume2 className="h-3 w-3 text-liturgical" strokeWidth={1.75} />
-                  {hasAudio ? "Audio available offline" : "Text only"}
-                </span>
-                <span className="rounded-full border border-hairline bg-page/60 px-2.5 py-1">
-                  {item.sections.length} sections
-                </span>
-              </div>
-            ) : null}
-          </div>
-          <LanguageBar />
+          ) : null}
+          {item?.descriptionEn ? (
+            <p className="max-w-2xl pt-1 text-sm leading-relaxed text-muted">
+              {item.descriptionEn}
+            </p>
+          ) : null}
+          {item ? (
+            <div className="flex flex-wrap items-center gap-2 pt-2 text-[11px] text-muted">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-page/60 px-2.5 py-1">
+                <Volume2 className="h-3 w-3 text-liturgical" strokeWidth={1.75} />
+                {hasAudio ? "Audio available offline" : "Text only"}
+              </span>
+              <span className="rounded-full border border-hairline bg-page/60 px-2.5 py-1">
+                {item.sections.length} sections
+              </span>
+            </div>
+          ) : null}
         </div>
       </header>
 
@@ -500,17 +512,26 @@ export function TreasuryDetail({ slug }: { slug: string }) {
               packIds={{ en: `${audioPack}-en`, la: `${audioPack}-la` }}
               cuePrefix={() => `cue:${audioPack}:${item.slug}-`}
               mode="occurrence"
-              occurrence={{ pack: audioPack, slug: item.slug, rows: displayRows }}
+              occurrence={occurrence}
               title={item.titleEn}
               onActiveStep={setActiveLine}
               onControllerChange={handleController}
+              onPlayableKeysChange={handlePlayableKeysChange}
             />
           ) : null}
 
           {hasAudio ? (
-            <p className="px-1 text-[11px] leading-relaxed text-muted">
-              Tap the play mark beside any line to listen from there. The player
-              can be collapsed into the mini-bar while you read.
+            <p className="flex items-center gap-2.5 px-1 text-[11.5px] leading-relaxed text-muted">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-hairline bg-page/60 text-liturgical"
+              >
+                <Volume2 className="h-3 w-3" strokeWidth={1.75} />
+              </span>
+              <span>
+                Tap the play mark beside any line to listen from there. The player
+                can be collapsed into the mini-bar while you read.
+              </span>
             </p>
           ) : null}
 
@@ -520,7 +541,7 @@ export function TreasuryDetail({ slug }: { slug: string }) {
             const heading = (
               <div className="border-b border-hairline pb-3">
                 <div className="flex items-baseline gap-2.5">
-                  <span className="tabular text-[10px] font-semibold tracking-[0.16em] text-faint">
+                  <span className="tabular font-serif text-[13px] italic text-gilt">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h2 className="font-serif text-xl font-medium text-ink">
@@ -537,20 +558,33 @@ export function TreasuryDetail({ slug }: { slug: string }) {
                 ) : null}
               </div>
             );
+            const sectionPlayable = isOccurrenceAudio
+              ? playableBySection
+                ? (playableBySection.get(i) ?? EMPTY_PLAYABLE_LINES)
+                : null
+              : undefined;
+            const sectionPlayLine = hasAudio
+              ? isOccurrenceAudio
+                ? (lineIndex: number) => {
+                    void controllerRef.current?.playKey?.(i, lineIndex);
+                  }
+                : playLine
+              : undefined;
             const body = (
               <BilingualBlock
                 lines={resolveSectionLines(section, gender, personName)}
                 activeLine={sectionActiveLine}
-                onPlayLine={hasAudio ? playLine : undefined}
+                onPlayLine={sectionPlayLine}
+                playableLines={sectionPlayable}
               />
             );
             return (
-              <PaperCard key={i} padding="lg" className="space-y-5">
+              <PaperCard key={i} padding="lg" className="reading-folio space-y-5">
                 {section.collapsible ? (
                   <details data-optional-section="true" className="group/section">
                     <summary className="font-serif text-xl font-medium text-ink">
                       <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                        <span className="tabular text-[10px] font-semibold tracking-[0.16em] text-faint">
+                        <span className="tabular font-serif text-[13px] italic text-gilt">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span>{section.titleEn}</span>
@@ -664,9 +698,9 @@ export function Examination() {
     });
   return (
     <div className="space-y-6">
-      <header className="space-y-2 rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8">
+      <header className="folio-hero relative space-y-2 px-5 pb-7 pt-7 sm:px-8">
         <p className="eyebrow text-rubric">Confession · Private</p>
-        <h1 className="display-title font-serif text-[2.1rem] font-medium leading-tight text-ink sm:text-4xl">
+        <h1 className="display-title font-serif text-[clamp(2.2rem,9.5vw,2.9rem)] font-medium text-ink">
           Examination of Conscience
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted">
@@ -752,19 +786,18 @@ export function MissalView() {
   const reading = pack?.readingsIndex.find((r) => r.key === readingKey);
   return (
     <div className="space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-4 rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8">
+      <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8">
         <div className="space-y-1.5">
           <p className="eyebrow text-muted">
             Missal Companion · Public Domain
           </p>
-          <h1 className="display-title font-serif text-[2.1rem] font-medium leading-tight text-ink sm:text-4xl">
+          <h1 className="display-title font-serif text-[clamp(2.2rem,9.5vw,3rem)] font-medium text-ink">
             Order of Mass &amp; Readings
           </h1>
           <p lang="la" className="font-serif italic text-muted">
             Ordo Missae · Lectionarium
           </p>
         </div>
-        <LanguageBar />
       </header>
 
       <PaperCard liturgicalRibbon padding="lg" className="space-y-3">

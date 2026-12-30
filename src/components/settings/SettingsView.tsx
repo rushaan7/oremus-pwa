@@ -13,6 +13,7 @@ import {
   type BooleanSettingKey,
 } from "@/lib/store/settings";
 import { THEME_OPTIONS } from "@/lib/theme/tokens";
+import { systemThemeLabel } from "@/lib/theme/system";
 import { cn } from "@/lib/utils/cn";
 import type {
   FontFamilyPreset,
@@ -22,6 +23,7 @@ import type {
 } from "@/types";
 import { Accordion } from "@/components/ui/Accordion";
 import { PaperCard } from "@/components/ui/PaperCard";
+import { ThemeMiniature } from "@/components/ui/ThemeMiniature";
 import { DataPrivacySection } from "./DataPrivacySection";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { RubricText } from "@/components/ui/RubricText";
@@ -43,7 +45,7 @@ const LINE_HEIGHT_OPTIONS: readonly SegmentedOption<LineHeightPreset>[] = [
 ];
 
 const FONT_FAMILY_OPTIONS: readonly SegmentedOption<FontFamilyPreset>[] = [
-  { value: "serif", label: "EB Garamond" },
+  { value: "serif", label: "Crimson Pro" },
   { value: "sans", label: "Inter" },
   { value: "accessible", label: "Hyperlegible" },
 ];
@@ -142,13 +144,22 @@ export function SettingsView() {
 
   const previewEnglish =
     "Glory be to the Father, and to the Son, and to the Holy Ghost.";
+  const themePreference = settings.themePreference ?? "system";
+  const isSystemTheme = themePreference === "system";
+  const systemResolvedLabel = systemThemeLabel(settings.theme);
 
   return (
     <div className="space-y-8">
-      <header className="relative overflow-hidden rounded-[26px] border border-hairline bg-card/70 px-5 py-7 shadow-[var(--shadow-card)] sm:px-8 sm:py-9">
+      <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8 sm:pb-9 sm:pt-9">
         <div className="space-y-2">
-          <p className="eyebrow text-rubric">Preferences &amp; Typography</p>
-          <h1 className="display-title font-serif text-[2.25rem] font-medium leading-[1.04] text-ink sm:text-5xl">
+          <p className="eyebrow flex items-center gap-2 text-rubric">
+            <span
+              aria-hidden="true"
+              className="inline-block h-1.5 w-1.5 rounded-full bg-liturgical shadow-[0_0_0_3px_var(--liturgical-soft)]"
+            />
+            Preferences &amp; Typography
+          </p>
+          <h1 className="display-title font-serif text-[clamp(2.4rem,10.5vw,3.7rem)] font-medium text-ink">
             Settings
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-muted">
@@ -178,8 +189,53 @@ export function SettingsView() {
           aria-label="Theme selection"
           className="grid gap-3 sm:grid-cols-3"
         >
+          <button
+            type="button"
+            role="radio"
+            aria-checked={isSystemTheme}
+            onClick={() => settings.setThemePreference("system")}
+            className={cn(
+              "group flex min-h-[92px] cursor-pointer items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all sm:col-span-3",
+              isSystemTheme
+                ? "border-liturgical bg-page shadow-[0_12px_28px_-22px_var(--liturgical-active),inset_0_1px_0_var(--codex-edge)]"
+                : "border-hairline bg-page/60 hover:bg-page",
+            )}
+          >
+            <span className="flex min-w-0 items-center gap-3.5">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-11 w-[4.5rem] shrink-0 overflow-hidden rounded-full border border-hairline shadow-[inset_0_1px_0_var(--codex-edge)]"
+              >
+                <span
+                  className="h-full w-1/2"
+                  style={{ backgroundColor: APP_CONFIG.themes.parchment.background }}
+                />
+                <span
+                  className="h-full w-1/2"
+                  style={{ backgroundColor: APP_CONFIG.themes.nocturne.background }}
+                />
+              </span>
+              <span className="min-w-0">
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-medium text-ink">System</span>
+                  <span className="rounded-full border border-liturgical/50 bg-liturgical-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink">
+                    System · {systemResolvedLabel}
+                  </span>
+                </span>
+                <span className="mt-1 block text-xs leading-relaxed text-muted">
+                  Auto — follows this device&apos;s Light or Dark appearance.
+                </span>
+              </span>
+            </span>
+            {isSystemTheme ? (
+              <Check
+                className="h-4 w-4 shrink-0 text-liturgical"
+                strokeWidth={2}
+              />
+            ) : null}
+          </button>
           {THEME_OPTIONS.map((option) => {
-            const active = settings.theme === option.id;
+            const active = themePreference === option.id;
             return (
               <button
                 key={option.id}
@@ -188,34 +244,27 @@ export function SettingsView() {
                 aria-checked={active}
                 onClick={() => settings.setTheme(option.id as ThemeMode)}
                 className={cn(
-                  "flex min-h-[78px] cursor-pointer items-center justify-between rounded-2xl border p-4 text-left transition-all",
+                  "group flex min-h-[108px] cursor-pointer flex-col justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all",
                   active
-                    ? "border-liturgical bg-page shadow-[0_10px_28px_-22px_var(--liturgical-active)]"
+                    ? "border-liturgical bg-page shadow-[0_12px_28px_-22px_var(--liturgical-active),inset_0_1px_0_var(--codex-edge)]"
                     : "border-hairline bg-page/60 hover:bg-page",
                 )}
               >
-                <div className="flex items-center gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="theme-swatch h-8 w-8 shrink-0 rounded-md"
-                    style={{
-                      backgroundColor: option.background,
-                      borderColor: option.border,
-                    }}
-                  />
+                <ThemeMiniature theme={option.id} className="h-[48px]" />
+                <div className="flex items-end justify-between gap-2">
                   <div>
                     <p className="text-sm font-medium text-ink">
                       {option.label}
                     </p>
-                    <p className="text-xs text-muted">{option.subtitle}</p>
+                    <p className="mt-0.5 text-[11px] text-muted">{option.subtitle}</p>
                   </div>
+                  {active ? (
+                    <Check
+                      className="mb-0.5 h-4 w-4 shrink-0 text-liturgical"
+                      strokeWidth={2}
+                    />
+                  ) : null}
                 </div>
-                {active ? (
-                  <Check
-                    className="h-4 w-4 shrink-0 text-liturgical"
-                    strokeWidth={2}
-                  />
-                ) : null}
               </button>
             );
           })}
