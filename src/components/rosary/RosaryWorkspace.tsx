@@ -305,6 +305,16 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
             : null;
         const requestedTab = params?.get("tab");
         const startToday = params?.get("start") === "today";
+        const openPocket = params?.get("pocket") === "1";
+        if (params?.has("pocket")) {
+          params.delete("pocket");
+          const remaining = params.toString();
+          window.history.replaceState(
+            window.history.state,
+            "",
+            `${window.location.pathname}${remaining ? `?${remaining}` : ""}${window.location.hash}`,
+          );
+        }
 
         const [latestSession, loadedIntentions, loadedLogs] = await Promise.all([
           getLatestActiveRosarySession(),
@@ -372,6 +382,12 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
             setPocketOpen(true);
           }
         }
+        if (openPocket) {
+          setActiveTab("pray");
+          setPocketOpen(true);
+        }
+      } catch {
+        /* keep local defaults if IndexedDB is unavailable */
       } finally {
         if (active) {
           setDbHydrated(true);
@@ -764,7 +780,25 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
       ) : (
         <div className="space-y-6">
           {/* Chaplet & Mystery Selectors */}
-          <button type="button" onClick={() => setFormatOpen(true)} className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-page px-4 text-sm font-medium text-ink">Format ▾</button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setFormatOpen(true)}
+              className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-page px-4 text-sm font-medium text-ink"
+            >
+              Format ▾
+            </button>
+            <button
+              type="button"
+              data-testid="pocket-mode-launch"
+              onClick={() => setPocketOpen(true)}
+              disabled={Boolean(completedSummary)}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-page px-4 text-sm font-medium text-ink transition-colors hover:border-liturgical hover:bg-card disabled:opacity-45"
+            >
+              <Eye className="h-4 w-4 text-liturgical" strokeWidth={1.5} aria-hidden="true" />
+              <span>Pocket Mode</span>
+            </button>
+          </div>
           <BottomSheet open={formatOpen} onClose={() => setFormatOpen(false)} title="Rosary format">
           <PaperCard padding="sm" className="space-y-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

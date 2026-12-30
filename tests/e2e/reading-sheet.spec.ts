@@ -57,6 +57,9 @@ for (const viewport of [
     const body = page.getByTestId("bottom-sheet-body");
     await expect(dialog).toBeVisible();
     await expect(page.getByTestId("voice-panel")).toBeVisible();
+    await expect(page.getByTestId("bottom-sheet-panel")).toHaveClass(
+      /sheet-panel--open/,
+    );
 
     const sheetBox = await page.getByTestId("bottom-sheet-panel").boundingBox();
     expect(sheetBox).not.toBeNull();
