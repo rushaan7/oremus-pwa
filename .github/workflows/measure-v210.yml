@@ -1,0 +1,61 @@
+name: Measure v2.1.0 guards
+
+on:
+  push:
+    branches:
+      - chore/v210-guards-bundle
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Count manifests and MP3s
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const path = require('path');
+          const dir = 'src/lib/tts';
+          const files = fs.readdirSync(dir).filter((f) => /^manifest.*\.json$/.test(f)).sort();
+          let raw = 0;
+          const uniqueFiles = new Set();
+          for (const file of files) {
+            const manifest = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+            const packs = manifest.packs || { imported: { clips: manifest.clips || {} } };
+            for (const pack of Object.values(packs)) {
+              for (const clip of Object.values(pack.clips || {})) {
+                if (clip && clip.textHash) {
+                  raw++;
+                  if (clip.file) uniqueFiles.add(clip.file);
+                }
+              }
+            }
+          }
+          const physical = [];
+          const walk = (d) => {
+            for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+              const p = path.join(d, entry.name);
+              if (entry.isDirectory()) walk(p);
+              else if (entry.name.endsWith('.mp3')) physical.push(p);
+            }
+          };
+          walk('public/audio/tts');
+          console.log('MANIFEST_AUDIT ' + JSON.stringify({
+            files,
+            manifestCount: files.length,
+            rawEntries: raw,
+            uniqueManifestFiles: uniqueFiles.size,
+            physicalMp3: physical.length,
+          }));
+          JS
+      - run: npm run build
+      - run: npm run bundle:check
