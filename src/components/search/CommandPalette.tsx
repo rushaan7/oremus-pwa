@@ -463,21 +463,17 @@ export function CommandPalette() {
     [results],
   );
 
-  useEffect(() => {
-    if (
-      categoryFilter !== "All" &&
-      !availableCategories.includes(categoryFilter)
-    ) {
-      setCategoryFilter("All");
-    }
-  }, [availableCategories, categoryFilter]);
+  const activeCategory =
+    categoryFilter === "All" || availableCategories.includes(categoryFilter)
+      ? categoryFilter
+      : "All";
 
   const filteredResults = useMemo(
     () =>
-      categoryFilter === "All"
+      activeCategory === "All"
         ? results
-        : results.filter((result) => result.category === categoryFilter),
-    [categoryFilter, results],
+        : results.filter((result) => result.category === activeCategory),
+    [activeCategory, results],
   );
 
   const clampedActiveIndex = Math.min(
@@ -691,7 +687,7 @@ export function CommandPalette() {
                     className="flex flex-wrap gap-1.5 px-2 pb-2.5"
                   >
                     {(["All", ...availableCategories] as const).map((category) => {
-                      const selected = categoryFilter === category;
+                      const selected = activeCategory === category;
                       return (
                         <button
                           key={category}
