@@ -2244,22 +2244,17 @@ body.sheet-open .vesper-mote {
 
 /* Route veil + folio marker --------------------------------------------- */
 .route-stage {
-  animation: oremus-route-in 560ms var(--ease-calm) both;
-  will-change: opacity, transform, filter;
+  /* Release the containing block after arrival; never blur a whole reader. */
+  animation: folio-arrive 420ms var(--ease-calm) backwards;
+  will-change: auto;
 }
 
-@keyframes oremus-route-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.996);
-    filter: blur(5px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
+@keyframes folio-arrive {
+  from { opacity: .48; transform: translate3d(var(--folio-shift, 0px), 6px, 0); }
 }
+
+[data-motion="subtle"] .route-stage { animation-name: folio-fade; }
+@keyframes folio-fade { from { opacity: .75; } }
 
 .route-folio__wash {
   position: absolute;
@@ -2435,4 +2430,76 @@ body.sheet-open .vesper-mote {
 
 [data-motion="off"] .route-stage {
   animation: none;
+}
+
+
+/* Living motion: draw a rule, lift the ink, settle the mark. */
+@keyframes ink-lift {
+  from { opacity: .56; translate: 0 7px; }
+}
+@keyframes rule-open { from { scale: .08 1; opacity: .25; } }
+@keyframes seal-settle {
+  from { scale: .84; }
+  55% { scale: 1.075; }
+  82% { scale: .985; }
+}
+@keyframes bead-wave {
+  from { scale: .65; opacity: .95; }
+  to { scale: 1.65; opacity: 0; }
+}
+@keyframes margin-turn {
+  from { opacity: .5; translate: 10px 0; }
+}
+@keyframes dial-set { from { rotate: -16deg; opacity: .45; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="full"] {
+    & .folio-hero h1, & .pocket-count, & .voice-progress {
+      animation: ink-lift 370ms var(--ease-calm) backwards;
+    }
+    & .folio-hero .gilt-hairline {
+      animation: rule-open 660ms var(--ease-calm) 70ms backwards;
+    }
+    & .liturgical-dial { animation: dial-set 880ms var(--ease-calm); }
+    & .oremus-bottom-dock [aria-current] svg,
+    & [role="switch"][aria-checked="true"],
+    & .scripture-verse[data-selected] sup,
+    & .audio-dock__orb > svg:last-of-type,
+    & .oremus-results [aria-selected="true"] svg {
+      animation: seal-settle 390ms ease-out;
+    }
+    & .verse-arrival { animation: margin-turn 360ms var(--ease-calm) backwards; }
+    & .verse-arrival:nth-child(2) { animation-delay: 30ms; }
+    & .verse-arrival:nth-child(3) { animation-delay: 60ms; }
+    & .verse-arrival:nth-child(4) { animation-delay: 90ms; }
+    & .verse-arrival:nth-child(5) { animation-delay: 120ms; }
+    & [data-active-line] { animation: ink-lift 290ms var(--ease-calm); }
+    & svg circle.oremus-halo { animation: seal-settle 450ms ease-out, oremus-breathe 3s ease-in-out infinite; }
+    & .audio-dock__orb[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border: 1px solid var(--liturgical-active);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: bead-wave 840ms ease-out both;
+    }
+    & .audio-dock__orb { position: relative; }
+    & .oremus-results button > svg, & .search-panel button > svg {
+      transition: translate 220ms var(--ease-calm);
+    }
+    & .oremus-results button:is(:focus-visible, :active) > svg { translate: 3px 0; }
+    @supports (animation-timeline: view()) {
+      & .route-stage .gilt-hairline:not(.folio-hero *) {
+        animation: rule-open linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% cover 22%;
+      }
+      & .route-stage .codex-card > h2 {
+        animation: ink-lift linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% cover 20%;
+      }
+    }
+  }
 }

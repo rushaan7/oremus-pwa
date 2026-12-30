@@ -59,6 +59,20 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
+  const stage = useRef<HTMLDivElement>(null);
+  const previousPath = useRef(pathname);
+  useLayoutEffect(() => {
+    const rank = (path: string) => PRIMARY_NAV_ITEMS.findIndex(({ href }) =>
+      isRouteActive(path, href) || (href === "/more" && isRouteActive(path, "/settings")),
+    );
+    const from = rank(previousPath.current);
+    const to = rank(pathname);
+    const direction = from >= 0 && to >= 0 && from !== to
+      ? Math.sign(to - from)
+      : Math.sign(pathname.split("/").length - previousPath.current.split("/").length);
+    stage.current?.style.setProperty("--folio-shift", `${direction * 12}px`);
+    previousPath.current = pathname;
+  }, [pathname]);
   const router = useRouter();
   const [condensed, setCondensed] = useState(false);
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
@@ -394,6 +408,7 @@ export function AppShell({ children }: AppShellProps) {
         <main id="main-content" tabIndex={-1} className="focus:outline-none">
           <div
             key={pathname}
+            ref={stage}
             className="route-stage mx-auto w-full max-w-5xl px-4 pb-6 pt-3 sm:px-7 lg:px-10 lg:py-10"
           >
             {children}
