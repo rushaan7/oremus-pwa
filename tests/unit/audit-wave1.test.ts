@@ -157,7 +157,7 @@ describe("Wave 1 Office data and engine", () => {
   });
 
   it("uses the Ordinary collect and Matins hymn instead of Advent/Lauds fallbacks", () => {
-    const day = {
+    const day: LiturgicalDayInfo = {
       date: "2026-01-13",
       id: "feria",
       nameEn: "Tuesday of the First Week in Ordinary Time",
@@ -180,7 +180,7 @@ describe("Wave 1 Office data and engine", () => {
       isSunday: false,
       commons: [],
       commemorations: [],
-    } as LiturgicalDayInfo;
+    };
     const options = {
       choirMode: false,
       showPostureCues: false,
