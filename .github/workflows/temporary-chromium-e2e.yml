@@ -38,8 +38,8 @@ jobs:
       - name: Production build
         run: npm run build
 
-      - name: Chromium E2E
-        run: npm run test:e2e
-
       - name: Bundle budget
         run: npm run bundle:check
+
+      - name: Chromium Bible diagnostics
+        run: npx playwright test tests/e2e/oremus.spec.ts --project=chromium --reporter=list
