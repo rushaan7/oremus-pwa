@@ -156,7 +156,6 @@ test("Rosary exposes Pocket Mode directly next to Format at 390x664", async ({
   await expect(format.getByRole("button", { name: /Pocket Mode/ })).toHaveCount(0);
 });
 
-
 test("office day line clears the date selector on phone and desktop", async ({
   page,
 }) => {
