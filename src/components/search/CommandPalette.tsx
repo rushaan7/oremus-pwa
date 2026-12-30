@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "motion/react";
+import MiniSearch from "minisearch";
 import { Search, X } from "lucide-react";
 import { loadTreasury } from "@/lib/treasury/load";
 import { CATEGORY_LABELS } from "@/components/treasury/TreasuryViews";
@@ -37,6 +38,10 @@ interface SearchResult {
   subtitle: string;
   href: string;
   category: SearchCategory;
+}
+
+interface SearchIndex {
+  search: (q: string) => Array<Record<string, unknown>>;
 }
 
 type PalettePhase = "closed" | "pre" | "entering" | "open" | "exiting";
@@ -87,6 +92,160 @@ const QUICK_JUMPS: SearchResult[] = [
 
 const EMPTY_SUGGESTIONS = ["Exorcism", "Psalm 50", "Rosary", "Vespers"];
 
+const BASE_SEARCH_DOCS: SearchDoc[] = [
+  {
+    id: "nav-today",
+    title: "Today",
+    subtitle: "Daily sanctuary",
+    href: "/",
+    body: "today home dashboard",
+    category: "Home",
+  },
+  {
+    id: "nav-rosary",
+    title: "Rosary",
+    subtitle: "Chaplet tracker",
+    href: "/rosary",
+    body: "rosary chaplet mysteries divine mercy seven sorrows",
+    category: "Rosary",
+  },
+  {
+    id: "nav-office",
+    title: "Divine Office",
+    subtitle: "Liturgy of the Hours",
+    href: "/office",
+    body: "office hours lauds vespers compline terce sext none matins invitatory breviary",
+    category: "Office",
+  },
+  {
+    id: "nav-missal",
+    title: "Missal Companion",
+    subtitle: "Order of Mass & readings",
+    href: "/missal",
+    body: "mass missal ordinary readings lectionary gloria sanctus agnus",
+    category: "Missal",
+  },
+  {
+    id: "nav-examination",
+    title: "Examination of Conscience",
+    subtitle: "Private, wipeable",
+    href: "/prayers/examination",
+    body: "examination conscience confession commandments beatitudes",
+    category: "Prayers",
+  },
+];
+
+async function collectSearchDocs(): Promise<SearchDoc[]> {
+  const collected = [...BASE_SEARCH_DOCS];
+  const treasury = await loadTreasury();
+  for (const item of treasury?.items ?? []) {
+    const category: SearchCategory =
+      item.category === "rite"
+        ? "Rites"
+        : item.category === "missal"
+          ? "Missal"
+          : "Prayers";
+    collected.push({
+      id: `treasury-${item.slug}`,
+      title: item.titleEn,
+      subtitle: `${CATEGORY_LABELS[item.category]} · ${item.titleLa}`,
+      href:
+        item.category === "rite"
+          ? `/rites/${item.slug}`
+          : item.category === "missal"
+            ? "/missal"
+            : `/prayers/${item.slug}`,
+      body: [
+        item.titleEn,
+        item.titleLa,
+        item.tags.join(" "),
+        ...item.sections.flatMap((s) => [
+          s.titleEn,
+          ...s.lines.en.slice(0, 4),
+          ...s.lines.la.slice(0, 4),
+        ]),
+      ].join(" "),
+      category,
+    });
+  }
+  try {
+    const res = await fetch("/data/starter/rosary.json");
+    const rosary = (await res.json()) as {
+      sets: Record<
+        string,
+        {
+          title: { en: string; la: string };
+          mysteries: {
+            title: { en: string; la: string };
+            fruit: { en: string; la: string };
+          }[];
+        }
+      >;
+    };
+    for (const set of Object.values(rosary.sets)) {
+      for (const mystery of set.mysteries) {
+        collected.push({
+          id: `mystery-${mystery.title.en}`,
+          title: mystery.title.en,
+          subtitle: `Rosary · ${set.title.en} · Fruit: ${mystery.fruit.en}`,
+          href: "/rosary",
+          body: `${mystery.title.en} ${mystery.title.la} ${mystery.fruit.en} ${mystery.fruit.la} rosary mystery`,
+          category: "Rosary",
+        });
+      }
+    }
+  } catch {
+    /* rosary index optional */
+  }
+  try {
+    const now = new Date();
+    const months = await Promise.all(
+      Array.from({ length: 12 }, (_, m) =>
+        getLiturgicalMonth(now.getFullYear(), m),
+      ),
+    );
+    const seen = new Set<string>();
+    for (const day of months.flat()) {
+      if (day.rank === "WEEKDAY" || seen.has(day.id)) continue;
+      seen.add(day.id);
+      collected.push({
+        id: `feast-${day.id}`,
+        title: day.nameEn,
+        subtitle: `Calendar · ${day.rankNameEn} · ${day.date}`,
+        href: "/office",
+        body: `${day.nameEn} ${day.nameLa} feast calendar ${day.seasonNameEn}`,
+        category: "Calendar",
+      });
+    }
+  } catch {
+    /* calendar index optional */
+  }
+  return collected;
+}
+
+let searchIndexPromise: Promise<SearchIndex> | null = null;
+
+function loadSearchIndex(): Promise<SearchIndex> {
+  if (!searchIndexPromise) {
+    searchIndexPromise = collectSearchDocs().then((docs) => {
+      const mini = new MiniSearch<SearchDoc>({
+        fields: ["title", "subtitle", "body"],
+        storeFields: ["title", "subtitle", "href", "category"],
+        processTerm: (term) => normalizeTerm(term) || null,
+        searchOptions: {
+          boost: { title: 3, subtitle: 2 },
+          prefix: true,
+          fuzzy: 0.2,
+          processTerm: (term: string) => normalizeTerm(term) || null,
+        },
+      });
+      mini.addAll(docs);
+      return mini as unknown as SearchIndex;
+    });
+  }
+  return searchIndexPromise;
+}
+
 function getSearchTiming(
   reducedMotion: boolean,
   motionPreference: string,
@@ -113,7 +272,8 @@ export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [phase, setPhase] = useState<PalettePhase>("closed");
   const [query, setQuery] = useState("");
-  const [docs, setDocs] = useState<SearchDoc[]>([]);
+  const [index, setIndex] = useState<SearchIndex | null>(null);
+  const [corpusReady, setCorpusReady] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [categoryFilter, setCategoryFilter] = useState<SearchCategory | "All">("All");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -132,6 +292,8 @@ export function CommandPalette() {
     : phase === "closed"
       ? "closed"
       : "exiting";
+  const lockActive =
+    displayedPhase === "entering" || displayedPhase === "open";
 
   const closePalette = useCallback(() => {
     setOpen(false);
@@ -234,10 +396,10 @@ export function CommandPalette() {
     return () => window.clearTimeout(timer);
   }, [displayedPhase, timing.exit]);
 
-  // Lock the page scroller while the palette is open (leveraging the same
-  // counter as BottomSheet) so focusing the field never scrolls the reader.
+  // Lock the page scroller once the opening frame is committed (leveraging
+  // the same counter as BottomSheet; deferred so it never stalls the slide).
   useEffect(() => {
-    if (!open) return;
+    if (!lockActive) return;
     document.body.classList.add("sheet-open");
     const main = document.querySelector<HTMLElement>("main");
     const lockCount = Number(document.body.dataset.sheetLockCount ?? "0") + 1;
@@ -263,179 +425,55 @@ export function CommandPalette() {
         document.body.dataset.sheetLockCount = String(nextCount);
       }
     };
-  }, [open]);
+  }, [lockActive]);
 
+  // Focus only after the glide lands so iOS Safari's keyboard reflow never
+  // interrupts the 60fps opening animation.
   useEffect(() => {
-    if (!open) return;
+    if (displayedPhase !== "open") return;
     const frame = requestAnimationFrame(() => {
       inputRef.current?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [open]);
+  }, [displayedPhase]);
 
+  // Pre-warm corpus + static MiniSearch off the tap path (idle, or as soon as
+  // a search trigger receives pointerdown) and memoize the promise module-wide.
   useEffect(() => {
-    if (!open) return;
-    if (docs.length) return;
     let active = true;
-    (async () => {
-      const collected: SearchDoc[] = [
-        {
-          id: "nav-today",
-          title: "Today",
-          subtitle: "Daily sanctuary",
-          href: "/",
-          body: "today home dashboard",
-          category: "Home",
-        },
-        {
-          id: "nav-rosary",
-          title: "Rosary",
-          subtitle: "Chaplet tracker",
-          href: "/rosary",
-          body: "rosary chaplet mysteries divine mercy seven sorrows",
-          category: "Rosary",
-        },
-        {
-          id: "nav-office",
-          title: "Divine Office",
-          subtitle: "Liturgy of the Hours",
-          href: "/office",
-          body: "office hours lauds vespers compline terce sext none matins invitatory breviary",
-          category: "Office",
-        },
-        {
-          id: "nav-missal",
-          title: "Missal Companion",
-          subtitle: "Order of Mass & readings",
-          href: "/missal",
-          body: "mass missal ordinary readings lectionary gloria sanctus agnus",
-          category: "Missal",
-        },
-        {
-          id: "nav-examination",
-          title: "Examination of Conscience",
-          subtitle: "Private, wipeable",
-          href: "/prayers/examination",
-          body: "examination conscience confession commandments beatitudes",
-          category: "Prayers",
-        },
-      ];
-      const treasury = await loadTreasury();
-      for (const item of treasury?.items ?? []) {
-        const category: SearchCategory =
-          item.category === "rite"
-            ? "Rites"
-            : item.category === "missal"
-              ? "Missal"
-              : "Prayers";
-        collected.push({
-          id: `treasury-${item.slug}`,
-          title: item.titleEn,
-          subtitle: `${CATEGORY_LABELS[item.category]} · ${item.titleLa}`,
-          href:
-            item.category === "rite"
-              ? `/rites/${item.slug}`
-              : item.category === "missal"
-                ? "/missal"
-                : `/prayers/${item.slug}`,
-          body: [
-            item.titleEn,
-            item.titleLa,
-            item.tags.join(" "),
-            ...item.sections.flatMap((s) => [
-              s.titleEn,
-              ...s.lines.en.slice(0, 4),
-              ...s.lines.la.slice(0, 4),
-            ]),
-          ].join(" "),
-          category,
+    let idleId: number | null = null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+    const warm = () => {
+      void loadSearchIndex()
+        .then((mini) => {
+          if (!active) return;
+          setIndex(mini);
+          setCorpusReady(true);
+        })
+        .catch(() => {
+          if (active) setCorpusReady(true);
         });
-      }
-      try {
-        const res = await fetch("/data/starter/rosary.json");
-        const rosary = (await res.json()) as {
-          sets: Record<
-            string,
-            {
-              title: { en: string; la: string };
-              mysteries: {
-                title: { en: string; la: string };
-                fruit: { en: string; la: string };
-              }[];
-            }
-          >;
-        };
-        for (const set of Object.values(rosary.sets)) {
-          for (const mystery of set.mysteries) {
-            collected.push({
-              id: `mystery-${mystery.title.en}`,
-              title: mystery.title.en,
-              subtitle: `Rosary · ${set.title.en} · Fruit: ${mystery.fruit.en}`,
-              href: "/rosary",
-              body: `${mystery.title.en} ${mystery.title.la} ${mystery.fruit.en} ${mystery.fruit.la} rosary mystery`,
-              category: "Rosary",
-            });
-          }
-        }
-      } catch {
-        /* rosary index optional */
-      }
-      try {
-        const now = new Date();
-        const months = await Promise.all(
-          Array.from({ length: 12 }, (_, m) =>
-            getLiturgicalMonth(now.getFullYear(), m),
-          ),
-        );
-        const seen = new Set<string>();
-        for (const day of months.flat()) {
-          if (day.rank === "WEEKDAY" || seen.has(day.id)) continue;
-          seen.add(day.id);
-          collected.push({
-            id: `feast-${day.id}`,
-            title: day.nameEn,
-            subtitle: `Calendar · ${day.rankNameEn} · ${day.date}`,
-            href: "/office",
-            body: `${day.nameEn} ${day.nameLa} feast calendar ${day.seasonNameEn}`,
-            category: "Calendar",
-          });
-        }
-      } catch {
-        /* calendar index optional */
-      }
-      if (active) setDocs(collected);
-    })();
+    };
+    const idleWindow = window as unknown as {
+      requestIdleCallback?: (
+        cb: () => void,
+        options?: { timeout: number },
+      ) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof idleWindow.requestIdleCallback === "function") {
+      idleId = idleWindow.requestIdleCallback(warm, { timeout: 800 });
+    } else {
+      timeoutId = setTimeout(warm, 180);
+    }
+    window.addEventListener("oremus:warm-search", warm);
     return () => {
       active = false;
+      if (idleId !== null) idleWindow.cancelIdleCallback?.(idleId);
+      if (timeoutId !== null) clearTimeout(timeoutId);
+      window.removeEventListener("oremus:warm-search", warm);
     };
-  }, [open, docs.length]);
-
-  const [index, setIndex] = useState<{
-    search: (q: string) => Array<Record<string, unknown>>;
-  } | null>(null);
-  useEffect(() => {
-    if (!docs.length) return;
-    let on = true;
-    void import("minisearch").then(({ default: MiniSearch }) => {
-      if (!on) return;
-      const mini = new MiniSearch<SearchDoc>({
-        fields: ["title", "subtitle", "body"],
-        storeFields: ["title", "subtitle", "href", "category"],
-        processTerm: (term) => normalizeTerm(term) || null,
-        searchOptions: {
-          boost: { title: 3, subtitle: 2 },
-          prefix: true,
-          fuzzy: 0.2,
-          processTerm: (term: string) => normalizeTerm(term) || null,
-        },
-      });
-      mini.addAll(docs);
-      setIndex(mini as never);
-    });
-    return () => {
-      on = false;
-    };
-  }, [docs]);
+  }, []);
 
   const results = useMemo<SearchResult[]>(() => {
     const q = query.trim();
@@ -642,11 +680,11 @@ export function CommandPalette() {
                   <Search className="h-4 w-4" strokeWidth={1.6} />
                 </span>
                 <p className="font-serif text-lg text-ink">
-                  {docs.length
+                  {corpusReady
                     ? `No matches for “${trimmedQuery}”`
                     : "Indexing offline library…"}
                 </p>
-                {docs.length ? (
+                {corpusReady ? (
                   <>
                     <p className="max-w-sm text-xs leading-relaxed text-muted">
                       Try a prayer, a rite such as “Exorcism”, a feast, or a

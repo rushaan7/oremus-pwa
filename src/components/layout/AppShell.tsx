@@ -373,6 +373,7 @@ export function AppShell({ children }: AppShellProps) {
             type="button"
             aria-label="Search"
             aria-haspopup="dialog"
+            onPointerDown={() => window.dispatchEvent(new Event("oremus:warm-search"))}
             onClick={() => window.dispatchEvent(new Event("oremus:search"))}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-transparent text-muted hover:bg-elevated/60 hover:text-ink"
           >

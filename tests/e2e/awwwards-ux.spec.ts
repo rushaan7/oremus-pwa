@@ -149,4 +149,31 @@ test("Rosary exposes Pocket Mode directly next to Format at 390x664", async ({
   await expect(pocket).toBeVisible();
   await pocket.getByRole("button", { name: /Exit/ }).click();
   await expect(pocket).toBeHidden();
+
+  await page.getByRole("button", { name: /Format/ }).click();
+  const format = page.getByRole("dialog", { name: "Rosary format" });
+  await expect(format).toBeVisible();
+  await expect(format.getByRole("button", { name: /Pocket Mode/ })).toHaveCount(0);
+});
+
+test("office day line clears the date selector on phone and desktop", async ({
+  page,
+}) => {
+  for (const viewport of [
+    { width: 390, height: 664 },
+    { width: 1024, height: 800 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/office");
+    const date = page.getByLabel("Ordo date picker");
+    await date.fill("2026-12-30");
+    const dayLine = page.getByTestId("office-day-line");
+    await expect(dayLine).toBeVisible();
+    await expect(dayLine).toContainText(/De die 6 infra octavam Nativitatis/i);
+    const lineBox = await dayLine.boundingBox();
+    const controlsBox = await page.getByTestId("office-date-controls").boundingBox();
+    expect(lineBox).not.toBeNull();
+    expect(controlsBox).not.toBeNull();
+    expect(controlsBox!.y - (lineBox!.y + lineBox!.height)).toBeGreaterThanOrEqual(8);
+  }
 });

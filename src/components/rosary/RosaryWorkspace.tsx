@@ -836,16 +836,6 @@ function RosaryWorkspaceReady({ packs }: { packs: StarterPacks }) {
 
                 <button
                   type="button"
-                  onClick={() => { setFormatOpen(false); setPocketOpen(true); }}
-                  disabled={Boolean(completedSummary)}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md border border-hairline bg-page px-3 text-xs font-medium text-ink transition-colors hover:bg-elevated disabled:opacity-45"
-                >
-                  <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  <span>Pocket Mode</span>
-                </button>
-
-                <button
-                  type="button"
                   aria-expanded={optionsOpen}
                   onClick={() => setOptionsOpen((prev) => !prev)}
                   className={cn(

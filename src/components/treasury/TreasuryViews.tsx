@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Check, Eraser, Pin, PinOff, Volume2 } from "lucide-react";
 import { loadTreasury } from "@/lib/treasury/load";
-import type { TreasuryItem, TreasuryPack } from "@/lib/treasury/schema";
+import type { TreasuryItem, TreasuryPack, TreasurySection } from "@/lib/treasury/schema";
 import { getLiturgicalDay } from "@/lib/liturgy/calendar";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { PaperCard } from "@/components/ui/PaperCard";
@@ -310,6 +310,55 @@ export function TreasuryIndex({
   );
 }
 
+export function TreasurySectionCard({
+  section,
+  index,
+  heading,
+  body,
+  open,
+}: {
+  section: TreasurySection;
+  index: number;
+  heading: ReactNode;
+  body: ReactNode;
+  open?: boolean;
+}) {
+  const repeatedOptionalRubric =
+    section.optional && section.rubricEn?.trim().toLowerCase() === "optional";
+  return (
+    <PaperCard padding="lg" className="reading-folio space-y-5">
+      {section.collapsible ? (
+        <details data-optional-section="true" open={open} className="group/section">
+          <summary className="font-serif text-xl font-medium text-ink">
+            <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <span className="tabular font-serif text-[13px] italic text-gilt">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span>{section.titleEn}</span>
+              {section.optional ? (
+                <span className="font-sans text-xs font-normal italic text-muted">
+                  (optional)
+                </span>
+              ) : null}
+            </span>
+          </summary>
+          <div className="mt-4 space-y-4">
+            {section.rubricEn && !repeatedOptionalRubric ? (
+              <RubricText className="block">{section.rubricEn}</RubricText>
+            ) : null}
+            {body}
+          </div>
+        </details>
+      ) : (
+        <>
+          {heading}
+          {body}
+        </>
+      )}
+    </PaperCard>
+  );
+}
+
 export function TreasuryDetail({ slug }: { slug: string }) {
   const [activeLine, setActiveLine] = useState(-1);
   // Ephemeral only: never persisted, put in the URL, or sent anywhere.
@@ -579,34 +628,13 @@ export function TreasuryDetail({ slug }: { slug: string }) {
               />
             );
             return (
-              <PaperCard key={i} padding="lg" className="reading-folio space-y-5">
-                {section.collapsible ? (
-                  <details data-optional-section="true" className="group/section">
-                    <summary className="font-serif text-xl font-medium text-ink">
-                      <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                        <span className="tabular font-serif text-[13px] italic text-gilt">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span>{section.titleEn}</span>
-                        {section.optional ? (
-                          <span className="font-sans text-xs font-normal italic text-muted">
-                            (optional)
-                          </span>
-                        ) : null}
-                      </span>
-                    </summary>
-                    <div className="mt-4 space-y-4">
-                      {heading}
-                      {body}
-                    </div>
-                  </details>
-                ) : (
-                  <>
-                    {heading}
-                    {body}
-                  </>
-                )}
-              </PaperCard>
+              <TreasurySectionCard
+                key={i}
+                section={section}
+                index={i}
+                heading={heading}
+                body={body}
+              />
             );
           })}
         </div>

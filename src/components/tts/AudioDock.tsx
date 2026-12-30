@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -11,9 +11,9 @@ import {
   SkipBack,
   SkipForward,
   Volume2,
-  X,
 } from "lucide-react";
 import { useAudioDockStore, type DockSession } from "@/lib/tts/dock";
+import { DOCK_AUTO_COLLAPSE_MS, DockIdleTimer } from "@/lib/tts/dock-idle";
 import type { TtsLanguage, TtsRate } from "@/lib/tts/controller";
 import { useSettingsStore } from "@/lib/store/settings";
 import { cn } from "@/lib/utils/cn";
@@ -97,21 +97,95 @@ export function AudioDock() {
   const session = useAudioDockStore((s) => s.session);
   const expanded = useAudioDockStore((s) => s.expanded);
   const setExpanded = useAudioDockStore((s) => s.setExpanded);
-  const dismissSession = useAudioDockStore((s) => s.dismissSession);
   const prefersReducedMotion = useReducedMotion();
   const motionPreference = useSettingsStore((s) => s.motionPreference);
+  const dockRef = useRef<HTMLDivElement>(null);
+  const idleTimerRef = useRef<DockIdleTimer | null>(null);
+  const sessionId = session?.id;
+  const sessionPlaying = session?.isPlaying;
+  const sessionLanguage = session?.language;
+  const sessionRate = session?.rate;
 
   useEffect(() => {
     document.body.classList.toggle("has-audio-dock", Boolean(session));
     return () => document.body.classList.remove("has-audio-dock");
   }, [session]);
 
+  useEffect(() => {
+    if (!expanded || !sessionId) return;
+    const el = dockRef.current;
+    if (!el) return;
+    const timer = new DockIdleTimer(DOCK_AUTO_COLLAPSE_MS, () =>
+      setExpanded(false),
+    );
+    idleTimerRef.current = timer;
+    let pointerDown = false;
+    let keyboardFocus = false;
+    const sync = () => {
+      if (pointerDown || keyboardFocus) timer.pause();
+      else timer.reset();
+    };
+    timer.reset();
+    const onPointerDown = () => {
+      keyboardFocus = false;
+      pointerDown = true;
+      timer.pause();
+    };
+    const onPointerUp = () => {
+      if (!pointerDown) return;
+      pointerDown = false;
+      sync();
+    };
+    const onKeyDown = () => {
+      keyboardFocus = true;
+      timer.pause();
+    };
+    const onFocusIn = () => {
+      if (keyboardFocus) timer.pause();
+      else timer.reset();
+    };
+    const onFocusOut = (event: FocusEvent) => {
+      if (event.relatedTarget instanceof Node && el.contains(event.relatedTarget)) {
+        return;
+      }
+      keyboardFocus = false;
+      sync();
+    };
+    const onInteract = () => {
+      if (pointerDown || keyboardFocus) timer.pause();
+      else timer.reset();
+    };
+    el.addEventListener("pointerdown", onPointerDown);
+    el.addEventListener("click", onInteract);
+    el.addEventListener("input", onInteract);
+    el.addEventListener("keydown", onKeyDown);
+    el.addEventListener("focusin", onFocusIn);
+    el.addEventListener("focusout", onFocusOut);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+    return () => {
+      timer.cancel();
+      if (idleTimerRef.current === timer) idleTimerRef.current = null;
+      el.removeEventListener("pointerdown", onPointerDown);
+      el.removeEventListener("click", onInteract);
+      el.removeEventListener("input", onInteract);
+      el.removeEventListener("keydown", onKeyDown);
+      el.removeEventListener("focusin", onFocusIn);
+      el.removeEventListener("focusout", onFocusOut);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+    };
+  }, [expanded, sessionId, setExpanded]);
+
+  // Play/pause, voice and rate changes count as dock activity.
+  useEffect(() => {
+    if (!expanded) return;
+    idleTimerRef.current?.reset();
+  }, [expanded, sessionLanguage, sessionPlaying, sessionRate]);
+
   if (!session) return null;
 
   const ratio = progressRatio(session);
-  const dismiss = () => {
-    dismissSession(session.id);
-  };
   const instant = Boolean(prefersReducedMotion) || motionPreference === "off";
   const subtle = motionPreference === "subtle";
   const expandTransition = instant
@@ -124,7 +198,10 @@ export function AudioDock() {
     : { duration: subtle ? 0.15 : 0.24, ease: EASE_COLLAPSE };
 
   return (
-    <div className="pointer-events-none fixed bottom-[calc(5.15rem_+_env(safe-area-inset-bottom))] right-3 z-[46] lg:bottom-6 lg:right-6">
+    <div
+      ref={dockRef}
+      className="pointer-events-none fixed bottom-[calc(5.15rem_+_env(safe-area-inset-bottom))] right-3 z-[46] lg:bottom-6 lg:right-6"
+    >
       <motion.div
         data-testid="listen-bar"
         data-expanded={expanded ? "true" : "false"}
@@ -174,16 +251,6 @@ export function AudioDock() {
                     : "Download the voice pack to listen offline")}
               </p>
             </div>
-            {session.dismissible !== false ? (
-              <button
-                type="button"
-                aria-label="Close audio player"
-                onClick={dismiss}
-                className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full border border-transparent text-muted hover:border-hairline hover:bg-elevated/70 hover:text-ink"
-              >
-                <X className="h-4 w-4" strokeWidth={1.75} />
-              </button>
-            ) : null}
           </div>
 
           {ratio !== null ? (
