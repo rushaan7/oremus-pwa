@@ -170,8 +170,8 @@ export default function MorePage() {
             More &amp; Library
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-muted">
-            Every Oremus module, offline-first and public domain — from the
-            Divine Office to the Rituale Romanum.
+            Every Oremus module, offline-first. Public-domain and licensed status
+            varies by corpus; pending audit items are tracked in Legal &amp; Sources.
           </p>
         </div>
       </header>
@@ -315,7 +315,7 @@ export default function MorePage() {
       <PaperCard padding="md" className="space-y-2">
         <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
           <ShieldCheck className="h-4 w-4 text-liturgical" strokeWidth={1.5} />
-          <span>Public-Domain Compliance</span>
+          <span>Source &amp; License Status</span>
         </div>
         <p className="text-sm font-medium text-ink">
           {APP_CONFIG.attribution.licenseBadge}

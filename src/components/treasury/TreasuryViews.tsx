@@ -53,7 +53,7 @@ import { hebrewToVulgate } from "@/lib/bible/psalm-bridge";
 import { getMissalReadingKey } from "@/lib/treasury/readings";
 import { cn } from "@/lib/utils/cn";
 
-function readingHref(ref: string): string {
+export function readingHref(ref: string): string {
   const psalm = ref.match(/^Psalm\s+(\d+)$/);
   // Lectionary psalms use Hebrew numbering; DRC uses Vulgate numbering.
   if (psalm) {
@@ -223,7 +223,7 @@ export function TreasuryIndex({
         </svg>
         <div className="relative max-w-2xl space-y-2.5">
           <p className="eyebrow text-rubric">
-            {eyebrow ?? "Treasury · Public Domain"}
+            {eyebrow ?? "Treasury · Traditional texts"}
           </p>
           <h1 className="display-title font-serif text-[clamp(2.4rem,10.5vw,3.6rem)] font-medium text-ink">
             {titleEn}
@@ -817,7 +817,7 @@ export function MissalView() {
       <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8">
         <div className="space-y-1.5">
           <p className="eyebrow text-muted">
-            Missal Companion · Public Domain
+            Missal Companion · Traditional texts
           </p>
           <h1 className="display-title font-serif text-[clamp(2.2rem,9.5vw,3rem)] font-medium text-ink">
             Order of Mass &amp; Readings
@@ -836,8 +836,11 @@ export function MissalView() {
           {todayLabel ?? "Today"} — lectionary reference index. Texts resolve
           against your chosen public-domain Bible translation in the Bible
           reader.
-          {!isSunday && readingKey.endsWith("-sunday")
-            ? ` ${reading?.labelEn ?? "Sunday"} readings shown — the weekday table for today is not yet indexed.`
+          {!isSunday &&
+          (readingKey.endsWith("-sunday") || readingKey === "not-indexed")
+            ? readingKey === "not-indexed"
+              ? " Today's reading references are not indexed yet; use your Missal or lectionary."
+              : ` ${reading?.labelEn ?? "Sunday"} readings shown — the weekday table for today is not yet indexed.`
             : ""}
         </p>
         <label className="flex min-h-[44px] flex-wrap items-center gap-2 text-sm text-ink">

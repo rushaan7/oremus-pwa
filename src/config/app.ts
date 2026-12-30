@@ -155,9 +155,9 @@ export const APP_CONFIG = {
   } satisfies Record<LiturgicalColor, LiturgicalColorToken>,
   attribution: {
     licenseBadge:
-      "Public Domain · Traditional Roman Rite / Douay-Rheims & Clementine Vulgate",
+      "Traditional Roman Rite · Douay-Rheims & Clementine Vulgate · mixed provenance",
     complianceNote:
-      "Strict public-domain & open-source architecture — no copyrighted ICEL, Revised Grail, NABRE, RSV-2CE, NRSV, NIV, ESV, or Nova Vulgata texts bundled.",
+      "Public-domain and open-source sources with documented exceptions pending Wave 2: an ICEL 2011 Nicene Creed, an alternate modern Act of Contrition, Divine Mercy provenance, and Office English Psalter provenance remain under review. No Revised Grail, NABRE, RSV-2CE, NRSV, NIV, ESV, or Nova Vulgata texts are currently bundled; see docs/LEGAL.md.",
     privacyNote:
       "100% local-first. Zero accounts, zero tracking cookies, zero required API keys.",
   },

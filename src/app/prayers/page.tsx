@@ -15,7 +15,7 @@ export default function PrayersPage() {
         titleEn="Treasury of Prayers"
         titleLa="Thesaurus Precum"
         basePath="/prayers"
-        eyebrow="Thesaurus Precum · Public Domain"
+        eyebrow="Thesaurus Precum · traditional texts"
         description="Essential daily prayers, litanies, Eucharistic devotions, the Stations of the Cross, and confession aids — with line-by-line offline audio."
       />
       <Link

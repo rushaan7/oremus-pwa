@@ -629,7 +629,7 @@
  "citation": "Luke 23:46 (DRC)",
  "bibleRef": "LUK.23.46",
  "text": {
- "en": "And Jesus crying with a loud voice, said: Father, into thy hands I commend my spirit. And saying this, he gave up the ghost.",
+ "en": "And Jesus crying out with a loud voice, said: Father, into thy hands I commend my spirit. And saying this, he gave up the ghost.",
  "la": "Et clamans voce magna Iesus ait: Pater, in manus tuas commendo spiritum meum. Et haec dicens, expiravit.",
  "laAccented": "Et clamans voce magna Iesus ait: Pater, in manus tuas comméndo spíritum meum. Et hæc dicens, expirávit."
  }
@@ -643,7 +643,7 @@
  { "bead": 6, "citation": "John 19:26", "bibleRef": "JHN.19.26" },
  { "bead": 7, "citation": "John 19:27", "bibleRef": "JHN.19.27" },
  { "bead": 8, "citation": "John 19:30", "bibleRef": "JHN.19.30" },
- { "bead": 9, "citation": "Luke 23:46", "bibleRef": "LUK.23.46", "text": { "en": "And Jesus crying with a loud voice, said: Father, into thy hands I commend my spirit. And saying this, he gave up the ghost.", "la": "Et clamans voce magna Iesus ait: Pater, in manus tuas commendo spiritum meum. Et haec dicens, expiravit.", "laAccented": "Et clamans voce magna Iesus ait: Pater, in manus tuas comméndo spíritum meum. Et hæc dicens, expirávit." } },
+ { "bead": 9, "citation": "Luke 23:46", "bibleRef": "LUK.23.46", "text": { "en": "And Jesus crying out with a loud voice, said: Father, into thy hands I commend my spirit. And saying this, he gave up the ghost.", "la": "Et clamans voce magna Iesus ait: Pater, in manus tuas commendo spiritum meum. Et haec dicens, expiravit.", "laAccented": "Et clamans voce magna Iesus ait: Pater, in manus tuas comméndo spíritum meum. Et hæc dicens, expirávit." } },
  { "bead": 10, "citation": "John 19:34", "bibleRef": "JHN.19.34" }
  ]
  }
