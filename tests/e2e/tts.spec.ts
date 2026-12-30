@@ -607,6 +607,21 @@ test("rites detail shows the listen bar", async ({ page }) => {
   }
 });
 
+test("audio dock has no close button and auto-collapses after inactivity", async ({
+  page,
+}) => {
+  test.setTimeout(30_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/rites/table-blessings");
+  const dock = page.getByTestId("listen-bar");
+  await expect(dock).toBeVisible();
+  await page.getByTestId("audio-dock-expand").click();
+  await expect(dock).toHaveAttribute("data-expanded", "true");
+  await expect(page.getByRole("button", { name: "Close audio player" })).toHaveCount(0);
+  await page.waitForTimeout(8300);
+  await expect(dock).toHaveAttribute("data-expanded", "false");
+});
+
 test("exorcism detail exposes gender, name, optional Step 6, and a narrow Listen bar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/rites/rite-major-exorcism");

@@ -18,6 +18,7 @@ import {
   HardDrive,
   Link2,
   RotateCcw,
+  SlidersHorizontal,
   StickyNote,
   Trash2,
 } from "lucide-react";
@@ -558,7 +559,7 @@ const TONES: { tone: HighlightTone; label: string; className: string }[] = [
 ];
 
 /**
- * The Bible reader's own Aa sheet lives in its own component so opening it
+ * The Bible reader's own view sheet lives in its own component so opening it
  * only re-renders this small control surface, never the chapter's verse list.
  */
 function BibleOptionsSheet({
@@ -590,16 +591,17 @@ function BibleOptionsSheet({
     <>
       <button
         type="button"
-        aria-label="Reading options"
+        aria-label="Bible reading options"
         onClick={() => setOpen(true)}
-        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-hairline bg-page font-serif text-sm text-ink hover:bg-elevated"
+        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-hairline bg-page px-3 text-xs font-medium text-ink hover:bg-elevated"
       >
-        Aa
+        <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+        <span>View</span>
       </button>
       <BottomSheet
         open={open}
         onClose={() => setOpen(false)}
-        title="Reading options"
+        title="Bible reading options"
       >
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex min-h-[44px] w-full min-w-0 max-w-full items-center gap-2 text-sm text-muted sm:w-auto">

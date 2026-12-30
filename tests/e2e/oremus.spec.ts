@@ -53,8 +53,12 @@ test("bible parallel reader and version switch", async ({ page }) => {
   await page.goto("/bible/DRC/PSA/50");
   await expect(page.getByText("Psalm 50")).toBeVisible();
   await expect(page.getByText(/Vulgate Ps 50 = Hebrew Ps 51/)).toBeVisible();
-  await page.getByRole("button", { name: "Reading options" }).click({ force: true });
-  const options = page.getByRole("dialog", { name: "Reading options" });
+  await expect(page.getByRole("button", { name: "Aa reading sheet" })).toHaveCount(1);
+  await expect(
+    page.getByRole("button", { name: "Bible reading options" }),
+  ).toContainText("View");
+  await page.getByRole("button", { name: "Bible reading options" }).click({ force: true });
+  const options = page.getByRole("dialog", { name: "Bible reading options" });
   await expect(options).toBeVisible();
   await expect(page.getByTestId("bottom-sheet-panel")).toHaveClass(
     /sheet-panel--open/,
@@ -95,8 +99,8 @@ test("psalm 50 single default then compare alignment", async ({ page }) => {
   await expect(page.getByText(/Unto the end, a psalm of David/)).toBeVisible();
   // Single mode default: no Latin parallel line yet
   await expect(page.getByText(/In finem\. Psalmus David/)).toHaveCount(0);
-  await page.getByRole("button", { name: "Reading options" }).click({ force: true });
-  const options = page.getByRole("dialog", { name: "Reading options" });
+  await page.getByRole("button", { name: "Bible reading options" }).click({ force: true });
+  const options = page.getByRole("dialog", { name: "Bible reading options" });
   await expect(options).toBeVisible();
   await expect(page.getByTestId("bottom-sheet-panel")).toHaveClass(
     /sheet-panel--open/,

@@ -2086,12 +2086,22 @@ details[data-optional-section][open] > summary::after {
 }
 
 .jump-current {
-  background:
-    linear-gradient(155deg, color-mix(in srgb, var(--surface-glass) 88%, white 12%), var(--surface-glass));
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  backdrop-filter: blur(24px) saturate(1.3);
+  background: var(--bg-card);
   border: 1px solid color-mix(in srgb, var(--border-hairline) 84%, transparent);
-  box-shadow: var(--shadow-float), inset 0 1px 0 color-mix(in srgb, white 28%, transparent);
+  box-shadow: var(--shadow-float), inset 0 1px 0 var(--codex-edge);
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 200ms var(--ease-calm),
+    transform 200ms var(--ease-calm);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.jump-current.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
 }
 
 .jump-current__orb {
@@ -2117,6 +2127,25 @@ details[data-optional-section][open] > summary::after {
 [data-motion="off"] .jump-current__orb svg,
 [data-motion="subtle"] .jump-current__orb svg {
   animation: none;
+}
+
+[data-motion="off"] .jump-current {
+  transition: none;
+  transform: none;
+  will-change: auto;
+}
+
+[data-motion="subtle"] .jump-current {
+  transition-duration: 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jump-current,
+  .jump-current.is-visible {
+    transition: none;
+    transform: none;
+    will-change: auto;
+  }
 }
 
 /* Shared sheet scrim: a theme-matched opaque ink veil with NO backdrop-filter.

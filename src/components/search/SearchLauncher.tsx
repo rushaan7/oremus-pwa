@@ -25,6 +25,7 @@ export function SearchLauncher({
       type="button"
       data-testid={testId}
       aria-haspopup="dialog"
+      onPointerDown={() => window.dispatchEvent(new Event("oremus:warm-search"))}
       onClick={() => window.dispatchEvent(new Event("oremus:search"))}
       className={cn(
         "quick-action group flex min-h-[68px] w-full items-center gap-3 rounded-2xl border border-hairline bg-card/85 px-3.5 py-2.5 text-left text-ink shadow-[inset_0_1px_0_var(--codex-edge)]",

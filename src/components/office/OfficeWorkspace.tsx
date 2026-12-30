@@ -386,7 +386,7 @@ export function OfficeWorkspace() {
 
   return (
     <div className="space-y-6">
-      <header className="folio-hero relative px-5 pb-6 pt-6 sm:px-8 sm:pb-8 sm:pt-8">
+      <header className="folio-hero relative space-y-5 px-5 pb-6 pt-6 sm:px-8 sm:pb-8 sm:pt-8">
         <div className="space-y-1.5">
           <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
             <span
@@ -401,7 +401,10 @@ export function OfficeWorkspace() {
             {day ? day.nameEn : "Divine Office"}
           </h1>
           {day ? (
-            <p className="text-sm text-muted">
+            <p
+              data-testid="office-day-line"
+              className="max-w-2xl text-sm leading-relaxed text-muted [overflow-wrap:anywhere]"
+            >
               <span lang="la" className="italic">{day.nameLa}</span> ·{" "}
               {day.rankNameEn}
               {day.isHolyDayOfObligation ? " · Holy Day of Obligation" : ""}
@@ -411,14 +414,17 @@ export function OfficeWorkspace() {
             </p>
           ) : null}
           {day?.commemorations.length ? (
-            <p className="text-xs text-muted">
+            <p className="text-xs leading-relaxed text-muted">
               Commemoration:{" "}
               {day.commemorations.map((c) => c.nameEn).join("; ")}
             </p>
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div
+          data-testid="office-date-controls"
+          className="flex flex-wrap items-center gap-2"
+        >
           <button
             type="button"
             onClick={() => shiftDate(-1)}

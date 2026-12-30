@@ -45,49 +45,7 @@ export interface LiturgicalDayInfo {
   commemorations: { id: string; nameEn: string; nameLa: string; commons: string[] }[];
 }
 
-const COLOR_MAP: Record<string, LiturgicalColor> = {
-  PURPLE: "violet",
-  VIOLET: "violet",
-  WHITE: "white",
-  GREEN: "green",
-  RED: "red",
-  ROSE: "rose",
-  BLACK: "black",
-  GOLD: "white",
-};
-
-const PSALTER_WEEK_MAP: Record<string, 1 | 2 | 3 | 4> = {
-  WEEK_1: 1,
-  WEEK_2: 2,
-  WEEK_3: 3,
-  WEEK_4: 4,
-};
-
-type RomcalDay = {
-  id: string;
-  date: string;
-  name: string;
-  rank: string;
-  rankName: string;
-  precedence: string;
-  seasons: string[];
-  seasonNames: string[];
-  colors: string[];
-  colorNames: string[];
-  commonsDef: unknown[];
-  isHolyDayOfObligation: boolean;
-  isOptional: boolean;
-  calendar: { weekOfSeason: number; dayOfWeek: number };
-  cycles: { psalterWeek: string; sundayCycle: string; weekdayCycle: string };
-};
-
 const yearCache = new Map<number, Promise<Map<string, LiturgicalDayInfo>>>();
-
-function commonsToStrings(commonsDef: unknown[]): string[] {
-  return commonsDef.map((c) =>
-    typeof c === "string" ? c : JSON.stringify(c),
-  );
-}
 
 async function buildYear(year: number): Promise<Map<string, LiturgicalDayInfo>> {
   let data: Record<string, LiturgicalDayInfo>;
