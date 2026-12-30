@@ -54,10 +54,15 @@ test("bible parallel reader and version switch", async ({ page }) => {
   await expect(page.getByText("Psalm 50")).toBeVisible();
   await expect(page.getByText(/Vulgate Ps 50 = Hebrew Ps 51/)).toBeVisible();
   await page.getByRole("button", { name: "Reading options" }).click({ force: true });
-  await page
+  const options = page.getByRole("dialog", { name: "Reading options" });
+  await expect(options).toBeVisible();
+  await expect(page.getByTestId("bottom-sheet-panel")).toHaveClass(
+    /sheet-panel--open/,
+  );
+  await options
     .getByRole("group", { name: "Bible reading mode" })
     .getByLabel("compare")
-    .click({ force: true });
+    .click();
   await page.getByLabel("Parallel version").selectOption("WEBC");
   await expect(page.getByLabel("Parallel version")).toHaveValue("WEBC");
 });
@@ -91,10 +96,15 @@ test("psalm 50 single default then compare alignment", async ({ page }) => {
   // Single mode default: no Latin parallel line yet
   await expect(page.getByText(/In finem\. Psalmus David/)).toHaveCount(0);
   await page.getByRole("button", { name: "Reading options" }).click({ force: true });
-  await page
+  const options = page.getByRole("dialog", { name: "Reading options" });
+  await expect(options).toBeVisible();
+  await expect(page.getByTestId("bottom-sheet-panel")).toHaveClass(
+    /sheet-panel--open/,
+  );
+  await options
     .getByRole("group", { name: "Bible reading mode" })
     .getByLabel("compare")
-    .click({ force: true });
+    .click();
   await page.keyboard.press("Escape");
   await expect(page.getByText(/In finem\. Psalmus David/)).toBeVisible();
   await expect(page.getByText(/Miserere mei, Deus/)).toBeVisible();
