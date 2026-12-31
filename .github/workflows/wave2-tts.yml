@@ -1,13 +1,7 @@
 name: wave2-tts
 
 on:
-  push:
-    branches:
-      - fix/audit-wave2
-    paths:
-      - ".github/workflows/wave2-tts.yml"
-      - "scripts/tts/wave2-build.ts"
-      - "scripts/tts/wave2-apply.ts"
+  workflow_dispatch:
 
 permissions:
   contents: write

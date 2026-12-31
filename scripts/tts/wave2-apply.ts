@@ -125,11 +125,11 @@ const packSpecs: PackSpec[] = [];
 for (const lang of ["en", "la"] as const) {
   const cues: CueSpec[] = [];
   for (const prayer of Object.values<any>(core.prayers ?? {})) {
-    const lines = (prayer.lines ?? []).map((line: any) => line[lang]).filter(Boolean);
+    const lines: string[] = (prayer.lines ?? []).map((line: any) => line[lang]).filter(Boolean);
     if (!lines.length) continue;
-    const parts = lines.map((text: string) => part(lang, text));
+    const parts: Part[] = lines.map((text: string) => part(lang, text));
     cues.push({
-      cue: cueKeyOf("prayer", prayer.id, lang, parts.map((p) => p.hash)),
+      cue: cueKeyOf("prayer", prayer.id, lang, parts.map((p: Part) => p.hash)),
       parts,
     });
   }

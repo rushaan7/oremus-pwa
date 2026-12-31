@@ -16,6 +16,7 @@ const manifests = [
   "manifest-exorcism.json",
 ];
 const existingByLang: Record<"en" | "la", Set<string>> = { en: new Set(), la: new Set() };
+type Lang = "en" | "la";
 for (const name of manifests) {
   const manifest = JSON.parse(readFileSync(`src/lib/tts/${name}`, "utf8"));
   const packs = manifest.packs ?? { imported: { clips: manifest.clips ?? {} } };
@@ -23,7 +24,7 @@ for (const name of manifests) {
     const packLang = pack.language ?? pack.lang ?? (packId.endsWith("-la") ? "la" : packId.endsWith("-en") ? "en" : undefined);
     for (const clip of Object.values<any>(pack.clips ?? {})) {
       const lang = clip.lang ?? packLang;
-      if (clip.textHash && (lang === "la" || lang === "en")) existingByLang[lang].add(clip.textHash);
+      if (clip.textHash && (lang === "la" || lang === "en")) existingByLang[lang as Lang].add(clip.textHash);
     }
   }
 }
