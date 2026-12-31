@@ -1,7 +1,7 @@
 {
   "packId": "treasury-divinum-officium",
   "version": 1,
-  "sourceLicense": "MIT (DivinumOfficium data) · Traditional public-domain English & Latin",
+  "sourceLicense": "MIT (DivinumOfficium data) · Traditional texts; provenance/licensing under audit (see docs/LEGAL.md)",
   "items": [
     {
       "slug": "sign-of-cross",
@@ -4988,7 +4988,7 @@
         {
           "titleEn": "Incipit",
           "titleLa": "Incipit",
-          "rubricEn": "The priest, bowing down at the foot of the altar, makes the Sign of the Cross, from his forehead to his breast, and says: In Masses for the Dead and from Passion Sunday till Holy Saturday exclusively, this psalm is omitted. Then joining his hands before his breast, he begins the Anthem: The priest alternates with the server in reciting this psalm to express his desire, joy and confidence in going to the altar of the Sacrifice. s. 42, 1-5. The priest repeats the Anthem: The priest, signing himself with the Sign of the Cross, says: hen, joining his hands, and humbly bowing down, he says the Confiteor: The priest answers: The server says the Confiteor. Then the priest, with his hands joined, says: Signing himself with the Sign of the Cross, the priest says: Bowing down, he proceeds: First extending, then joining his hands, the priest says audibly: \"Let us pray\". Then ascending to the altar, he says secretly: is hands joined, and bowing down over the altar, the priest says:",
+          "rubricEn": "The priest, bowing down at the foot of the altar, makes the Sign of the Cross, from his forehead to his breast, and says: In Masses for the Dead and from Passion Sunday till Holy Saturday exclusively, this psalm is omitted. Then joining his hands before his breast, he begins the Anthem: The priest alternates with the server in reciting this psalm to express his desire, joy and confidence in going to the altar of the Sacrifice. Ps. 42, 1-5. The priest repeats the Anthem: The priest, signing himself with the Sign of the Cross, says: Then, joining his hands, and humbly bowing down, he says the Confiteor: The priest answers: The server says the Confiteor. Then the priest, with his hands joined, says: Signing himself with the Sign of the Cross, the priest says: Bowing down, he proceeds: First extending, then joining his hands, the priest says audibly: \"Let us pray\". Then ascending to the altar, he says secretly: His hands joined, and bowing down over the altar, the priest says:",
           "lines": {
             "en": [
               "v. In the Name of the Father, and of the Son, + and of the Holy Ghost. Amen.",
@@ -5131,7 +5131,7 @@
         {
           "titleEn": "Evangelium",
           "titleLa": "Evangelium",
-          "rubricEn": "In Solemn Masses the priest blesses the incense, and the deacon, kneeling before the altar with his hands joined, says the Munda cor. Afterwards he takes the book from the altar, and again kneeling down before the priest, asks his blessing, saying: The priest answers: hen, turning back to towards the book, with his hands joined, the priest -- aAt Solemn Masses the deacon -- says: ",
+          "rubricEn": "In Solemn Masses the priest blesses the incense, and the deacon, kneeling before the altar with his hands joined, says the Munda cor. Afterwards he takes the book from the altar, and again kneeling down before the priest, asks his blessing, saying: The priest answers: Then, turning back towards the book, with his hands joined, the priest -- At Solemn Masses the deacon -- says: ",
           "lines": {
             "en": [
               "Cleanse my heart and my lips, O almighty God, who didst cleanse the lips of the prophet Isaias with a burning coal, and vouchsafe, through Thy gracious mercy, so to purify me, that I may worthily announce Thy holy Gospel. Through Christ our Lord. Amen.",
@@ -5144,7 +5144,8 @@
             "la": [
               "v. Munda cor meum ac lábia mea, omnípotens Deus, qui lábia Isaíæ Prophétæ cálculo mundásti igníto: ita me tua grata miseratióne dignáre mundáre, ut sanctum Evangélium tuum digne váleam nuntiáre. Per Christum, Dóminum nostrum. Amen.",
               "D. Jube, domne, benedícere.",
-              "S. Dóminus sit in corde tuo et in lábiis tuis: ut digne et competénter annúnties Evangélium suum: In nómine Patris, et Fílii, + et Spíritus Sancti. Amen.",
+              "S. Dóminus sit in corde tuo et in lábiis tuis: ut digne et competénter annúnties Evangélium suum:",
+              "v. In nómine Patris, et Fílii, + et Spíritus Sancti. Amen.",
               "V. Dóminus vobíscum.",
               "R. Et cum spíritu tuo."
             ]
@@ -5197,14 +5198,16 @@
               "And in the Holy Ghost, the Lord and Giver of Life, proceeding from the Father and the Son. Who together, with the Father and the Son, is adored and glorified: Who spoke by the prophets. And in one, holy, Catholic and Apostolic Church. I confess one baptism for the remission of sins. And I look for the resurrection of the dead. And the life of the world to come. Amen."
             ],
             "la": [
-              "v. Credo in unum Deum, Patrem omnipoténtem, factórem cæli et terræ, visibílium ómnium et invisibílium. Et in unum Dóminum Jesum Christum, Fílium Dei unigénitum. Et ex Patre natum ante ómnia sǽcula. Deum de Deo, Lumen de Lúmine, Deum verum de Deo vero. Génitum, non factum, consubstantiálem Patri: per quem ómnia facta sunt. Qui propter nos hómines et propter nostram salútem descéndit de cælis. (Hic genuflectitur) Et incarnátus est de Spíritu Sancto ex María Vírgine: Et homo factus est. Crucifíxus étiam pro nobis: sub Póntio Piláto passus, et sepúltus est. Et resurréxit tértia die, secúndum Scriptúras. Et ascéndit in cælum: sedet ad déxteram Patris. Et íterum ventúrus est cum glória judicáre vivos et mórtuos: cujus regni non erit finis. Et in Spíritum Sanctum, Dóminum et vivificántem: qui ex Patre Filióque procédit. Qui cum Patre et Fílio simul adorátur et conglorificátur: qui locútus est per Prophétas. Et unam sanctam cathólicam et apostólicam Ecclésiam. Confíteor unum baptísma in remissiónem peccatórum. Et exspécto resurrectiónem mortuórum. Et vitam ventúri sæculi. Amen."
+              "v. Credo in unum Deum, Patrem omnipoténtem, factórem cæli et terræ, visibílium ómnium et invisibílium.",
+              "Et in unum Dóminum Jesum Christum, Fílium Dei unigénitum. Et ex Patre natum ante ómnia sǽcula. Deum de Deo, Lumen de Lúmine, Deum verum de Deo vero. Génitum, non factum, consubstantiálem Patri: per quem ómnia facta sunt. Qui propter nos hómines et propter nostram salútem descéndit de cælis. (Hic genuflectitur) Et incarnátus est de Spíritu Sancto ex María Vírgine: Et homo factus est. Crucifíxus étiam pro nobis: sub Póntio Piláto passus, et sepúltus est. Et resurréxit tértia die, secúndum Scriptúras. Et ascéndit in cælum: sedet ad déxteram Patris. Et íterum ventúrus est cum glória judicáre vivos et mórtuos: cujus regni non erit finis.",
+              "Et in Spíritum Sanctum, Dóminum et vivificántem: qui ex Patre Filióque procédit. Qui cum Patre et Fílio simul adorátur et conglorificátur: qui locútus est per Prophétas. Et unam sanctam cathólicam et apostólicam Ecclésiam. Confíteor unum baptísma in remissiónem peccatórum. Et exspécto resurrectiónem mortuórum. Et vitam ventúri sæculi. Amen."
             ]
           }
         },
         {
           "titleEn": "Offertory",
           "titleLa": "Offertorium",
-          "rubricEn": "The priest kisses the altar, and turning to the people says: After saluting the people once more, the priest enters upon the Sacrifice of the Mass proper and urges the faithful to pray with him. Then the priest reads the Offertory-verse, a short quotation from Holy Scripture which varies with the Mass of each day. This being finished, he offers the bread and wine, which, by virtue of the words of consecration, he is going to change into the adorable Body and Blood of Jesus Christ. He takes the paten with the host and offering it up, says: Making the Sign of the Cross with the paten, he places the host upon the corporal. He pours wine and water into the chalice, blessing the water before it is mixed. He pours a few drops of water into the chalice containing wine, in remembrance of the water and blood which flowed from the side of Jesus when pierced by the soldier's lance. In Masses for the Dead, the foregoing prayer is said, but the water is not blessed. Then the priest takes the chalice, and offers it, saying: The priest makes the Sign of the Cross with the chalice, places it upon the corporal, and covers it with the pall. Then, with his hands joined upon the Altar, and slightly bowing down, he says: aising his eyes towards heaven, extending and then joining his hands, the priest makes the Sign of the Cross over the host and the chalice, while he invokes the Holy Spirit.",
+          "rubricEn": "The priest kisses the altar, and turning to the people says: After saluting the people once more, the priest enters upon the Sacrifice of the Mass proper and urges the faithful to pray with him. Then the priest reads the Offertory-verse, a short quotation from Holy Scripture which varies with the Mass of each day. This being finished, he offers the bread and wine, which, by virtue of the words of consecration, he is going to change into the adorable Body and Blood of Jesus Christ. He takes the paten with the host and offering it up, says: Making the Sign of the Cross with the paten, he places the host upon the corporal. He pours wine and water into the chalice, blessing the water before it is mixed. He pours a few drops of water into the chalice containing wine, in remembrance of the water and blood which flowed from the side of Jesus when pierced by the soldier's lance. In Masses for the Dead, the foregoing prayer is said, but the water is not blessed. Then the priest takes the chalice, and offers it, saying: The priest makes the Sign of the Cross with the chalice, places it upon the corporal, and covers it with the pall. Then, with his hands joined upon the Altar, and slightly bowing down, he says: Raising his eyes towards heaven, extending and then joining his hands, the priest makes the Sign of the Cross over the host and the chalice, while he invokes the Holy Spirit.",
           "lines": {
             "en": [
               "P. The Lord be with you.",
@@ -5231,7 +5234,7 @@
         {
           "titleEn": "Incense",
           "titleLa": "Incensatio",
-          "rubricEn": "At Solemn Masses, the priest now blesses incense, saying the following prayers: Receiving the thurible from the deacon, the priest incenses the bread and the wine, while he says: Then he incenses the altar, saying: s. 140:2-4 iving the censor to the deacon, he says: The priest is then incensed by the deacon, who then incenses the others in order. The priest washes his fingers to symbolize the great purity and inner cleanliness of those who offer or participate in this great Sacrifice. salm 25:6-12 Bowing down before the middle of the alter, the priest, with joined hands, says: The priest kisses the altar and, turning towards the people, extending, then joining his hands, says audibly: The server answers: The priest answers in a low voice: hen, with outstretched hands, he recites the Secret Prayers, not beginning with Oremus. The Secret Prayers vary with the Mass, and are found in the Mass of the Day. These being finished, the priest says or sings: P. World without end. S. Amen. !Secret",
+          "rubricEn": "At Solemn Masses, the priest now blesses incense, saying the following prayers: Receiving the thurible from the deacon, the priest incenses the bread and the wine, while he says: Then he incenses the altar, saying: Ps. 140:2-4 Giving the censer to the deacon, he says: The priest is then incensed by the deacon, who then incenses the others in order. The priest washes his fingers to symbolize the great purity and inner cleanliness of those who offer or participate in this great Sacrifice. Psalm 25:6-12 Bowing down before the middle of the altar, the priest, with joined hands, says: The priest kisses the altar and, turning towards the people, extending, then joining his hands, says audibly: The server answers: The priest answers in a low voice: Then, with outstretched hands, he recites the Secret Prayers, not beginning with Oremus. The Secret Prayers vary with the Mass, and are found in the Mass of the Day. These being finished, the priest says or sings: P. World without end. S. Amen. Secret",
           "lines": {
             "en": [
               "v. May the Lord, by the intercession of blessed Michael the Archangel, who standeth at the right side of the altar of incense, and of all His Elect, vouchsafe to bless + this incense and receive it as an odor of sweetness: through Jesus Christ our Lord. Amen.",
@@ -5243,20 +5246,19 @@
               "v. Receive, O holy Trinity, this oblation which we make to Thee, in memory of the Passion, Resurrection and Ascension of our Lord Jesus Christ, and in honor of Blessed Mary, ever Virgin, blessed John the Baptist, the holy Apostles Peter and Paul, and of all the Saints, that it may avail unto their honor and our salvation, and may they vouchsafe to intercede for us in heaven, whose memory we celebrate on earth. Through the same Christ our Lord. Amen.",
               "P. Brethren, pray that my Sacrifice and yours may be acceptable to God the Father almighty.",
               "S. May the Lord receive the Sacrifice from thy hands, to the praise and glory of His Name, to our benefit and that of all His holy Church.",
-              "P. Amen.",
-              "_"
+              "P. Amen."
             ],
             "la": [
               "v. Per intercessiónem beáti Michaélis Archángeli, stantis a dextris altáris incénsi, et ómnium electórum suórum, incénsum istud dignétur Dóminus bene + dícere, et in odórem suavitátis accípere. Per Christum, Dóminum nostrum. Amen.",
               "v. Incénsum istud a te benedíctum ascéndat ad te, Dómine: et descéndat super nos misericórdia tua.",
-              "v. Dirigátur, Dómine, orátio mea, sicut incénsum, in conspéctu tuo: elevátio mánuum meárum sacrifícium vespertínum. Pone, Dómine, custódiam ori meo, et óstium circumstántiæ lábiis meis: ut non declínet cor meum in verba malítiæ, ad excusándas excusatiónes in peccátis.",
+              "v. Dirigátur, Dómine, orátio mea, sicut incénsum, in conspéctu tuo: elevátio mánuum meárum sacrifícium vespertínum.",
+              "Pone, Dómine, custódiam ori meo, et óstium circumstántiæ lábiis meis: ut non declínet cor meum in verba malítiæ, ad excusándas excusatiónes in peccátis.",
               "v. Accéndat in nobis Dóminus ignem sui amóris, et flammam ætérnæ caritátis. Amen.",
               "v. Lavábo inter innocéntes manus meas: et circúmdabo altáre tuum, Dómine: Ut áudiam vocem laudis, et enárrem univérsa mirabília tua. Dómine, diléxi decórem domus tuæ et locum habitatiónis glóriæ tuæ. Ne perdas cum ímpiis, Deus, ánimam meam, et cum viris sánguinum vitam meam: In quorum mánibus iniquitátes sunt: déxtera eórum repléta est munéribus. Ego autem in innocéntia mea ingréssus sum: rédime me et miserére mei. Pes meus stetit in dirécto: in ecclésiis benedícam te, Dómine.",
               "v. Súscipe, sancta Trínitas, hanc oblatiónem, quam tibi offérimus ob memóriam passiónis, resurrectiónis, et ascensiónis Jesu Christi, Dómini nostri: et in honórem beátæ Maríæ semper Vírginis, et beáti Joannis Baptistæ, et sanctórum Apostolórum Petri et Pauli, et istórum et ómnium Sanctórum: ut illis profíciat ad honórem, nobis autem ad salútem: et illi pro nobis intercédere dignéntur in cælis, quorum memóriam ágimus in terris. Per eúndem Christum, Dóminum nostrum. Amen.",
               "S. Oráte, fratres: ut meum ac vestrum sacrifícium acceptábile fiat apud Deum Patrem omnipoténtem.",
               "M. Suscípiat Dóminus sacrifícium de mánibus tuis (vel meis) ad laudem et glóriam nominis sui, ad utilitátem quoque nostram, totiúsque Ecclésiæ suæ sanctæ.",
-              "S. Amen.",
-              "_"
+              "S. Amen."
             ]
           }
         },
@@ -5288,10 +5290,10 @@
         {
           "titleEn": "Canon",
           "titleLa": "Canon",
-          "rubricEn": "Commemoration of the Living The words of the Consecration of the Host: FOR THIS IS MY BODY. After pronouncing tThe words of the Consecration, the priest, kneeling, adores the Sacred Host; rising, he elevates It. -- Look up at the Sacred Host, with faith, piety, and love, saying: \"My Lord and my God.\" -- and then placing It on the corporal, again adores It. After this he never disjoins his fingers and thumbs, except when he is to take the Host, until after the washing of his fingers. he words of Consecration of the Chalice FOR THIS IS THE CHALICE OF MY BLOOD OF THE NEW AND ETERNAL TESTAMENT, THE MYSTERY OF FAITH; WHICH SHALL BE SHED FOR YOU AND FOR MANY UNTO THE REMISSION OF SINS. fter the elevation of the Chalice, the priest says in a low voice: The priest kneels and adores the Precious Blood; rising, he elevates the Chalice, and setting it down he covers it and adores it again. Bowing down, with his hands joined and placed upon the altar, he says: Commemoration of the Dead ronounces in a somewhat elevated tone of voice, to symbolize an act of public self-humiliation; at the same time he strikes his breast in a token of contrition. e uncovers the Chalice, and genuflects: then taking the Host in his right hand, and holding the Chalice in his left, he signs with the Sign of the Cross three times across the Chalice, saying: eplacing the Host, and covering the Chalice, he kneels down, and rising again, he says (or sings):",
+          "rubricEn": "Commemoration of the Living The words of the Consecration of the Host: FOR THIS IS MY BODY. After pronouncing The words of the Consecration, the priest, kneeling, adores the Sacred Host; rising, he elevates It. -- Look up at the Sacred Host, with faith, piety, and love, saying: \"My Lord and my God.\" -- and then placing It on the corporal, again adores It. After this he never disjoins his fingers and thumbs, except when he is to take the Host, until after the washing of his fingers. The words of Consecration of the Chalice FOR THIS IS THE CHALICE OF MY BLOOD OF THE NEW AND ETERNAL TESTAMENT, THE MYSTERY OF FAITH; WHICH SHALL BE SHED FOR YOU AND FOR MANY UNTO THE REMISSION OF SINS. After the elevation of the Chalice, the priest says in a low voice: The priest kneels and adores the Precious Blood; rising, he elevates the Chalice, and setting it down he covers it and adores it again. Bowing down, with his hands joined and placed upon the altar, he says: Commemoration of the Dead. He pronounces in a somewhat elevated tone of voice, to symbolize an act of public self-humiliation; at the same time he strikes his breast in a token of contrition. He uncovers the Chalice, and genuflects: then taking the Host in his right hand, and holding the Chalice in his left, he signs with the Sign of the Cross three times across the Chalice, saying: Replacing the Host, and covering the Chalice, he kneels down, and rising again, he says (or sings):",
           "lines": {
             "en": [
-              "v. We therefore, humbly pray and beseech Thee, most merciful Father, through Jesus Christ; Thy Son, our Lord, (HHe kisses the altar) that Thou wouldst vouchsafe to accept and bless (He joins his hands and signs the oblation thrice with the Sign of the Cross.) these + gifts, these + presents, these + holy unspotted Sacrifices, (Then extending his hands, he proceeds:) which in the first place we offer Thee for Thy holy Catholic Church to which vouchsafe to grant peace, as also to preserve, unite, and govern it throughout the world, together with Thy servant N.p our Pope, and N.b our Bishop, and all orthodox believers and professors of the Catholic and Apostolic Faith.",
+              "v. We therefore, humbly pray and beseech Thee, most merciful Father, through Jesus Christ; Thy Son, our Lord, (He kisses the altar) that Thou wouldst vouchsafe to accept and bless (He joins his hands and signs the oblation thrice with the Sign of the Cross.) these + gifts, these + presents, these + holy unspotted Sacrifices, (Then extending his hands, he proceeds:) which in the first place we offer Thee for Thy holy Catholic Church to which vouchsafe to grant peace, as also to preserve, unite, and govern it throughout the world, together with Thy servant N. our Pope, and N. our Bishop, and all orthodox believers and professors of the Catholic and Apostolic Faith.",
               "Be mindful, O Lord, of Thy servants and handmaidens, N. and N. (The priest joins his hands and prays silently for those for whom he intends to pray. Then extending his hands, he proceeds:) and of all here present, whose faith and devotion are known unto Thee, for whom we offer, or who offer up to Thee, this sacrifice of praise for themselves, their families and friends, for the redemption of their souls, for the health and salvation they hope for; and who now pay their vows to Thee, the everlasting, living and true God.",
               "and of the blessed Apostles and Martyrs Peter and Paul, Andrew, James, John, Thomas, James, Philip, Bartholomew, Matthew, Simon, and Thaddeus; Linus, Cletus, Clement, Xystus, Cornelius, Cyprian, Lawrence, Chrysogonus, John and Paul, Cosmas and Damian, and of all Thy Saints, through whose merits and prayers, grant that we may in all things be defended by the help of Thy protection. (He joins his hands.) Through the same Christ our Lord. Amen.",
               "(Spreading his hands over the oblation, he says:)",
@@ -5299,16 +5301,16 @@
               "and to dispose our days in Thy peace, preserve us from eternal damnation, and rank us in the number of Thine Elect. (He joins his hands.) Through the same Christ our Lord. Amen.",
               "v. Which oblation do Thou, O God, vouchsafe in all respects, (He signs thrice the oblation with the Sign of the Cross.) to bless, + approve, + ratify, + make worthy and acceptable; (He signs again the Host and chalice with the Sign of the Cross.) that it may be made for us the Body + and Blood + of Thy most beloved Son Jesus Christ our Lord.",
               "v. Who, the day before He suffered, (He takes the host.) took bread into His holy and venerable hands, (He raises his eyes to heaven.) and with His eyes lifted up towards heaven unto Thee, God, His almighty Father, giving thanks to Thee, (He signs the host with the Sign of the Cross) He blessed + it, broke it and gave it to His disciples saying: Take and eat ye all of this,",
-              "",
+              "FOR THIS IS MY BODY.",
               "(Consecration of the Wine Then, uncovering the chalice, the priest says:)",
               "v. In like manner, after He had supped, (He takes the chalice with both his hands.) taking also this excellent chalice into His holy and venerable hands (He takes the chalice in his left hand, and with his right he signs it with the Sign of the Cross.) He blessed + , and gave it to His disciples, saying: Take and drink ye all of this,",
-              "",
+              "FOR THIS IS THE CHALICE OF MY BLOOD OF THE NEW AND ETERNAL TESTAMENT, THE MYSTERY OF FAITH; WHICH SHALL BE SHED FOR YOU AND FOR MANY UNTO THE REMISSION OF SINS.",
               "v. As often as ye do these things, ye shall do them in remembrance of Me.",
               "(With his hands held apart, he then proceeds)",
               "v. Wherefore, O Lord, we Thy servants, as also Thy holy people, calling to mind the blessed Passion of the same Christ, Thy Son, our Lord, and also His Resurrection from the dead and His glorious Ascension into heaven: do offer unto Thy most excellent Majesty of Thine own gifts, bestowed upon us, (He joins his hands and signs thrice the Host and Chalice with the Sign of the Cross.) a pure + Host, a holy + Host, an unspotted + Host, (He signs the Host and the Chalice, with the Sign of the Cross.) the holy + Bread of eternal life, and the Chalice + of everlasting salvation.",
               "(Extending his hands, he proceeds)",
               "v. Upon which vouchsafe to look with a propitious and serene countenance, and to accept them, as Thou wert graciously pleased to accept the gifts of Thy just servant Abel, and the sacrifice of our patriarch Abraham, and that which Thy high priest Melchisedech offered to Thee, a holy sacrifice, an unspotted victim.",
-              "v. We most humbly beseech Thee, almighty God, command these offerings to be borne by the hands of Thy holy Angels to Thine altar on high, in the sight of Thy divine majesty, that as many (HHe kisses the altar.) as shall partake of the most holy (He joins his hand, and signs the Host and the Chalice with the Sign of the Cross.) Body + and Blood + of Thy Son (He signs himself with the Sign of the Cross.) at this altar, may be filled with every heavenly grace and blessing. Through the same Christ our Lord. Amen.",
+              "v. We most humbly beseech Thee, almighty God, command these offerings to be borne by the hands of Thy holy Angels to Thine altar on high, in the sight of Thy divine majesty, that as many (He kisses the altar.) as shall partake of the most holy (He joins his hands, and signs the Host and the Chalice with the Sign of the Cross.) Body + and Blood + of Thy Son (He signs himself with the Sign of the Cross.) at this altar, may be filled with every heavenly grace and blessing. Through the same Christ our Lord. Amen.",
               "v. Remember also, O Lord, Thy servants and handmaids N. and N., who are gone before us with the sign of faith, and rest in the sleep of peace. (He joins his hands and prays for such of the dead as he intends to pray for, then extending his hands he proceeds:) To these, O Lord, and to all that rest in Christ, grant, we beseech Thee, a place of refreshment, light, and peace; (He joins his hands, and bows his head:) Through the same Christ our Lord. Amen.",
               "v. To us also, Thy sinful servants, confiding in the multitude of Thy mercies, vouchsafe to grant some part and fellowship with Thy holy Apostles and Martyrs, with John, Stephen, Matthias, Barnabas, Ignatius, Alexander, Marcellinus, Peter, Felicitas, Perpetua, Agatha, Lucy, Agnes, Cecilia, Anastasia, and with all Thy Saints, into whose company we beseech Thee to admit us, not weighing our merits, but pardoning our offenses. (He joins his hands.) Through Christ our Lord.",
               "v. By Whom, O Lord, Thou dost ever create, (He signs thrice the Host and the Chalice, saying:) sanctify, + quicken, + bless, + and give unto us all these good things.",
@@ -5317,7 +5319,7 @@
               "S. Amen."
             ],
             "la": [
-              "v. Te ígitur, clementíssime Pater, per Jesum Christum, Fílium tuum, Dóminum nostrum, súpplices rogámus, ac pétimus, (osculatur Altare et, junctis manibus ante pectus, dicit:) uti accépta hábeas et benedícas, (Signat ter super Hostiam et Calicem simul, dicens:) hæc + dona, hæc + múnera, hæc + sancta sacrifícia illibáta, (Extensis manibus prosequitur:) in primis, quæ tibi offérimus pro Ecclésia tua sancta cathólica: quam pacificáre, custodíre, adunáre et régere dignéris toto orbe terrárum: una cum fámulo tuo Papa nostro N.p et Antístite nostro N.b et ómnibus orthodóxis, atque cathólicæ et apostólicæ fídei cultóribus.",
+              "v. Te ígitur, clementíssime Pater, per Jesum Christum, Fílium tuum, Dóminum nostrum, súpplices rogámus, ac pétimus, (osculatur Altare et, junctis manibus ante pectus, dicit:) uti accépta hábeas et benedícas, (Signat ter super Hostiam et Calicem simul, dicens:) hæc + dona, hæc + múnera, hæc + sancta sacrifícia illibáta, (Extensis manibus prosequitur:) in primis, quæ tibi offérimus pro Ecclésia tua sancta cathólica: quam pacificáre, custodíre, adunáre et régere dignéris toto orbe terrárum: una cum fámulo tuo Papa nostro N. et Antístite nostro N. et ómnibus orthodóxis, atque cathólicæ et apostólicæ fídei cultóribus.",
               "v. Meménto, Dómine, famulórum famularúmque tuarum N. et N. (Jungit manus, orat aliquantulum pro quibus orare intendit: deinde manibus extensis prosequitur:) et ómnium circumstántium, quorum tibi fides cógnita est et nota devótio, pro quibus tibi offérimus: vel qui tibi ófferunt hoc sacrifícium laudis, pro se suísque ómnibus: pro redemptióne animárum suárum, pro spe salútis et incolumitátis suæ: tibíque reddunt vota sua ætérno Deo, vivo et vero.",
               "et beatórum Apostolórum ac Mártyrum tuórum, Petri et Pauli, Andréæ, Jacóbi, Joánnis, Thomæ, Jacóbi, Philíppi, Bartholomǽi, Matthǽi, Simónis et Thaddǽi: Lini, Cleti, Cleméntis, Xysti, Cornélii, Cypriáni, Lauréntii, Chrysógoni, Joánnis et Pauli, Cosmæ et Damiáni: et ómnium Sanctórum tuórum; quorum méritis precibúsque concédas, ut in ómnibus protectiónis tuæ muniámur auxílio. (Jungit manus) Per eúndem Christum, Dóminum nostrum. Amen.",
               "(Tenens manus expansas super Oblata, dicit:)",
@@ -5325,11 +5327,12 @@
               "quǽsumus, Dómine, ut placátus accípias: diésque nostros in tua pace dispónas, atque ab ætérna damnatióne nos éripi, et in electórum tuórum júbeas grege numerári. (Jungit manus) Per Christum, Dóminum nostrum. Amen.",
               "v. Quam oblatiónem tu, Deus, in ómnibus, quǽsumus, (Signat ter super Oblata,) bene + díctam, adscríp + tam, ra + tam, rationábilem, acceptabilémque fácere dignéris: (Signat semel super Hostiam,) ut nobis Cor + pus, (et semel super Calicem,) et San + guis fiat dilectíssimi Fílii tui, (Jungit manus,) Dómini nostri Jesu Christi.",
               "v. Qui prídie quam paterétur, (Accipit Hostiam,) accépit panem in sanctas ac venerábiles manus suas, (Elevat oculos ad cælum,) et elevátis óculis in cælum ad te Deum, Patrem suum omnipoténtem, (Caput inclinat,) tibi grátias agens, (Signat super Hostiam,) bene + díxit, fregit, dedítque discípulis suis, dicens: Accípite, et manducáte ex hoc omnes.",
-              "",
+              "HOC EST ENIM CORPUS MEUM.",
               "(Tunc, detecto Calice, dicit:)",
               "v. Símili modo postquam cenátum est, (Ambabus manibus accipit Calicem,) accípiens et hunc præclárum Cálicem in sanctas ac venerábiles manus suas: (item Caput inclinat,) item tibi grátias agens, (Sinistra tenens Calicem, dextera signat super eum,) bene + díxit, dedítque discípulis suis, dicens: Accípite, et bíbite ex eo omnes.",
-              "",
+              "HIC EST ENIM CALIX SANGUINIS MEI, NOVI ET AETERNI TESTAMENTI, MYSTERIUM FIDEI, QUI PRO VOBIS ET PRO MULTIS EFFUNDETUR IN REMISSIONEM PECCATORUM.",
               "v. Hæc quotiescúmque fecéritis, in mei memóriam faciétis.",
+              "(Manibus extensis prosequitur:)",
               "v. Unde et mémores, Dómine, nos servi tui, sed et plebs tua sancta, ejúsdem Christi Fílii tui, Dómini nostri, tam beátæ passiónis, nec non et ab ínferis resurrectiónis, sed et in cælos gloriósæ ascensiónis: offérimus præcláræ majestáti tuæ de tuis donis ac datis, (Jungit manus, et signat ter super Hostiam, et Calicem simul, dicens:) Hóstiam + puram, Hóstiam + sanctam, Hóstiam + immaculátam, (Signat semel super Hostiam, dicens:) Panem + sanctum vitæ ætérnæ, (et semel super Calicem, dicens:) et Cálicem + salútis perpétuæ.",
               "(Extensis manibus prosequitur:)",
               "v. Supra quæ propítio ac seréno vultu respícere dignéris: et accépta habére, sicúti accépta habére dignátus es múnera púeri tui justi Abel, et sacrifícium Patriárchæ nostri Abrahæ: et quod tibi óbtulit summus sacérdos tuus Melchísedech, sanctum sacrifícium, immaculátam hóstiam.",
@@ -5346,7 +5349,7 @@
         {
           "titleEn": "Preparation for Communion",
           "titleLa": "Preparatio Communionis",
-          "rubricEn": "Then the priest takes the paten between the first and second finger and says: He places the paten under the Host, uncovers the Chalice, and makes a genuflection; rising, he takes the Host and breaks It in the middle over the Chalice, saying: He puts the Part which is in his right hand upon the paten, and breaks a Particle from the other Part in his left hand, saying: He places the Half which is in his left hand on the paten, and holding the Particle which he broke off in his right hand, and the Chalice in his left, he says: The priest makes the Sign of the Cross with the Particle over the Chalice, saying: He puts the Particle into the Chalice, saying: e covers the Chalice, genuflects and rises; then bowing down and striking his breast thrice, he says: In Masses for the Dead, he says twice, instead of Miserere nobis: have mercy on us. Grant them rest. And lastly: Grant them eternal rest. With his hands joined and resting on the altar, standing inclined, he says the three following prayers: In Solemn Masses the kiss of peace is now given; the Celebrant kisses the altar, then saluting the deacon, says: In Masses of the Dead, the kiss of peace is not given. The priest genuflects, rises and says: lightly inclining, he takes both halves of the Host between the thumb and forefinger of his left hand, and the paten between the same forefinger and the middle one; then striking his breast with his right hand, and raising his voice a little, he says three times devoutly and humbly: then with his right hand, making the Sign of the Cross with the Host over the paten, he says: He then reverently receives both halves of the Host, joins his hands, and meditates a short time. Then he uncovers the Chalice, genuflects, collects whatever fragments may remain on the corporal, and purifies the paten over the Chalice, saying: The priest takes the Chalice and making the Sign of the Cross with it, says: Then he receives all the Precious Blood, together with the Particle. The priest says silently: Then he holds out the Chalice to the server -- in Solemn Masses to the deacon -- who pours wine into it for the first ablution, then the priest proceeds: The priest then washes his fingers and receives the second ablution. Then he covers the chalice and folding the corporal, places it on the chalice, as at the beginning of Mass, and goes to the right side of the altar to say the prayers from the Missal.",
+          "rubricEn": "Then the priest takes the paten between the first and second finger and says: He places the paten under the Host, uncovers the Chalice, and makes a genuflection; rising, he takes the Host and breaks It in the middle over the Chalice, saying: He puts the Part which is in his right hand upon the paten, and breaks a Particle from the other Part in his left hand, saying: He places the Half which is in his left hand on the paten, and holding the Particle which he broke off in his right hand, and the Chalice in his left, he says: The priest makes the Sign of the Cross with the Particle over the Chalice, saying: He puts the Particle into the Chalice, saying: He covers the Chalice, genuflects and rises; then bowing down and striking his breast thrice, he says: In Masses for the Dead, he says twice, instead of Miserere nobis: have mercy on us. Grant them rest. And lastly: Grant them eternal rest. With his hands joined and resting on the altar, standing inclined, he says the three following prayers: In Solemn Masses the kiss of peace is now given; the Celebrant kisses the altar, then saluting the deacon, says: In Masses of the Dead, the kiss of peace is not given. The priest genuflects, rises and says: lightly inclining, he takes both halves of the Host between the thumb and forefinger of his left hand, and the paten between the same forefinger and the middle one; then striking his breast with his right hand, and raising his voice a little, he says three times devoutly and humbly: then with his right hand, making the Sign of the Cross with the Host over the paten, he says: He then reverently receives both halves of the Host, joins his hands, and meditates a short time. Then he uncovers the Chalice, genuflects, collects whatever fragments may remain on the corporal, and purifies the paten over the Chalice, saying: The priest takes the Chalice and making the Sign of the Cross with it, says: Then he receives all the Precious Blood, together with the Particle. The priest says silently: Then he holds out the Chalice to the server -- in Solemn Masses to the deacon -- who pours wine into it for the first ablution, then the priest proceeds: The priest then washes his fingers and receives the second ablution. Then he covers the chalice and folding the corporal, places it on the chalice, as at the beginning of Mass, and goes to the right side of the altar to say the prayers from the Missal.",
           "lines": {
             "en": [
               "v. Let us pray. Instructed by Thy saving precepts, and following Thy divine institution, we are bold to say:",
@@ -5423,7 +5426,7 @@
         {
           "titleEn": "Post Communion",
           "titleLa": "Postcommunio",
-          "rubricEn": "The priest kisses the altar. Then hHe turns to the people, and says or sings:",
+          "rubricEn": "The priest kisses the altar. Then He turns to the people, and says or sings:",
           "lines": {
             "en": [
               "P. The Lord be with you.",
@@ -5444,7 +5447,8 @@
               "P. The Lord be with you.",
               "S. And with thy spirit.",
               "v. May the performance of my homage be pleasing to Thee, O holy Trinity: and grant that the Sacrifice which I, though unworthy, have offered up in the sight of Thy Majesty, may be acceptable to Thee, and through Thy mercy, be a propitiation for me, and for all those for whom I have offered it. Through Christ our Lord. Amen.",
-              "P. May almighty God the Father, Son, + and Holy Ghost, bless you.",
+              "P. May almighty God bless you:",
+              "P. The Father, and the Son, + and the Holy Ghost.",
               "S. Amen.",
               "P. The Lord be with you.",
               "S. And with thy spirit."
@@ -5514,7 +5518,7 @@
       "key": "advent-1-sunday",
       "labelEn": "First Sunday of Advent",
       "firstReading": "Isaiah 63:16-17; 64:1, 3-8",
-      "psalm": "Psalm 79",
+      "psalm": "Psalm 80",
       "secondReading": "1 Corinthians 1:3-9",
       "gospel": "Mark 13:33-37"
     },
@@ -5522,7 +5526,7 @@
       "key": "advent-2-sunday",
       "labelEn": "Second Sunday of Advent",
       "firstReading": "Isaiah 40:1-5, 9-11",
-      "psalm": "Psalm 84",
+      "psalm": "Psalm 85",
       "secondReading": "2 Peter 3:8-14",
       "gospel": "Mark 1:1-8"
     },
@@ -5538,7 +5542,7 @@
       "key": "advent-4-sunday",
       "labelEn": "Fourth Sunday of Advent",
       "firstReading": "2 Samuel 7:1-5, 8-12, 14, 16",
-      "psalm": "Psalm 88",
+      "psalm": "Psalm 89",
       "secondReading": "Romans 16:25-27",
       "gospel": "Luke 1:26-38"
     },
@@ -5602,7 +5606,7 @@
       "key": "christmas-day",
       "labelEn": "Christmas Day",
       "firstReading": "Isaiah 52:7-10",
-      "psalm": "Psalm 97",
+      "psalm": "Psalm 98",
       "secondReading": "Hebrews 1:1-6",
       "gospel": "John 1:1-18"
     },
@@ -5610,7 +5614,7 @@
       "key": "lent-1-sunday",
       "labelEn": "First Sunday of Lent",
       "firstReading": "Genesis 9:8-15",
-      "psalm": "Psalm 24",
+      "psalm": "Psalm 25",
       "secondReading": "1 Peter 3:18-22",
       "gospel": "Mark 1:12-15"
     },
@@ -5618,17 +5622,25 @@
       "key": "easter-sunday",
       "labelEn": "Easter Sunday",
       "firstReading": "Acts 10:34, 37-43",
-      "psalm": "Psalm 117",
+      "psalm": "Psalm 118",
       "secondReading": "Colossians 3:1-4",
       "gospel": "John 20:1-9"
     },
     {
       "key": "ordinary-sunday",
       "labelEn": "Sunday in Ordinary Time",
-      "firstReading": "Proper of the Sunday",
-      "psalm": "Psalm of the Sunday",
-      "secondReading": "Proper of the Sunday",
-      "gospel": "Gospel of the Sunday"
+      "firstReading": "Not bundled — Sunday propers vary",
+      "psalm": "Not bundled — Sunday propers vary",
+      "secondReading": "Not bundled — Sunday propers vary",
+      "gospel": "Not bundled — Sunday propers vary"
+    },
+    {
+      "key": "not-indexed",
+      "labelEn": "Day not indexed",
+      "firstReading": "Not bundled — see your Missal or lectionary",
+      "psalm": "Not bundled — see your Missal or lectionary",
+      "secondReading": "Not bundled — see your Missal or lectionary",
+      "gospel": "Not bundled — see your Missal or lectionary"
     }
   ]
 }

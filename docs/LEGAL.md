@@ -59,7 +59,7 @@ Ingestion tooling (`scripts/ingest-bibles.ts`, Phase 5) pulls exclusively from o
 1. **No Fabricated or Garbled Latin:** Any Latin or English prayer included in starter packs must match verified public-domain wording verbatim (e.g., *Pater Noster*, *Ave Maria*, *Gloria Patri*, *Salve Regina*, *Sub Tuum Praesidium*, *Angelus*, *Regina Caeli*, *Magnificat*, *Benedictus*, *Nunc Dimittis*).
 2. **Visible License Attribution:** Every Settings screen and reading footer displays the active corpus & translation license badge:  
    *Public Domain · Traditional Roman Rite / Douay-Rheims & Clementine Vulgate* (or the active pack's verified source/license).
-3. **Standalone Offline Integrity:** No API keys, no hidden network telemetry, and no copyrighted data bundled inside the Git repository. Full downloaded corpora remain gitignored and live strictly in local IndexedDB (`oremus-db`).
+3. **Standalone Offline Integrity:** No API keys, no hidden network telemetry. The repository is intended to contain no copyrighted data, except for the known pending Wave 2 items listed in §6; do not treat the bundled tree as fully cleared until those items are resolved. Full downloaded corpora remain gitignored and live strictly in local IndexedDB (`oremus-db`).
 
 ---
 
@@ -83,9 +83,44 @@ Ingestion tooling (`scripts/ingest-bibles.ts`, Phase 5) pulls exclusively from o
 | YLT | Young's Literal Translation | 66-book | Public Domain | scrollmapper/bible_databases (import-only) |
 | OEB | Open English Bible | 66 + Apocrypha | CC0 | scrollmapper/bible_databases (import-only) |
 
-No copyrighted translations (NABRE, RSV-2CE, NRSV, NIV, ESV, Nova Vulgata)
-are bundled, fetched or offered. Starter subset (Gospels + Psalms, DRC &
-Vulgate) ships offline; full packs download book-by-book into IndexedDB.
+With the exception of the pending Wave 2 items listed in §6 (notably the current treasury
+Nicene Creed), no copyrighted translations (NABRE, RSV-2CE, NRSV, NIV, ESV, Nova Vulgata)
+are bundled, fetched or offered. Starter subset (Gospels + Psalms, DRC & Vulgate) ships
+offline; full packs download book-by-book into IndexedDB.
+
+## 6. Audit Status — Wave 1 Follow-up
+
+Wave 1 addressed zero-MP3 items from the read-only v2.2.0 audit: Order of Mass
+Consecration text/rubrics, Office macro/corruption/collect/Psalter-week/Matins issues,
+Easter 2026–2028 season classification, Bible starter DRC typos and verse-segmentation
+parity, Bible catalog ordering/naming, Rosary Luke 23:46, missal lectionary psalm
+numbering and placeholder labels, the stale `scripts/data/traditional-treasury.json`
+warning and Sacred Heart Latin repair, and overbroad public-domain UI/source claims.
+
+**Still pending for Wave 2 (do not claim these are cleared):**
+
+- **R01 — ICEL 2011 Nicene Creed** in `public/data/treasury/treasury-pack.json` remains
+  pending replacement and audio re-synthesis. The UI claims were corrected not to assert
+  “no ICEL” clearance while this item remains.
+- **R03 — Alternate Act of Contrition** modern wording and **R04 — Divine Mercy** modern
+  provenance remain under review.
+- **R02 — Office English Psalter provenance:** a Wave 1 quick scan compared 2,474 Office
+  English psalm verse lines against the starter DRC after normalization; 2,266 matched
+  and 208 differed under the quick substring method (an earlier stricter pass reported
+  140 differing lines). Some differences are upstream DRC typos and some are alternative
+  English wording (e.g. `office-pack.psalms["20"].verses[0].en` reads “The king rejoices
+  in thy strength, O Lord…” while DRBO/starter DRC reads “In thy strength, O Lord, the
+  king shall joy…”). The current Divinum Officium pack is therefore labelled provenance
+  under review, not uniformly Douay-Rheims.
+- **Audio-affecting audit items** (exorcism prayers, litanies, table blessings, Blessing
+  of the Sick, `Veni Sancte Spiritus`, and the treasury Litany of Loreto conclusion) were
+  intentionally left for Wave 2 because they touch lines mapped in TTS manifests. The
+  Litany of Loreto conclusion was not appended in Wave 1 because the treasury item is
+  audio-mapped.
+
+`scripts/data/traditional-treasury.json` is marked stale in its `_warning` field and in
+`scripts/data/README.md`; a fresh ingest must not overwrite the 52-item runtime pack
+without reconciliation.
 
 ## TTS v1.3.0 attribution
 Kokoro-82M Apache 2.0 planned CI default; if_sara/im_nicola pending blind approval. Pocket TTS MIT/CC-BY-4.0, giovanni CC0 challenger. Phonon 31M Apache 2.0 English only comparison; larger multilingual non-commercial excluded. eSpeak NG GPL and Piper GPL-3.0-or-later NOT shipped or used for Ecclesiastical Latin. Zero user prayer text leaves device. Final voice + pinned model SHA: pending listening review.

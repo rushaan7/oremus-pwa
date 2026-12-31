@@ -334,7 +334,7 @@ export function AppShell({ children }: AppShellProps) {
 
           <div className="flex items-center justify-between px-2 text-[11px] leading-relaxed text-muted">
             <p>
-              {activeLanguageLabel} · Public Domain
+              {activeLanguageLabel} · Traditional texts
             </p>
             <span
               aria-hidden="true"

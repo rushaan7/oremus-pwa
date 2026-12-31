@@ -1,7 +1,7 @@
 {
  "packId": "core-prayers",
  "version": 1,
- "sourceLicense": "Public Domain · Traditional Roman devotional forms (pre-1929 English renderings; Ecclesiastical Latin)",
+ "sourceLicense": "Varies by item · Traditional Roman devotional forms; English/Latin provenance under audit (see docs/LEGAL.md)",
  "prayers": {
  "sign-of-cross": {
  "id": "sign-of-cross",

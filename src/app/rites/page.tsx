@@ -3,7 +3,7 @@ import { TreasuryIndex } from "@/components/treasury/TreasuryViews";
 
 export const metadata: Metadata = {
   title: "Blessings & Rites",
-  description: "Rituale Romanum public-domain blessings and rites in English and Ecclesiastical Latin.",
+  description: "Rituale Romanum blessings and rites in English and Ecclesiastical Latin; source status noted in Legal & Sources.",
 };
 
 export default function RitesPage() {
@@ -13,8 +13,8 @@ export default function RitesPage() {
       titleEn="Blessings & Rites"
       titleLa="Rituale Romanum"
       basePath="/rites"
-      eyebrow="Rituale Romanum · 1614 & later"
-      description="Public-domain blessings, prayers for the sick and dying, the Office of the Dead, and the Rite of Major Exorcism — in English and Ecclesiastical Latin, with offline audio."
+      eyebrow="Rituale Romanum · traditional texts"
+      description="Traditional blessings, prayers for the sick and dying, the Office of the Dead, and the Rite of Major Exorcism — in English and Ecclesiastical Latin, with offline audio. Source and licence status varies; see Legal & Sources."
       filterGroups={[
         {
           label: "Blessings",

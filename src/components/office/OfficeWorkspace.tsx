@@ -689,10 +689,14 @@ export function OfficeWorkspace() {
           )}
           <p className="text-xs leading-relaxed text-muted">
             Calendar computed offline with romcal (General Roman Calendar).
-            Psalmody follows the traditional weekly Psalter ingested from
-            Divinum Officium (MIT), Douay-Rheims English with Clementine
-            Vulgate Latin. No ICEL, Revised Grail, or Nova Vulgata text is
-            bundled; licensed texts can be supplied via the BYO pack importer.
+            Psalmody follows the Divinum Officium weekly Psalter (MIT); the
+            bundled pack ships a one-week weekday cycle, so psalterWeek is
+            honored only when week-specific data is present, with a documented
+            weekday fallback. English Psalter provenance is under review (not
+            uniformly Douay-Rheims); Clementine Vulgate Latin is the base Latin
+            text. No Revised Grail or Nova Vulgata text is bundled. This view
+            does not claim corpus-wide ICEL clearance; see Legal &amp; Sources for
+            pending Wave 2 licensing/text corrections.
           </p>
         </PaperCard>
         </div>

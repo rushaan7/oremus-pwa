@@ -70,6 +70,7 @@ export interface OfficeOptions {
 }
 
 function seasonKey(day: LiturgicalDayInfo): string {
+  if (day.id === "easter_sunday") return "easter";
   switch (day.season) {
     case "ADVENT":
       return "advent";
@@ -131,7 +132,9 @@ export function invitatoryAntiphon(
 }
 
 function parseRef(ref: string): { id: number; from?: number; to?: number } {
-  const m = ref.match(/^(\d+)(?:\((\d+)-(\d+)\))?/);
+  const m = ref.match(
+    /^(\d+)(?:\(\s*['"]?(\d+)[a-z]?['"]?\s*[-–]\s*['"]?(\d+)[a-z]?['"]?\s*\)?)?/i,
+  );
   if (!m) return { id: 0 };
   return {
     id: Number(m[1]),
@@ -197,6 +200,20 @@ export function buildHour(
   const sections: (OfficeSection | null)[] = [];
   const ordinary = pack.ordinary;
 
+  const assignmentsFor = (
+    h: Exclude<CanonicalHour, "invitatory">,
+  ): PsalmAssignment[] | undefined => {
+    const table = pack.assignments[h];
+    // Honor four-week Psalter data when the pack provides week-specific keys;
+    // the bundled pack currently ships a one-week weekday cycle, so it falls
+    // back to the weekday row below.
+    return (
+      table[`${day.psalterWeek}-${weekday}`] ??
+      table[`week${day.psalterWeek}-${weekday}`] ??
+      table[weekday]
+    );
+  };
+
   const opening = () =>
     linesSection(
       "opening",
@@ -208,6 +225,13 @@ export function buildHour(
     );
 
   const hymnFor = (h: CanonicalHour): BilingualLines | undefined => {
+    if (h === "matins") {
+      return (
+        pack.hymns[`matins-${season}`] ??
+        pack.hymns[`matins-day${weekday}`] ??
+        pack.hymns.matins
+      );
+    }
     if (h === "lauds" || h === "vespers") {
       return (
         pack.hymns[`${h}-${season}`] ??
@@ -249,7 +273,7 @@ export function buildHour(
       "collect",
       "Collect",
       "Oratio",
-      pack.collects[key] ?? pack.collects["advent-1"],
+      pack.collects[key] ?? pack.collects["ordinary"],
       "Stand",
     );
   };
@@ -293,8 +317,8 @@ export function buildHour(
     case "matins": {
       sections.push(
         opening(),
-        linesSection("matins-hymn", "hymn", "Hymn", "Hymnus", hymnFor("lauds"), "Stand"),
-        ...psalmody(pack.assignments.matins[weekday]),
+        linesSection("matins-hymn", "hymn", "Hymn", "Hymnus", hymnFor("matins"), "Stand"),
+        ...psalmody(assignmentsFor("matins")),
         linesSection("matins-reading", "capitulum", "Short Reading", "Lectio Brevis", capitulumFor("lauds"), "Sit"),
       );
       const showTeDeum =
@@ -312,7 +336,7 @@ export function buildHour(
       sections.push(
         opening(),
         linesSection("hymn", "hymn", "Hymn", "Hymnus", hymnFor(hour), "Stand"),
-        ...psalmody(pack.assignments[hour][weekday]),
+        ...psalmody(assignmentsFor(hour)),
         linesSection("capitulum", "capitulum", "Short Reading", "Capitulum", capitulumFor(hour), "Sit"),
         linesSection("responsory", "responsory", "Short Responsory", "Responsorium Breve", responsoryFor(hour)),
         linesSection("versicle", "versicle", "Versicle", "Versiculus", versicleFor(hour)),
@@ -338,7 +362,7 @@ export function buildHour(
       sections.push(
         opening(),
         linesSection("hymn", "hymn", "Hymn", "Hymnus", hymnFor(hour), "Stand"),
-        ...psalmody(pack.assignments[hour][weekday]),
+        ...psalmody(assignmentsFor(hour)),
         linesSection("capitulum", "capitulum", "Short Reading", "Capitulum", capitulumFor(hour), "Sit"),
         linesSection("responsory", "responsory", "Short Responsory", "Responsorium Breve", responsoryFor(hour)),
         linesSection("versicle", "versicle", "Versicle", "Versiculus", versicleFor(hour)),
@@ -373,7 +397,7 @@ export function buildHour(
         linesSection("converte", "versicle", "Convert Us", "Converte Nos", ordinary["converte-nos"]),
         opening(),
         linesSection("hymn", "hymn", "Hymn", "Hymnus", hymnFor("compline"), "Stand"),
-        ...psalmody(pack.assignments.compline[weekday]),
+        ...psalmody(assignmentsFor("compline")),
         linesSection("capitulum", "capitulum", "Short Reading", "Capitulum", capitulumFor("compline"), "Sit"),
         linesSection("responsory", "responsory", "Short Responsory", "Responsorium Breve", responsoryFor("compline")),
         psalmSection(pack, { antiphonEn: "", antiphonLa: "", ref: "233" }, 99),
