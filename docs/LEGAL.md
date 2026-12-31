@@ -127,5 +127,16 @@ Wave 2 completed the text, lectionary and compliance corrections:
 `scripts/data/README.md`; a fresh ingest must not overwrite the 52-item runtime pack
 without reconciliation.
 
+- **v2.4 editorial note:** the Major Exorcism keeps its twelve-step core and appends
+  five supplementary sections (the third exorcism formula, the prayer after liberation
+  and three intervening prayers) from the Maranatha Rituale Romanum transcription.
+  The transcription is labelled as the 1916 typical edition but carries the Pius XI
+  header; neither edition is fully certified. The Latin and English remain traditional
+  and app-supplied translations are identified where the source is Latin only. The
+  Confession guide's spoken line now uses natural prose instead of a parenthetical
+  placeholder; the Litany for the Dying has male/female concluding variants. The
+  Office Psalter, commons, hymns and collects remain under the provenance notes below.
+  See [comparison notes](AUDIT_WAVE3.md).
+
 ## TTS v1.3.0 attribution
 Kokoro-82M Apache 2.0 planned CI default; if_sara/im_nicola pending blind approval. Pocket TTS MIT/CC-BY-4.0, giovanni CC0 challenger. Phonon 31M Apache 2.0 English only comparison; larger multilingual non-commercial excluded. eSpeak NG GPL and Piper GPL-3.0-or-later NOT shipped or used for Ecclesiastical Latin. Zero user prayer text leaves device. Final voice + pinned model SHA: pending listening review.

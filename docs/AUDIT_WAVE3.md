@@ -1,5 +1,24 @@
 # Batch C verification matrix
 
+## v2.4 follow-up scope notes
+
+- **Major Exorcism:** the five supplementary sections append the Maranatha Caput II
+  prayers omitted from the twelve-step presentation (prayer after the first collect,
+  prayer after the Gospels, prayer after the Cross), the third exorcism formula, and
+  the prayer after liberation. They are appended to keep existing section indices and
+  cue IDs stable. The Maranatha page still names itself the 1916 typical edition while
+  its title carries the Pius XI formula (MDCCCCXVI); neither the 1614 nor 1916 edition
+  is independently certified here, and the English of the supplements is an
+  app-supplied translation.
+- **Confession:** the spoken line now says “some time” instead of reading `(time)` or
+  `(tempus)`; the editable interval is described in a section rubric.
+- **Litany for the Dying:** the concluding prayer now has male/female variants
+  (`servum tuum` / `famulam tuam`); the invocations are unchanged.
+- **Office, Divine Office commons, Psalter alignment and PD provenance** remain as
+  recorded below: 25 unresolved directives in 14 commons entries, three partial hymns,
+  seasonal-only collects, and the Divinum Officium English Psalter not uniformly DRC.
+  No change was claimed where it was not made.
+
 Compared the post-49 production packs before editorial changes. VERIFIED means the specified comparison only, not ecclesiastical approval or rights clearance.
 
 | Area | Evidence and limits |
