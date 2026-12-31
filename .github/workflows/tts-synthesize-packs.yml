@@ -58,7 +58,7 @@ jobs:
           import { latinToIpa } from "../latin-g2p";
           import { sanitizeSpeakable } from "../sanitize";
           const root = join(__dirname, "..", "..", "..");
-          const EXPECTED_COMMITTED_RAW_ENTRIES = 2240; const EXPECTED_COMMITTED_UNIQUE_CLIPS = 2198; const EXPECTED_COMMITTED_PHYSICAL_CLIPS = 2198; const EXPECTED_TOTAL_NEW_UNITS = 809; const EXPECTED_NEW_UNITS_BY_PACK: Record<string, number> = { confession: 0, eucharistic: 0, stations: 0, litanies: 0, rites: 0, exorcism: 809 };
+          const EXPECTED_COMMITTED_RAW_ENTRIES = 2288; const EXPECTED_COMMITTED_UNIQUE_CLIPS = 2246; const EXPECTED_COMMITTED_PHYSICAL_CLIPS = 2246; const EXPECTED_TOTAL_NEW_UNITS = 0; const EXPECTED_NEW_UNITS_BY_PACK: Record<string, number> = { confession: 0, eucharistic: 0, stations: 0, litanies: 0, rites: 0, exorcism: 0 };
           const PACK_CATEGORIES: Record<string, string> = { confession: "confession", eucharistic: "eucharistic", stations: "stations", litanies: "litany", rites: "rite", exorcism: "rite" };
           const pack = process.env.PACK ?? "";
           if (!(pack in PACK_CATEGORIES)) throw new Error(`unknown pack: ${pack}`);

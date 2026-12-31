@@ -242,11 +242,11 @@ describe("rites pack", () => {
     const seen = new Set();
     const all = [...Object.values(rites.clips), ...rites.reused.map((r: { clipId: string }) => litanies.clips[r.clipId] ?? rites.clips[r.clipId])];
     for (const c of all) { if (!c || seen.has(c.id)) continue; seen.add(c.id); const b = (byLang[c.lang] ??= { count: 0, bytes: 0 }); b.count++; b.bytes += c.bytes; }
-    expect(byLang.en).toEqual({ count: 149, bytes: 6041232 });
-    expect(byLang.la).toEqual({ count: 150, bytes: 5439600 });
+    expect(byLang.en).toEqual({ count: 152, bytes: 6223824 });
+    expect(byLang.la).toEqual({ count: 153, bytes: 5616144 });
   });
-  it("shares table-blessings-s7-l9 with litanies without duplicating it", () => {
-    const entry = rites.reused.find((r: { unitId: string; clipId: string }) => r.unitId === "table-blessings-s7-l9");
+  it("shares table-blessings-s11-l9 with litanies without duplicating it", () => {
+    const entry = rites.reused.find((r: { unitId: string; clipId: string }) => r.unitId === "table-blessings-s11-l9");
     expect(entry?.clipId).toBe("aa9541889bc9358f-f55f70c6100a");
     expect(rites.clips[entry!.clipId]).toBeUndefined();
     expect(litanies.clips[entry!.clipId].sha256.startsWith("f55f")).toBe(true);
