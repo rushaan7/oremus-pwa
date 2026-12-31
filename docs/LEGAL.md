@@ -59,7 +59,7 @@ Ingestion tooling (`scripts/ingest-bibles.ts`, Phase 5) pulls exclusively from o
 1. **No Fabricated or Garbled Latin:** Any Latin or English prayer included in starter packs must match verified public-domain wording verbatim (e.g., *Pater Noster*, *Ave Maria*, *Gloria Patri*, *Salve Regina*, *Sub Tuum Praesidium*, *Angelus*, *Regina Caeli*, *Magnificat*, *Benedictus*, *Nunc Dimittis*).
 2. **Visible License Attribution:** Every Settings screen and reading footer displays the active corpus & translation license badge:  
    *Public Domain · Traditional Roman Rite / Douay-Rheims & Clementine Vulgate* (or the active pack's verified source/license).
-3. **Standalone Offline Integrity:** No API keys, no hidden network telemetry. The repository is intended to contain no copyrighted data, except for the known pending Wave 2 items listed in §6; do not treat the bundled tree as fully cleared until those items are resolved. Full downloaded corpora remain gitignored and live strictly in local IndexedDB (`oremus-db`).
+3. **Standalone Offline Integrity:** No API keys, no hidden network telemetry. The repository is intended to contain no copyrighted data; see §6 for documented provenance notes. Full downloaded corpora remain gitignored and live strictly in local IndexedDB (`oremus-db`).
 
 ---
 
@@ -83,12 +83,12 @@ Ingestion tooling (`scripts/ingest-bibles.ts`, Phase 5) pulls exclusively from o
 | YLT | Young's Literal Translation | 66-book | Public Domain | scrollmapper/bible_databases (import-only) |
 | OEB | Open English Bible | 66 + Apocrypha | CC0 | scrollmapper/bible_databases (import-only) |
 
-With the exception of the pending Wave 2 items listed in §6 (notably the current treasury
-Nicene Creed), no copyrighted translations (NABRE, RSV-2CE, NRSV, NIV, ESV, Nova Vulgata)
-are bundled, fetched or offered. Starter subset (Gospels + Psalms, DRC & Vulgate) ships
+With the exception of the documented provenance notes in §6, no copyrighted
+translations (NABRE, RSV-2CE, NRSV, NIV, ESV, Nova Vulgata) are bundled,
+fetched or offered. Starter subset (Gospels + Psalms, DRC & Vulgate) ships
 offline; full packs download book-by-book into IndexedDB.
 
-## 6. Audit Status — Wave 1 Follow-up
+## 6. Audit Status — Wave 1 and Wave 2
 
 Wave 1 addressed zero-MP3 items from the read-only v2.2.0 audit: Order of Mass
 Consecration text/rubrics, Office macro/corruption/collect/Psalter-week/Matins issues,
@@ -97,13 +97,26 @@ parity, Bible catalog ordering/naming, Rosary Luke 23:46, missal lectionary psal
 numbering and placeholder labels, the stale `scripts/data/traditional-treasury.json`
 warning and Sacred Heart Latin repair, and overbroad public-domain UI/source claims.
 
-**Still pending for Wave 2 (do not claim these are cleared):**
+Wave 2 completed the text, lectionary and compliance corrections:
 
-- **R01 — ICEL 2011 Nicene Creed** in `public/data/treasury/treasury-pack.json` remains
-  pending replacement and audio re-synthesis. The UI claims were corrected not to assert
-  “no ICEL” clearance while this item remains.
-- **R03 — Alternate Act of Contrition** modern wording and **R04 — Divine Mercy** modern
-  provenance remain under review.
+- **R01 — Nicene Creed:** the treasury English Nicene Creed now uses the traditional
+  public-domain English form shared with the Order of Mass (no ICEL 2011 text). The
+  Latin remains the Clementine/traditional form.
+- **R03 — Acts of Contrition:** the alternate modern English Act of Contrition was
+  removed, leaving the traditional form only.
+- **R04 — Divine Mercy:** the closing acclamation keeps the standard
+  `O Sanguis et Aqua, qui ex Corde Iesu...` text; `divine-mercy.json` labels its
+  provenance as the modern 1930s chaplet rather than claiming pre-1929 public domain.
+- **Other text corrections:** Fatima Latin `conduc in caelum`, Veni Sancte Spiritus
+  restored `Consolator optime`, Exorcism corrections (Preparatory Prayer,
+  Rituale Romanum Oratio III, Step 9 response, spoken rubrics, optional psalm wording,
+  checked against the 1916 typical edition), St Joseph 2021 invocations, restored
+  Litany of the Saints, Sacred Heart / Holy Name / Dying / Humility / Loreto litanies,
+  Table Blessings ordinary verses and ingestion cleanup, Blessing of the Sick and
+  Water order, and the Loreto conclusion.
+
+**Still under review (do not claim these are cleared):**
+
 - **R02 — Office English Psalter provenance:** a Wave 1 quick scan compared 2,474 Office
   English psalm verse lines against the starter DRC after normalization; 2,266 matched
   and 208 differed under the quick substring method (an earlier stricter pass reported
@@ -112,11 +125,9 @@ warning and Sacred Heart Latin repair, and overbroad public-domain UI/source cla
   in thy strength, O Lord…” while DRBO/starter DRC reads “In thy strength, O Lord, the
   king shall joy…”). The current Divinum Officium pack is therefore labelled provenance
   under review, not uniformly Douay-Rheims.
-- **Audio-affecting audit items** (exorcism prayers, litanies, table blessings, Blessing
-  of the Sick, `Veni Sancte Spiritus`, and the treasury Litany of Loreto conclusion) were
-  intentionally left for Wave 2 because they touch lines mapped in TTS manifests. The
-  Litany of Loreto conclusion was not appended in Wave 1 because the treasury item is
-  audio-mapped.
+- **Audio status:** the Wave 2 text edits touch lines mapped in the TTS manifests.
+  Existing audio clips are retained until the affected cues are re-synthesized; the
+  manifests and affected cue IDs are tracked in the Wave 2 pull request.
 
 `scripts/data/traditional-treasury.json` is marked stale in its `_warning` field and in
 `scripts/data/README.md`; a fresh ingest must not overwrite the 52-item runtime pack
