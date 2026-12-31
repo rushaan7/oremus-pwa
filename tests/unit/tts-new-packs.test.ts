@@ -52,19 +52,22 @@ describe("rosary-extras + prayers-essential packs", () => {
     }
   });
 
-  it("Nicene Creed chunked MP3s match frame/duration expectations", () => {
-    for (const [packId, seconds] of [
-      ["prayers-essential-la", 69.792],
-      ["prayers-essential-en", 75.432],
-    ] as const) {
+  it("Nicene Creed MP3s match frame/duration expectations", () => {
+    const expectations = [
+      ["prayers-essential-la", [69.792]],
+      ["prayers-essential-en", [8.832, 44.952, 23.904]],
+    ] as const;
+    for (const [packId, seconds] of expectations) {
       const cue = Object.entries(merged.packs[packId]!.cues).find(([k]) =>
         k.startsWith("cue:essential:nicene-creed:"),
       )!;
-      expect(cue[1]).toHaveLength(1);
-      const clip = merged.packs[packId]!.clips[cue[1][0]!]!;
-      expect(clip.durationSec).toBeCloseTo(seconds, 2);
-      expect(clip.frameCount).toBe(clip.bytes! / 144);
-      expect(clip.durationSec).toBeCloseTo(clip.frameCount! * 0.024, 2);
+      expect(cue[1]).toHaveLength(seconds.length);
+      cue[1].forEach((clipId, index) => {
+        const clip = merged.packs[packId]!.clips[clipId]!;
+        expect(clip.durationSec).toBeCloseTo(seconds[index]!, 2);
+        expect(clip.frameCount).toBe(clip.bytes! / 144);
+        expect(clip.durationSec).toBeCloseTo(clip.frameCount! * 0.024, 2);
+      });
     }
   });
 
@@ -140,9 +143,9 @@ describe("unique cached bytes readout", () => {
     vi.stubGlobal("navigator", { storage: { persist: async () => true } });
     for (const packId of ["rosary-core-en", "rosary-core-la", "rosary-extras-en", "prayers-essential-en"])
       await downloadPack(packId, merged);
-    expect(await uniqueCachedClipBytes(merged)).toEqual({ clips: 189, bytes: 7335504 });
+    expect(await uniqueCachedClipBytes(merged)).toEqual({ clips: 192, bytes: 7402608 });
     await removePack("prayers-essential-en", merged);
-    expect(await uniqueCachedClipBytes(merged)).toEqual({ clips: 160, bytes: 5074416 });
+    expect(await uniqueCachedClipBytes(merged)).toEqual({ clips: 160, bytes: 5074272 });
   });
 });
 

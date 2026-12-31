@@ -132,8 +132,8 @@ describe("Wave 2 — Exorcism", () => {
   it("cleans stale parenthetical gender cues in manifest-exorcism", () => {
     const manifest = readFileSync("src/lib/tts/manifest-exorcism.json", "utf8");
     expect(manifest).not.toContain("ab hac famula Dei , quae");
-    expect(manifest).not.toContain("from this handmaid of God , who");
-    expect(manifest).not.toContain("from this handmaid of God , whom");
+    expect(manifest).not.toContain("(from this handmaid of God , who");
+    expect(manifest).not.toContain("(from this handmaid of God , whom");
   });
 });
 

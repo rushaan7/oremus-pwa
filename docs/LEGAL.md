@@ -125,9 +125,10 @@ Wave 2 completed the text, lectionary and compliance corrections:
   in thy strength, O Lord…” while DRBO/starter DRC reads “In thy strength, O Lord, the
   king shall joy…”). The current Divinum Officium pack is therefore labelled provenance
   under review, not uniformly Douay-Rheims.
-- **Audio status:** the Wave 2 text edits touch lines mapped in the TTS manifests.
-  Existing audio clips are retained until the affected cues are re-synthesized; the
-  manifests and affected cue IDs are tracked in the Wave 2 pull request.
+- **Audio status:** Wave 2 re-synthesized the 217 changed/new cues across
+  `rosary-core`, `prayers-essential`, `litanies`, `rites`, and `exorcism` with the
+  pinned Kokoro-82M pipeline, regenerated all nine TTS manifests, and removed 169
+  superseded MP3s that were no longer referenced by any manifest.
 
 `scripts/data/traditional-treasury.json` is marked stale in its `_warning` field and in
 `scripts/data/README.md`; a fresh ingest must not overwrite the 52-item runtime pack

@@ -246,7 +246,7 @@ describe("rites pack", () => {
     expect(byLang.la).toEqual({ count: 153, bytes: 5616144 });
   });
   it("shares table-blessings-s11-l9 with litanies without duplicating it", () => {
-    const entry = rites.reused.find((r: { unitId: string; clipId: string }) => r.unitId === "table-blessings-s11-l9");
+    const entry = rites.reused.find((r: { unitId: string; clipId: string; lang: string }) => r.unitId === "table-blessings-s11-l9" && r.lang === "en");
     expect(entry?.clipId).toBe("aa9541889bc9358f-f55f70c6100a");
     expect(rites.clips[entry!.clipId]).toBeUndefined();
     expect(litanies.clips[entry!.clipId].sha256.startsWith("f55f")).toBe(true);

@@ -125,5 +125,5 @@ for (const path of shippedPaths) {
   }
 }
 console.log(`shipped clips=${shipped} shaChanged=${shippedChanged} totalRepaired=${totalRepaired}`);
-if (shipped !== 300) throw new Error(`shipped clip count ${shipped} != 300`);
+if (shipped !== 304) throw new Error(`shipped clip count ${shipped} != 304`);
 if (shippedChanged) throw new Error(`${shippedChanged} shipped clip sha256 changed`);
