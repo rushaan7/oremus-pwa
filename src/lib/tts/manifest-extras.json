@@ -7,6 +7,7 @@
    "language": "en",
    "voice": "bm_george",
    "legacyPackId": "rosary-extras-en",
+   "revision": "rev:dcbd136dd627e631",
    "clips": {
     "clip:en:bm_george:e6a14105183a6bbf-713d7a6def20": {
      "file": "rosary-extras-en/e6a14105183a6bbf-713d7a6def20.mp3",
@@ -979,13 +980,13 @@
     "cue:litany:litany-of-loreto-67:en:c5ff00c731357dd5": [
      "clip:en:bm_george:283a4beef218b6e6-d432133df101"
     ]
-   },
-   "revision": "rev:dcbd136dd627e631"
+   }
   },
   "rosary-extras-la": {
    "language": "la",
    "voice": "im_nicola",
    "legacyPackId": "rosary-extras-la",
+   "revision": "rev:231bd76398dc52a7",
    "clips": {
     "clip:la:im_nicola:189850970cd5e694-ceb0aec534a5": {
      "file": "rosary-extras-la/189850970cd5e694-ceb0aec534a5.mp3",
@@ -1958,8 +1959,7 @@
     "cue:litany:litany-of-loreto-67:la:0bdb04b28b60a577": [
      "clip:la:im_nicola:cc804df7d6003efa-5eaf6c58dd53"
     ]
-   },
-   "revision": "rev:231bd76398dc52a7"
+   }
   }
  }
 }
