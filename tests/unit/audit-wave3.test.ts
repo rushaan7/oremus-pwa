@@ -5,11 +5,16 @@ import type { LiturgicalDayInfo } from '@/lib/liturgy/calendar';
 
 const data = (name: string) => JSON.parse(readFileSync(`public/data/${name}.json`, 'utf8'));
 const days: Record<string, LiturgicalDayInfo> = data('liturgical-calendar');
+function day(iso: string) {
+  const row = days[iso];
+  if (!row) throw new Error(`Missing date: ${iso}`);
+  return row;
+}
 it('covers every civil date and standardizes Latin labels', () => {
   expect(Object.keys(days)).toHaveLength(1096);
   for (let t = Date.UTC(2026,0,1); t < Date.UTC(2029,0,1); t += 86400000) {
     const iso = new Date(t).toISOString().slice(0,10);
-    const d = days[iso];
+    const d = day(iso);
     expect(d.date).toBe(iso);
     expect(d.rankNameLa).toMatch(/^[A-Z]/);
     expect(d.nameLa).not.toMatch(/[æœj]/i);
@@ -23,13 +28,13 @@ it('tracks the General Roman Thursday observances and movable feasts', () => {
     [0,'easter_sunday','white'],[39,'ascension_of_the_lord','white'],[49,'pentecost_sunday','red'],
     [60,'most_holy_body_and_blood_of_christ','white'],
   ] as const;
-  for (const [easter,advent] of [['2026-04-05','2026-11-29'],['2027-03-28','2027-11-28'],['2028-04-16','2028-12-03']]) {
-    const shift = (iso:string,n:number) => days[new Date(Date.parse(iso)+86400000*n).toISOString().slice(0,10)];
+  for (const [easter,advent] of [['2026-04-05','2026-11-29'],['2027-03-28','2027-11-28'],['2028-04-16','2028-12-03']] as const) {
+    const shift = (iso:string,n:number) => day(new Date(Date.parse(iso)+86400000*n).toISOString().slice(0,10));
     for (const [n,id,color] of offsets) expect(shift(easter,n)).toMatchObject({id,color});
-    expect(days[easter].season).toBe('EASTER_TIME');
-    expect(days[advent].id).toBe('advent_1_sunday');
+    expect(day(easter).season).toBe('EASTER_TIME');
+    expect(day(advent).id).toBe('advent_1_sunday');
     expect(shift(advent,-7).nameLa).toContain('Universorum Regis');
-    for (const date of ['01-01','08-15','11-01','12-08','12-25']) expect(days[`${easter.slice(0,4)}-${date}`].rank).toBe('SOLEMNITY');
+    for (const date of ['01-01','08-15','11-01','12-08','12-25']) expect(day(`${easter.slice(0,4)}-${date}`).rank).toBe('SOLEMNITY');
   }
 });
 it('uses each planned chapter once in catalogue order, without invented votes', () => {
@@ -40,7 +45,7 @@ it('uses each planned chapter once in catalogue order, without invented votes', 
   READING_PLANS.forEach((plan,i)=>{
     expect(plan.schedule).toHaveLength(plan.days);
     expect(plan.schedule.every(day=>day.length>0)).toBe(true);
-    expect(plan.schedule.flat()).toEqual(groups[i].flatMap(b=>Array.from({length:b.chapters},(_,j)=>`${b.id} ${j+1}`)));
+    expect(plan.schedule.flat()).toEqual(groups[i]!.flatMap(b=>Array.from({length:b.chapters},(_,j)=>`${b.id} ${j+1}`)));
   });
   expect(Object.keys(CROSS_REFS)).toHaveLength(6);
   for (const entry of Object.values(CROSS_REFS).flat()) {
