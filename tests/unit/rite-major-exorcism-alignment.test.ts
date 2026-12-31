@@ -205,7 +205,8 @@ describe("Rite of Major Exorcism alignment", () => {
     }
     expect(allText).toMatch(/Spiritus Sancte/);
     expect(allText).toMatch(/Holy Spirit/);
-    expect(rite.sections.filter((item) => item.variants)).toHaveLength(8);
+    const genderedSections = rite.sections.filter((item) => item.variants);
+    expect(genderedSections).toHaveLength(13);
     for (const item of rite.sections.filter((entry) => entry.variants))
       expect(item.lines).toEqual(item.variants!.male);
   });

@@ -49,11 +49,6 @@ function advent1(year: number): Date {
   return fourthSundayBefore;
 }
 
-function nthSundayOnOrAfter(date: Date): Date {
-  const diff = (7 - date.getUTCDay()) % 7;
-  return add(date, diff);
-}
-
 interface Fixed {
   m: number;
   d: number;

@@ -13,6 +13,7 @@ import {
   getPackStatus,
   removePack,
   validateTtsManifest,
+  invalidateTtsCacheIndex,
   type TtsManifest,
 } from "@/lib/tts/packs";
 
@@ -109,6 +110,7 @@ describe("treasury ref-counted removal", () => {
   const store = new Map<string, ArrayBuffer>();
   beforeEach(() => {
     store.clear();
+    invalidateTtsCacheIndex();
     vi.stubGlobal("caches", {
       open: async () => ({
         match: async (path: string) =>
@@ -169,6 +171,7 @@ describe("treasury ref-counted removal", () => {
         [rightId, leftId],
       ] as const) {
         store.clear();
+        invalidateTtsCacheIndex();
         const scoped: TtsManifest = {
           ...manifest,
           packs: {

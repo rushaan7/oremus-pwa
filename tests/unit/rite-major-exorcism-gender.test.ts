@@ -8,8 +8,9 @@ const pack = TreasuryPackSchema.parse(
 );
 const rite = pack.items.find((item) => item.slug === "rite-major-exorcism")!;
 const gendered = rite.sections.filter((section) => section.variants);
+const originalGendered = gendered.filter((section) => !section.titleEn.startsWith("Supplementary"));
 const text = (gender: "male" | "female") =>
-  gendered
+  originalGendered
     .flatMap((section) => [
       ...section.variants![gender].en,
       ...section.variants![gender].la,
@@ -18,8 +19,9 @@ const text = (gender: "male" | "female") =>
 
 describe("Rite of Major Exorcism gender variants", () => {
   it("has structured variants in exactly eight sections", () => {
-    expect(gendered).toHaveLength(8);
-    expect(gendered.map((section) => section.titleEn)).toEqual([
+    expect(gendered).toHaveLength(13);
+    expect(originalGendered).toHaveLength(8);
+    expect(originalGendered.map((section) => section.titleEn)).toEqual([
       expect.stringContaining("Intercessions"),
       expect.stringContaining("Preparatory Prayer"),
       expect.stringContaining("Step 10"),
