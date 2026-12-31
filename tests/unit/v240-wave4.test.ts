@@ -117,7 +117,7 @@ describe("v2.4 liturgical texts", () => {
       expect(section.variants.female.en.length).toBe(section.variants.female.la.length);
     }
     expect(find("Supplementary · Third Exorcism Formula").variants.female.en.join(" ")).toContain("her");
-    expect(find("Supplementary · Prayer after Gospels").variants.female.la.join(" ")).toContain("famulae");
+    expect(find("Supplementary · Prayer after the Gospels").variants.female.la.join(" ")).toContain("famulae");
     expect(find("Supplementary · Third Exorcism Formula").lines.la.join(" ")).toContain(
       "Adiuro ergo te, omnis immundissime spiritus",
     );

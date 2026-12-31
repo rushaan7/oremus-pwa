@@ -7,6 +7,7 @@ import {
   readClipBytes,
   removePack,
   validateTtsManifest,
+  invalidateTtsCacheIndex,
   type TtsClip,
   type TtsManifest,
 } from "../../src/lib/tts/packs";
@@ -16,6 +17,7 @@ const store = new Map<string, Response>();
 
 beforeEach(() => {
   store.clear();
+  invalidateTtsCacheIndex();
   (globalThis as unknown as Record<string, unknown>).caches = {
     open: async () => ({
       match: async (key: string) => store.get(key)?.clone(),
