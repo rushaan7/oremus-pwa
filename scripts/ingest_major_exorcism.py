@@ -306,7 +306,7 @@ def split_versicle_responses(lines):
 
 PSALM_LAYOUTS = {
     90: (
-        (r"The praise of a canticle for David\.", r"God of heaven\."),
+        (r"The praise of a canticle for David\.", r"God of (?:heaven|Jacob)\."),
         (r"Laus cantici David\.", r"commorabitur\."),
         (r"He shall cry to me", r"I will fill him"),
         (r"Clamabit ad me", r"Longitudine dierum"),
@@ -523,8 +523,8 @@ def align_item(item):
                 en = semantic_reflow(" ".join(en), len(la), (
                     r"who walked upon the asp",
                     r"who trampled the lion and the dragon,",
-                    r"that you depart from this (?:man|woman) \(?make the sign of the cross on the forehead\),",
-                    r"depart from the Church of God \(make the sign of the cross over those standing around\):",
+                    r"that you depart from this (?:man|woman)(?: \(make the sign of the cross on the forehead\))?,",
+                    r"depart from the Church of God(?: \(make the sign of the cross over those standing around\))?:",
                     r"at the invocation of the name of that Lord, whom hell fears:",
                     r"are subject:",
                     r"Lord God of Sabaoth\.",
@@ -543,8 +543,8 @@ def align_item(item):
                 la = semantic_reflow(" ".join(la), len(la), (
                     r"qui ambulavit super aspidem",
                     r"qui conculcavit leonem et draconem,",
-                    r"ut discedas ab h(?:oc homine|ac muliere) \(?fiat signum crucis in fronte\),",
-                    r"discedas ab Ecclesia Dei \(fiat signum crucis super circumstantes\):",
+                    r"ut discedas ab h(?:oc homine|ac muliere)(?: \(fiat signum crucis in fronte\))?,",
+                    r"discedas ab Ecclesia Dei(?: \(fiat signum crucis super circumstantes\))?:",
                     r"invocato nomine Domini illius, quem inferi tremunt:",
                     r"et Dominationes subiectae sunt:",
                     r"Dominus Deus Sabaoth\.",
@@ -662,7 +662,7 @@ def align_item(item):
                     r"Reus es humano generi",
                 ))
             elif section["titleEn"] == "Prayer I":
-                en = semantic_reflow(" ".join(en), 13, (
+                en = semantic_reflow(" ".join(en), 12, (
                     r"image:",
                     r"unclean spirit,",
                     r"horror of dread,",
@@ -670,13 +670,12 @@ def align_item(item):
                     r"power of the devil,",
                     r"flee far away:",
                     r"safe in soul and body\.",
-                    r"the possessed\.",
                     r"strengthen the heart\.",
                     r"power vanish\.",
                     r"flee terrified,",
                     r"sincere in mind,",
                 ))
-                la = semantic_reflow(" ".join(la), 13, (
+                la = semantic_reflow(" ".join(la), 12, (
                     r"formasti:",
                     r"spiritus appetitur,",
                     r"circumvolat,",
@@ -684,7 +683,6 @@ def align_item(item):
                     r"virtutem diaboli,",
                     r"tentator aufugiat:",
                     r"et corpore\.",
-                    r"pectore daemoniaci\.",
                     r"Tu cor confirmes\.",
                     r"tentamenta evanescant\.",
                     r"terri(?:tus|ta) aufugiat,",

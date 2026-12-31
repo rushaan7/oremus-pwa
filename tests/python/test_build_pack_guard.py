@@ -10,7 +10,7 @@ class Guard(unittest.TestCase):
             synthesize.build_pack([], "im_nicola", 0.9, ["bm_george"], 0.92)
         after = sorted(str(p) for p in pathlib.Path("public/audio/tts").rglob("*.mp3"))
         self.assertEqual(before, after)
-        self.assertEqual(len(after), 2198)
+        self.assertEqual(len(after), 2246)
 
 class ExorcismPrepGuardTest(unittest.TestCase):
     def test_exorcism_prep_guards(self):
@@ -23,12 +23,12 @@ class ExorcismPrepGuardTest(unittest.TestCase):
             self.assertIn("manifest-rites.json", text) if text is not importer else None
         self.assertIn("manifest-exorcism.json", synth)
         self.assertIn("- exorcism", synth)
-        self.assertIn("EXPECTED_TOTAL_NEW_UNITS = 809", synth)
-        self.assertIn("exorcism: 809", synth)
+        self.assertIn("EXPECTED_TOTAL_NEW_UNITS = 0", synth)
+        self.assertIn("exorcism: 0", synth)
         self.assertIn("rite-major-exorcism", synth)
         self.assertIn("latinIpaWithFallback", synth)
-        self.assertIn("2198", importer)
-        self.assertIn("2240", importer)
+        self.assertIn("2246", importer)
+        self.assertIn("2288", importer)
         self.assertIn("exorcism", importer)
         self.assertNotIn("1091", synth + importer)
         self.assertNotIn("1133", synth + importer)
