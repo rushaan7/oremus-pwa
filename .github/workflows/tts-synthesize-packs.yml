@@ -58,7 +58,7 @@ jobs:
           import { latinToIpa } from "../latin-g2p";
           import { sanitizeSpeakable } from "../sanitize";
           const root = join(__dirname, "..", "..", "..");
-          const EXPECTED_COMMITTED_RAW_ENTRIES = 2288; const EXPECTED_COMMITTED_UNIQUE_CLIPS = 2246; const EXPECTED_COMMITTED_PHYSICAL_CLIPS = 2246; const EXPECTED_TOTAL_NEW_UNITS = 0; const EXPECTED_NEW_UNITS_BY_PACK: Record<string, number> = { confession: 0, eucharistic: 0, stations: 0, litanies: 0, rites: 0, exorcism: 0 };
+          const EXPECTED_COMMITTED_RAW_ENTRIES = 2288; const EXPECTED_COMMITTED_UNIQUE_CLIPS = 2246; const EXPECTED_COMMITTED_PHYSICAL_CLIPS = 2246; const EXPECTED_TOTAL_NEW_UNITS = 26; const EXPECTED_NEW_UNITS_BY_PACK: Record<string, number> = { confession: 2, eucharistic: 0, stations: 0, litanies: 4, rites: 0, exorcism: 20 };
           const PACK_CATEGORIES: Record<string, string> = { confession: "confession", eucharistic: "eucharistic", stations: "stations", litanies: "litany", rites: "rite", exorcism: "rite" };
           const pack = process.env.PACK ?? "";
           if (!(pack in PACK_CATEGORIES)) throw new Error(`unknown pack: ${pack}`);
@@ -108,7 +108,7 @@ jobs:
             for (const item of treasury.items) {
               if (item.category !== category) continue; if (packName === "exorcism" && item.slug !== "rite-major-exorcism") continue; if (packName === "rites" && item.slug === "rite-major-exorcism") continue;
               item.sections.forEach((section: any, sectionIndex: number) => {
-                  const variants: any = packName === "exorcism" && section.variants ? [["male", section.variants.male], ["female", section.variants.female]] : [["", section.lines]];
+                  const variants: any = section.variants ? [["male", section.variants.male], ["female", section.variants.female]] : [["", section.lines]];
                   for (const [gender, lines] of variants) {
                     (lines.la ?? []).forEach((line: string, lineIndex: number) => add("la", line, `${item.slug}-s${sectionIndex}-l${lineIndex}${gender ? `-${gender}` : ""}`));
                     (lines.en ?? []).forEach((line: string, lineIndex: number) => add("en", line, `${item.slug}-s${sectionIndex}-l${lineIndex}${gender ? `-${gender}` : ""}`));
