@@ -23,12 +23,16 @@ class ChunkingTest(unittest.TestCase):
         self.assertEqual(synth.chunk_text(text, lambda t: t), [text])
 
     def test_nicene_english_lines_fit_under_cap(self):
-        # The traditional English Creed is already split into three treasury rows.
+        # The traditional English Creed is split into three treasury rows and
+        # the long middle row still chunks under the phoneme cap.
         self.assertEqual(len(NICENE["en"]), 3)
+        all_chunks = []
         for text in NICENE["en"]:
             chunks = synth.chunk_text(text, lambda t: t)
-            self.assertEqual(len(chunks), 1)
-            self.assertTrue(all(len(c) <= synth.MAX_PHONEME_TOKENS for c in chunks))
+            self.assertTrue(chunks)
+            all_chunks.extend(chunks)
+        self.assertGreater(len(all_chunks), len(NICENE["en"]))
+        self.assertTrue(all(len(c) <= synth.MAX_PHONEME_TOKENS for c in all_chunks))
 
     def test_nicene_latin_phonemes_split_under_cap(self):
         # 1173 remapped phoneme tokens (latin-g2p) -> 3 chunks.
