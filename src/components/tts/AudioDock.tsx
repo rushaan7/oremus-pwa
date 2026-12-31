@@ -177,6 +177,23 @@ export function AudioDock() {
     };
   }, [expanded, sessionId, setExpanded]);
 
+  useEffect(() => {
+    if (!expanded) return;
+    const onOutsidePointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("[data-audio-dock]") || target.closest("[data-jump-to-current]")) {
+        return;
+      }
+      idleTimerRef.current?.cancel();
+      setExpanded(false);
+    };
+    document.addEventListener("pointerdown", onOutsidePointer, true);
+    return () => {
+      document.removeEventListener("pointerdown", onOutsidePointer, true);
+    };
+  }, [expanded, setExpanded]);
+
   // Play/pause, voice and rate changes count as dock activity.
   useEffect(() => {
     if (!expanded) return;
@@ -199,6 +216,7 @@ export function AudioDock() {
 
   return (
     <div
+      data-audio-dock
       ref={dockRef}
       className="pointer-events-none fixed bottom-[calc(5.15rem_+_env(safe-area-inset-bottom))] right-3 z-[46] lg:bottom-6 lg:right-6"
     >

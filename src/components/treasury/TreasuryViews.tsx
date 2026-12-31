@@ -50,11 +50,11 @@ const CORE_PRAYER_SLUGS = new Set([
 
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";
 import { hebrewToVulgate } from "@/lib/bible/psalm-bridge";
-import { getMissalReadingKey } from "@/lib/treasury/readings";
+import { getMissalReadingKey, resolveMissalProper, type MissalProper } from "@/lib/treasury/readings";
 import { cn } from "@/lib/utils/cn";
 
 export function readingHref(ref: string): string {
-  const psalm = ref.match(/^Psalm\s+(\d+)$/);
+  const psalm = ref.match(/^Psalm\s+(\d+)(?::.*)?$/);
   // Lectionary psalms use Hebrew numbering; DRC uses Vulgate numbering.
   if (psalm) {
     return bibleHref(
@@ -68,6 +68,16 @@ export function readingHref(ref: string): string {
   return parsed
     ? bibleHref("DRC", parsed.bookId, parsed.chapter, parsed.verse)
     : "/bible";
+}
+
+const OFFLINE_BIBLE_BOOKS = new Set(["MAT", "MRK", "LUK", "JHN", "PSA"]);
+
+/** True when the verse is bundled for offline reading in the starter Bible. */
+export function isBundledScriptureRef(ref: string): boolean {
+  const first = ref.split(";")[0] ?? ref;
+  if (/^Psalm\s+\d+/i.test(first)) return true;
+  const parsed = parseCitation(first.replace(/,.*$/, ""));
+  return parsed ? OFFLINE_BIBLE_BOOKS.has(parsed.bookId) : false;
 }
 
 export const CATEGORY_LABELS: Record<TreasuryItem["category"], string> = {
@@ -373,6 +383,8 @@ export function TreasuryDetail({ slug }: { slug: string }) {
   const isEssential = item?.category === "essential";
   const hasAudio = Boolean(item && (isEssential || audioPack));
 
+  const hasGenderVariants = Boolean(item?.sections.some((section) => section.variants));
+  const isExorcism = item?.slug === "rite-major-exorcism";
   const displayRows = useMemo(() => {
     const build = (lang: "en" | "la") =>
       item?.sections.flatMap((section, sectionIndex) => {
@@ -487,13 +499,20 @@ export function TreasuryDetail({ slug }: { slug: string }) {
         </PaperCard>
       ) : (
         <div className="space-y-4">
-          {item.slug === "rite-major-exorcism" ? (
+          {hasGenderVariants ? (
             <PaperCard padding="md" className="space-y-3">
               <div className="flex items-baseline justify-between gap-3">
-                <p className="eyebrow text-faint">Minister &amp; intention</p>
+                <p className="eyebrow text-faint">
+                  {isExorcism ? "Person exorcised" : "Person"}
+                </p>
                 <span className="text-[11px] text-muted">Private · never stored</span>
               </div>
-              <div className="flex flex-wrap items-center gap-2" aria-label="Gender and name">
+              <p className="text-[11px] leading-relaxed text-muted">
+                {isExorcism
+                  ? "Adjusts Latin and English pronouns and fills N. (kept on this device)."
+                  : "Adjusts Latin and English pronouns for this prayer (kept on this device)."}
+              </p>
+              <div className="flex flex-wrap items-center gap-2" aria-label="Person exorcised: gender and name">
                 <SegmentedToggle
                   label="Gender"
                   value={gender}
@@ -507,16 +526,18 @@ export function TreasuryDetail({ slug }: { slug: string }) {
                   }}
                   compact
                 />
-                <input
-                  type="text"
-                  value={personName}
-                  onChange={(event) => setPersonName(event.target.value)}
-                  placeholder="Name (optional — replaces N.)"
-                  aria-label="Name (optional — replaces N.)"
-                  autoComplete="off"
-                  autoCapitalize="words"
-                  className="min-h-11 min-w-[190px] flex-1 rounded-full border border-hairline bg-page/60 px-4 text-sm text-ink placeholder:text-muted focus:border-liturgical focus:outline-none"
-                />
+                {isExorcism ? (
+                  <input
+                    type="text"
+                    value={personName}
+                    onChange={(event) => setPersonName(event.target.value)}
+                    placeholder="Name (optional — replaces N.)"
+                    aria-label="Name (optional — replaces N.)"
+                    autoComplete="off"
+                    autoCapitalize="words"
+                    className="min-h-11 min-w-[190px] flex-1 rounded-full border border-hairline bg-page/60 px-4 text-sm text-ink placeholder:text-muted focus:border-liturgical focus:outline-none"
+                  />
+                ) : null}
                 <button
                   type="button"
                   onClick={() => {
@@ -528,10 +549,12 @@ export function TreasuryDetail({ slug }: { slug: string }) {
                   Clear
                 </button>
               </div>
-              <p className="text-[11px] leading-relaxed text-muted">
-                The name replaces every <span className="font-medium text-ink">N.</span> on this
-                page only — it is never saved, synced, or sent anywhere.
-              </p>
+              {isExorcism ? (
+                <p className="text-[11px] leading-relaxed text-muted">
+                  The name replaces every <span className="font-medium text-ink">N.</span> on this
+                  page only — it is never saved, synced, or sent anywhere.
+                </p>
+              ) : null}
             </PaperCard>
           ) : null}
 
@@ -557,7 +580,7 @@ export function TreasuryDetail({ slug }: { slug: string }) {
             )
           ) : hasAudio && audioPack ? (
             <CueListenBar
-              key={item.slug === "rite-major-exorcism" ? `${gender}` : "treasury"}
+              key={hasGenderVariants ? `${gender}` : "treasury"}
               packIds={{ en: `${audioPack}-en`, la: `${audioPack}-la` }}
               cuePrefix={() => `cue:${audioPack}:${item.slug}-`}
               mode="occurrence"
@@ -800,6 +823,7 @@ export function MissalView() {
   const [todayLabel, setTodayLabel] = useState<string | null>(null);
   const [isSunday, setIsSunday] = useState(true);
   const [readingKey, setReadingKey] = useState<string>("advent-4-sunday");
+  const [proper, setProper] = useState<MissalProper | null>(null);
   useEffect(() => {
     getLiturgicalDay(new Date())
       .then((day) => {
@@ -807,11 +831,21 @@ export function MissalView() {
         setTodayLabel(`${day.nameEn} · ${day.seasonNameEn}`);
         const now = new Date();
         setIsSunday(now.getDay() === 0);
-        setReadingKey(getMissalReadingKey(now, day.season, day.weekOfSeason));
+        const resolved = resolveMissalProper(day);
+        setProper(resolved);
+        setReadingKey(resolved.key);
+        if (!resolved.bundled) {
+          setReadingKey(getMissalReadingKey(now, day.season, day.weekOfSeason));
+        }
       })
       .catch(() => {});
   }, []);
   const reading = pack?.readingsIndex.find((r) => r.key === readingKey);
+  const usableReading = reading
+    ? [reading.firstReading, reading.psalm, reading.secondReading, reading.gospel].some(
+        (value) => value && !/^Not bundled/i.test(value),
+      )
+    : false;
   return (
     <div className="space-y-6">
       <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8">
@@ -833,9 +867,10 @@ export function MissalView() {
           Daily Mass Readings
         </h2>
         <p className="text-sm leading-relaxed text-muted">
-          {todayLabel ?? "Today"} — lectionary reference index. Texts resolve
-          against your chosen public-domain Bible translation in the Bible
-          reader.
+          {todayLabel ?? "Today"} — {proper?.labelEn ?? "lectionary reference index"}.
+          Texts resolve against your chosen public-domain Bible translation in the Bible
+          reader. Passages in Matthew, Mark, Luke, John and Psalms are bundled offline;
+          other books are catalog references.
           {!isSunday &&
           (readingKey.endsWith("-sunday") || readingKey === "not-indexed")
             ? readingKey === "not-indexed"
@@ -843,6 +878,11 @@ export function MissalView() {
               : ` ${reading?.labelEn ?? "Sunday"} readings shown — the weekday table for today is not yet indexed.`
             : ""}
         </p>
+        {proper && !proper.bundled ? (
+          <p className="text-xs leading-relaxed text-muted" role="status">
+            {proper.note}
+          </p>
+        ) : null}
         <label className="flex min-h-[44px] flex-wrap items-center gap-2 text-sm text-ink">
           <span className="text-muted">Index entry</span>
           <select
@@ -857,7 +897,7 @@ export function MissalView() {
             ))}
           </select>
         </label>
-        {reading ? (
+        {usableReading && reading ? (
           <dl className="grid gap-2 text-sm sm:grid-cols-2">
             {[
               ["First Reading", reading.firstReading],
@@ -866,22 +906,31 @@ export function MissalView() {
                 ? [["Second Reading", reading.secondReading] as const]
                 : []),
               ["Gospel", reading.gospel],
-            ].map(([k, v]) => (
-              <div key={k} className="border-b border-hairline pb-2">
-                <dt className="eyebrow text-muted">{k}</dt>
-                <dd className="mt-0.5">
-                  <Link
-                    href={readingHref(v)}
-                    className="editorial-link font-medium text-ink hover:text-rubric"
-                  >
-                    {v}
-                  </Link>
-                </dd>
-              </div>
-            ))}
+            ]
+              .filter(([, value]) => value && !/^Not bundled/i.test(value))
+              .map(([k, v]) => (
+                <div key={k} className="border-b border-hairline pb-2">
+                  <dt className="eyebrow text-muted">{k}</dt>
+                  <dd className="mt-0.5">
+                    <Link
+                      href={readingHref(v ?? "")}
+                      className="editorial-link font-medium text-ink hover:text-rubric"
+                    >
+                      {v}
+                    </Link>
+                    <span className="ml-2 text-[10px] uppercase tracking-[0.12em] text-faint">
+                      {isBundledScriptureRef(v ?? "") ? "Bundled offline" : "Reference"}
+                    </span>
+                  </dd>
+                </div>
+              ))}
           </dl>
         ) : (
-          <p className="text-sm text-muted">Loading readings index…</p>
+          <p className="text-sm text-muted" role="status">
+            {pack
+              ? `References for ${proper?.labelEn ?? "this day"} are not bundled in this offline edition. ${proper?.note ?? ""}`
+              : "Loading readings index…"}
+          </p>
         )}
       </PaperCard>
 

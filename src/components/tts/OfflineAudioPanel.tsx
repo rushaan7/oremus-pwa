@@ -169,20 +169,21 @@ export default function OfflineAudioPanel() {
   }, [anyBusy, desiredOrder]);
 
   const [totalInstalledBytes, setTotalInstalledBytes] = useState(0);
+  const refreshTotal = useCallback(async () => {
+    const manifest = await loadTtsManifest();
+    const { bytes } = await uniqueCachedClipBytes(manifest);
+    setTotalInstalledBytes(bytes);
+  }, []);
   useEffect(() => {
-    let active = true;
-    const refreshTotal = async () => {
-      const manifest = await loadTtsManifest();
-      const { bytes } = await uniqueCachedClipBytes(manifest);
-      if (active) setTotalInstalledBytes(bytes);
-    };
     void refreshTotal();
-    const timer = setInterval(() => void refreshTotal(), 1500);
+    const onStatus = () => void refreshTotal();
+    window.addEventListener("oremus:tts-pack-status", onStatus);
+    window.addEventListener("oremus:tts-total-refresh", onStatus);
     return () => {
-      active = false;
-      clearInterval(timer);
+      window.removeEventListener("oremus:tts-pack-status", onStatus);
+      window.removeEventListener("oremus:tts-total-refresh", onStatus);
     };
-  }, [statuses]);
+  }, [refreshTotal]);
 
   const selectLanguage = (language: TtsLanguage) => {
     applyAudioLanguage(language);
@@ -252,6 +253,7 @@ export default function OfflineAudioPanel() {
       // Sync only the failed pack. Refreshing both here could overwrite the
       // other pack's live state with a lagging Cache API status read.
       await refreshLanguage(language, true);
+      void refreshTotal();
     } finally {
       busyRef.current[language] = false;
       setBusy((prev) => ({ ...prev, [language]: false }));
@@ -272,6 +274,7 @@ export default function OfflineAudioPanel() {
         ...prev,
         [language]: `${TTS_PACKS[language].label} audio removed from this device.`,
       }));
+      void refreshTotal();
     } catch (removeError) {
       setErrors((prev) => ({
         ...prev,
@@ -610,6 +613,7 @@ function PackGroup({
     } finally {
       setBusy((prev) => ({ ...prev, [language]: false }));
       setProgress((prev) => ({ ...prev, [language]: undefined }));
+      window.dispatchEvent(new Event("oremus:tts-total-refresh"));
     }
   };
 
@@ -620,6 +624,7 @@ function PackGroup({
       setStatuses((prev) => ({ ...prev, [language]: status }));
     } finally {
       setBusy((prev) => ({ ...prev, [language]: false }));
+      window.dispatchEvent(new Event("oremus:tts-total-refresh"));
     }
   };
 

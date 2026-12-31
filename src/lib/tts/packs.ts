@@ -43,6 +43,37 @@ export interface PackStatus {
 
 const CACHE = "oremus-tts-v1";
 
+/**
+ * Presence index over the offline cache. Reading thousands of MP3 response
+ * bodies just to answer "is this installed?" costs seconds on a phone; the
+ * cache key list answers it exactly in one pass. Bytes come from the manifest,
+ * which was SHA-verified when the clip was stored. The index is invalidated
+ * whenever clips are added, removed or pruned.
+ */
+let cachedPaths: Promise<Set<string>> | null = null;
+
+export function invalidateTtsCacheIndex(): void {
+  cachedPaths = null;
+}
+
+async function cachePathIndex(): Promise<Set<string> | null> {
+  if (typeof caches === "undefined") return null;
+  if (!cachedPaths) {
+    cachedPaths = (async () => {
+      try {
+        const cache = await caches.open(CACHE);
+        return new Set(
+          (await cache.keys()).map((request) => new URL(request.url).pathname),
+        );
+      } catch {
+        cachedPaths = null;
+        return new Set<string>();
+      }
+    })();
+  }
+  return cachedPaths;
+}
+
 export function packClipEntries(
   pack: TtsPack | undefined,
 ): [string, TtsClip][] {
@@ -151,14 +182,15 @@ export async function getPackStatus(
 ): Promise<PackStatus> {
   const clips = packClips(manifest.packs[packId]);
   const totalBytes = clips.reduce((sum, clip) => sum + clipBytes(clip), 0);
-  if (typeof caches === "undefined") {
+  const paths = await cachePathIndex();
+  if (!paths) {
     return { state: "missing", verified: 0, total: clips.length, bytes: 0, totalBytes };
   }
 
   let verified = 0;
   let bytes = 0;
   for (const clip of clips) {
-    if (await readClipBytes(clip)) {
+    if (paths.has(`/audio/tts/${clip.file}`)) {
       verified += 1;
       bytes += clipBytes(clip);
     }
@@ -227,6 +259,7 @@ export async function downloadPack(
     opts?.onProgress?.(completed, clips.length);
   }
 
+  invalidateTtsCacheIndex();
   const status = await getPackStatus(packId, manifest);
   if (status.state === "installed") {
     // Best-effort only: denial/unsupported must never surface as an error.
@@ -269,6 +302,7 @@ export async function removePack(
       if (!keep.has(path)) await cache.delete(path);
     }
   }
+  invalidateTtsCacheIndex();
   return getPackStatus(packId, manifest);
 }
 
@@ -282,6 +316,7 @@ export async function pruneOrphanClips(manifest: TtsManifest): Promise<void> {
       await cache.delete(request);
     }
   }
+  invalidateTtsCacheIndex();
 }
 
 /** Unique cached clip bytes across every pack (shared clips counted once). */
@@ -293,11 +328,12 @@ export async function uniqueCachedClipBytes(
     for (const clip of packClips(pack))
       byPath.set(`/audio/tts/${clip.file}`, clipBytes(clip));
   if (typeof caches === "undefined") return { clips: 0, bytes: 0 };
-  const cache = await caches.open(CACHE);
+  const paths = await cachePathIndex();
+  if (!paths) return { clips: 0, bytes: 0 };
   let clips = 0;
   let bytes = 0;
   for (const [path, size] of byPath) {
-    if (await cache.match(path)) {
+    if (paths.has(path)) {
       clips += 1;
       bytes += size;
     }

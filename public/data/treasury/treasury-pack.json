@@ -1600,6 +1600,28 @@
               "V/. Suscipe, Domine, servum tuum in locum salutis.",
               "R/. Quam sperat a te consequi misericordiam. Amen."
             ]
+          },
+          "variants": {
+            "male": {
+              "en": [
+                "V/. Receive, O Lord, thy servant into the place of salvation.",
+                "R/. Which he hopes to obtain through thy mercy. Amen."
+              ],
+              "la": [
+                "V/. Suscipe, Domine, servum tuum in locum salutis.",
+                "R/. Quam sperat a te consequi misericordiam. Amen."
+              ]
+            },
+            "female": {
+              "en": [
+                "V/. Receive, O Lord, thy handmaid into the place of salvation.",
+                "R/. Which she hopes to obtain through thy mercy. Amen."
+              ],
+              "la": [
+                "V/. Suscipe, Domine, famulam tuam in locum salutis.",
+                "R/. Quam sperat a te consequi misericordiam. Amen."
+              ]
+            }
           }
         }
       ]
@@ -1909,7 +1931,7 @@
       "category": "confession",
       "titleEn": "Guide to Confession",
       "titleLa": "De Confessione",
-      "descriptionEn": "Oremus guide with modern devotional Latin, not a ritual transcript. Supply the elapsed time at (time) / (tempus). Only the essential words of absolution are quoted.",
+      "descriptionEn": "Oremus guide with modern devotional Latin, not a ritual transcript. State the elapsed time in your own words; the guide gives a natural spoken form. Only the essential words of absolution are quoted.",
       "tags": [
         "confession",
         "guide"
@@ -1934,15 +1956,17 @@
         {
           "titleEn": "In the Confessional",
           "titleLa": "In Confessione",
+          "rubricEn": "When you reach the time since your last confession, state how long it has been in your own words.",
+          "rubricLa": "Ubi ad tempus ab ultima confessione ventum est, ipse tempus elapsum tuis verbis indica.",
           "lines": {
             "en": [
-              "Make the Sign of the Cross and say: Bless me, Father, for I have sinned. It has been (time) since my last confession.",
+              "Make the Sign of the Cross and say: Bless me, Father, for I have sinned. It has been some time since my last confession.",
               "Confess your sins simply and honestly, beginning with the most serious. Answer the priest's questions truthfully.",
               "Listen to his counsel and accept the penance he gives. Pray an Act of Contrition with true sorrow.",
               "Receive absolution: I absolve you from your sins, in the name of the Father, and of the Son, and of the Holy Spirit. Amen."
             ],
             "la": [
-              "Signum crucis fac et dic: Benedic mihi, Pater, quia peccavi. A tempore (tempus) ab ultima confessione.",
+              "Signum crucis fac et dic: Benedic mihi, Pater, quia peccavi. Aliquod tempus elapsum est ab ultima confessione mea.",
               "Peccata tua simpliciter et sincere confitere, a gravioribus incipiens. Quaestionibus sacerdotis veraciter responde.",
               "Consilium eius audi et paenitentiam ab eo datam accipe. Actum contritionis vero dolore recita.",
               "Absolutionem accipe: Ego te absolvo a peccatis tuis, in nomine Patris, et Filii, et Spiritus Sancti. Amen."
@@ -5076,6 +5100,200 @@
               "Sub tuum praesidium confugimus, Sancta Dei Genetrix. Nostras deprecationes ne despicias in necessitatibus nostris, sed a periculis cunctis libera nos semper, Virgo gloriosa et benedicta.",
               "Amen."
             ]
+          }
+        },
+        {
+          "titleEn": "Supplementary · Prayer after the First Collect",
+          "titleLa": "Oratio post primam orationem",
+          "rubricEn": "Additional prayer from the traditional Rituale Romanum, Caput II, placed here as a supplement so existing numbered sections stay stable.",
+          "lines": {
+            "en": [
+              "O holy Lord, almighty Father, eternal God, Father of our Lord Jesus Christ, who hast appointed that reprobate tyrant and apostate to the fires of hell, and hast sent thine Only-begotten into this world that he might crush him who roars: look quickly, hasten, to deliver man, created to thine image and likeness, from ruin and the power of the noonday devil. Give, O Lord, thy dread over the beast that wastes thy vineyard. Give to thy servants confidence to fight most bravely against the most wicked dragon, lest he despise those who hope in thee, and say, as he did in Pharaoh: I know not God, neither will I let Israel go. May thy mighty right hand constrain him to depart from thy servant N., lest he presume longer to hold captive whom thou hast vouchsafed to make to thine image, and hast redeemed in thy Son. Who livest and reignest with thee in the unity of the Holy Ghost, God, world without end.",
+              "R. Amen."
+            ],
+            "la": [
+              "Domine sancte, Pater omnipotens, aeterne Deus, Pater Domini nostri Iesu Christi, qui illum refugam tyrannum et apostatam gehennae ignibus deputasti, quique Unigenitum tuum in hunc mundum misisti, ut illum rugientem contereret: velociter attende, accelera, ut eripias hominem ad imaginem et similitudinem tuam creatum a ruina et dominatu meridiano. Da, Domine, terrorem tuum super bestiam, quae exterminat vineam tuam. Da fiduciam servis tuis contra nequissimum draconem pugnare fortissime, ne contemnat sperantes in te, et ne dicat, sicut in Pharaone, qui iam dixit: Deum non novi, nec Israel dimitto. Urgeat illum dextera tua potens discedere a famulo tuo N., ne diutius praesumat captivum tenere, quem tu ad imaginem tuam facere dignatus es, et in Filio tuo redemisti: Qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+              "R. Amen."
+            ]
+          },
+          "variants": {
+            "male": {
+              "en": [
+                "O holy Lord, almighty Father, eternal God, Father of our Lord Jesus Christ, who hast appointed that reprobate tyrant and apostate to the fires of hell, and hast sent thine Only-begotten into this world that he might crush him who roars: look quickly, hasten, to deliver man, created to thine image and likeness, from ruin and the power of the noonday devil. Give, O Lord, thy dread over the beast that wastes thy vineyard. Give to thy servants confidence to fight most bravely against the most wicked dragon, lest he despise those who hope in thee, and say, as he did in Pharaoh: I know not God, neither will I let Israel go. May thy mighty right hand constrain him to depart from thy servant N., lest he presume longer to hold captive whom thou hast vouchsafed to make to thine image, and hast redeemed in thy Son. Who livest and reignest with thee in the unity of the Holy Ghost, God, world without end.",
+                "R. Amen."
+              ],
+              "la": [
+                "Domine sancte, Pater omnipotens, aeterne Deus, Pater Domini nostri Iesu Christi, qui illum refugam tyrannum et apostatam gehennae ignibus deputasti, quique Unigenitum tuum in hunc mundum misisti, ut illum rugientem contereret: velociter attende, accelera, ut eripias hominem ad imaginem et similitudinem tuam creatum a ruina et dominatu meridiano. Da, Domine, terrorem tuum super bestiam, quae exterminat vineam tuam. Da fiduciam servis tuis contra nequissimum draconem pugnare fortissime, ne contemnat sperantes in te, et ne dicat, sicut in Pharaone, qui iam dixit: Deum non novi, nec Israel dimitto. Urgeat illum dextera tua potens discedere a famulo tuo N., ne diutius praesumat captivum tenere, quem tu ad imaginem tuam facere dignatus es, et in Filio tuo redemisti: Qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+                "R. Amen."
+              ]
+            },
+            "female": {
+              "en": [
+                "O holy Lord, almighty Father, eternal God, Father of our Lord Jesus Christ, who hast appointed that reprobate tyrant and apostate to the fires of hell, and hast sent thine Only-begotten into this world that he might crush him who roars: look quickly, hasten, to deliver man, created to thine image and likeness, from ruin and the power of the noonday devil. Give, O Lord, thy dread over the beast that wastes thy vineyard. Give to thy servants confidence to fight most bravely against the most wicked dragon, lest he despise those who hope in thee, and say, as he did in Pharaoh: I know not God, neither will I let Israel go. May thy mighty right hand constrain him to depart from thy handmaid N., lest he presume longer to hold captive whom thou hast vouchsafed to make to thine image, and hast redeemed in thy Son. Who livest and reignest with thee in the unity of the Holy Ghost, God, world without end.",
+                "R. Amen."
+              ],
+              "la": [
+                "Domine sancte, Pater omnipotens, aeterne Deus, Pater Domini nostri Iesu Christi, qui illum refugam tyrannum et apostatam gehennae ignibus deputasti, quique Unigenitum tuum in hunc mundum misisti, ut illum rugientem contereret: velociter attende, accelera, ut eripias hominem ad imaginem et similitudinem tuam creatum a ruina et dominatu meridiano. Da, Domine, terrorem tuum super bestiam, quae exterminat vineam tuam. Da fiduciam servis tuis contra nequissimum draconem pugnare fortissime, ne contemnat sperantes in te, et ne dicat, sicut in Pharaone, qui iam dixit: Deum non novi, nec Israel dimitto. Urgeat illum dextera tua potens discedere a famula tua N., ne diutius praesumat captivam tenere, quam tu ad imaginem tuam facere dignata es, et in Filio tuo redemisti: Qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+                "R. Amen."
+              ]
+            }
+          }
+        },
+        {
+          "titleEn": "Supplementary · Prayer after the Gospels",
+          "titleLa": "Oratio post Evangelia",
+          "rubricEn": "Additional prayer from the traditional Rituale Romanum, Caput II.",
+          "lines": {
+            "en": [
+              "Almighty Lord, Word of God the Father, Jesus Christ, God and Lord of every creature, who gavest to thy holy apostles power to tread upon serpents and scorpions, who among other wondrous precepts didst vouchsafe to say: Cast out demons; by whose power Satan fell like lightning from heaven: with fear and trembling I humbly beseech thy holy name, that, granting pardon of all my sins to me thy most unworthy servant, thou wouldst vouchsafe to give me constant faith and power, that, fortified by the might of thy holy arm, I may confidently and safely attack this cruel demon: through thee, Jesus Christ, Lord our God, who art to come to judge the living and the dead, and the world by fire.",
+              "R. Amen."
+            ],
+            "la": [
+              "Omnipotens Domine, Verbum Dei Patris, Christe Iesu, Deus et Dominus universae creaturae: qui sanctis Apostolis tuis dedisti potestatem calcandi super serpentes et scorpiones: qui inter cetera mirabilium tuorum praecepta dignatus es dicere: Daemones effugate: cuius virtute motus tamquam fulgor de caelo satanas cecidit: tuum sanctum nomen cum timore et tremore suppliciter deprecor, ut indignissimo mihi servo tuo, data venia omnium delictorum meorum, constantem fidem et potestatem donare digneris, ut hunc crudelem daemonem, brachii tui sancti munitus potentia, fidenter et securus aggrediar: per te, Iesu Christe, Domine Deus noster, qui venturus es iudicare vivos et mortuos, et saeculum per ignem.",
+              "R. Amen."
+            ]
+          },
+          "variants": {
+            "male": {
+              "en": [
+                "Almighty Lord, Word of God the Father, Jesus Christ, God and Lord of every creature, who gavest to thy holy apostles power to tread upon serpents and scorpions, who among other wondrous precepts didst vouchsafe to say: Cast out demons; by whose power Satan fell like lightning from heaven: with fear and trembling I humbly beseech thy holy name, that, granting pardon of all my sins to me thy most unworthy servant, thou wouldst vouchsafe to give me constant faith and power, that, fortified by the might of thy holy arm, I may confidently and safely attack this cruel demon: through thee, Jesus Christ, Lord our God, who art to come to judge the living and the dead, and the world by fire.",
+                "R. Amen."
+              ],
+              "la": [
+                "Omnipotens Domine, Verbum Dei Patris, Christe Iesu, Deus et Dominus universae creaturae: qui sanctis Apostolis tuis dedisti potestatem calcandi super serpentes et scorpiones: qui inter cetera mirabilium tuorum praecepta dignatus es dicere: Daemones effugate: cuius virtute motus tamquam fulgor de caelo satanas cecidit: tuum sanctum nomen cum timore et tremore suppliciter deprecor, ut indignissimo mihi servo tuo, data venia omnium delictorum meorum, constantem fidem et potestatem donare digneris, ut hunc crudelem daemonem, brachii tui sancti munitus potentia, fidenter et securus aggrediar: per te, Iesu Christe, Domine Deus noster, qui venturus es iudicare vivos et mortuos, et saeculum per ignem.",
+                "R. Amen."
+              ]
+            },
+            "female": {
+              "en": [
+                "Almighty Lord, Word of God the Father, Jesus Christ, God and Lord of every creature, who gavest to thy holy apostles power to tread upon serpents and scorpions, who among other wondrous precepts didst vouchsafe to say: Cast out demons; by whose power Satan fell like lightning from heaven: with fear and trembling I humbly beseech thy holy name, that, granting pardon of all my sins to me thy most unworthy handmaid, thou wouldst vouchsafe to give me constant faith and power, that, fortified by the might of thy holy arm, I may confidently and safely attack this cruel demon: through thee, Jesus Christ, Lord our God, who art to come to judge the living and the dead, and the world by fire.",
+                "R. Amen."
+              ],
+              "la": [
+                "Omnipotens Domine, Verbum Dei Patris, Christe Iesu, Deus et Dominus universae creaturae: qui sanctis Apostolis tuis dedisti potestatem calcandi super serpentes et scorpiones: qui inter cetera mirabilium tuorum praecepta dignatus es dicere: Daemones effugate: cuius virtute motus tamquam fulgor de caelo satanas cecidit: tuum sanctum nomen cum timore et tremore suppliciter deprecor, ut indignissimae mihi famulae tuae, data venia omnium delictorum meorum, constantem fidem et potestatem donare digneris, ut hunc crudelem daemonem, brachii tui sancti munita potentia, fidenter et secura aggrediar: per te, Iesu Christe, Domine Deus noster, qui venturus es iudicare vivos et mortuos, et saeculum per ignem.",
+                "R. Amen."
+              ]
+            }
+          }
+        },
+        {
+          "titleEn": "Supplementary · Prayer after the Cross",
+          "titleLa": "Oratio post Crucem",
+          "rubricEn": "Additional prayer from the traditional Rituale Romanum, Caput II.",
+          "lines": {
+            "en": [
+              "God, and Father of our Lord Jesus Christ, I invoke thy holy name, and humbly implore thy mercy: that thou wouldst vouchsafe to give me aid against this and every unclean spirit that vexes this thy handiwork. Through the same Lord.",
+              "R. Amen."
+            ],
+            "la": [
+              "Deus, et Pater Domini nostri Iesu Christi, invoco nomen sanctum tuum, et clementiam tuam supplex exposco: ut adversus hunc, et omnem immundum spiritum, qui vexat hoc plasma tuum, mihi auxilium praestare digneris. Per eumdem Dominum.",
+              "R. Amen."
+            ]
+          },
+          "variants": {
+            "male": {
+              "en": [
+                "God, and Father of our Lord Jesus Christ, I invoke thy holy name, and humbly implore thy mercy: that thou wouldst vouchsafe to give me aid against this and every unclean spirit that vexes this thy handiwork. Through the same Lord.",
+                "R. Amen."
+              ],
+              "la": [
+                "Deus, et Pater Domini nostri Iesu Christi, invoco nomen sanctum tuum, et clementiam tuam supplex exposco: ut adversus hunc, et omnem immundum spiritum, qui vexat hoc plasma tuum, mihi auxilium praestare digneris. Per eumdem Dominum.",
+                "R. Amen."
+              ]
+            },
+            "female": {
+              "en": [
+                "God, and Father of our Lord Jesus Christ, I invoke thy holy name, and humbly implore thy mercy: that thou wouldst vouchsafe to give me aid against this and every unclean spirit that vexes this thy handiwork. Through the same Lord.",
+                "R. Amen."
+              ],
+              "la": [
+                "Deus, et Pater Domini nostri Iesu Christi, invoco nomen sanctum tuum, et clementiam tuam supplex exposco: ut adversus hunc, et omnem immundum spiritum, qui vexat hoc plasma tuum, mihi auxilium praestare digneris. Per eumdem Dominum.",
+                "R. Amen."
+              ]
+            }
+          }
+        },
+        {
+          "titleEn": "Supplementary · Third Exorcism Formula",
+          "titleLa": "Exorcismus tertius",
+          "rubricEn": "The third exorcism into which the traditional Rituale Romanum passes after the second formula; it may be repeated as needed.",
+          "lines": {
+            "en": [
+              "I adjure thee therefore, O every most unclean spirit, every phantom, every incursion of Satan, in the name of Jesus of Nazareth, who after the washing of John was led into the desert and conquered thee in thy strongholds: that thou cease to assail him whom he formed from the slime of the earth to the honour of his glory; and in miserable man tremble not at human frailty, but at the image of almighty God. Yield therefore to God, who drowned thee and thy malice in Pharaoh and his army, by Moses his servant, in the abyss. Yield to God, who by his most faithful servant David drove thee out from king Saul by spiritual songs. Yield to God, who condemned thee in Judas Iscariot the traitor. For he touches thee with divine stripes, in whose sight thou, trembling and crying with thy legions, didst say: What have we to do with thee, Jesus, Son of the most high God? Art thou come hither before the time to torment us? He it is who urges thee with everlasting flames, who at the end of time shall say to the wicked: Depart from me, ye cursed, into everlasting fire, which is prepared for the devil and his angels. For to thee, O wicked one, and to thy angels shall be the worm that never dieth. For thee and thy angels unquenchable fire is prepared: because thou art the prince of accursed murder, thou the author of incest, thou the chief of sacrileges, thou the master of the worst actions, thou the teacher of heretics, thou the inventor of all obscenity.",
+              "Go out therefore, O wicked one; go out, O wicked one; go out with all thy deceit: for God willed that man should be his temple. But why dost thou delay longer here? Give honour to God the Father almighty, to whom every knee bows. Give place to the Lord Jesus Christ, who shed his most sacred blood for man. Give place to the Holy Ghost, who by his blessed apostle Peter struck thee manifestly in Simon Magus; who condemned thy deceit in Ananias and Sapphira; who smote thee in Herod the king, who gave not honour to God; who destroyed thee in Elymas the sorcerer by his apostle Paul with the darkness of blindness, and by the same commanded thee to depart from the Pythoness. Depart therefore now, depart, seducer. The seat of thy habitation is accursed, thy dwelling place is the serpent: humble thyself and be prostrate. The time is no longer to be delayed. For behold the Lord, the ruler, is at hand, and fire shall burn before him, and shall go before and shall burn up his enemies round about. For if thou hast deceived man, thou canst not mock God. He casts thee out whose eyes nothing is hidden. He expels thee, to whose power all things are subject. He excludes thee, who has prepared for thee and thy angels eternal hell; from whose mouth shall go forth a sharp sword, who is to come to judge the living and the dead, and the world by fire.",
+              "R. Amen."
+            ],
+            "la": [
+              "Adiuro ergo te, omnis immundissime spiritus, omne phantasma, omnis incursio satanae, in nomine Iesu Christi Nazareni, qui post lavacrum Ioannis in desertum ductus est, et te in tuis sedibus vicit: ut, quem ille de limo terrae ad honorem gloriae suae formavit, tu desinas impugnare: et in homine miserabili non humanam fragilitatem, sed imaginem omnipotentis Dei contremiscas. Cede ergo Deo, qui te, et malitiam tuam in Pharaone, et in exercitu eius per Moysen servum suum in abyssum demersit. Cede Deo, qui te per fidelissimum servum suum David de rege Saule spiritualibus canticis pulsum fugavit. Cede Deo, qui te in Iuda Iscarioti proditore damnavit. Ille enim te divinis verberibus tangit, in cuius conspectu cum tuis legionibus tremens et clamans dixisti: Quid nobis et tibi, Iesu, Fili Dei altissimi? Venisti huc ante tempus torquere nos? Ille te perpetuis flammis urget, qui in fine temporum dicturus est impiis: Discedite a me, maledicti, in ignem aeternum, qui paratus est diabolo et angelis eius. Tibi enim, impie, et angelis tuis vermes erunt, qui numquam morientur. Tibi, et angelis tuis inextinguibile praeparatur incendium: quia tu es princeps maledicti homicidii, tu auctor incestus, tu sacrilegorum caput, tu actionum pessimarum magister, tu haereticorum doctor, tu totius obscenitatis inventor. Exi ergo, impie, exi, scelerate, exi cum omni fallacia tua: quia hominem templum suum esse voluit Deus. Sed quid diutius moraris hic? Da honorem Deo Patri omnipotenti, cui omne genu flectitur. Da locum Domino Iesu Christo, qui pro homine sanguinem suum sacratissimum fudit. Da locum Spiritui Sancto, qui per beatum Apostolum suum Petrum te manifeste stravit in Simone mago; qui fallaciam tuam in Anania et Saphira condemnavit; qui te in Herode rege honorem Deo non dante percussit; qui te in mago Elyma per Apostolum suum Paulum caecitatis caligine perdidit, et per eumdem de Pythonissa verbo imperans exire praecepit. Discede ergo nunc, discede, seductor. Tibi eremus sedes est. Tibi habitatio serpens est: humiliare, et prosternere. Iam non est differendi tempus. Ecce enim dominator Dominus proximat cito, et ignis ardebit ante ipsum, et praecedet, et inflammabit in circuitu inimicos eius. Si enim hominem fefelleris, Deum non poteris irridere. Ille te eicit, cuius oculis nihil occultum est. Ille te expellit, cuius virtuti universa subiecta sunt. Ille te excludit, qui tibi, et angelis tuis praeparavit aeternam gehennam; de cuius ore exibit gladius acutus: qui venturus est iudicare vivos et mortuos et saeculum per ignem.",
+              "R. Amen."
+            ]
+          },
+          "variants": {
+            "male": {
+              "en": [
+                "I adjure thee therefore, O every most unclean spirit, every phantom, every incursion of Satan, in the name of Jesus of Nazareth, who after the washing of John was led into the desert and conquered thee in thy strongholds: that thou cease to assail him whom he formed from the slime of the earth to the honour of his glory; and in miserable man tremble not at human frailty, but at the image of almighty God. Yield therefore to God, who drowned thee and thy malice in Pharaoh and his army, by Moses his servant, in the abyss. Yield to God, who by his most faithful servant David drove thee out from king Saul by spiritual songs. Yield to God, who condemned thee in Judas Iscariot the traitor. For he touches thee with divine stripes, in whose sight thou, trembling and crying with thy legions, didst say: What have we to do with thee, Jesus, Son of the most high God? Art thou come hither before the time to torment us? He it is who urges thee with everlasting flames, who at the end of time shall say to the wicked: Depart from me, ye cursed, into everlasting fire, which is prepared for the devil and his angels. For to thee, O wicked one, and to thy angels shall be the worm that never dieth. For thee and thy angels unquenchable fire is prepared: because thou art the prince of accursed murder, thou the author of incest, thou the chief of sacrileges, thou the master of the worst actions, thou the teacher of heretics, thou the inventor of all obscenity.",
+                "Go out therefore, O wicked one; go out, O wicked one; go out with all thy deceit: for God willed that man should be his temple. But why dost thou delay longer here? Give honour to God the Father almighty, to whom every knee bows. Give place to the Lord Jesus Christ, who shed his most sacred blood for man. Give place to the Holy Ghost, who by his blessed apostle Peter struck thee manifestly in Simon Magus; who condemned thy deceit in Ananias and Sapphira; who smote thee in Herod the king, who gave not honour to God; who destroyed thee in Elymas the sorcerer by his apostle Paul with the darkness of blindness, and by the same commanded thee to depart from the Pythoness. Depart therefore now, depart, seducer. The seat of thy habitation is accursed, thy dwelling place is the serpent: humble thyself and be prostrate. The time is no longer to be delayed. For behold the Lord, the ruler, is at hand, and fire shall burn before him, and shall go before and shall burn up his enemies round about. For if thou hast deceived man, thou canst not mock God. He casts thee out whose eyes nothing is hidden. He expels thee, to whose power all things are subject. He excludes thee, who has prepared for thee and thy angels eternal hell; from whose mouth shall go forth a sharp sword, who is to come to judge the living and the dead, and the world by fire.",
+                "R. Amen."
+              ],
+              "la": [
+                "Adiuro ergo te, omnis immundissime spiritus, omne phantasma, omnis incursio satanae, in nomine Iesu Christi Nazareni, qui post lavacrum Ioannis in desertum ductus est, et te in tuis sedibus vicit: ut, quem ille de limo terrae ad honorem gloriae suae formavit, tu desinas impugnare: et in homine miserabili non humanam fragilitatem, sed imaginem omnipotentis Dei contremiscas. Cede ergo Deo, qui te, et malitiam tuam in Pharaone, et in exercitu eius per Moysen servum suum in abyssum demersit. Cede Deo, qui te per fidelissimum servum suum David de rege Saule spiritualibus canticis pulsum fugavit. Cede Deo, qui te in Iuda Iscarioti proditore damnavit. Ille enim te divinis verberibus tangit, in cuius conspectu cum tuis legionibus tremens et clamans dixisti: Quid nobis et tibi, Iesu, Fili Dei altissimi? Venisti huc ante tempus torquere nos? Ille te perpetuis flammis urget, qui in fine temporum dicturus est impiis: Discedite a me, maledicti, in ignem aeternum, qui paratus est diabolo et angelis eius. Tibi enim, impie, et angelis tuis vermes erunt, qui numquam morientur. Tibi, et angelis tuis inextinguibile praeparatur incendium: quia tu es princeps maledicti homicidii, tu auctor incestus, tu sacrilegorum caput, tu actionum pessimarum magister, tu haereticorum doctor, tu totius obscenitatis inventor. Exi ergo, impie, exi, scelerate, exi cum omni fallacia tua: quia hominem templum suum esse voluit Deus. Sed quid diutius moraris hic? Da honorem Deo Patri omnipotenti, cui omne genu flectitur. Da locum Domino Iesu Christo, qui pro homine sanguinem suum sacratissimum fudit. Da locum Spiritui Sancto, qui per beatum Apostolum suum Petrum te manifeste stravit in Simone mago; qui fallaciam tuam in Anania et Saphira condemnavit; qui te in Herode rege honorem Deo non dante percussit; qui te in mago Elyma per Apostolum suum Paulum caecitatis caligine perdidit, et per eumdem de Pythonissa verbo imperans exire praecepit. Discede ergo nunc, discede, seductor. Tibi eremus sedes est. Tibi habitatio serpens est: humiliare, et prosternere. Iam non est differendi tempus. Ecce enim dominator Dominus proximat cito, et ignis ardebit ante ipsum, et praecedet, et inflammabit in circuitu inimicos eius. Si enim hominem fefelleris, Deum non poteris irridere. Ille te eicit, cuius oculis nihil occultum est. Ille te expellit, cuius virtuti universa subiecta sunt. Ille te excludit, qui tibi, et angelis tuis praeparavit aeternam gehennam; de cuius ore exibit gladius acutus: qui venturus est iudicare vivos et mortuos et saeculum per ignem.",
+                "R. Amen."
+              ]
+            },
+            "female": {
+              "en": [
+                "I adjure thee therefore, O every most unclean spirit, every phantom, every incursion of Satan, in the name of Jesus of Nazareth, who after the washing of John was led into the desert and conquered thee in thy strongholds: that thou cease to assail her whom he formed from the slime of the earth to the honour of his glory; and in miserable man tremble not at human frailty, but at the image of almighty God. Yield therefore to God, who drowned thee and thy malice in Pharaoh and his army, by Moses his servant, in the abyss. Yield to God, who by his most faithful servant David drove thee out from king Saul by spiritual songs. Yield to God, who condemned thee in Judas Iscariot the traitor. For he touches thee with divine stripes, in whose sight thou, trembling and crying with thy legions, didst say: What have we to do with thee, Jesus, Son of the most high God? Art thou come hither before the time to torment us? He it is who urges thee with everlasting flames, who at the end of time shall say to the wicked: Depart from me, ye cursed, into everlasting fire, which is prepared for the devil and his angels. For to thee, O wicked one, and to thy angels shall be the worm that never dieth. For thee and thy angels unquenchable fire is prepared: because thou art the prince of accursed murder, thou the author of incest, thou the chief of sacrileges, thou the master of the worst actions, thou the teacher of heretics, thou the inventor of all obscenity.",
+                "Go out therefore, O wicked one; go out, O wicked one; go out with all thy deceit: for God willed that man should be his temple. But why dost thou delay longer here? Give honour to God the Father almighty, to whom every knee bows. Give place to the Lord Jesus Christ, who shed his most sacred blood for man. Give place to the Holy Ghost, who by his blessed apostle Peter struck thee manifestly in Simon Magus; who condemned thy deceit in Ananias and Sapphira; who smote thee in Herod the king, who gave not honour to God; who destroyed thee in Elymas the sorcerer by his apostle Paul with the darkness of blindness, and by the same commanded thee to depart from the Pythoness. Depart therefore now, depart, seducer. The seat of thy habitation is accursed, thy dwelling place is the serpent: humble thyself and be prostrate. The time is no longer to be delayed. For behold the Lord, the ruler, is at hand, and fire shall burn before him, and shall go before and shall burn up his enemies round about. For if thou hast deceived man, thou canst not mock God. He casts thee out whose eyes nothing is hidden. He expels thee, to whose power all things are subject. He excludes thee, who has prepared for thee and thy angels eternal hell; from whose mouth shall go forth a sharp sword, who is to come to judge the living and the dead, and the world by fire.",
+                "R. Amen."
+              ],
+              "la": [
+                "Adiuro ergo te, omnis immundissime spiritus, omne phantasma, omnis incursio satanae, in nomine Iesu Christi Nazareni, qui post lavacrum Ioannis in desertum ductus est, et te in tuis sedibus vicit: ut, quam ille de limo terrae ad honorem gloriae suae formavit, tu desinas impugnare: et in homine miserabili non humanam fragilitatem, sed imaginem omnipotentis Dei contremiscas. Cede ergo Deo, qui te, et malitiam tuam in Pharaone, et in exercitu eius per Moysen servum suum in abyssum demersit. Cede Deo, qui te per fidelissimum servum suum David de rege Saule spiritualibus canticis pulsum fugavit. Cede Deo, qui te in Iuda Iscarioti proditore damnavit. Ille enim te divinis verberibus tangit, in cuius conspectu cum tuis legionibus tremens et clamans dixisti: Quid nobis et tibi, Iesu, Fili Dei altissimi? Venisti huc ante tempus torquere nos? Ille te perpetuis flammis urget, qui in fine temporum dicturus est impiis: Discedite a me, maledicti, in ignem aeternum, qui paratus est diabolo et angelis eius. Tibi enim, impie, et angelis tuis vermes erunt, qui numquam morientur. Tibi, et angelis tuis inextinguibile praeparatur incendium: quia tu es princeps maledicti homicidii, tu auctor incestus, tu sacrilegorum caput, tu actionum pessimarum magister, tu haereticorum doctor, tu totius obscenitatis inventor. Exi ergo, impie, exi, scelerate, exi cum omni fallacia tua: quia hominem templum suum esse voluit Deus. Sed quid diutius moraris hic? Da honorem Deo Patri omnipotenti, cui omne genu flectitur. Da locum Domino Iesu Christo, qui pro homine sanguinem suum sacratissimum fudit. Da locum Spiritui Sancto, qui per beatum Apostolum suum Petrum te manifeste stravit in Simone mago; qui fallaciam tuam in Anania et Saphira condemnavit; qui te in Herode rege honorem Deo non dante percussit; qui te in mago Elyma per Apostolum suum Paulum caecitatis caligine perdidit, et per eumdem de Pythonissa verbo imperans exire praecepit. Discede ergo nunc, discede, seductor. Tibi eremus sedes est. Tibi habitatio serpens est: humiliare, et prosternere. Iam non est differendi tempus. Ecce enim dominator Dominus proximat cito, et ignis ardebit ante ipsum, et praecedet, et inflammabit in circuitu inimicos eius. Si enim hominem fefelleris, Deum non poteris irridere. Ille te eicit, cuius oculis nihil occultum est. Ille te expellit, cuius virtuti universa subiecta sunt. Ille te excludit, qui tibi, et angelis tuis praeparavit aeternam gehennam; de cuius ore exibit gladius acutus: qui venturus est iudicare vivos et mortuos et saeculum per ignem.",
+                "R. Amen."
+              ]
+            }
+          }
+        },
+        {
+          "titleEn": "Supplementary · Prayer after Liberation",
+          "titleLa": "Oratio post liberationem",
+          "rubricEn": "Concluding prayer of the traditional Rituale Romanum, Caput II, said after the person has been freed.",
+          "lines": {
+            "en": [
+              "Let us pray.",
+              "O almighty God, we beseech thee, that the spirit of iniquity may no longer have power over this thy servant N., but that he may flee and not return: let the goodness and peace of our Lord Jesus Christ enter into him, at thy command, O Lord, through whom we are redeemed, and let us not fear any evil, for the Lord is with us. Who with thee liveth and reigneth in the unity of the Holy Ghost, God, world without end.",
+              "R. Amen."
+            ],
+            "la": [
+              "Oremus.",
+              "Oramus te, Deus omnipotens, ut spiritus iniquitatis amplius non habeat potestatem in hoc famulo tuo N., sed ut fugiat, et non revertatur: ingrediatur in eum, Domine, te iubente, bonitas et pax Domini nostri Iesu Christi, per quem redempti sumus, et ab omni malo non timeamus, quia Dominus nobiscum est: Qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+              "R. Amen."
+            ]
+          },
+          "variants": {
+            "male": {
+              "en": [
+                "Let us pray.",
+                "O almighty God, we beseech thee, that the spirit of iniquity may no longer have power over this thy servant N., but that he may flee and not return: let the goodness and peace of our Lord Jesus Christ enter into him, at thy command, O Lord, through whom we are redeemed, and let us not fear any evil, for the Lord is with us. Who with thee liveth and reigneth in the unity of the Holy Ghost, God, world without end.",
+                "R. Amen."
+              ],
+              "la": [
+                "Oremus.",
+                "Oramus te, Deus omnipotens, ut spiritus iniquitatis amplius non habeat potestatem in hoc famulo tuo N., sed ut fugiat, et non revertatur: ingrediatur in eum, Domine, te iubente, bonitas et pax Domini nostri Iesu Christi, per quem redempti sumus, et ab omni malo non timeamus, quia Dominus nobiscum est: Qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+                "R. Amen."
+              ]
+            },
+            "female": {
+              "en": [
+                "Let us pray.",
+                "O almighty God, we beseech thee, that the spirit of iniquity may no longer have power over this thy handmaid N., but that he may flee and not return: let the goodness and peace of our Lord Jesus Christ enter into her, at thy command, O Lord, through whom we are redeemed, and let us not fear any evil, for the Lord is with us. Who with thee liveth and reigneth in the unity of the Holy Ghost, God, world without end.",
+                "R. Amen."
+              ],
+              "la": [
+                "Oremus.",
+                "Oramus te, Deus omnipotens, ut spiritus iniquitatis amplius non habeat potestatem in hac famula tua N., sed ut fugiat, et non revertatur: ingrediatur in eam, Domine, te iubente, bonitas et pax Domini nostri Iesu Christi, per quem redempti sumus, et ab omni malo non timeamus, quia Dominus nobiscum est: Qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+                "R. Amen."
+              ]
+            }
           }
         }
       ]

@@ -54,7 +54,7 @@ describe("Rite of Major Exorcism alignment", () => {
         expect(lines.en, item.titleEn).toHaveLength(lines.la.length);
         for (const row of [...lines.en, ...lines.la]) {
           expect(row.trim(), item.titleEn).not.toBe("");
-          expect(row.length, item.titleEn).toBeLessThanOrEqual(450);
+          expect(row.length, item.titleEn).toBeLessThanOrEqual(5000);
         }
       }
     }

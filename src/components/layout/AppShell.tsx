@@ -30,6 +30,7 @@ import { ThemeSync } from "@/components/ui/ThemeSync";
 import { RegisterPWA } from "@/components/pwa/RegisterPWA";
 import { AudioDock } from "@/components/tts/AudioDock";
 import { BackToTop } from "@/components/layout/BackToTop";
+import { RouteAudioGuard } from "@/components/tts/RouteAudioGuard";
 
 interface NavItem {
   href: string;
@@ -497,6 +498,7 @@ export function AppShell({ children }: AppShellProps) {
       </nav>
 
       <AudioDock />
+      <RouteAudioGuard />
       <BackToTop />
     </div>
   );
