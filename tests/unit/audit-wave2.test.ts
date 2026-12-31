@@ -53,7 +53,7 @@ describe("Wave 2 — Nicene Creed and Veni Sancte Spiritus", () => {
     const creed = section("nicene-creed", "Nicene Creed").lines.en;
     const massCreed = section("order-of-mass", "Creed").lines.en;
     expect(creed).toEqual(massCreed);
-    expect(creed.join(" ")).not.toContain("consubstantial with the Father");
+    expect(creed.join(" ")).not.toContain("born of the Father before all ages");
   });
 
   it("restores Consolator optime in both languages", () => {
@@ -120,8 +120,8 @@ describe("Wave 2 — Exorcism", () => {
     const psalm67 = section("rite-major-exorcism", "Psalm 67 (Exsurgat Deus)");
     expect(psalm67.lines.en.join(" ")).toContain("a free rain, O God");
     const psalm30 = section("rite-major-exorcism", "Psalm 30 (In te, Domine, speravi)");
-    expect(psalm30.lines.en[8]).toContain("But I have hoped in the Lord:");
-    expect(psalm30.lines.en[9]).not.toContain("But I have hoped in the Lord:");
+    expect(psalm30.lines.en[7]).toContain("But I have hoped in the Lord:");
+    expect(psalm30.lines.en[8]).not.toContain("But I have hoped in the Lord:");
     const psalm90 = section("rite-major-exorcism", "Step 4 · Psalmody — Psalm 90 (Qui habitat)");
     expect(psalm90.lines.en[1]).toContain("God of Jacob");
     const step10 = section("rite-major-exorcism", "Step 10 · The Exorcism Formulas — I Command You");

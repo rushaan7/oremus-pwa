@@ -82,7 +82,7 @@ function add(pack: string, lang: "en" | "la", raw: string, unitId: string) {
   newUnits.push({
     pack,
     unitId,
-    cue: `cue:${pack}:${unitId}:${lang}:${hash([textHash]).slice(0, 16)}`,
+    cue: `cue:${pack}:${unitId}:${lang}:${hash(textHash).slice(0, 16)}`,
     lang,
     text,
   });
