@@ -1,7 +1,7 @@
 {
   "packId": "treasury-divinum-officium",
   "version": 1,
-  "sourceLicense": "MIT (DivinumOfficium data) · Traditional texts; provenance/licensing under audit (see docs/LEGAL.md)",
+  "sourceLicense": "MIT (DivinumOfficium data) · Traditional texts; per-corpus provenance notes in docs/LEGAL.md",
   "items": [
     {
       "slug": "sign-of-cross",
@@ -159,7 +159,7 @@
               "O my Jesus, forgive us our sins, save us from the fires of hell, lead all souls to heaven, especially those most in need of Thy mercy."
             ],
             "la": [
-              "O mi Iesu, dimítte nobis débita nostra, líbera nos ab igne inférni, pérdúc in cælum omnes ánimas, præsertim eas quæ misericórdiæ tuæ máxime índigent."
+              "O mi Iesu, dimítte nobis débita nostra, líbera nos ab igne inférni, cóndúc in cælum omnes ánimas, præsertim eas quæ misericórdiæ tuæ máxime índigent."
             ]
           }
         }
@@ -750,12 +750,14 @@
           "lines": {
             "en": [
               "Come, Holy Spirit, send forth the heavenly radiance of thy light. Come, Father of the poor, come, giver of gifts, come, light of hearts.",
+              "O best Consoler, sweet guest of the soul, sweet refreshment. In labour rest, in heat temperance, in tears solace.",
               "O most blessed Light, fill the inmost hearts of thy faithful. Without thy grace, there is nothing in man, nothing that is harmless.",
               "Wash what is soiled, water what is dry, heal what is wounded. Bend what is rigid, warm what is cold, guide what has gone astray.",
               "Give to thy faithful who trust in thee the sevenfold gifts. Grant the reward of virtue, grant the end of salvation, grant everlasting joy. Amen. Alleluia."
             ],
             "la": [
               "Veni, Sancte Spiritus, et emitte caelitus lucis tuae radium. Veni, pater pauperum, veni, dator munerum, veni, lumen cordium.",
+              "Consolator optime, dulcis hospes animae, dulce refrigerium. In labore requies, in aestu temperies, in fletu solacium.",
               "O lux beatissima, reple cordis intima tuorum fidelium. Sine tuo numine, nihil est in homine, nihil est innoxium.",
               "Lava quod est sordidum, riga quod est aridum, sana quod est saucium. Flecte quod est rigidum, fove quod est frigidum, rege quod est devium.",
               "Da tuis fidelibus in te confidentibus sacrum septenarium. Da virtutis meritum, da salutis exitum, da perenne gaudium. Amen. Alleluia."
@@ -781,7 +783,9 @@
           "titleLa": "Symbolum Nicaenum",
           "lines": {
             "en": [
-              "I believe in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible. And in one Lord Jesus Christ, the only-begotten Son of God, born of the Father before all ages. God from God, Light from Light, true God from true God, begotten, not made, consubstantial with the Father; through him all things were made. For us men and for our salvation he came down from heaven, and by the Holy Spirit was incarnate of the Virgin Mary, and became man. For our sake he was crucified under Pontius Pilate, he suffered death and was buried, and rose again on the third day in accordance with the Scriptures. He ascended into heaven and is seated at the right hand of the Father. He will come again in glory to judge the living and the dead, and his kingdom will have no end. I believe in the Holy Spirit, the Lord, the giver of life, who proceeds from the Father and the Son, who with the Father and the Son is adored and glorified, who has spoken through the prophets. I believe in one, holy, catholic and apostolic Church. I confess one baptism for the forgiveness of sins, and I look forward to the resurrection of the dead and the life of the world to come. Amen."
+              "v. I believe in one God, the Father almighty, Maker of heaven and earth, and of all things, visible and invisible.",
+              "And in one Lord Jesus Christ, the only begotten Son of God. And born of the Father, before all ages. God of God: Light of Light: true God of true God. Begotten, not made, consubstantial with the Father, by whom all things were made. Who, for us men, and for our salvation, came down from heaven. (Here kneel down.) And became incarnate by the Holy Ghost of the Virgin Mary: and was made man. He was crucified also for us, suffered under Pontius Pilate, and was buried. And the third day He rose again according to the Scriptures. And ascended into heaven, and sitteth at the right hand of the Father. And He shall come again with glory to judge both the living and the dead, of whose kingdom there shall be no end.",
+              "And in the Holy Ghost, the Lord and Giver of Life, proceeding from the Father and the Son. Who together, with the Father and the Son, is adored and glorified: Who spoke by the prophets. And in one, holy, Catholic and Apostolic Church. I confess one baptism for the remission of sins. And I look for the resurrection of the dead. And the life of the world to come. Amen."
             ],
             "la": [
               "Credo in unum Deum, Patrem omnipotentem, factorem caeli et terrae, visibilium omnium et invisibilium. Et in unum Dominum Iesum Christum, Filium Dei unigenitum, et ex Patre natum ante omnia saecula. Deum de Deo, lumen de lumine, Deum verum de Deo vero, genitum, non factum, consubstantialem Patri; per quem omnia facta sunt. Qui propter nos homines et propter nostram salutem descendit de caelis, et incarnatus est de Spiritu Sancto ex Maria Virgine, et homo factus est. Crucifixus etiam pro nobis sub Pontio Pilato, passus et sepultus est, et resurrexit tertia die, secundum Scripturas, et ascendit in caelum, sedet ad dexteram Patris. Et iterum venturus est cum gloria, iudicare vivos et mortuos, cuius regni non erit finis. Et in Spiritum Sanctum, Dominum et vivificantem, qui ex Patre Filioque procedit, qui cum Patre et Filio simul adoratur et conglorificatur, qui locutus est per prophetas. Et unam, sanctam, catholicam et apostolicam Ecclesiam. Confiteor unum baptisma in remissionem peccatorum, et exspecto resurrectionem mortuorum, et vitam venturi saeculi. Amen."
@@ -805,58 +809,58 @@
           "titleLa": "Invocationes",
           "lines": {
             "en": [
-              "Lord, have mercy.",
-              "Christ, have mercy.",
-              "Lord, have mercy.",
-              "Christ, hear us.",
-              "Christ, graciously hear us.",
+              "Lord, have mercy. Lord, have mercy.",
+              "Christ, have mercy. Christ, have mercy.",
+              "Lord, have mercy. Lord, have mercy.",
+              "Christ, hear us. Christ, hear us.",
+              "Christ, graciously hear us. Christ, graciously hear us.",
               "God the Father of heaven, have mercy on us.",
               "God the Son, Redeemer of the world, have mercy on us.",
               "God the Holy Spirit, have mercy on us.",
               "Holy Trinity, one God, have mercy on us.",
-              "Heart of Jesus, Son of the eternal Father, ",
-              "Heart of Jesus, formed by the Holy Spirit in the womb of the Virgin Mother, ",
-              "Heart of Jesus, substantially united to the Word of God, ",
-              "Heart of Jesus, of infinite majesty, ",
-              "Heart of Jesus, holy temple of God, ",
-              "Heart of Jesus, tabernacle of the Most High, ",
-              "Heart of Jesus, house of God and gate of heaven, ",
-              "Heart of Jesus, burning furnace of charity, ",
-              "Heart of Jesus, abode of justice and love, ",
-              "Heart of Jesus, full of goodness and love, ",
-              "Heart of Jesus, abyss of all virtues, ",
-              "Heart of Jesus, most worthy of all praise, ",
-              "Heart of Jesus, king and centre of all hearts, ",
-              "Heart of Jesus, in whom are all the treasures of wisdom and knowledge, ",
-              "Heart of Jesus, in whom dwelleth all the fullness of the divinity, ",
-              "Heart of Jesus, in whom the Father was well pleased, ",
-              "Heart of Jesus, of whose fullness we have all received, ",
-              "Heart of Jesus, desire of the everlasting hills, ",
-              "Heart of Jesus, patient and most merciful, ",
-              "Heart of Jesus, rich unto all who call upon thee, ",
-              "Heart of Jesus, fountain of life and holiness, ",
-              "Heart of Jesus, propitiation for our sins, ",
-              "Heart of Jesus, overwhelmed with reproaches, ",
-              "Heart of Jesus, bruised for our iniquities, ",
-              "Heart of Jesus, obedient even unto death, ",
-              "Heart of Jesus, pierced with a lance, ",
-              "Heart of Jesus, source of all consolation, ",
-              "Heart of Jesus, our life and resurrection, ",
-              "Heart of Jesus, our peace and reconciliation, ",
-              "Heart of Jesus, victim for sins, ",
-              "Heart of Jesus, salvation of those who trust in thee, ",
-              "Heart of Jesus, hope of those who die in thee, ",
-              "Heart of Jesus, delight of all the saints, ",
-              "Lamb of God, who takest away the sins of the world, spare us, O Lord. ",
-              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord. ",
-              "Lamb of God, who takest away the sins of the world, have mercy on us. "
+              "Heart of Jesus, Son of the eternal Father, have mercy on us.",
+              "Heart of Jesus, formed by the Holy Spirit in the womb of the Virgin Mother, have mercy on us.",
+              "Heart of Jesus, substantially united to the Word of God, have mercy on us.",
+              "Heart of Jesus, of infinite majesty, have mercy on us.",
+              "Heart of Jesus, holy temple of God, have mercy on us.",
+              "Heart of Jesus, tabernacle of the Most High, have mercy on us.",
+              "Heart of Jesus, house of God and gate of heaven, have mercy on us.",
+              "Heart of Jesus, burning furnace of charity, have mercy on us.",
+              "Heart of Jesus, abode of justice and love, have mercy on us.",
+              "Heart of Jesus, full of goodness and love, have mercy on us.",
+              "Heart of Jesus, abyss of all virtues, have mercy on us.",
+              "Heart of Jesus, most worthy of all praise, have mercy on us.",
+              "Heart of Jesus, king and centre of all hearts, have mercy on us.",
+              "Heart of Jesus, in whom are all the treasures of wisdom and knowledge, have mercy on us.",
+              "Heart of Jesus, in whom dwelleth all the fullness of the divinity, have mercy on us.",
+              "Heart of Jesus, in whom the Father was well pleased, have mercy on us.",
+              "Heart of Jesus, of whose fullness we have all received, have mercy on us.",
+              "Heart of Jesus, desire of the everlasting hills, have mercy on us.",
+              "Heart of Jesus, patient and most merciful, have mercy on us.",
+              "Heart of Jesus, rich unto all who call upon thee, have mercy on us.",
+              "Heart of Jesus, fountain of life and holiness, have mercy on us.",
+              "Heart of Jesus, propitiation for our sins, have mercy on us.",
+              "Heart of Jesus, overwhelmed with reproaches, have mercy on us.",
+              "Heart of Jesus, bruised for our iniquities, have mercy on us.",
+              "Heart of Jesus, obedient even unto death, have mercy on us.",
+              "Heart of Jesus, pierced with a lance, have mercy on us.",
+              "Heart of Jesus, source of all consolation, have mercy on us.",
+              "Heart of Jesus, our life and resurrection, have mercy on us.",
+              "Heart of Jesus, our peace and reconciliation, have mercy on us.",
+              "Heart of Jesus, victim for sins, have mercy on us.",
+              "Heart of Jesus, salvation of those who trust in thee, have mercy on us.",
+              "Heart of Jesus, hope of those who die in thee, have mercy on us.",
+              "Heart of Jesus, delight of all the saints, have mercy on us.",
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord.",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord.",
+              "Lamb of God, who takest away the sins of the world, have mercy on us."
             ],
             "la": [
-              "Kyrie, eleison.",
-              "Christe, eleison.",
-              "Kyrie, eleison.",
-              "Christe, audi nos.",
-              "Christe, exaudi nos.",
+              "Kyrie, eleison. Kyrie, eleison.",
+              "Christe, eleison. Christe, eleison.",
+              "Kyrie, eleison. Kyrie, eleison.",
+              "Christe, audi nos. Christe, audi nos.",
+              "Christe, exaudi nos. Christe, exaudi nos.",
               "Pater de caelis, Deus, miserere nobis.",
               "Fili, Redemptor mundi, Deus, miserere nobis.",
               "Spiritus Sancte, Deus, miserere nobis.",
@@ -947,9 +951,12 @@
               "Noble offspring of David, pray for us.",
               "Light of the patriarchs, pray for us.",
               "Spouse of the Mother of God, pray for us.",
+              "Guardian of the Redeemer, pray for us.",
               "Chaste guardian of the Virgin, pray for us.",
               "Foster father of the Son of God, pray for us.",
               "Zealous defender of Christ, pray for us.",
+              "Servant of Christ, pray for us.",
+              "Minister of salvation, pray for us.",
               "Head of the Holy Family, pray for us.",
               "Joseph most just, pray for us.",
               "Joseph most chaste, pray for us.",
@@ -963,14 +970,18 @@
               "Glory of home life, pray for us.",
               "Guardian of virgins, pray for us.",
               "Pillar of families, pray for us.",
+              "Support in difficulties, pray for us.",
               "Solace of the wretched, pray for us.",
               "Hope of the sick, pray for us.",
+              "Patron of exiles, pray for us.",
+              "Patron of the afflicted, pray for us.",
+              "Patron of the poor, pray for us.",
               "Patron of the dying, pray for us.",
               "Terror of demons, pray for us.",
               "Protector of the Holy Church, pray for us.",
-              "Lamb of God, who takest away the sins of the world, spare us, O Lord, pray for us.",
-              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord, pray for us.",
-              "Lamb of God, who takest away the sins of the world, have mercy on us, pray for us."
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord.",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord.",
+              "Lamb of God, who takest away the sins of the world, have mercy on us."
             ],
             "la": [
               "Kyrie, eleison.",
@@ -987,10 +998,13 @@
               "Proles David inclita, ora pro nobis.",
               "Lumen Patriarcharum, ora pro nobis.",
               "Dei Genetricis sponse, ora pro nobis.",
+              "Custos Redemptoris, ora pro nobis.",
               "Custos pudice Virginis, ora pro nobis.",
               "Filii Dei nutritie, ora pro nobis.",
               "Christi defensor sedule, ora pro nobis.",
-              "Familiae sacrae praeses, ora pro nobis.",
+              "Serve Christi, ora pro nobis.",
+              "Minister salutis, ora pro nobis.",
+              "Almae Familiae praeses, ora pro nobis.",
               "Ioseph iustissime, ora pro nobis.",
               "Ioseph castissime, ora pro nobis.",
               "Ioseph prudentissime, ora pro nobis.",
@@ -1003,8 +1017,12 @@
               "Domesticae vitae decus, ora pro nobis.",
               "Custos virginum, ora pro nobis.",
               "Familiarum columen, ora pro nobis.",
+              "Fulcimen in difficultatibus, ora pro nobis.",
               "Solatium miserorum, ora pro nobis.",
               "Spes aegrotantium, ora pro nobis.",
+              "Patrone exsulum, ora pro nobis.",
+              "Patrone afflictorum, ora pro nobis.",
+              "Patrone pauperum, ora pro nobis.",
               "Patrone morientium, ora pro nobis.",
               "Terror daemonum, ora pro nobis.",
               "Sanctae Ecclesiae protector, ora pro nobis.",
@@ -1094,32 +1112,32 @@
               "Jesus, light of confessors, have mercy on us.",
               "Jesus, purity of virgins, have mercy on us.",
               "Jesus, crown of all saints, have mercy on us.",
-              "Be merciful, spare us, O Jesus, have mercy on us.",
-              "Be merciful, graciously hear us, O Jesus, have mercy on us.",
-              "From all evil, deliver us, O Jesus, have mercy on us.",
-              "From all sin, deliver us, O Jesus, have mercy on us.",
-              "From thy wrath, deliver us, O Jesus, have mercy on us.",
-              "From the snares of the devil, deliver us, O Jesus, have mercy on us.",
-              "From the spirit of fornication, deliver us, O Jesus, have mercy on us.",
-              "From everlasting death, deliver us, O Jesus, have mercy on us.",
-              "From neglect of thy inspirations, deliver us, O Jesus, have mercy on us.",
-              "By the mystery of thy holy incarnation, deliver us, O Jesus, have mercy on us.",
-              "By thy nativity, deliver us, O Jesus, have mercy on us.",
-              "By thy infancy, deliver us, O Jesus, have mercy on us.",
-              "By thy most divine life, deliver us, O Jesus, have mercy on us.",
-              "By thy labours, deliver us, O Jesus, have mercy on us.",
-              "By thine agony and passion, deliver us, O Jesus, have mercy on us.",
-              "By thy cross and dereliction, deliver us, O Jesus, have mercy on us.",
-              "By thy languors, deliver us, O Jesus, have mercy on us.",
-              "By thy death and burial, deliver us, O Jesus, have mercy on us.",
-              "By thy resurrection, deliver us, O Jesus, have mercy on us.",
-              "By thine ascension, deliver us, O Jesus, have mercy on us.",
-              "By thine institution of the most holy Eucharist, deliver us, O Jesus, have mercy on us.",
-              "By thy joys, deliver us, O Jesus, have mercy on us.",
-              "By thy glory, deliver us, O Jesus, have mercy on us.",
-              "Lamb of God, who takest away the sins of the world, spare us, O Lord, have mercy on us.",
-              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord, have mercy on us.",
-              "Lamb of God, who takest away the sins of the world, have mercy on us, have mercy on us."
+              "Be merciful, spare us, O Jesus.",
+              "Be merciful, graciously hear us, O Jesus.",
+              "From all evil, deliver us, O Jesus.",
+              "From all sin, deliver us, O Jesus.",
+              "From thy wrath, deliver us, O Jesus.",
+              "From the snares of the devil, deliver us, O Jesus.",
+              "From the spirit of fornication, deliver us, O Jesus.",
+              "From everlasting death, deliver us, O Jesus.",
+              "From neglect of thy inspirations, deliver us, O Jesus.",
+              "By the mystery of thy holy incarnation, deliver us, O Jesus.",
+              "By thy nativity, deliver us, O Jesus.",
+              "By thy infancy, deliver us, O Jesus.",
+              "By thy most divine life, deliver us, O Jesus.",
+              "By thy labours, deliver us, O Jesus.",
+              "By thine agony and passion, deliver us, O Jesus.",
+              "By thy cross and dereliction, deliver us, O Jesus.",
+              "By thy languors, deliver us, O Jesus.",
+              "By thy death and burial, deliver us, O Jesus.",
+              "By thy resurrection, deliver us, O Jesus.",
+              "By thine ascension, deliver us, O Jesus.",
+              "By thine institution of the most holy Eucharist, deliver us, O Jesus.",
+              "By thy joys, deliver us, O Jesus.",
+              "By thy glory, deliver us, O Jesus.",
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord.",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord.",
+              "Lamb of God, who takest away the sins of the world, have mercy on us."
             ],
             "la": [
               "Kyrie, eleison.",
@@ -1254,20 +1272,44 @@
               "Saint Peter, pray for us.",
               "Saint Paul, pray for us.",
               "Saint Andrew, pray for us.",
+              "Saint James, pray for us.",
               "Saint John, pray for us.",
+              "Saint Thomas, pray for us.",
+              "Saint James, pray for us.",
+              "Saint Philip, pray for us.",
+              "Saint Bartholomew, pray for us.",
+              "Saint Matthew, pray for us.",
+              "Saint Simon, pray for us.",
+              "Saint Thaddeus, pray for us.",
+              "Saint Matthias, pray for us.",
+              "Saint Barnabas, pray for us.",
+              "Saint Luke, pray for us.",
+              "Saint Mark, pray for us.",
               "All ye holy Apostles and Evangelists, pray for us.",
               "All ye holy Disciples of the Lord, pray for us.",
               "All ye holy Innocents, pray for us.",
               "Saint Stephen, pray for us.",
               "Saint Lawrence, pray for us.",
+              "Saint Vincent, pray for us.",
+              "Saints Fabian and Sebastian, pray for us.",
+              "Saints John and Paul, pray for us.",
+              "Saints Cosmas and Damian, pray for us.",
+              "Saints Gervase and Protase, pray for us.",
               "All ye holy Martyrs, pray for us.",
               "Saint Sylvester, pray for us.",
               "Saint Gregory, pray for us.",
+              "Saint Ambrose, pray for us.",
               "Saint Augustine, pray for us.",
+              "Saint Jerome, pray for us.",
+              "Saint Martin, pray for us.",
+              "Saint Nicholas, pray for us.",
               "All ye holy Bishops and Confessors, pray for us.",
+              "All ye holy Doctors, pray for us.",
+              "Saint Anthony, pray for us.",
               "Saint Benedict, pray for us.",
-              "Saint Francis, pray for us.",
+              "Saint Bernard, pray for us.",
               "Saint Dominic, pray for us.",
+              "Saint Francis, pray for us.",
               "All ye holy Priests and Levites, pray for us.",
               "All ye holy Monks and Hermits, pray for us.",
               "Saint Mary Magdalene, pray for us.",
@@ -1276,50 +1318,51 @@
               "Saint Agnes, pray for us.",
               "Saint Cecilia, pray for us.",
               "Saint Catherine, pray for us.",
+              "Saint Anastasia, pray for us.",
               "All ye holy Virgins and Widows, pray for us.",
-              "All ye holy Saints of God, make intercession for us, pray for us.",
-              "Be merciful, spare us, O Lord, pray for us.",
-              "Be merciful, graciously hear us, O Lord, pray for us.",
-              "From all evil, deliver us, O Lord, pray for us.",
-              "From all sin, deliver us, O Lord, pray for us.",
-              "From thy wrath, deliver us, O Lord, pray for us.",
-              "From sudden and unprovided death, deliver us, O Lord, pray for us.",
-              "From the snares of the devil, deliver us, O Lord, pray for us.",
-              "From anger, hatred and all ill will, deliver us, O Lord, pray for us.",
-              "From the spirit of fornication, deliver us, O Lord, pray for us.",
-              "From lightning and tempest, deliver us, O Lord, pray for us.",
-              "From the scourge of earthquake, deliver us, O Lord, pray for us.",
-              "From plague, famine and war, deliver us, O Lord, pray for us.",
-              "From everlasting death, deliver us, O Lord, pray for us.",
-              "By the mystery of thy holy incarnation, deliver us, O Lord, pray for us.",
-              "By thy coming, deliver us, O Lord, pray for us.",
-              "By thy nativity, deliver us, O Lord, pray for us.",
-              "By thy baptism and holy fasting, deliver us, O Lord, pray for us.",
-              "By thy cross and passion, deliver us, O Lord, pray for us.",
-              "By thy death and burial, deliver us, O Lord, pray for us.",
-              "By thy holy resurrection, deliver us, O Lord, pray for us.",
-              "By thine admirable ascension, deliver us, O Lord, pray for us.",
-              "By the coming of the Holy Spirit, the Paraclete, deliver us, O Lord, pray for us.",
-              "In the day of judgment, deliver us, O Lord, pray for us.",
-              "We sinners, beseech thee, hear us, pray for us.",
-              "That thou wouldst spare us, we beseech thee, hear us, pray for us.",
-              "That thou wouldst pardon us, we beseech thee, hear us, pray for us.",
-              "That thou wouldst bring us to true penance, we beseech thee, hear us, pray for us.",
-              "That thou wouldst govern and preserve thy holy Church, we beseech thee, hear us, pray for us.",
-              "That thou wouldst preserve our Apostolic Prelate and all orders of the Church in holy religion, we beseech thee, hear us, pray for us.",
-              "That thou wouldst humble the enemies of holy Church, we beseech thee, hear us, pray for us.",
-              "That thou wouldst give peace and true concord to Christian kings and princes, we beseech thee, hear us, pray for us.",
-              "That thou wouldst grant peace and unity to all Christian people, we beseech thee, hear us, pray for us.",
-              "That thou wouldst bring back to the unity of the Church all who have strayed from the truth, we beseech thee, hear us, pray for us.",
-              "That thou wouldst vouchsafe to give and preserve the fruits of the earth, we beseech thee, hear us, pray for us.",
-              "That thou wouldst grant eternal rest to all the faithful departed, we beseech thee, hear us, pray for us.",
-              "That thou wouldst graciously hear us, we beseech thee, hear us, pray for us.",
-              "Son of God, we beseech thee, hear us, pray for us.",
-              "Lamb of God, who takest away the sins of the world, spare us, O Lord, pray for us.",
-              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord, pray for us.",
-              "Lamb of God, who takest away the sins of the world, have mercy on us, pray for us.",
-              "Christ, hear us, pray for us.",
-              "Christ, graciously hear us, pray for us."
+              "All ye holy men and women, Saints of God, make intercession for us.",
+              "Be merciful, spare us, O Lord.",
+              "Be merciful, graciously hear us, O Lord.",
+              "From all evil, deliver us, O Lord.",
+              "From all sin, deliver us, O Lord.",
+              "From thy wrath, deliver us, O Lord.",
+              "From sudden and unprovided death, deliver us, O Lord.",
+              "From the snares of the devil, deliver us, O Lord.",
+              "From anger, hatred and all ill will, deliver us, O Lord.",
+              "From the spirit of fornication, deliver us, O Lord.",
+              "From lightning and tempest, deliver us, O Lord.",
+              "From the scourge of earthquake, deliver us, O Lord.",
+              "From plague, famine and war, deliver us, O Lord.",
+              "From everlasting death, deliver us, O Lord.",
+              "By the mystery of thy holy incarnation, deliver us, O Lord.",
+              "By thy coming, deliver us, O Lord.",
+              "By thy nativity, deliver us, O Lord.",
+              "By thy baptism and holy fasting, deliver us, O Lord.",
+              "By thy cross and passion, deliver us, O Lord.",
+              "By thy death and burial, deliver us, O Lord.",
+              "By thy holy resurrection, deliver us, O Lord.",
+              "By thine admirable ascension, deliver us, O Lord.",
+              "By the coming of the Holy Spirit, the Paraclete, deliver us, O Lord.",
+              "In the day of judgment, deliver us, O Lord.",
+              "We sinners, beseech thee, hear us.",
+              "That thou wouldst spare us, we beseech thee, hear us.",
+              "That thou wouldst pardon us, we beseech thee, hear us.",
+              "That thou wouldst bring us to true penance, we beseech thee, hear us.",
+              "That thou wouldst govern and preserve thy holy Church, we beseech thee, hear us.",
+              "That thou wouldst preserve our Apostolic Prelate and all orders of the Church in holy religion, we beseech thee, hear us.",
+              "That thou wouldst humble the enemies of holy Church, we beseech thee, hear us.",
+              "That thou wouldst give peace and true concord to Christian kings and princes, we beseech thee, hear us.",
+              "That thou wouldst grant peace and unity to all Christian people, we beseech thee, hear us.",
+              "That thou wouldst bring back to the unity of the Church all who have strayed from the truth, we beseech thee, hear us.",
+              "That thou wouldst vouchsafe to give and preserve the fruits of the earth, we beseech thee, hear us.",
+              "That thou wouldst grant eternal rest to all the faithful departed, we beseech thee, hear us.",
+              "That thou wouldst graciously hear us, we beseech thee, hear us.",
+              "Son of God, we beseech thee, hear us.",
+              "Lamb of God, who takest away the sins of the world, spare us, O Lord.",
+              "Lamb of God, who takest away the sins of the world, graciously hear us, O Lord.",
+              "Lamb of God, who takest away the sins of the world, have mercy on us.",
+              "Christ, hear us.",
+              "Christ, graciously hear us."
             ],
             "la": [
               "Kyrie, eleison.",
@@ -1345,20 +1388,44 @@
               "Sancte Petre, ora pro nobis.",
               "Sancte Paule, ora pro nobis.",
               "Sancte Andrea, ora pro nobis.",
+              "Sancte Iacobe, ora pro nobis.",
               "Sancte Ioannes, ora pro nobis.",
+              "Sancte Thoma, ora pro nobis.",
+              "Sancte Iacobe, ora pro nobis.",
+              "Sancte Philippe, ora pro nobis.",
+              "Sancte Bartholomaee, ora pro nobis.",
+              "Sancte Matthaee, ora pro nobis.",
+              "Sancte Simon, ora pro nobis.",
+              "Sancte Thaddaee, ora pro nobis.",
+              "Sancte Matthia, ora pro nobis.",
+              "Sancte Barnaba, ora pro nobis.",
+              "Sancte Luca, ora pro nobis.",
+              "Sancte Marce, ora pro nobis.",
               "Omnes sancti Apostoli et Evangelistae, orate pro nobis.",
               "Omnes sancti Domini discipuli, orate pro nobis.",
               "Omnes sancti Innocentes, orate pro nobis.",
               "Sancte Stephane, ora pro nobis.",
               "Sancte Laurenti, ora pro nobis.",
-              "Omnes sancti Martyrs, orate pro nobis.",
-              "Sancte Sylvester, ora pro nobis.",
+              "Sancte Vincenti, ora pro nobis.",
+              "Sancti Fabiane et Sebastiane, orate pro nobis.",
+              "Sancti Ioannes et Paule, orate pro nobis.",
+              "Sancti Cosma et Damiane, orate pro nobis.",
+              "Sancti Gervasi et Protasi, orate pro nobis.",
+              "Omnes sancti Martyres, orate pro nobis.",
+              "Sancte Silvester, ora pro nobis.",
               "Sancte Gregori, ora pro nobis.",
+              "Sancte Ambrosi, ora pro nobis.",
               "Sancte Augustine, ora pro nobis.",
+              "Sancte Hieronyme, ora pro nobis.",
+              "Sancte Martine, ora pro nobis.",
+              "Sancte Nicolae, ora pro nobis.",
               "Omnes sancti Pontifices et Confessores, orate pro nobis.",
+              "Omnes sancti Doctores, orate pro nobis.",
+              "Sancte Antoni, ora pro nobis.",
               "Sancte Benedicte, ora pro nobis.",
-              "Sancte Francisce, ora pro nobis.",
+              "Sancte Bernarde, ora pro nobis.",
               "Sancte Dominice, ora pro nobis.",
+              "Sancte Francisce, ora pro nobis.",
               "Omnes sancti Sacerdotes et Levitae, orate pro nobis.",
               "Omnes sancti Monachi et Eremitae, orate pro nobis.",
               "Sancta Maria Magdalena, ora pro nobis.",
@@ -1367,6 +1434,7 @@
               "Sancta Agnes, ora pro nobis.",
               "Sancta Cecilia, ora pro nobis.",
               "Sancta Catharina, ora pro nobis.",
+              "Sancta Anastasia, ora pro nobis.",
               "Omnes sanctae Virgines et Viduae, orate pro nobis.",
               "Omnes sancti et sanctae Dei, intercedite pro nobis.",
               "Propitius esto, parce nobis, Domine.",
@@ -1397,7 +1465,7 @@
               "Ut nobis indulgeas, te rogamus, audi nos.",
               "Ut ad veram paenitentiam nos perducere digneris, te rogamus, audi nos.",
               "Ut Ecclesiam tuam sanctam regere et conservare digneris, te rogamus, audi nos.",
-              "Ut domnum Apostolicum et omnes ecclesiasticos ordines in sancta religione conservare digneris, te rogamus, audi nos.",
+              "Ut Domnum Apostolicum et omnes ecclesiasticos ordines in sancta religione conservare digneris, te rogamus, audi nos.",
               "Ut inimicos sanctae Ecclesiae humiliare digneris, te rogamus, audi nos.",
               "Ut regibus et principibus christianis pacem et veram concordiam donare digneris, te rogamus, audi nos.",
               "Ut cuncto populo christiano pacem et unitatem largiri digneris, te rogamus, audi nos.",
@@ -1459,28 +1527,28 @@
               "All ye holy Martyrs, pray for this soul.",
               "All ye holy Confessors, pray for this soul.",
               "All ye holy Virgins, pray for this soul.",
-              "All ye Saints of God, make intercession for this soul, pray for this soul.",
-              "Be merciful, spare this soul, O Lord, pray for this soul.",
-              "Be merciful, deliver this soul, O Lord, pray for this soul.",
-              "From thy wrath, deliver this soul, O Lord, pray for this soul.",
-              "From the danger of death, deliver this soul, O Lord, pray for this soul.",
-              "From an evil death, deliver this soul, O Lord, pray for this soul.",
-              "From the pains of hell, deliver this soul, O Lord, pray for this soul.",
-              "From all evil, deliver this soul, O Lord, pray for this soul.",
-              "From the power of the devil, deliver this soul, O Lord, pray for this soul.",
-              "By thy nativity, deliver this soul, O Lord, pray for this soul.",
-              "By thy cross and passion, deliver this soul, O Lord, pray for this soul.",
-              "By thy death and burial, deliver this soul, O Lord, pray for this soul.",
-              "By thy glorious resurrection, deliver this soul, O Lord, pray for this soul.",
-              "By thine admirable ascension, deliver this soul, O Lord, pray for this soul.",
-              "By the grace of the Holy Spirit, deliver this soul, O Lord, pray for this soul.",
-              "In the day of judgment, deliver this soul, O Lord, pray for this soul.",
-              "We sinners, beseech thee, hear us, pray for this soul.",
-              "That thou wouldst pardon this soul, we beseech thee, hear us, pray for this soul.",
-              "That thou wouldst open to this soul the gates of paradise, we beseech thee, hear us, pray for this soul.",
-              "Lamb of God, who takest away the sins of the world, spare this soul, O Lord, pray for this soul.",
-              "Lamb of God, who takest away the sins of the world, deliver this soul, O Lord, pray for this soul.",
-              "Lamb of God, who takest away the sins of the world, have mercy on this soul, pray for this soul."
+              "All ye Saints of God, make intercession for this soul.",
+              "Be merciful, spare this soul, O Lord.",
+              "Be merciful, deliver this soul, O Lord.",
+              "From thy wrath, deliver this soul, O Lord.",
+              "From the danger of death, deliver this soul, O Lord.",
+              "From an evil death, deliver this soul, O Lord.",
+              "From the pains of hell, deliver this soul, O Lord.",
+              "From all evil, deliver this soul, O Lord.",
+              "From the power of the devil, deliver this soul, O Lord.",
+              "By thy nativity, deliver this soul, O Lord.",
+              "By thy cross and passion, deliver this soul, O Lord.",
+              "By thy death and burial, deliver this soul, O Lord.",
+              "By thy glorious resurrection, deliver this soul, O Lord.",
+              "By thine admirable ascension, deliver this soul, O Lord.",
+              "By the grace of the Holy Spirit, deliver this soul, O Lord.",
+              "In the day of judgment, deliver this soul, O Lord.",
+              "We sinners, beseech thee, hear us.",
+              "That thou wouldst pardon this soul, we beseech thee, hear us.",
+              "That thou wouldst open to this soul the gates of paradise, we beseech thee, hear us.",
+              "Lamb of God, who takest away the sins of the world, spare this soul, O Lord.",
+              "Lamb of God, who takest away the sins of the world, deliver this soul, O Lord.",
+              "Lamb of God, who takest away the sins of the world, have mercy on this soul."
             ],
             "la": [
               "Kyrie, eleison.",
@@ -1541,7 +1609,7 @@
       "category": "litany",
       "titleEn": "Litany of Humility",
       "titleLa": "Litaniae Humilitatis",
-      "descriptionEn": "Cardinal Merry del Val’s prayer for freedom from pride and fear.",
+      "descriptionEn": "Cardinal Merry del Val’s prayer for freedom from pride and fear. Latin text is an app-supplied translation.",
       "tags": [
         "litany"
       ],
@@ -1578,29 +1646,29 @@
             ],
             "la": [
               "O Iesu, mitis et humilis corde, exaudi me.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Libera me, Iesu.",
-              "Iesu, da mihi gratiam id desiderandi.",
-              "Iesu, da mihi gratiam id desiderandi.",
-              "Iesu, da mihi gratiam id desiderandi.",
-              "Iesu, da mihi gratiam id desiderandi.",
-              "Iesu, da mihi gratiam id desiderandi.",
-              "Iesu, da mihi gratiam id desiderandi.",
-              "Iesu, da mihi gratiam id desiderandi."
+              "A desiderio aestimandi, libera me, Iesu.",
+              "A desiderio amandi, libera me, Iesu.",
+              "A desiderio extollendi, libera me, Iesu.",
+              "A desiderio honorandi, libera me, Iesu.",
+              "A desiderio laudandi, libera me, Iesu.",
+              "A desiderio praeponendi ceteris, libera me, Iesu.",
+              "A desiderio consulendi, libera me, Iesu.",
+              "A desiderio approbandi, libera me, Iesu.",
+              "A timore humiliandi, libera me, Iesu.",
+              "A timore contemnendi, libera me, Iesu.",
+              "A timore vituperationis, libera me, Iesu.",
+              "A timore calumniandi, libera me, Iesu.",
+              "A timore oblivionis, libera me, Iesu.",
+              "A timore deridendi, libera me, Iesu.",
+              "A timore iniuriae, libera me, Iesu.",
+              "A timore suspicionis, libera me, Iesu.",
+              "Ut alii plus quam ego amentur, Iesu, da mihi gratiam id desiderandi.",
+              "Ut alii plus quam ego aestimentur, Iesu, da mihi gratiam id desiderandi.",
+              "Ut in opinione mundi alii crescant et ego decrescam, Iesu, da mihi gratiam id desiderandi.",
+              "Ut alii eligantur et ego praetermittar, Iesu, da mihi gratiam id desiderandi.",
+              "Ut alii laudentur et ego lateam, Iesu, da mihi gratiam id desiderandi.",
+              "Ut alii mihi in omnibus praeponantur, Iesu, da mihi gratiam id desiderandi.",
+              "Ut alii sanctiores fiant quam ego, dummodo ego tam sanctus fiam quam debeo, Iesu, da mihi gratiam id desiderandi."
             ]
           }
         },
@@ -1816,7 +1884,7 @@
       "category": "confession",
       "titleEn": "Acts of Contrition",
       "titleLa": "Actus Contritionis",
-      "descriptionEn": "Traditional and alternate forms.",
+      "descriptionEn": "Traditional Act of Contrition.",
       "tags": [
         "confession",
         "contrition"
@@ -1831,18 +1899,6 @@
             ],
             "la": [
               "Deus meus, ex toto corde paenitet me omnium meorum peccatorum, eaque detestor, quia peccando, non solum poenas a te iuste statutas promeritus sum, sed praesertim quia offendi te, summum bonum, ac dignum qui super omnia diligaris. Ideo firmiter propono, adiuvante gratia tua, de cetero me non peccaturum peccandique occasiones proximas fugiturum. Amen."
-            ]
-          }
-        },
-        {
-          "titleEn": "Alternate Act of Contrition",
-          "titleLa": "Alia Forma",
-          "lines": {
-            "en": [
-              "Lord Jesus, Son of God, have mercy on me, a sinner. I am sorry for my sins with all my heart; in choosing to do wrong and failing to do good, I have sinned against thee, whom I should love above all things. I firmly intend, with thy help, to do penance, to sin no more, and to avoid whatever leads me to sin. Our Saviour Jesus Christ suffered and died for us; in his name, my God, have mercy. Amen."
-            ],
-            "la": [
-              "Domine Iesu, Fili Dei, miserere mei peccatoris. Ex toto corde de peccatis meis doleo; eligendo malum et omittendo bonum, peccavi in te, quem super omnia diligere debeo. Firmiter propono, adiuvante gratia tua, paenitentiam agere, non amplius peccare, et omnia quae ad peccatum inducunt fugere. Salvator noster Iesus Christus passus et mortuus est pro nobis; in nomine eius, Deus meus, miserere. Amen."
             ]
           }
         }
@@ -2244,16 +2300,14 @@
           "titleLa": "Benedictio",
           "lines": {
             "en": [
-              "O God, who for the salvation of mankind hast established the greatest sacraments in the substance of water, hear our prayers, and pour into this element, prepared by many purifications, the power of thy blessing; that this thy creature, serving thy mysteries, may by divine grace receive the effect of driving away demons and expelling diseases; that whatsoever in the houses or places of the faithful this water shall sprinkle, may be freed from all uncleanness and delivered from harm; that no breath of pestilence, no air of corruption, may remain there; that all snares of the lurking enemy may depart; and that if anything should threaten the safety or quiet of the inhabitants, by the sprinkling of this water it may flee away; that the health besought by invoking thy holy Name may be defended from all attacks. Through Christ our Lord. Amen.",
               "V/. The Lord be with you.",
               "R/. And with thy spirit.",
-              "Let us pray."
+              "Let us pray. O God, who for the salvation of mankind hast established the greatest sacraments in the substance of water, hear our prayers, and pour into this element, prepared by many purifications, the power of thy blessing; that this thy creature, serving thy mysteries, may by divine grace receive the effect of driving away demons and expelling diseases; that whatsoever in the houses or places of the faithful this water shall sprinkle, may be freed from all uncleanness and delivered from harm; that no breath of pestilence, no air of corruption, may remain there; that all snares of the lurking enemy may depart; and that if anything should threaten the safety or quiet of the inhabitants, by the sprinkling of this water it may flee away; that the health besought by invoking thy holy Name may be defended from all attacks. Through Christ our Lord. Amen."
             ],
             "la": [
-              "Deus, qui ad salutem humani generis maxima quaeque sacramenta in aquarum substantia condidisti, adesto propitius invocationibus nostris, et elemento huic, multimodis purificationibus praeparato, virtutem tuae benedictionis infunde; ut creatura tua, mysteriis tuis serviens, ad abigendos daemones morbosque pellendos divinae gratiae sumat effectum; ut quidquid in domibus vel locis fidelium haec unda resperserit, careat omni immunditia, liberetur a noxa; non illic resideat spiritus pestilens, non aura corrumpens; discedant omnes insidiae latentis inimici; et si quid est quod aut incolumitati habitantium invidet aut quieti, aspersione huius aquae effugiat; ut salubritas, per invocationem sancti Nominis tui expetita, ab omnibus sit impugnationibus defensa. Per Christum Dominum nostrum. Amen.",
               "V/. Dominus vobiscum.",
               "R/. Et cum spiritu tuo.",
-              "Oremus."
+              "Oremus. Deus, qui ad salutem humani generis maxima quaeque sacramenta in aquarum substantia condidisti, adesto propitius invocationibus nostris, et elemento huic, multimodis purificationibus praeparato, virtutem tuae benedictionis infunde; ut creatura tua, mysteriis tuis serviens, ad abigendos daemones morbosque pellendos divinae gratiae sumat effectum; ut quidquid in domibus vel locis fidelium haec unda resperserit, careat omni immunditia, liberetur a noxa; non illic resideat spiritus pestilens, non aura corrumpens; discedant omnes insidiae latentis inimici; et si quid est quod aut incolumitati habitantium invidet aut quieti, aspersione huius aquae effugiat; ut salubritas, per invocationem sancti Nominis tui expetita, ab omnibus sit impugnationibus defensa. Per Christum Dominum nostrum. Amen."
             ]
           },
           "rubricEn": "Salt is then cast into the water in the form of a cross."
@@ -2408,7 +2462,7 @@
               "R/. Who made heaven and earth.",
               "V/. The Lord be with you.",
               "R/. And with thy spirit.",
-              "Let us pray. O God, who by the power of thy word dost drive away the infirmities of bodies, be present to thy servant N., that, his sickness being removed and health restored, he may bless thy holy Name. Through Christ our Lord. Amen.",
+              "Let us pray. O God, who didst grant thy servant Ezechias fifteen years added to his life, grant to thy servant N., that, every infirmity being driven away and health restored, he may bless thy holy Name. Through Christ our Lord. Amen.",
               "Let us pray. Almighty and everlasting God, eternal salvation of those who believe, hear us for thy sick servant N., for whom we implore the help of thy mercy, that, health being restored to him, he may render thanks to thee in thy Church. Through Christ our Lord. Amen."
             ],
             "la": [
@@ -2842,6 +2896,22 @@
               "Agnus Dei, qui tollis peccata mundi, Miserere nobis."
             ]
           }
+        },
+        {
+          "titleEn": "Concluding Prayer",
+          "titleLa": "Oratio",
+          "lines": {
+            "en": [
+              "V/. Pray for us, O holy Mother of God.",
+              "R/. That we may be made worthy of the promises of Christ.",
+              "Let us pray. Grant, we beseech Thee, O Lord God, that we Thy servants may rejoice in continual health of mind and body; and by the glorious intercession of the blessed Mary, ever Virgin, be delivered from present sorrow and enjoy eternal gladness, through Christ our Lord. Amen."
+            ],
+            "la": [
+              "V/. Ora pro nobis, sancta Dei Genetrix.",
+              "R/. Ut digni efficiamur promissionibus Christi.",
+              "Oremus. Concede nos famulos tuos, quaesumus, Domine Deus, perpetua mentis et corporis sanitate gaudere; et gloriosa beatae Mariae semper Virginis intercessione, a praesenti liberari tristitia, et aeterna perfrui laetitia. Per Christum Dominum nostrum. Amen."
+            ]
+          }
         }
       ]
     },
@@ -2863,13 +2933,9 @@
           "titleLa": "Incipit",
           "lines": {
             "en": [
-              "~",
-              "~",
               "Bless ye. Bless ye."
             ],
             "la": [
-              "~",
-              "~",
               "Benedicite. Benedicite."
             ]
           }
@@ -2905,21 +2971,39 @@
           }
         },
         {
+          "titleEn": "Versus Ante Prandium",
+          "titleLa": "Versus Ante Prandium",
+          "lines": {
+            "en": [
+              "V. The eyes of all hope in thee, O Lord, * and thou givest them meat in due season. Thou openest thy hand, and fillest with blessing every living creature."
+            ],
+            "la": [
+              "V. Oculi omnium, * in te sperant, Domine, et tu das escam illorum in tempore opportuno. Aperis tu manum tuam, et imples omne animal benedictione."
+            ]
+          }
+        },
+        {
+          "titleEn": "Versus Ante Coenam",
+          "titleLa": "Versus Ante Coenam",
+          "lines": {
+            "en": [
+              "V. The poor shall eat and shall be filled, and they shall praise the Lord that seek him: their hearts shall live for ever and ever."
+            ],
+            "la": [
+              "V. Edent pauperes, et saturabuntur, et laudabunt Dominum, qui requirunt eum : vivent corda eorum in sæculum sæculi."
+            ]
+          }
+        },
+        {
           "titleEn": "Oratio Ante",
           "titleLa": "Oratio Ante",
           "lines": {
             "en": [
-              "~",
-              "~",
-              "~",
-              "Bless us, O Lord, and these thy gifts, which we are about to receive from thy bounty. Through Christ our Lord.",
+              "Let us pray. Bless us, O Lord, and these thy gifts, which we are about to receive from thy bounty. Through Christ our Lord.",
               "R. Amen."
             ],
             "la": [
-              "~",
-              "~",
-              "~",
-              "Benedic, Domine, nos, et hæc tua dona, quæ de tua largitate sumus sumpturi. Per Christum Dominum nostrum,",
+              "Oremus. Benedic, Domine, nos, et hæc tua dona, quæ de tua largitate sumus sumpturi. Per Christum Dominum nostrum,",
               "R. Amen."
             ]
           }
@@ -2958,17 +3042,11 @@
           "lines": {
             "en": [
               "But thou, O Lord, have mercy on us.",
-              "R. Thanks be to God.",
-              "~",
-              "~",
-              "~"
+              "R. Thanks be to God."
             ],
             "la": [
               "Tu autem, Domine, miserere nobis,",
-              "R. Deo gratias.",
-              "~",
-              "~",
-              "~"
+              "R. Deo gratias."
             ]
           }
         },
@@ -2999,6 +3077,34 @@
               "R. Exsultemus et lætemur in ea, alleluja.",
               "R. Captivam duxit captivitatem, alleluja.",
               "R. Et cœperunt loqui, alleluja."
+            ]
+          }
+        },
+        {
+          "titleEn": "Versus Post Prandium",
+          "titleLa": "Versus Post Prandium",
+          "lines": {
+            "en": [
+              "V. Let all thy works, O Lord, praise thee.",
+              "R. And let thy saints bless thee."
+            ],
+            "la": [
+              "V. Confiteantur tibi, Domine, omnia opera tua.",
+              "R. Et Sancti tui benedicant tibi."
+            ]
+          }
+        },
+        {
+          "titleEn": "Versus Post Coenam",
+          "titleLa": "Versus Post Coenam",
+          "lines": {
+            "en": [
+              "V. He hath made a remembrance of his wonderful works, being a merciful and gracious Lord:",
+              "R. He hath given food to them that fear him."
+            ],
+            "la": [
+              "V. Memoriam fecit mirabilium suorum misericors et miserator Dominus,",
+              "R. Escam dedit timentibus se."
             ]
           }
         },
@@ -3053,16 +3159,10 @@
           "titleLa": "Gratiarum Prandium",
           "lines": {
             "en": [
-              "~",
-              "~",
-              "~",
               "v. We give thee thanks, almighty God, for all thy benefits: who livest and reignest world without end.",
               "R. Amen."
             ],
             "la": [
-              "~",
-              "~",
-              "~",
               "v. Agimus tibi gratias omnipotens Deus, pro universis beneficiis tuis : Qui vivis et regnas in sæcula sæculorum.",
               "R. Amen."
             ]
@@ -3083,20 +3183,28 @@
           }
         },
         {
-          "titleEn": "Benedictio mensae in CD et P",
-          "titleLa": "Benedictio mensae in CD et P",
+          "titleEn": "Benedictio mensae in CD et P — Before Supper",
+          "titleLa": "Benedictio mensae in CD et P — Ante Coenam",
+          "rubricEn": "Before supper. It is said without more and without chant.",
           "lines": {
             "en": [
-              "#BEFORE SUPPER",
-              "V. Christ became obedient for us unto death.",
-              "#AT THE END OF SUPPER",
+              "V. Christ became obedient for us unto death."
+            ],
+            "la": [
+              "V. Christus factus est pro nobis obédiens usque ad mortem."
+            ]
+          }
+        },
+        {
+          "titleEn": "Benedictio mensae in CD et P — At the End of Supper",
+          "titleLa": "Benedictio mensae in CD et P — In Fine Coenae",
+          "rubricEn": "At the end of supper.",
+          "lines": {
+            "en": [
               "V. Christ became obedient for us unto death.",
               "v. Look down, we beseech thee, O Lord, upon this thy family, for which our Lord Jesus Christ did not hesitate to be delivered into the hands of wicked men, and to undergo the torment of the cross."
             ],
             "la": [
-              "#ANTE COENAM",
-              "V. Christus factus est pro nobis obédiens usque ad mortem.",
-              "#IN FINE COENAE",
               "V. Christus factus est pro nobis obédiens usque ad mortem.",
               "v. Respice, quæsumus Dómine, super hanc famíliam tuam, pro qua Dóminus noster Jesus Christus non dubitávit mánibus tradi nocéntium, et crucis subíre torméntum."
             ]
@@ -3109,7 +3217,7 @@
       "category": "rite",
       "titleEn": "Rite of Major Exorcism",
       "titleLa": "De exorcismo maiore",
-      "descriptionEn": "The twelve steps of the Rituale Romanum rite of major exorcism, in Latin and English.",
+      "descriptionEn": "A twelve-step presentation of the traditional Rituale Romanum rite of major exorcism, in Latin and English.",
       "tags": [
         "exorcism",
         "rituale",
@@ -3431,7 +3539,7 @@
           "lines": {
             "en": [
               "The praise of a canticle for David.",
-              "He that dwelleth in the aid of the most High, shall abide under the protection of the God of heaven.",
+              "He that dwelleth in the aid of the most High, shall abide under the protection of the God of Jacob.",
               "He shall say to the Lord: Thou art my protector, and my refuge: my God, in him will I trust.",
               "For he hath delivered me from the snare of the hunters: and from the sharp word.",
               "He will overshadow thee with his shoulders: and under his wings thou shalt trust.",
@@ -3654,8 +3762,8 @@
               "For thou art my strength and my refuge; and for thy name's sake thou wilt lead me, and nourish me.",
               "Thou wilt bring me out of this snare, which they have hidden for me: for thou art my protector.",
               "Into thy hands I commend my spirit: thou hast redeemed me, O Lord, the God of truth.",
-              "Thou hast hated them that regard vanities, to no purpose.",
-              "But I have hoped in the Lord: I will be glad and rejoice in thy mercy. For thou hast regarded my humility, thou hast saved my soul out of distresses.",
+              "Thou hast hated them that regard vanities, to no purpose. But I have hoped in the Lord:",
+              "I will be glad and rejoice in thy mercy. For thou hast regarded my humility, thou hast saved my soul out of distresses.",
               "And thou hast not shut me up in the hands of the enemy: thou hast set my feet in a spacious place.",
               "Have mercy on me, O Lord, for I am afflicted: my eye is troubled with wrath, my soul, and my belly:",
               "For my life is wasted with grief: and my years in sighs. My strength is weakened through poverty and my bones are disturbed.",
@@ -3792,7 +3900,7 @@
               "God who maketh men of one manner to dwell in a house: Who bringeth out them that were bound in strength; in like manner them that provoke, that dwell in sepulchres.",
               "O God, when thou didst go forth in the sight of thy people, when thou didst pass through the desert:",
               "The earth was moved, and the heavens dropped at the presence of the God of Sina, at the presence of the God of Israel.",
-              "Thou shalt set aside for thy inheritance a free rain: And it was weakened, but thou hast made it perfect.",
+              "Thou shalt set aside for thy inheritance a free rain, O God: And it was weakened, but thou hast made it perfect.",
               "In it shall thy animals dwell; in thy sweetness, O God, thou hast provided for the poor.",
               "The Lord shall give the word to them that preach good tidings with great power.",
               "The king of powers is of the beloved, of the beloved; and the beauty of the house shall divide spoils.",
@@ -3964,7 +4072,7 @@
           "lines": {
             "en": [
               "Let us pray.",
-              "O God, whose property is ever to have mercy and to spare, receive our petition, that we and all thy servants who are bound by the chain of sins may, by the compassion of thy goodness, mercifully be absolved. Through Christ our Lord.",
+              "O God, whose property is ever to have mercy and to spare, receive our petition, that this thy servant, who is bound by the chain of sins, may, by the compassion of thy goodness, mercifully be absolved. Through Christ our Lord.",
               "R. Amen."
             ],
             "la": [
@@ -3977,7 +4085,7 @@
             "male": {
               "en": [
                 "Let us pray.",
-                "O God, whose property is ever to have mercy and to spare, receive our petition, that we and all thy servants who are bound by the chain of sins may, by the compassion of thy goodness, mercifully be absolved. Through Christ our Lord.",
+                "O God, whose property is ever to have mercy and to spare, receive our petition, that this thy servant, who is bound by the chain of sins, may, by the compassion of thy goodness, mercifully be absolved. Through Christ our Lord.",
                 "R. Amen."
               ],
               "la": [
@@ -3989,12 +4097,12 @@
             "female": {
               "en": [
                 "Let us pray.",
-                "O God, whose property is ever to have mercy and to spare, receive our petition, that we and all thy servants who are bound by the chain of sins may, by the compassion of thy goodness, mercifully be absolved. Through Christ our Lord.",
+                "O God, whose property is ever to have mercy and to spare, receive our petition, that this thy handmaid, who is bound by the chain of sins, may, by the compassion of thy goodness, mercifully be absolved. Through Christ our Lord.",
                 "R. Amen."
               ],
               "la": [
                 "Oremus.",
-                "Deus, cui proprium est misereri semper et parcere: suscipe deprecationem nostram; ut hunc hanc famulam tuam, quam delictorum catena constringit, miseratio tuae pietatis clementer absolvat. Per Christum Dominum nostrum.",
+                "Deus, cui proprium est misereri semper et parcere: suscipe deprecationem nostram; ut hanc famulam tuam, quam delictorum catena constringit, miseratio tuae pietatis clementer absolvat. Per Christum Dominum nostrum.",
                 "R. Amen."
               ]
             }
@@ -4241,10 +4349,12 @@
           "titleLa": "Step 9 · Presentation of the Cross",
           "lines": {
             "en": [
-              "Behold the Cross of the Lord! Begone, all evil powers!"
+              "Behold the Cross of the Lord! Begone, all evil powers!",
+              "The lion of the tribe of Juda, the root of David, hath prevailed."
             ],
             "la": [
-              "Ecce Crucem Domini, fugite, partes adversae."
+              "Ecce Crucem Domini, fugite, partes adversae.",
+              "Vicit leo de tribu Iuda, radix David."
             ]
           },
           "rubricEn": "The priest presents the Cross and makes the Sign of the Cross over the afflicted person, saying: ACCLAMATIO"
@@ -4270,7 +4380,7 @@
               "neque hanc creaturam Dei, vel circumstantes, aut eorum bona ullo modo offendas."
             ]
           },
-          "rubricEn": "The verbatim formulas are taken from the public-domain 1614 Rituale Romanum (Titulus XII, Caput II). The exorcist alternates the imperative exorcisms with the deprecatory prayers addressed to God, repeating them as needed.",
+          "rubricEn": "The formulas follow the traditional Rituale Romanum, Caput II (De exorcizandis obsessis a daemonio); the text checked against maranatha.it is the 1916 typical edition (Pauli V … Pii XI). The exorcist alternates the imperative exorcisms with the deprecatory prayers addressed to God, repeating them as needed.",
           "variants": {
             "male": {
               "en": [
@@ -4313,6 +4423,8 @@
         {
           "titleEn": "Exorcism Formula I",
           "titleLa": "Exorcismus I",
+          "rubricEn": "The following crosses are made on the forehead of the possessed.",
+          "rubricLa": "Sequentes cruces fiant in fronte obsessi.",
           "lines": {
             "en": [
               "I exorcise you, most unclean spirit, every incursion of the adversary, every phantasm,",
@@ -4324,7 +4436,7 @@
               "betrayer of nations, inciter of envy, origin of avarice, cause of discord, stirrer-up of sorrows:",
               "why do you stand and resist, when you know that Christ the Lord destroys your ways?",
               "Fear him who was immolated in Isaac, sold in Joseph, slain in the lamb, crucified in man,",
-              "and then was the conqueror of hell. The following crosses are made on the forehead of the possessed.",
+              "and then was the conqueror of hell.",
               "Depart therefore in the name of the Father, and of the Son, and of the Holy Spirit:",
               "give place to the Holy Spirit, by this sign of the holy Cross of Jesus Christ our Lord:",
               "Who with the Father and the same Holy Spirit lives and reigns, God, world without end.",
@@ -4342,7 +4454,7 @@
               "proditor gentium, incitator invidiae, origo avaritiae, causa discordiae, excitator dolorum:",
               "quid stas, et resistis, cum scias, Christum Dominum vias tuas perdere?",
               "Illum metue, qui in Isaac immolatus est, in Ioseph venundatus, in agno occisus,",
-              "in homine crucifixus, deinde inferni triumphator fuit. Sequentes cruces fiant in fronte obsessi.",
+              "in homine crucifixus, deinde inferni triumphator fuit.",
               "Recede ergo in nomine Patris, et Filii, et Spiritus Sancti:",
               "da locum Spiritui Sancto, per hoc signum sanctae Crucis Iesu Christi Domini nostri:",
               "Qui cum Patre et eodem Spiritu Sancto vivit et regnat Deus, per omnia saecula saeculorum.",
@@ -4355,6 +4467,8 @@
         {
           "titleEn": "Prayer I",
           "titleLa": "Oratio I",
+          "rubricEn": "The following three crosses are made on the breast of the possessed.",
+          "rubricLa": "Tres cruces sequentes fiant in pectore daemoniaci.",
           "lines": {
             "en": [
               "O God, Creator and Defender of the human race, who didst form man in thine own image:",
@@ -4364,7 +4478,6 @@
               "and agitates with the fear of trembling dread. Repel, O Lord, the power of the devil,",
               "and remove his deceitful snares: let the wicked tempter flee far away:",
               "may thy servant be fortified by the sign of thy name on the forehead, and be safe in soul and body.",
-              "The following three crosses are made on the breast of the possessed.",
               "Do thou guard the inner parts of this breast. Do thou rule the vitals. Do thou strengthen the heart.",
               "In the soul let the temptations of the adverse power vanish.",
               "Grant, O Lord, at this invocation of thy most holy name, grace, that he who hitherto terrified may flee terrified,",
@@ -4379,7 +4492,6 @@
               "et metu trepidi timoris exagitat. Repelle, Domine, virtutem diaboli,",
               "fallacesque eius insidias amove: procul impius tentator aufugiat:",
               "sit nominis tui signo in fronte famulus tuus munitus et in animo tutus et corpore.",
-              "Tres cruces sequentes fiant in pectore daemoniaci.",
               "Tu pectoris huius interna custodias. Tu viscera regas. Tu cor confirmes.",
               "In anima adversatricis potestatis tentamenta evanescant.",
               "Da, Domine, ad hanc invocationem sanctissimi nominis tui gratiam, ut, qui hucusque terrebat, territus aufugiat,",
@@ -4397,8 +4509,7 @@
                 "and agitates with the fear of trembling dread. Repel, O Lord, the power of the devil,",
                 "and remove his deceitful snares: let the wicked tempter flee far away:",
                 "may thy servant be fortified by the sign of thy name on the forehead, and be safe in soul and body.",
-                "The following three crosses are made on the breast of the possessed.",
-                "Do thou guard the inner parts of this breast. Do thou rule the vitals. Do thou strengthen the heart.",
+                  "Do thou guard the inner parts of this breast. Do thou rule the vitals. Do thou strengthen the heart.",
                 "In the soul let the temptations of the adverse power vanish.",
                 "Grant, O Lord, at this invocation of thy most holy name, grace, that he who hitherto terrified may flee terrified,",
                 "and depart conquered, and that this thy servant, strengthened in heart and sincere in mind,",
@@ -4412,8 +4523,7 @@
                 "et metu trepidi timoris exagitat. Repelle, Domine, virtutem diaboli,",
                 "fallacesque eius insidias amove: procul impius tentator aufugiat:",
                 "sit nominis tui signo in fronte famulus tuus munitus et in animo tutus et corpore.",
-                "Tres cruces sequentes fiant in pectore daemoniaci.",
-                "Tu pectoris huius interna custodias. Tu viscera regas. Tu cor confirmes.",
+                  "Tu pectoris huius interna custodias. Tu viscera regas. Tu cor confirmes.",
                 "In anima adversatricis potestatis tentamenta evanescant.",
                 "Da, Domine, ad hanc invocationem sanctissimi nominis tui gratiam, ut, qui hucusque terrebat, territus aufugiat,",
                 "et victus abscedat, tibique possit hic famulus tuus et corde firmatus et mente sincerus,",
@@ -4429,8 +4539,7 @@
                 "and agitates with the fear of trembling dread. Repel, O Lord, the power of the devil,",
                 "and remove his deceitful snares: let the wicked tempter flee far away:",
                 "may thy handmaid be fortified by the sign of thy name on the forehead, and be safe in soul and body.",
-                "The following three crosses are made on the breast of the possessed.",
-                "Do thou guard the inner parts of this breast. Do thou rule the vitals. Do thou strengthen the heart.",
+                  "Do thou guard the inner parts of this breast. Do thou rule the vitals. Do thou strengthen the heart.",
                 "In the soul let the temptations of the adverse power vanish.",
                 "Grant, O Lord, at this invocation of thy most holy name, grace, that he who hitherto terrified may flee terrified,",
                 "and depart conquered, and that this thy handmaid, strengthened in heart and sincere in mind,",
@@ -4444,8 +4553,7 @@
                 "et metu trepidi timoris exagitat. Repelle, Domine, virtutem diaboli,",
                 "fallacesque eius insidias amove: procul impius tentator aufugiat:",
                 "sit nominis tui signo in fronte famula tua munita et in animo tuta et corpore.",
-                "Tres cruces sequentes fiant in pectore daemoniaci.",
-                "Tu pectoris huius interna custodias. Tu viscera regas. Tu cor confirmes.",
+                  "Tu pectoris huius interna custodias. Tu viscera regas. Tu cor confirmes.",
                 "In anima adversatricis potestatis tentamenta evanescant.",
                 "Da, Domine, ad hanc invocationem sanctissimi nominis tui gratiam, ut, qui hucusque terrebat, territus aufugiat,",
                 "et victus abscedat, tibique possit haec famula tua et corde firmata et mente sincera,",
@@ -4685,12 +4793,14 @@
         {
           "titleEn": "Exorcism Formula III",
           "titleLa": "Exorcismus III",
+          "rubricEn": "Make the sign of the cross on the forehead; make the sign of the cross over those standing around.",
+          "rubricLa": "Fiat signum crucis in fronte; fiat signum crucis super circumstantes.",
           "lines": {
             "en": [
               "I adjure you therefore, most wicked dragon, in the name of the immaculate Lamb, who walked upon the asp",
               "and the basilisk, who trampled the lion and the dragon,",
-              "that you depart from this man (make the sign of the cross on the forehead),",
-              "depart from the Church of God (make the sign of the cross over those standing around):",
+              "that you depart from this man,",
+              "depart from the Church of God:",
               "tremble, and flee, at the invocation of the name of that Lord, whom hell fears:",
               "to whom the Virtues of heaven, and the Powers, and the Dominations are subject:",
               "whom the Cherubim and Seraphim with unwearied voices praise, saying: Holy, holy, holy, Lord God of Sabaoth.",
@@ -4708,8 +4818,8 @@
             "la": [
               "Adiuro ergo te, draco nequissime, in nomine Agni immaculati, qui ambulavit super aspidem",
               "et basiliscum, qui conculcavit leonem et draconem,",
-              "ut discedas ab hoc homine (fiat signum crucis in fronte),",
-              "discedas ab Ecclesia Dei (fiat signum crucis super circumstantes):",
+              "ut discedas ab hoc homine,",
+              "discedas ab Ecclesia Dei:",
               "contremisce, et effuge, invocato nomine Domini illius, quem inferi tremunt:",
               "cui virtutes caelorum, et Potestates, et Dominationes subiectae sunt:",
               "quem Cherubim et Seraphim indefessis vocibus laudant, dicentes: Sanctus, sanctus, sanctus Dominus Deus Sabaoth.",
@@ -4730,8 +4840,8 @@
               "en": [
                 "I adjure you therefore, most wicked dragon, in the name of the immaculate Lamb, who walked upon the asp",
                 "and the basilisk, who trampled the lion and the dragon,",
-                "that you depart from this man (make the sign of the cross on the forehead),",
-                "depart from the Church of God (make the sign of the cross over those standing around):",
+                "that you depart from this man,",
+                "depart from the Church of God:",
                 "tremble, and flee, at the invocation of the name of that Lord, whom hell fears:",
                 "to whom the Virtues of heaven, and the Powers, and the Dominations are subject:",
                 "whom the Cherubim and Seraphim with unwearied voices praise, saying: Holy, holy, holy, Lord God of Sabaoth.",
@@ -4749,8 +4859,8 @@
               "la": [
                 "Adiuro ergo te, draco nequissime, in nomine Agni immaculati, qui ambulavit super aspidem",
                 "et basiliscum, qui conculcavit leonem et draconem,",
-                "ut discedas ab hoc homine (fiat signum crucis in fronte),",
-                "discedas ab Ecclesia Dei (fiat signum crucis super circumstantes):",
+                "ut discedas ab hoc homine,",
+                "discedas ab Ecclesia Dei:",
                 "contremisce, et effuge, invocato nomine Domini illius, quem inferi tremunt:",
                 "cui virtutes caelorum, et Potestates, et Dominationes subiectae sunt:",
                 "quem Cherubim et Seraphim indefessis vocibus laudant, dicentes: Sanctus, sanctus, sanctus Dominus Deus Sabaoth.",
@@ -4770,8 +4880,8 @@
               "en": [
                 "I adjure you therefore, most wicked dragon, in the name of the immaculate Lamb, who walked upon the asp",
                 "and the basilisk, who trampled the lion and the dragon,",
-                "that you depart from this woman (make the sign of the cross on the forehead),",
-                "depart from the Church of God (make the sign of the cross over those standing around):",
+                "that you depart from this woman,",
+                "depart from the Church of God:",
                 "tremble, and flee, at the invocation of the name of that Lord, whom hell fears:",
                 "to whom the Virtues of heaven, and the Powers, and the Dominations are subject:",
                 "whom the Cherubim and Seraphim with unwearied voices praise, saying: Holy, holy, holy, Lord God of Sabaoth.",
@@ -4789,8 +4899,8 @@
               "la": [
                 "Adiuro ergo te, draco nequissime, in nomine Agni immaculati, qui ambulavit super aspidem",
                 "et basiliscum, qui conculcavit leonem et draconem,",
-                "ut discedas ab hac muliere (fiat signum crucis in fronte),",
-                "discedas ab Ecclesia Dei (fiat signum crucis super circumstantes):",
+                "ut discedas ab hac muliere,",
+                "discedas ab Ecclesia Dei:",
                 "contremisce, et effuge, invocato nomine Domini illius, quem inferi tremunt:",
                 "cui virtutes caelorum, et Potestates, et Dominationes subiectae sunt:",
                 "quem Cherubim et Seraphim indefessis vocibus laudant, dicentes: Sanctus, sanctus, sanctus Dominus Deus Sabaoth.",
@@ -4814,12 +4924,12 @@
           "lines": {
             "en": [
               "Let us pray.",
-              "O God, who art so the Creator of the human race that thou art also its Restorer: be gracious to thy adopted peoples, and by the new covenant enroll the offspring of a new birth; that what nature could not attain, grace may rejoice to have received. Through our Lord Jesus Christ thy Son, who lives and reigns with thee in the unity of the Holy Spirit, God, world without end.",
+              "O God, who art so the Creator of the human race that thou art also its Restorer: be gracious to thy adopted peoples, and by the new covenant enroll the offspring of a new birth; that the children of promise may rejoice to receive by grace what nature could not attain. Through our Lord Jesus Christ thy Son, who lives and reigns with thee in the unity of the Holy Spirit, God, world without end.",
               "R. Amen."
             ],
             "la": [
               "Oremus.",
-              "Deus, qui humani generis ita es conditor, ut sis etiam reformator: propitiare populis adoptivis, et novo testamento sobolem novae procreationis ascribe; ut, quod non potuit natura consequi, gratia se gaudeat recepisse. Per Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+              "Deus, qui humani generis ita es conditor, ut sis etiam reformator: propitiare populis adoptivis, et novo testamento sobolem novae prolis adscribe; ut filii promissionis, quod non potuerunt assequi per naturam, gaudeant suscepisse per gratiam. Per Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
               "R. Amen."
             ]
           },
@@ -4827,24 +4937,24 @@
             "male": {
               "en": [
                 "Let us pray.",
-                "O God, who art so the Creator of the human race that thou art also its Restorer: be gracious to thy adopted peoples, and by the new covenant enroll the offspring of a new birth; that what nature could not attain, grace may rejoice to have received. Through our Lord Jesus Christ thy Son, who lives and reigns with thee in the unity of the Holy Spirit, God, world without end.",
+                "O God, who art so the Creator of the human race that thou art also its Restorer: be gracious to thy adopted peoples, and by the new covenant enroll the offspring of a new birth; that the children of promise may rejoice to receive by grace what nature could not attain. Through our Lord Jesus Christ thy Son, who lives and reigns with thee in the unity of the Holy Spirit, God, world without end.",
                 "R. Amen."
               ],
               "la": [
                 "Oremus.",
-                "Deus, qui humani generis ita es conditor, ut sis etiam reformator: propitiare populis adoptivis, et novo testamento sobolem novae procreationis ascribe; ut, quod non potuit natura consequi, gratia se gaudeat recepisse. Per Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+                "Deus, qui humani generis ita es conditor, ut sis etiam reformator: propitiare populis adoptivis, et novo testamento sobolem novae prolis adscribe; ut filii promissionis, quod non potuerunt assequi per naturam, gaudeant suscepisse per gratiam. Per Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
                 "R. Amen."
               ]
             },
             "female": {
               "en": [
                 "Let us pray.",
-                "O God, who art so the Creator of the human race that thou art also its Restorer: be gracious to thy adopted peoples, and by the new covenant enroll the offspring of a new birth; that what nature could not attain, grace may rejoice to have received. Through our Lord Jesus Christ thy Son, who lives and reigns with thee in the unity of the Holy Spirit, God, world without end.",
+                "O God, who art so the Creator of the human race that thou art also its Restorer: be gracious to thy adopted peoples, and by the new covenant enroll the offspring of a new birth; that the children of promise may rejoice to receive by grace what nature could not attain. Through our Lord Jesus Christ thy Son, who lives and reigns with thee in the unity of the Holy Spirit, God, world without end.",
                 "R. Amen."
               ],
               "la": [
                 "Oremus.",
-                "Deus, qui humani generis ita es conditor, ut sis etiam reformator: propitiare populis adoptivis, et novo testamento sobolem novae procreationis ascribe; ut, quod non potuit natura consequi, gratia se gaudeat recepisse. Per Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
+                "Deus, qui humani generis ita es conditor, ut sis etiam reformator: propitiare populis adoptivis, et novo testamento sobolem novae prolis adscribe; ut filii promissionis, quod non potuerunt assequi per naturam, gaudeant suscepisse per gratiam. Per Dominum nostrum Iesum Christum Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti Deus, per omnia saecula saeculorum.",
                 "R. Amen."
               ]
             }
@@ -4865,7 +4975,7 @@
               "He hath received Israel his servant, being mindful of his mercy.",
               "As he spoke to our fathers, to Abraham and to his seed for ever.",
               "Glory be to the Father, and to the Son, and to the Holy Spirit.",
-              "As it was in the beginning, is now, and ever shall be, world without end. Amen. or"
+              "As it was in the beginning, is now, and ever shall be, world without end. Amen."
             ],
             "la": [
               "Magnificat anima mea Dominum, et exsultavit spiritus meus in Deo salutari meo.",

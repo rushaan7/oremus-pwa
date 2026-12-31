@@ -1,6 +1,205 @@
 {
   "pack": "confession",
-  "reused": [],
+  "reused": [
+    {
+      "unitId": "acts-of-contrition-s0-l0",
+      "cue": "cue:confession:acts-of-contrition-s0-l0:la:a3dffda1f32ed49d",
+      "lang": "la",
+      "textHash": "9df10c9ee0131bda23a60d9f54a68a16437b9f62446f076140d89a138737c23b",
+      "clipId": "9df10c9ee0131bda-5968c60e21d3",
+      "file": "la-im_nicola/9df10c9ee0131bda-5968c60e21d3.mp3",
+      "sha256": "5968c60e21d3bd8123f5f2ace11145a9a389cb5409398d78fa96c1e0d2e64d04",
+      "source": "pack:confession:confession-9df10c9ee0131bda",
+      "sourceCue": null
+    },
+    {
+      "unitId": "acts-of-contrition-s0-l0",
+      "cue": "cue:confession:acts-of-contrition-s0-l0:en:860a6a522aa76e64",
+      "lang": "en",
+      "textHash": "6cc42da2dd53c67e98357026dc81012652cc35518b3c942c1d0e5adb95bb142e",
+      "clipId": "6cc42da2dd53c67e-0cfb81f02d94",
+      "file": "en-bm_george/6cc42da2dd53c67e-0cfb81f02d94.mp3",
+      "sha256": "0cfb81f02d94363e1f2ccb29896264a31d3464373b1cd49a7dc64cdcc81ed1c4",
+      "source": "pack:confession:confession-6cc42da2dd53c67e",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s0-l0",
+      "cue": "cue:confession:confession-guide-s0-l0:la:43304767b3beb38d",
+      "lang": "la",
+      "textHash": "77ae94dc0257c1af8461126ff0e3d570b91381e2b809486207ecf14272be0b39",
+      "clipId": "77ae94dc0257c1af-9404d6991ba4",
+      "file": "la-im_nicola/77ae94dc0257c1af-9404d6991ba4.mp3",
+      "sha256": "9404d6991ba4db7e7fdd7a85c1a1c17e60ec291a67e52c6a47f4f96678c134af",
+      "source": "pack:confession:confession-77ae94dc0257c1af",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s0-l1",
+      "cue": "cue:confession:confession-guide-s0-l1:la:3358d6e6e025237c",
+      "lang": "la",
+      "textHash": "c7d7f702987b63af6bb7e380f5a8ac679d683945e9fcbd20fb4e214dc5d430b2",
+      "clipId": "c7d7f702987b63af-6810f29ee0cd",
+      "file": "la-im_nicola/c7d7f702987b63af-6810f29ee0cd.mp3",
+      "sha256": "6810f29ee0cd53b253eb56a7df7a2a04cf59f0bdf1939f2798999884351339bd",
+      "source": "pack:confession:confession-c7d7f702987b63af",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s0-l2",
+      "cue": "cue:confession:confession-guide-s0-l2:la:9963eeeec9b6f967",
+      "lang": "la",
+      "textHash": "d800f842b46518bc54542a099f0d7f800bf3876e2b6f83c5a9adaa08d3135e4c",
+      "clipId": "d800f842b46518bc-277dd87fcab8",
+      "file": "la-im_nicola/d800f842b46518bc-277dd87fcab8.mp3",
+      "sha256": "277dd87fcab870a8a0f26e8a4acbfa2ab28308e08bbe177ad99fdfc719953282",
+      "source": "pack:confession:confession-d800f842b46518bc",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s0-l0",
+      "cue": "cue:confession:confession-guide-s0-l0:en:c33d86dada5f5e1c",
+      "lang": "en",
+      "textHash": "27c06a0b9bd7b43a7d758e05a2ea31374a7066c12c79c990158ad460ba20d900",
+      "clipId": "27c06a0b9bd7b43a-8515875bab67",
+      "file": "en-bm_george/27c06a0b9bd7b43a-8515875bab67.mp3",
+      "sha256": "8515875bab67ef39e6562486d18a820c6bc5b45e04b2f1bf96f1c5c167bd9f17",
+      "source": "pack:confession:confession-27c06a0b9bd7b43a",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s0-l1",
+      "cue": "cue:confession:confession-guide-s0-l1:en:2092cdcb4b9992ae",
+      "lang": "en",
+      "textHash": "1b4c1cf22854ae65a4db2818d93df96c85c2ba9b19d3d7e7153a0e7541c72530",
+      "clipId": "1b4c1cf22854ae65-9744b5d119f3",
+      "file": "en-bm_george/1b4c1cf22854ae65-9744b5d119f3.mp3",
+      "sha256": "9744b5d119f3d70fed43d32db882e7b7b28e77ab1945d01f5f43276b9302d573",
+      "source": "pack:confession:confession-1b4c1cf22854ae65",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s0-l2",
+      "cue": "cue:confession:confession-guide-s0-l2:en:b28e3b19d9bda952",
+      "lang": "en",
+      "textHash": "96e8d7ede01567a1ad0b5af1f7ba2a55f221ed64cf13f5d57cc5c32040f1caf6",
+      "clipId": "96e8d7ede01567a1-a381002c1491",
+      "file": "en-bm_george/96e8d7ede01567a1-a381002c1491.mp3",
+      "sha256": "a381002c1491ba3e42476b55476602ee194b7ab733e2ab753162e42be0707f7a",
+      "source": "pack:confession:confession-96e8d7ede01567a1",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s1-l0",
+      "cue": "cue:confession:confession-guide-s1-l0:la:631c71b00ac9ad43",
+      "lang": "la",
+      "textHash": "f186e1f753c347c2baa9839528fbbf7b84c3255daab872704550a0f7ed48fb1c",
+      "clipId": "f186e1f753c347c2-9e8e44072733",
+      "file": "la-im_nicola/f186e1f753c347c2-9e8e44072733.mp3",
+      "sha256": "9e8e4407273389fa2f5d2ef078c915446161b7253c165256ea2ca72ec9f193b0",
+      "source": "pack:confession:confession-f186e1f753c347c2",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s1-l1",
+      "cue": "cue:confession:confession-guide-s1-l1:la:ad852e23486c278e",
+      "lang": "la",
+      "textHash": "80847f0a80bcd44be82591c70b56032bd7cd3cccd50a67e3103ee5aa99cd0d13",
+      "clipId": "80847f0a80bcd44b-d61b6f672aef",
+      "file": "la-im_nicola/80847f0a80bcd44b-d61b6f672aef.mp3",
+      "sha256": "d61b6f672aef8e3961282e301a364b6e267ea709504d1d71a965af28ed5016dd",
+      "source": "pack:confession:confession-80847f0a80bcd44b",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s1-l2",
+      "cue": "cue:confession:confession-guide-s1-l2:la:7c822afc2dfcdbb6",
+      "lang": "la",
+      "textHash": "2194e2a1f616810fc7fa98c51125330b8a003069c0cf4597a1948dfb3e5daabb",
+      "clipId": "2194e2a1f616810f-890dfb49305d",
+      "file": "la-im_nicola/2194e2a1f616810f-890dfb49305d.mp3",
+      "sha256": "890dfb49305d1f425263ec2ef151b53fcdc18d51d6830f30701bd5ddcbef4214",
+      "source": "pack:confession:confession-2194e2a1f616810f",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s1-l3",
+      "cue": "cue:confession:confession-guide-s1-l3:la:27bf54ce41ee92ac",
+      "lang": "la",
+      "textHash": "14cf81484a6bc7b4f3b7334e2374980cd56fb1a52e3c1e875a802ba608f59e49",
+      "clipId": "14cf81484a6bc7b4-84e3e1a59b17",
+      "file": "la-im_nicola/14cf81484a6bc7b4-84e3e1a59b17.mp3",
+      "sha256": "84e3e1a59b1763d4938a72077cf8b56063fa9ae10c93e82c9660bf9db4744fe5",
+      "source": "pack:confession:confession-14cf81484a6bc7b4",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s1-l0",
+      "cue": "cue:confession:confession-guide-s1-l0:en:3e5b798a197ab0f7",
+      "lang": "en",
+      "textHash": "5ee257caa749fb305a250c2447cc8e1fe6cfa16f2f948831be8f54db4518a247",
+      "clipId": "5ee257caa749fb30-bd8938053af3",
+      "file": "en-bm_george/5ee257caa749fb30-bd8938053af3.mp3",
+      "sha256": "bd8938053af3299bea0b2fc1be36645c0978d430159dc31b8111cb3385c7ec34",
+      "source": "pack:confession:confession-5ee257caa749fb30",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s1-l1",
+      "cue": "cue:confession:confession-guide-s1-l1:en:55bd38bc5132bc52",
+      "lang": "en",
+      "textHash": "e56e47bff766d4580e5b67bb0f18bfaad3a96ef8ab8296699671c3a7b90af8cf",
+      "clipId": "e56e47bff766d458-75f9b015b5ea",
+      "file": "en-bm_george/e56e47bff766d458-75f9b015b5ea.mp3",
+      "sha256": "75f9b015b5ea6b1ed9759bd144981a090034f688d4b6b9a0783714d5bc60b7b3",
+      "source": "pack:confession:confession-e56e47bff766d458",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s1-l2",
+      "cue": "cue:confession:confession-guide-s1-l2:en:d913cdabbe4bbcb4",
+      "lang": "en",
+      "textHash": "ad82b46d3f349dab68e88467113e8e9a3bcbdc576702eb1c4c2a631e7488c9eb",
+      "clipId": "ad82b46d3f349dab-499942032ff4",
+      "file": "en-bm_george/ad82b46d3f349dab-499942032ff4.mp3",
+      "sha256": "499942032ff429b1bb569ab27c1c9f40d5671a172214a1b3818a0eefc38b64ca",
+      "source": "pack:confession:confession-ad82b46d3f349dab",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s1-l3",
+      "cue": "cue:confession:confession-guide-s1-l3:en:fe8e7f0b678b44b0",
+      "lang": "en",
+      "textHash": "fddf0e1bc98eea797bf32aefa4105a29ad560246e9b9232eab39a862b70b617d",
+      "clipId": "fddf0e1bc98eea79-039d0f51ac29",
+      "file": "en-bm_george/fddf0e1bc98eea79-039d0f51ac29.mp3",
+      "sha256": "039d0f51ac29f801b6dea33d383d66500edd058a0713370e1dcf3da8917e503c",
+      "source": "pack:confession:confession-fddf0e1bc98eea79",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s2-l0",
+      "cue": "cue:confession:confession-guide-s2-l0:la:d5f0977c5a983ba8",
+      "lang": "la",
+      "textHash": "1305a51fbef3d2bd78ece478128130df7f7c084bea7de3fe9f0a16ad64b9389e",
+      "clipId": "1305a51fbef3d2bd-74f76de13343",
+      "file": "la-im_nicola/1305a51fbef3d2bd-74f76de13343.mp3",
+      "sha256": "74f76de1334339206a35f49019b4d00f8d3df00eff305cfdea1058f890f84654",
+      "source": "pack:confession:confession-1305a51fbef3d2bd",
+      "sourceCue": null
+    },
+    {
+      "unitId": "confession-guide-s2-l0",
+      "cue": "cue:confession:confession-guide-s2-l0:en:f8ff33b3b155eb43",
+      "lang": "en",
+      "textHash": "297bc980722d6ec8a41d91918f917d0ab8e1831f47daddab54dd64ba6c08a783",
+      "clipId": "297bc980722d6ec8-b3be73b8648a",
+      "file": "en-bm_george/297bc980722d6ec8-b3be73b8648a.mp3",
+      "sha256": "b3be73b8648af5bdc98f4a7c3e16aa6ecf969d13da3dab1f5d2c4cc1e996e79e",
+      "source": "pack:confession:confession-297bc980722d6ec8",
+      "sourceCue": null
+    }
+  ],
   "segment_gap_s": 0,
   "voices": {
     "la": {
@@ -67,32 +266,6 @@
       "duration_s": 23.616,
       "frames": 984,
       "sha256": "0cfb81f02d94363e1f2ccb29896264a31d3464373b1cd49a7dc64cdcc81ed1c4"
-    },
-    "b8f62bad2e584331-790c76767b4c": {
-      "id": "b8f62bad2e584331-790c76767b4c",
-      "textHash": "b8f62bad2e5843318450d74cd480565649a8e16e7b319ecd284e8179199330c0",
-      "lang": "la",
-      "file": "la-im_nicola/b8f62bad2e584331-790c76767b4c.mp3",
-      "text": "Domine Iesu, Fili Dei, miserere mei peccatoris. Ex toto corde de peccatis meis doleo; eligendo malum et omittendo bonum, peccavi in te, quem super omnia diligere debeo. Firmiter propono, adiuvante gratia tua, paenitentiam agere, non amplius peccare, et omnia quae ad peccatum inducunt fugere. Salvator noster Iesus Christus passus et mortuus est pro nobis; in nomine eius, Deus meus, miserere. Amen.",
-      "voice": "im_nicola",
-      "speed": 0.9,
-      "bytes": 149472,
-      "duration_s": 24.912,
-      "frames": 1038,
-      "sha256": "790c76767b4c1cf0a44ebbfa74563c08c9e6998291d7b471134de8e15bb3490e"
-    },
-    "b5a1709f8ada068d-9f0d70461ebe": {
-      "id": "b5a1709f8ada068d-9f0d70461ebe",
-      "textHash": "b5a1709f8ada068df67b336ec5944e4da097846f6e040301e5bd17e89bc4e1bd",
-      "lang": "en",
-      "file": "en-bm_george/b5a1709f8ada068d-9f0d70461ebe.mp3",
-      "text": "Lord Jesus, Son of God, have mercy on me, a sinner. I am sorry for my sins with all my heart; in choosing to do wrong and failing to do good, I have sinned against thee, whom I should love above all things. I firmly intend, with thy help, to do penance, to sin no more, and to avoid whatever leads me to sin. Our Saviour Jesus Christ suffered and died for us; in his name, my God, have mercy. Amen.",
-      "voice": "bm_george",
-      "speed": 0.92,
-      "bytes": 151056,
-      "duration_s": 25.176,
-      "frames": 1049,
-      "sha256": "9f0d70461ebe22e99814752414b165fe18782db1539a4a03e69b849f6adce222"
     },
     "77ae94dc0257c1af-9404d6991ba4": {
       "id": "77ae94dc0257c1af-9404d6991ba4",

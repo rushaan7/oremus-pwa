@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 describe("PR4 re-synthesis guardrail", () => {
-  it("all 300 committed clips indexed across manifests", () => {
+  it("all 304 committed clips indexed across manifests", () => {
     const files = ["manifest.json", "manifest-extras.json", "manifest-essential.json"];
     const clips = new Map<string, string>();
     const hashes = new Set<string>();
@@ -15,7 +15,7 @@ describe("PR4 re-synthesis guardrail", () => {
           hashes.add(clip.textHash);
         }
     }
-    expect(clips.size).toBe(300);
+    expect(clips.size).toBe(304);
     // Dry-run PR4 addition: a line already shipped in extras/essential
     // is in the dedupe set, so it would not be re-synthesized.
     const extras = JSON.parse(readFileSync("src/lib/tts/manifest-extras.json", "utf8"));

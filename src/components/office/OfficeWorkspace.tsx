@@ -694,9 +694,9 @@ export function OfficeWorkspace() {
             honored only when week-specific data is present, with a documented
             weekday fallback. English Psalter provenance is under review (not
             uniformly Douay-Rheims); Clementine Vulgate Latin is the base Latin
-            text. No Revised Grail or Nova Vulgata text is bundled. This view
-            does not claim corpus-wide ICEL clearance; see Legal &amp; Sources for
-            pending Wave 2 licensing/text corrections.
+            text. The Nicene Creed uses the traditional public-domain English
+            form shared with the Order of Mass. No Revised Grail or Nova Vulgata
+            text is bundled; see Legal &amp; Sources for corpus provenance notes.
           </p>
         </PaperCard>
         </div>

@@ -121,23 +121,60 @@ function parseSections(text: string): Map<string, string> {
   return sections;
 }
 
-function cleanLines(text: string): string[] {
+function cleanLines(text: string, lang: "en" | "la" = "en"): string[] {
   return text
     .split("\n")
-    .map((l) => (l.trim() === "_" ? "" : cleanLine(l)))
-    .filter((l) => l && !l.startsWith("$") && !l.startsWith("@") && !l.startsWith("&"));
+    .map((l) => {
+      const trimmed = l.trim();
+      if (trimmed === "$Oremus") return lang === "en" ? "Let us pray." : "Oremus.";
+      return cleanLine(l);
+    })
+    .filter((l) => {
+      if (!l || l === "_" || l === "~" || l.startsWith("#")) return false;
+      if (l.startsWith("$") || l.startsWith("@") || l.startsWith("&")) return false;
+      return true;
+    });
+}
+
+function resolveTableSection(
+  key: string,
+  rawSections: Map<string, string>,
+  seen = new Set<string>(),
+): string {
+  const raw = rawSections.get(key) ?? "";
+  if (seen.has(key)) return raw;
+  const nextSeen = new Set(seen).add(key);
+  return raw
+    .split("\n")
+    .map((line) => {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith("@:")) return line;
+      const match = /^@:([^:]+)(?::(.*))?$/.exec(trimmed);
+      if (!match) return line;
+      let expanded = resolveTableSection(match[1]!.trim(), rawSections, nextSeen);
+      const substitutions = match[2] ?? "";
+      for (const sub of substitutions.matchAll(/s\/(.*?)\/(.*?)\/([a-z]*)/g)) {
+        try {
+          expanded = expanded.replace(new RegExp(sub[1]!, sub[3] || ""), sub[2]!);
+        } catch {
+          /* leave an unparsable substitution verbatim */
+        }
+      }
+      return expanded;
+    })
+    .join("\n");
 }
 
 const mensaEn = parseSections(read("horas/English/Appendix/Benedictio mensae.txt"));
 const mensaLa = parseSections(read("horas/Latin/Appendix/Benedictio mensae.txt"));
 const tableSections = [...mensaEn.keys()]
-  .filter((key) => cleanLines(mensaEn.get(key) ?? "").length)
+  .filter((key) => cleanLines(resolveTableSection(key, mensaEn), "en").length)
   .map((key) => ({
     titleEn: key,
     titleLa: key,
     lines: {
-      en: cleanLines(mensaEn.get(key) ?? ""),
-      la: cleanLines(mensaLa.get(key) ?? ""),
+      en: cleanLines(resolveTableSection(key, mensaEn), "en"),
+      la: cleanLines(resolveTableSection(key, mensaLa), "la"),
     },
   }));
 
@@ -279,7 +316,7 @@ const pack: TreasuryPack = {
   packId: "treasury-divinum-officium",
   version: 1,
   sourceLicense:
-    "MIT (DivinumOfficium data) · Traditional public-domain English & Latin",
+    "MIT (DivinumOfficium data) · Traditional texts; per-corpus provenance notes in docs/LEGAL.md",
   items,
   readingsIndex: traditional.readingsIndex,
 };

@@ -19,7 +19,7 @@ describe("v2.0.1 table blessings placeholder rows", () => {
     const manifest = await loadTtsManifest();
     for (const lang of ["en", "la"] as const) {
       const rows = item.sections.flatMap((section, s) => section.lines[lang].map((text, line) => ({ section: s, line, text })));
-      expect(rows.filter((r) => r.text.trim() === "~").length).toBeGreaterThan(0);
+      expect(rows.filter((r) => r.text.trim() === "~")).toHaveLength(0);
       const pack = manifest.packs[`rites-${lang}`]; const steps = buildOccurrenceQueue({ pack: "rites", slug: item.slug, lang, rows, clips: pack!.clips, cues: pack!.cues, texts: pack!.texts });
       expect(steps.filter((s) => s.text.trim() === "~")).toEqual([]);
       expect(steps.filter((s) => s.clipId?.includes("blessing-of-water"))).toEqual([]);

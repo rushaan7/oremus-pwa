@@ -7,7 +7,7 @@
       "language": "en",
       "voice": "bm_george",
       "legacyPackId": "en-bm_george",
-      "revision": "rev:fc2a76ffc1837602",
+      "revision": "rev:c29e56267eb2aac6",
       "clips": {
         "clip:en:bm_george:9423b0d88e5582dd-3373be9880ff": {
           "file": "en-bm_george/9423b0d88e5582dd-3373be9880ff.mp3",
@@ -85,7 +85,7 @@
           "bytes": 54000,
           "byteLength": 54000,
           "frameCount": 375,
-          "durationSec": 9.0,
+          "durationSec": 9,
           "textHash": "052381e18e91b5c3d987943299f17e9667faa7c1b3a5bc8abd71bc315c739ebd",
           "inputHash": "0918de0255603d1fb8e2e0cf1e901d00d9cbc6b452bab0d09ab48924ced6b35f"
         },
@@ -598,7 +598,7 @@
       "language": "la",
       "voice": "im_nicola",
       "legacyPackId": "la-im_nicola",
-      "revision": "rev:adcc78242354861e",
+      "revision": "rev:2a668c947ea71bd0",
       "clips": {
         "clip:la:im_nicola:4f20794756602443-4508dad6e34a": {
           "file": "la-im_nicola/4f20794756602443-4508dad6e34a.mp3",
@@ -710,15 +710,15 @@
           "textHash": "364fbb80f52a3b2e1d3201131de0048cbcd7d1fdb51a26007010e88cfe787a02",
           "inputHash": "833929c54e177aeb08554b5c9b3cc8a3a4caa97303f2c6115a4cb5cd7dbd3668"
         },
-        "clip:la:im_nicola:86130b3024cd0579-278124dd4c88": {
-          "file": "la-im_nicola/86130b3024cd0579-278124dd4c88.mp3",
-          "sha256": "278124dd4c88a1a8b6ad370ac2cb2a45f268206818fc5cb0812722c6be0f57f7",
-          "bytes": 67536,
-          "byteLength": 67536,
-          "frameCount": 469,
-          "durationSec": 11.256,
-          "textHash": "86130b3024cd0579f80dae54065b8661458ba345dc80444b5cda169dba86330e",
-          "inputHash": "be8f740402ab0e8e938b2ab63eaeea4c0c251f7414a6438603566284c884e4bc"
+        "clip:la:im_nicola:9d3f8d1cad66dd25-784f34c0c8f1": {
+          "file": "la-im_nicola/9d3f8d1cad66dd25-784f34c0c8f1.mp3",
+          "sha256": "784f34c0c8f117b92f8b7e8182f5e6ea159ba0be23119a846587c82ebe6d4f6d",
+          "bytes": 67392,
+          "byteLength": 67392,
+          "frameCount": 468,
+          "durationSec": 11.232,
+          "textHash": "9d3f8d1cad66dd2597dc6ae2117bedf01bf6be7e59f157aea8ba4bd5eb90755c",
+          "inputHash": "694e5eb5ad726148d8070ccc64d75e4aaf6dfcd8550d35645e8f34a5c6ec9b8b"
         },
         "clip:la:im_nicola:2cd566061cacce8b-a7081c348ca7": {
           "file": "la-im_nicola/2cd566061cacce8b-a7081c348ca7.mp3",
@@ -766,7 +766,7 @@
           "bytes": 126000,
           "byteLength": 126000,
           "frameCount": 875,
-          "durationSec": 21.0,
+          "durationSec": 21,
           "textHash": "e5868d3483bedc280fc8ae64e098c657ee9a21d92c895b4005a5c9970e7845a7",
           "inputHash": "4a03748840089310a5c184db5ff46fd4b7963dfd81f0c0237b28c4713ce3278b"
         },
@@ -996,7 +996,7 @@
           "bytes": 18000,
           "byteLength": 18000,
           "frameCount": 125,
-          "durationSec": 3.0,
+          "durationSec": 3,
           "textHash": "cb8f7d0a41dfb4b56b4c98892d434e747586f7a4f26ea2216689f735965713f6",
           "inputHash": "143a3ae241c72a04eefbb7add87a5854ee1976cd925c264c2d2341c88efe8d13"
         },
@@ -1083,8 +1083,8 @@
           "clip:la:im_nicola:f550ed23ac1b2155-9ecd6a55cef2",
           "clip:la:im_nicola:364fbb80f52a3b2e-805eb549bdda"
         ],
-        "cue:prayer:fatima-prayer:la:5cc7c38b5aa9c7fe": [
-          "clip:la:im_nicola:86130b3024cd0579-278124dd4c88"
+        "cue:prayer:fatima-prayer:la:270a783f9e3c8be8": [
+          "clip:la:im_nicola:9d3f8d1cad66dd25-784f34c0c8f1"
         ],
         "cue:prayer:hail-holy-queen:la:f9ce9f505f80c6d6": [
           "clip:la:im_nicola:2cd566061cacce8b-a7081c348ca7",
