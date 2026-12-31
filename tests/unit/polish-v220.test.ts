@@ -191,15 +191,15 @@ describe("v2.2.0 search, Rosary, Office and Bible polish", () => {
     expect(bible).not.toContain('aria-label="Reading options"');
   });
 
-  it("bumps package.json and lockfile root to 2.2.0", () => {
+  it("bumps package.json and lockfile root to 2.3.0", () => {
     const pkg = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
     const lock = JSON.parse(readFileSync("package-lock.json", "utf8")) as {
       version: string;
       packages: Record<string, { version?: string }>;
     };
-    expect(pkg.version).toBe("2.2.0");
-    expect(lock.version).toBe("2.2.0");
-    expect(lock.packages[""]?.version).toBe("2.2.0");
+    expect(pkg.version).toBe("2.3.0");
+    expect(lock.version).toBe("2.3.0");
+    expect(lock.packages[""]?.version).toBe("2.3.0");
   });
 });
 

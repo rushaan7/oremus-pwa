@@ -1185,7 +1185,7 @@ export function BibleReader({
                       <div className="space-y-1.5">
                         <p className="flex items-center gap-2 text-sm font-medium text-ink">
                           <Link2 className="h-4 w-4" strokeWidth={1.5} />{" "}
-                          Cross-references
+                          Curated cross-references
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {crossRefs.map((ref) => {
@@ -1202,9 +1202,7 @@ export function BibleReader({
                                 className="inline-flex min-h-[44px] items-center rounded-md border border-hairline bg-page px-3 text-sm text-ink hover:bg-card"
                               >
                                 {ref.ref}
-                                <span className="ml-1.5 text-[11px] text-muted">
-                                  {ref.votes}
-                                </span>
+
                               </Link>
                             ) : null;
                           })}

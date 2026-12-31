@@ -106,7 +106,7 @@ const LIBRARY_GROUPS: LibraryGroup[] = [
         title: "Offline Audio",
         href: "/settings/audio",
         description:
-          "Nine bilingual voice packs — eighteen voices, 2,198 verified MP3s — for offline playback.",
+          "Nine bilingual voice packs — eighteen voices, 2,246 verified MP3s — for offline playback.",
         icon: Headphones,
       },
     ],

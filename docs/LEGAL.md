@@ -110,21 +110,14 @@ Wave 2 completed the text, lectionary and compliance corrections:
 - **Other text corrections:** Fatima Latin `conduc in caelum`, Veni Sancte Spiritus
   restored `Consolator optime`, Exorcism corrections (Preparatory Prayer,
   Rituale Romanum Oratio III, Step 9 response, spoken rubrics, optional psalm wording,
-  checked against the 1916 typical edition), St Joseph 2021 invocations, restored
+  compared with Maranatha’s transcription, whose edition is uncertain), St Joseph 2021 invocations, restored
   Litany of the Saints, Sacred Heart / Holy Name / Dying / Humility / Loreto litanies,
   Table Blessings ordinary verses and ingestion cleanup, Blessing of the Sick and
   Water order, and the Loreto conclusion.
 
 **Still under review (do not claim these are cleared):**
 
-- **R02 — Office English Psalter provenance:** a Wave 1 quick scan compared 2,474 Office
-  English psalm verse lines against the starter DRC after normalization; 2,266 matched
-  and 208 differed under the quick substring method (an earlier stricter pass reported
-  140 differing lines). Some differences are upstream DRC typos and some are alternative
-  English wording (e.g. `office-pack.psalms["20"].verses[0].en` reads “The king rejoices
-  in thy strength, O Lord…” while DRBO/starter DRC reads “In thy strength, O Lord, the
-  king shall joy…”). The current Divinum Officium pack is therefore labelled provenance
-  under review, not uniformly Douay-Rheims.
+- **R02 — Office Psalter:** The immediate source is the [Divinum Officium Psalterium](https://github.com/DivinumOfficium/divinum-officium/tree/master/web/www/horas/English/Psalterium/Psalmorum), `Psalm1.txt` through `Psalm150.txt`, and the parallel Latin directory. The repository is MIT licensed; preserve its copyright and permission notice when distributing substantial portions. The original ingest did not pin an edition or identify the translator of every English line. Agreement with this repository does not independently establish public-domain status for every underlying translation. Do not describe the Office as a uniform DRC export. Wave 3 matched 2,474 English segments to upstream after normalization, including the divergent Ps 20:2 (“The king rejoices…”). DRC has different titles, splits and wording; earlier substring counts are not counts of mistranscriptions. See [comparison notes](AUDIT_WAVE3.md).
 - **Audio status:** Wave 2 re-synthesized the 217 changed/new cues across
   `rosary-core`, `prayers-essential`, `litanies`, `rites`, and `exorcism` with the
   pinned Kokoro-82M pipeline, regenerated all nine TTS manifests, and removed 169
