@@ -68,32 +68,6 @@
       "frames": 984,
       "sha256": "0cfb81f02d94363e1f2ccb29896264a31d3464373b1cd49a7dc64cdcc81ed1c4"
     },
-    "b8f62bad2e584331-790c76767b4c": {
-      "id": "b8f62bad2e584331-790c76767b4c",
-      "textHash": "b8f62bad2e5843318450d74cd480565649a8e16e7b319ecd284e8179199330c0",
-      "lang": "la",
-      "file": "la-im_nicola/b8f62bad2e584331-790c76767b4c.mp3",
-      "text": "Domine Iesu, Fili Dei, miserere mei peccatoris. Ex toto corde de peccatis meis doleo; eligendo malum et omittendo bonum, peccavi in te, quem super omnia diligere debeo. Firmiter propono, adiuvante gratia tua, paenitentiam agere, non amplius peccare, et omnia quae ad peccatum inducunt fugere. Salvator noster Iesus Christus passus et mortuus est pro nobis; in nomine eius, Deus meus, miserere. Amen.",
-      "voice": "im_nicola",
-      "speed": 0.9,
-      "bytes": 149472,
-      "duration_s": 24.912,
-      "frames": 1038,
-      "sha256": "790c76767b4c1cf0a44ebbfa74563c08c9e6998291d7b471134de8e15bb3490e"
-    },
-    "b5a1709f8ada068d-9f0d70461ebe": {
-      "id": "b5a1709f8ada068d-9f0d70461ebe",
-      "textHash": "b5a1709f8ada068df67b336ec5944e4da097846f6e040301e5bd17e89bc4e1bd",
-      "lang": "en",
-      "file": "en-bm_george/b5a1709f8ada068d-9f0d70461ebe.mp3",
-      "text": "Lord Jesus, Son of God, have mercy on me, a sinner. I am sorry for my sins with all my heart; in choosing to do wrong and failing to do good, I have sinned against thee, whom I should love above all things. I firmly intend, with thy help, to do penance, to sin no more, and to avoid whatever leads me to sin. Our Saviour Jesus Christ suffered and died for us; in his name, my God, have mercy. Amen.",
-      "voice": "bm_george",
-      "speed": 0.92,
-      "bytes": 151056,
-      "duration_s": 25.176,
-      "frames": 1049,
-      "sha256": "9f0d70461ebe22e99814752414b165fe18782db1539a4a03e69b849f6adce222"
-    },
     "77ae94dc0257c1af-9404d6991ba4": {
       "id": "77ae94dc0257c1af-9404d6991ba4",
       "textHash": "77ae94dc0257c1af8461126ff0e3d570b91381e2b809486207ecf14272be0b39",
