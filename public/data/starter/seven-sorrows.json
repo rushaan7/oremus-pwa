@@ -1,7 +1,7 @@
 {
  "packId": "seven-sorrows",
  "version": 1,
- "sourceLicense": "Public Domain · Traditional Servite Chaplet of the Seven Sorrows",
+ "sourceLicense": "Traditional Servite chaplet · Oremus devotional reflections (including Latin), not liturgical texts",
  "title": {
  "en": "Chaplet of the Seven Sorrows",
  "la": "Corona Septem Dolorum Beatae Mariae Virginis",
@@ -161,8 +161,8 @@
  "citation": "John 19:25–27",
  "meditation": {
  "en": "Standing steadfast beneath the Cross, Mary witnesses her Son's agony and receives the beloved disciple as her own child.",
- "la": "Stabat Mater dolorosa iuxta crucem lacrimosa, dum pendebat Filius.",
- "laAccented": "Stabat Mater dolorósa iuxta crucem lacrimósa, dum pendébat Fílius."
+ "la": "Maria iuxta crucem constanter stans Filii sui cruciatus videt et discipulum dilectum in filium accipit.",
+ "laAccented": "María iuxta crucem constánter stans Fílii sui cruciátus videt et discípulum diléctum in fílium áccipit."
  },
  "leadPrayerId": "our-father",
  "leadRoleTitle": {

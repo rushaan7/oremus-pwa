@@ -38,7 +38,7 @@ describe("calendar Ash Wednesday-Holy Saturday", () => {
     for (const r of byId("friday_after_ash_wednesday")) expect(r.nameEn).toBe("Friday after Ash Wednesday");
     for (const r of byId("saturday_after_ash_wednesday")) expect(r.nameEn).toBe("Saturday after Ash Wednesday");
     for (const r of byId("holy_thursday")) { expect(r.nameEn).toBe("Holy Thursday"); expect(r.color).toBe("white"); }
-    for (const r of byId("holy_saturday")) { expect(r.nameEn).toBe("Holy Saturday"); expect(r.color).toBe("white"); }
+    for (const r of byId("holy_saturday")) { expect(r.nameEn).toBe("Holy Saturday/Easter Vigil"); expect(r.color).toBe("white"); }
     for (const r of Object.values(cal)) expect(r.nameEn).not.toContain("  ");
   });
 });

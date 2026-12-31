@@ -125,8 +125,9 @@ describe("Wave 2 — Exorcism", () => {
     const psalm90 = section("rite-major-exorcism", "Step 4 · Psalmody — Psalm 90 (Qui habitat)");
     expect(psalm90.lines.en[1]).toContain("God of Jacob");
     const step10 = section("rite-major-exorcism", "Step 10 · The Exorcism Formulas — I Command You");
-    expect(step10.rubricEn).toContain("1916 typical edition");
-    expect(step10.rubricEn).not.toContain("public-domain 1614");
+    expect(step10.rubricEn).toContain("Selected passages");
+    expect(step10.rubricEn).not.toContain("1614 or 1916");
+    expect(step10.rubricEn).toContain("three headings");
   });
 
   it("cleans stale parenthetical gender cues in manifest-exorcism", () => {

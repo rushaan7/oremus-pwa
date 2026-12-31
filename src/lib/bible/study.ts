@@ -1,33 +1,11 @@
-/** Starter cross-references (scrollmapper cross_references dataset shape). */
-export const CROSS_REFS: Record<string, { ref: string; votes: number }[]> = {
-  "JHN.1.1": [
-    { ref: "GEN 1:1", votes: 420 },
-    { ref: "COL 1:15-17", votes: 310 },
-    { ref: "HEB 1:2", votes: 260 },
-    { ref: "1JN 1:1", votes: 190 },
-  ],
-  "JHN.3.16": [
-    { ref: "ROM 5:8", votes: 380 },
-    { ref: "1JN 4:9", votes: 300 },
-    { ref: "JHN 6:40", votes: 210 },
-  ],
-  "PSA.50.1": [
-    { ref: "2SA 12:13", votes: 240 },
-    { ref: "PSA 129:3", votes: 150 },
-  ],
-  "LUK.1.28": [
-    { ref: "JDG 6:12", votes: 120 },
-    { ref: "DAN 9:23", votes: 95 },
-  ],
-  "MAT.5.3": [
-    { ref: "ISA 61:1", votes: 180 },
-    { ref: "LUK 6:20", votes: 260 },
-  ],
-  "GEN.1.1": [
-    { ref: "JHN 1:1", votes: 420 },
-    { ref: "PSA 32:6", votes: 170 },
-    { ref: "HEB 11:3", votes: 200 },
-  ],
+/** Editorial parallels, not imported rankings. Psalms follow Vulgate numbering. */
+export const CROSS_REFS: Record<string, { ref: string }[]> = {
+  "JHN.1.1": [{ ref: "GEN 1:1" }, { ref: "COL 1:15-17" }, { ref: "HEB 1:2" }, { ref: "1JN 1:1" }],
+  "JHN.3.16": [{ ref: "ROM 5:8" }, { ref: "1JN 4:9" }, { ref: "JHN 6:40" }],
+  "PSA.50.1": [{ ref: "2SA 12:13" }, { ref: "PSA 129:3" }],
+  "LUK.1.28": [{ ref: "JDG 6:12" }, { ref: "DAN 9:23" }],
+  "MAT.5.3": [{ ref: "ISA 61:1" }, { ref: "LUK 6:20" }],
+  "GEN.1.1": [{ ref: "JHN 1:1" }, { ref: "PSA 32:6" }, { ref: "HEB 11:3" }],
 };
 
 export interface ReadingPlan {

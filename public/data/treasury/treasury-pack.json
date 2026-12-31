@@ -1909,7 +1909,7 @@
       "category": "confession",
       "titleEn": "Guide to Confession",
       "titleLa": "De Confessione",
-      "descriptionEn": "Step-by-step preparation and celebration.",
+      "descriptionEn": "Oremus guide with modern devotional Latin, not a ritual transcript. Supply the elapsed time at (time) / (tempus). Only the essential words of absolution are quoted.",
       "tags": [
         "confession",
         "guide"
@@ -1968,7 +1968,7 @@
       "category": "stations",
       "titleEn": "Stations of the Cross",
       "titleLa": "Via Crucis",
-      "descriptionEn": "Fourteen stations with Stabat Mater stanzas.",
+      "descriptionEn": "Fourteen stations with Stabat Mater stanzas and brief Oremus devotional meditations. Optional closing prayer (silent): We adore thee, O Christ, and we bless thee, because by thy holy Cross thou hast redeemed the world.",
       "tags": [
         "stations",
         "lent",
@@ -4380,7 +4380,7 @@
               "neque hanc creaturam Dei, vel circumstantes, aut eorum bona ullo modo offendas."
             ]
           },
-          "rubricEn": "The formulas follow the traditional Rituale Romanum, Caput II (De exorcizandis obsessis a daemonio); the text checked against maranatha.it is the 1916 typical edition (Pauli V … Pii XI). The exorcist alternates the imperative exorcisms with the deprecatory prayers addressed to God, repeating them as needed.",
+          "rubricEn": "Selected passages from the traditional Rituale Romanum, Caput II, with devotional additions. The three headings here divide material from the first two exorcisms in the Maranatha transcription; this is neither a complete ritual nor a verified transcription of the 1614 edition or the purported 1916 typical edition. The exorcist alternates the imperative exorcisms with the deprecatory prayers addressed to God, repeating them as needed.",
           "variants": {
             "male": {
               "en": [
@@ -5216,7 +5216,7 @@
               "S. Kýrie, eléison.",
               "M. Kýrie, eléison.",
               "S. Kýrie, eléison.",
-              "v. Glória in excélsis Deo. Et in terra pax homínibus bonæ voluntátis. Laudámus te. Benedícimus te. Adorámus te. Glorificámus te. Grátias ágimus tibi propter magnam glóriam tuam. Dómine Deus, Rex cæléstis, Deus Pater omnípotens. Dómine Fili unigénite, Jesu Christe. Dómine Deus, Agnus Dei, Fílius Patris. Qui tollis peccáta mundi, miserére nobis. Qui tollis peccáta mundi, súscipe deprecatiónem nostram. Qui sedes ad déxteram Patris, miserére nobis. Quóniam tu solus Sanctus. Tu solus Dóminus. Tu solus Altíssimus, Jesu Christe. Cum Sancto Spíritu + in glória Dei Patris. Amen."
+              "v. Glória in excélsis Deo. Et in terra pax homínibus bonæ voluntátis. Laudámus te. Benedícimus te. Adorámus te. Glorificámus te. Grátias ágimus tibi propter magnam glóriam tuam. Dómine Deus, Rex cæléstis, Deus Pater omnípotens. Dómine Fili unigénite, Iesu Christe. Dómine Deus, Agnus Dei, Fílius Patris. Qui tollis peccáta mundi, miserére nobis. Qui tollis peccáta mundi, súscipe deprecatiónem nostram. Qui sedes ad déxteram Patris, miserére nobis. Quóniam tu solus Sanctus. Tu solus Dóminus. Tu solus Altíssimus, Iesu Christe. Cum Sancto Spíritu + in glória Dei Patris. Amen."
             ]
           }
         },
@@ -5365,7 +5365,7 @@
               "Pone, Dómine, custódiam ori meo, et óstium circumstántiæ lábiis meis: ut non declínet cor meum in verba malítiæ, ad excusándas excusatiónes in peccátis.",
               "v. Accéndat in nobis Dóminus ignem sui amóris, et flammam ætérnæ caritátis. Amen.",
               "v. Lavábo inter innocéntes manus meas: et circúmdabo altáre tuum, Dómine: Ut áudiam vocem laudis, et enárrem univérsa mirabília tua. Dómine, diléxi decórem domus tuæ et locum habitatiónis glóriæ tuæ. Ne perdas cum ímpiis, Deus, ánimam meam, et cum viris sánguinum vitam meam: In quorum mánibus iniquitátes sunt: déxtera eórum repléta est munéribus. Ego autem in innocéntia mea ingréssus sum: rédime me et miserére mei. Pes meus stetit in dirécto: in ecclésiis benedícam te, Dómine.",
-              "v. Súscipe, sancta Trínitas, hanc oblatiónem, quam tibi offérimus ob memóriam passiónis, resurrectiónis, et ascensiónis Jesu Christi, Dómini nostri: et in honórem beátæ Maríæ semper Vírginis, et beáti Joannis Baptistæ, et sanctórum Apostolórum Petri et Pauli, et istórum et ómnium Sanctórum: ut illis profíciat ad honórem, nobis autem ad salútem: et illi pro nobis intercédere dignéntur in cælis, quorum memóriam ágimus in terris. Per eúndem Christum, Dóminum nostrum. Amen.",
+              "v. Súscipe, sancta Trínitas, hanc oblatiónem, quam tibi offérimus ob memóriam passiónis, resurrectiónis, et ascensiónis Iesu Christi, Dómini nostri: et in honórem beátæ Maríæ semper Vírginis, et beáti Joannis Baptistæ, et sanctórum Apostolórum Petri et Pauli, et istórum et ómnium Sanctórum: ut illis profíciat ad honórem, nobis autem ad salútem: et illi pro nobis intercédere dignéntur in cælis, quorum memóriam ágimus in terris. Per eúndem Christum, Dóminum nostrum. Amen.",
               "S. Oráte, fratres: ut meum ac vestrum sacrifícium acceptábile fiat apud Deum Patrem omnipoténtem.",
               "M. Suscípiat Dóminus sacrifícium de mánibus tuis (vel meis) ad laudem et glóriam nominis sui, ad utilitátem quoque nostram, totiúsque Ecclésiæ suæ sanctæ.",
               "S. Amen."
@@ -5431,11 +5431,11 @@
             "la": [
               "v. Te ígitur, clementíssime Pater, per Jesum Christum, Fílium tuum, Dóminum nostrum, súpplices rogámus, ac pétimus, (osculatur Altare et, junctis manibus ante pectus, dicit:) uti accépta hábeas et benedícas, (Signat ter super Hostiam et Calicem simul, dicens:) hæc + dona, hæc + múnera, hæc + sancta sacrifícia illibáta, (Extensis manibus prosequitur:) in primis, quæ tibi offérimus pro Ecclésia tua sancta cathólica: quam pacificáre, custodíre, adunáre et régere dignéris toto orbe terrárum: una cum fámulo tuo Papa nostro N. et Antístite nostro N. et ómnibus orthodóxis, atque cathólicæ et apostólicæ fídei cultóribus.",
               "v. Meménto, Dómine, famulórum famularúmque tuarum N. et N. (Jungit manus, orat aliquantulum pro quibus orare intendit: deinde manibus extensis prosequitur:) et ómnium circumstántium, quorum tibi fides cógnita est et nota devótio, pro quibus tibi offérimus: vel qui tibi ófferunt hoc sacrifícium laudis, pro se suísque ómnibus: pro redemptióne animárum suárum, pro spe salútis et incolumitátis suæ: tibíque reddunt vota sua ætérno Deo, vivo et vero.",
-              "et beatórum Apostolórum ac Mártyrum tuórum, Petri et Pauli, Andréæ, Jacóbi, Joánnis, Thomæ, Jacóbi, Philíppi, Bartholomǽi, Matthǽi, Simónis et Thaddǽi: Lini, Cleti, Cleméntis, Xysti, Cornélii, Cypriáni, Lauréntii, Chrysógoni, Joánnis et Pauli, Cosmæ et Damiáni: et ómnium Sanctórum tuórum; quorum méritis precibúsque concédas, ut in ómnibus protectiónis tuæ muniámur auxílio. (Jungit manus) Per eúndem Christum, Dóminum nostrum. Amen.",
+              "et beatórum Apostolórum ac Mártyrum tuórum, Petri et Pauli, Andréæ, Iacóbi, Ioánnis, Thomae, Iacóbi, Philíppi, Bartholomaei, Matthaei, Simónis et Thaddaei: Lini, Cleti, Cleméntis, Xysti, Cornélii, Cypriáni, Lauréntii, Chrysógoni, Joánnis et Pauli, Cosmæ et Damiáni: et ómnium Sanctórum tuórum; quorum méritis precibúsque concédas, ut in ómnibus protectiónis tuæ muniámur auxílio. (Jungit manus) Per eúndem Christum, Dóminum nostrum. Amen.",
               "(Tenens manus expansas super Oblata, dicit:)",
               "v. Hanc ígitur oblatiónem servitútis nostræ, sed et cunctæ famíliæ tuæ,",
               "quǽsumus, Dómine, ut placátus accípias: diésque nostros in tua pace dispónas, atque ab ætérna damnatióne nos éripi, et in electórum tuórum júbeas grege numerári. (Jungit manus) Per Christum, Dóminum nostrum. Amen.",
-              "v. Quam oblatiónem tu, Deus, in ómnibus, quǽsumus, (Signat ter super Oblata,) bene + díctam, adscríp + tam, ra + tam, rationábilem, acceptabilémque fácere dignéris: (Signat semel super Hostiam,) ut nobis Cor + pus, (et semel super Calicem,) et San + guis fiat dilectíssimi Fílii tui, (Jungit manus,) Dómini nostri Jesu Christi.",
+              "v. Quam oblatiónem tu, Deus, in ómnibus, quǽsumus, (Signat ter super Oblata,) bene + díctam, adscríp + tam, ra + tam, rationábilem, acceptabilémque fácere dignéris: (Signat semel super Hostiam,) ut nobis Cor + pus, (et semel super Calicem,) et San + guis fiat dilectíssimi Fílii tui, (Jungit manus,) Dómini nostri Iesu Christi.",
               "v. Qui prídie quam paterétur, (Accipit Hostiam,) accépit panem in sanctas ac venerábiles manus suas, (Elevat oculos ad cælum,) et elevátis óculis in cælum ad te Deum, Patrem suum omnipoténtem, (Caput inclinat,) tibi grátias agens, (Signat super Hostiam,) bene + díxit, fregit, dedítque discípulis suis, dicens: Accípite, et manducáte ex hoc omnes.",
               "HOC EST ENIM CORPUS MEUM.",
               "(Tunc, detecto Calice, dicit:)",
@@ -5508,25 +5508,25 @@
               "R. Amen.",
               "v. Pax Dómini sit semper vobíscum.",
               "R. Et cum spíritu tuo.",
-              "v. Hæc commíxtio, et consecrátio Córporis et Sánguinis Dómini nostri Jesu Christi, fiat accipiéntibus nobis in vitam ætérnam. Amen.",
+              "v. Hæc commíxtio, et consecrátio Córporis et Sánguinis Dómini nostri Iesu Christi, fiat accipiéntibus nobis in vitam ætérnam. Amen.",
               "v. Agnus Dei, qui tollis peccáta mundi: miserére nobis.",
               "v. Agnus Dei, qui tollis peccáta mundi: miserére nobis.",
               "v. Agnus Dei, qui tollis peccáta mundi: dona nobis pacem.",
               "v. Agnus Dei, qui tollis peccáta mundi: dona eis réquiem.",
               "v. Agnus Dei, qui tollis peccáta mundi: dona eis réquiem.",
               "v. Agnus Dei, qui tollis peccáta mundi: dona eis réquiem sempitérnam.",
-              "v. Dómine Jesu Christe, qui dixísti Apóstolis tuis: Pacem relínquo vobis, pacem meam do vobis: ne respícias peccáta mea, sed fidem Ecclésiæ tuæ; eámque secúndum voluntátem tuam pacificáre et coadunáre dignéris: Qui vivis et regnas Deus per ómnia sǽcula sæculórum. Amen.",
+              "v. Dómine Iesu Christe, qui dixísti Apóstolis tuis: Pacem relínquo vobis, pacem meam do vobis: ne respícias peccáta mea, sed fidem Ecclésiæ tuæ; eámque secúndum voluntátem tuam pacificáre et coadunáre dignéris: Qui vivis et regnas Deus per ómnia sǽcula sæculórum. Amen.",
               "v. Pax tecum.",
               "R. Et cum spíritu tuo.",
-              "v. Dómine Jesu Christe, Fili Dei vivi, qui ex voluntáte Patris, cooperánte Spíritu Sancto, per mortem tuam mundum vivificásti: líbera me per hoc sacrosánctum Corpus et Sánguinem tuum ab ómnibus iniquitátibus meis, et univérsis malis: et fac me tuis semper inhærére mandátis, et a te numquam separári permíttas: Qui cum eódem Deo Patre et Spíritu Sancto vivis et regnas Deus in sǽcula sæculórum. Amen.",
-              "v. Percéptio Córporis tui, Dómine Jesu Christe, quod ego indígnus súmere præsúmo, non mihi provéniat in judícium et condemnatiónem: sed pro tua pietáte prosit mihi ad tutaméntum mentis et córporis, et ad medélam percipiéndam: Qui vivis et regnas cum Deo Patre in unitáte Spíritus Sancti Deus, per ómnia sǽcula sæculórum. Amen.",
+              "v. Dómine Iesu Christe, Fili Dei vivi, qui ex voluntáte Patris, cooperánte Spíritu Sancto, per mortem tuam mundum vivificásti: líbera me per hoc sacrosánctum Corpus et Sánguinem tuum ab ómnibus iniquitátibus meis, et univérsis malis: et fac me tuis semper inhærére mandátis, et a te numquam separári permíttas: Qui cum eódem Deo Patre et Spíritu Sancto vivis et regnas Deus in sǽcula sæculórum. Amen.",
+              "v. Percéptio Córporis tui, Dómine Iesu Christe, quod ego indígnus súmere præsúmo, non mihi provéniat in judícium et condemnatiónem: sed pro tua pietáte prosit mihi ad tutaméntum mentis et córporis, et ad medélam percipiéndam: Qui vivis et regnas cum Deo Patre in unitáte Spíritus Sancti Deus, per ómnia sǽcula sæculórum. Amen.",
               "v. Panem cæléstem accípiam, et nomen Dómini invocábo.",
               "V. Dómine, non sum dignus, (Et secrete prosequitur:) ut intres sub tectum meum: sed tantum dic verbo, et sanábitur ánima mea.",
               "V. Dómine, non sum dignus, (Et secrete prosequitur:) ut intres sub tectum meum: sed tantum dic verbo, et sanábitur ánima mea.",
               "V. Dómine, non sum dignus, (Et secrete prosequitur:) ut intres sub tectum meum: sed tantum dic verbo, et sanábitur ánima mea.",
-              "v. Corpus Dómini nostri Jesu Christi custódiat ánimam meam in vitam ætérnam. Amen.",
+              "v. Corpus Dómini nostri Iesu Christi custódiat ánimam meam in vitam ætérnam. Amen.",
               "v. Quid retríbuam Dómino pro ómnibus, quæ retríbuit mihi? Cálicem salutáris accípiam, et nomen Dómini invocábo. Laudans invocábo Dóminum, et ab inimícis meis salvus ero.",
-              "v. Sanguis Dómini nostri Jesu Christi custódiat ánimam meam in vitam ætérnam. Amen.",
+              "v. Sanguis Dómini nostri Iesu Christi custódiat ánimam meam in vitam ætérnam. Amen.",
               "",
               "v. Quod ore súmpsimus, Dómine, pura mente capiámus: et de múnere temporáli fiat nobis remédium sempitérnum.",
               "v. Corpus tuum, Dómine, quod sumpsi, et Sanguis, quem potávi, adhǽreat viscéribus meis: et præsta; ut in me non remáneat scélerum mácula, quem pura et sancta refecérunt sacraménta: Qui vivis et regnas in sǽcula sæculórum. Amen."
@@ -5611,11 +5611,11 @@
               "O. Ut digni efficiámur promissiónibus Christi.",
               "S. Orémus. Deus, refúgium nostrum et virtus, pópulum ad te clamántem propítius réspice; et intercedénte gloriósa, et immaculáta Vírgine Dei Genitríce María, cum beáto Joseph, ejus Sponso, ac beatis Apóstolis tuis Petro et Paulo, et ómnibus Sanctis, quas pro conversióne peccatórum, pro libertáte et exaltatióne sanctæ Matris Ecclésiæ, preces effúndimus, miséricors et benígnus exáudi. Per eúndem Christum Dóminum nostrum. Amen.",
               "O. Sancte Míchaël Archángele, defénde nos in prǽlio; contra nequítiam et insídias diáboli esto præsídium. Imperet illi Deus, súpplices deprecámur: tuque, Princeps milítiæ Cæléstis, sátanam aliósque spíritus malígnos, qui ad perditiónem animárum pervagántur in mundo, divína virtúte in inférnum detrúde. Amen.",
-              "S. Cor Jesu sacratíssimum.",
+              "S. Cor Iesu sacratíssimum.",
               "O. Miserére nobis.",
-              "S. Cor Jesu sacratíssimum.",
+              "S. Cor Iesu sacratíssimum.",
               "O. Miserére nobis.",
-              "S. Cor Jesu sacratíssimum.",
+              "S. Cor Iesu sacratíssimum.",
               "O. Miserére nobis."
             ]
           }
