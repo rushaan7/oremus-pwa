@@ -1,0 +1,43 @@
+name: diag-wave2
+
+on:
+  push:
+    branches:
+      - fix/audit-wave2
+    paths:
+      - ".github/workflows/diag-wave2.yml"
+      - "scripts/tts/wave2-plan.ts"
+      - "public/data/treasury/treasury-pack.json"
+      - "public/data/starter/core-prayers.json"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Compute wave 2 TTS plan
+        run: |
+          npx tsx scripts/tts/wave2-plan.ts || true
+          echo "--- per-pack cue sample ---"
+          python3 - <<'PY' || true
+          import json
+          from collections import defaultdict
+          data = json.load(open("scripts/tts/.out/wave2-missing.json"))
+          by = defaultdict(lambda: defaultdict(int))
+          for u in data["newUnits"]:
+              by[u["pack"]][u["lang"]] += 1
+          for pack, counts in sorted(by.items()):
+              print(pack, dict(counts), sum(counts.values()))
+          print("total", len(data["newUnits"]))
+          PY
+          exit 1
