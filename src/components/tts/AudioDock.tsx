@@ -179,18 +179,49 @@ export function AudioDock() {
 
   useEffect(() => {
     if (!expanded) return;
-    const onOutsidePointer = (event: PointerEvent) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      if (target.closest("[data-audio-dock]") || target.closest("[data-jump-to-current]")) {
+    // A drag to scroll on touch screens starts with pointerdown. Only a
+    // completed, nearly stationary tap outside the dock collapses it.
+    let start: { id: number; x: number; y: number } | null = null;
+    const ignored = (target: EventTarget | null) =>
+      !(target instanceof Element) ||
+      Boolean(target.closest("[data-audio-dock], [data-jump-to-current]")) ||
+      Boolean(document.querySelector('[role="dialog"][aria-modal="true"]'));
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.button !== 0 || ignored(event.target)) {
+        start = null;
         return;
       }
+      start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    };
+    const onPointerUp = (event: PointerEvent) => {
+      if (!start || start.id !== event.pointerId) return;
+      const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y);
+      start = null;
+      if (moved > 10) return;
       idleTimerRef.current?.cancel();
       setExpanded(false);
     };
-    document.addEventListener("pointerdown", onOutsidePointer, true);
+    const onPointerCancel = () => {
+      start = null;
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      idleTimerRef.current?.cancel();
+      setExpanded(false);
+      document
+        .querySelector<HTMLButtonElement>('[data-testid="audio-dock-expand"]')
+        ?.focus();
+    };
+    document.addEventListener("pointerdown", onPointerDown, true);
+    window.addEventListener("pointerup", onPointerUp, true);
+    window.addEventListener("pointercancel", onPointerCancel, true);
+    window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("pointerdown", onOutsidePointer, true);
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      window.removeEventListener("pointerup", onPointerUp, true);
+      window.removeEventListener("pointercancel", onPointerCancel, true);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [expanded, setExpanded]);
 

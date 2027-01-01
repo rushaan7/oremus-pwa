@@ -512,7 +512,10 @@ export function TreasuryDetail({ slug }: { slug: string }) {
                   ? "Adjusts Latin and English pronouns and fills N. (kept on this device)."
                   : "Adjusts Latin and English pronouns for this prayer (kept on this device)."}
               </p>
-              <div className="flex flex-wrap items-center gap-2" aria-label="Person exorcised: gender and name">
+              <div
+                className="flex flex-wrap items-center gap-2"
+                aria-label={isExorcism ? "Person exorcised: gender and name" : "Person: gender"}
+              >
                 <SegmentedToggle
                   label="Gender"
                   value={gender}
