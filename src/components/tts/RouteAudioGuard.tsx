@@ -25,11 +25,11 @@ export function RouteAudioGuard() {
     window.addEventListener("popstate", check);
     const push = history.pushState;
     const replace = history.replaceState;
-    history.pushState = function (...args: Parameters<History["pushState"]>) {
+    history.pushState = function (this: History, ...args: Parameters<History["pushState"]>) {
       push.apply(this, args);
       check();
     } as History["pushState"];
-    history.replaceState = function (...args: Parameters<History["replaceState"]>) {
+    history.replaceState = function (this: History, ...args: Parameters<History["replaceState"]>) {
       replace.apply(this, args);
       check();
     } as History["replaceState"];
