@@ -59,8 +59,8 @@ describe("1962 daily Missal citation index", () => {
         expect(entry[field]).not.toBe("0");
       }
     }
-    expect(index.temporal.pent24.titleEn).toContain("Last Sunday");
-    expect(index.sanctoral["12-25"].gospel).toBe("John 1:1-14");
+    expect(index.temporal.pent24!.titleEn).toContain("Last Sunday");
+    expect(index.sanctoral["12-25"]!.gospel).toBe("John 1:1-14");
   });
 
   it("uses Vulgate Psalm numbering for links from the 1962 index", () => {
