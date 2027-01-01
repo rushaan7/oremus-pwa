@@ -1,6 +1,5 @@
 import { easterSunday } from "@/lib/liturgy/calendar-runtime";
 import type { LiturgicalDayInfo } from "@/lib/liturgy/calendar";
-import { resolveMissalProper } from "./readings";
 
 export interface MissalCitationEntry {
   titleEn: string;
@@ -11,19 +10,66 @@ export interface MissalCitationEntry {
   source: string;
 }
 
+export interface MissalProperCitations {
+  introit: string;
+  gradual: string;
+  epistle: string;
+  gospel: string;
+  offertory: string;
+  communion: string;
+  preface: string;
+}
+
+export interface MissalProperTexts {
+  introit: string;
+  collect: string;
+  epistle: string;
+  gradual: string;
+  gospel: string;
+  offertory: string;
+  secret: string;
+  preface: string;
+  communion: string;
+  postcommunion: string;
+}
+
+export interface MissalProper {
+  id: string;
+  titleEn: string;
+  kind: "temporal" | "sanctoral";
+  source: string;
+  citations: MissalProperCitations;
+  text: MissalProperTexts;
+}
+
+export interface MissalDayRow {
+  properId: string;
+  titleEn: string;
+  kind: "temporal" | "sanctoral";
+  weekdayFallback: boolean;
+}
+
 export interface MissalIndex {
   schemaVersion: number;
   edition: string;
+  range?: { start: string; end: string };
   source: Record<string, unknown>;
-  temporal: Record<string, MissalCitationEntry>;
-  sanctoral: Record<string, MissalCitationEntry>;
+  days: Record<string, MissalDayRow>;
+  propers: Record<string, MissalProper>;
+  temporal?: Record<string, MissalCitationEntry>;
+  sanctoral?: Record<string, MissalCitationEntry>;
 }
 
-export interface ResolvedMissalReading extends MissalCitationEntry {
+export interface ResolvedMissalReading extends MissalProperTexts {
   key: string;
   kind: "temporal" | "sanctoral";
   weekdayFallback: boolean;
   properId: string;
+  titleEn: string;
+  source: string;
+  dayTitleEn: string;
+  date: string;
+  citations: MissalProperCitations;
 }
 
 const DAY = 86_400_000;
@@ -83,7 +129,7 @@ function sundayTemporalKey(ms: number): string | null {
     if (n <= 3) return `quadp${n}`;
   }
   if (ms >= ash && ms < palm) {
-    if (ms < add(ash, 4)) return "quad1";
+    if (ms < add(ash, 4)) return "ash-wednesday";
     const n = Math.floor((ms - add(ash, 4)) / (7 * DAY)) + 1;
     return `quad${Math.max(1, Math.min(5, n))}`;
   }
@@ -100,52 +146,40 @@ function sundayTemporalKey(ms: number): string | null {
   return null;
 }
 
-function temporalKeyForDate(ms: number): { key: string; weekdayFallback: boolean } | null {
-  const year = new Date(ms).getUTCFullYear();
-  const easter = easterSunday(year).getTime();
-  const ash = add(easter, -46);
-  const epiphany = Date.UTC(year, 0, 6);
-  const epiphanySunday = firstEpiphanySunday(year);
-  if (ms === ash) return { key: "ash-wednesday", weekdayFallback: false };
-  if (!isSunday(ms) && ms > epiphany && ms < epiphanySunday) {
-    return { key: "epi1", weekdayFallback: true };
-  }
-  if (isSunday(ms)) {
-    const key = sundayTemporalKey(ms);
-    return key ? { key, weekdayFallback: false } : null;
-  }
-  const key = sundayTemporalKey(previousSunday(ms));
-  return key ? { key, weekdayFallback: true } : null;
-}
-
+/**
+ * Resolve a civil date from the bundled complete 2026-2032 traditional 1962
+ * day table. The table, not a runtime algorithm, chooses the proper for each
+ * day; an unresolvable date returns null so the Missal screen can show its
+ * explicit "not bundled" fallback rather than inventing a label.
+ */
 export function resolveMissalEntry(
   day: LiturgicalDayInfo,
   index: MissalIndex,
 ): ResolvedMissalReading | null {
-  const ms = utc(day.date);
-  const md = monthDay(day.date);
-  const fixed = index.sanctoral[md];
-  const fixedOverridesSunday =
-    md === "12-25" || md === "01-01" || md === "01-06" || md === "08-15" || md === "11-01";
-  if (fixed && (!isSunday(ms) || fixedOverridesSunday || day.rank === "SOLEMNITY")) {
-    return {
-      ...fixed,
-      key: `sanctoral:${md}`,
-      kind: "sanctoral",
-      weekdayFallback: false,
-      properId: day.id || md,
-    };
-  }
-  const temporal = temporalKeyForDate(ms);
-  const entry = temporal ? index.temporal[temporal.key] : undefined;
-  if (!entry || !temporal) return null;
-  const proper = resolveMissalProper(day);
+  const row = index.days?.[day.date];
+  if (!row) return null;
+  const proper = index.propers?.[row.properId];
+  if (!proper) return null;
   return {
-    ...entry,
-    key: `temporal:${temporal.key}`,
-    kind: "temporal",
-    weekdayFallback: temporal.weekdayFallback,
-    properId: proper.properId,
+    key: row.properId,
+    kind: row.kind ?? proper.kind,
+    weekdayFallback: row.weekdayFallback,
+    properId: row.properId,
+    titleEn: proper.titleEn,
+    source: proper.source,
+    dayTitleEn: row.titleEn || proper.titleEn,
+    date: day.date,
+    citations: proper.citations,
+    introit: proper.text.introit,
+    collect: proper.text.collect,
+    epistle: proper.text.epistle,
+    gradual: proper.text.gradual,
+    gospel: proper.text.gospel,
+    offertory: proper.text.offertory,
+    secret: proper.text.secret,
+    preface: proper.text.preface,
+    communion: proper.text.communion,
+    postcommunion: proper.text.postcommunion,
   };
 }
 
@@ -157,7 +191,7 @@ export async function loadMissalIndex(): Promise<MissalIndex | null> {
     indexPromise = fetch("/data/missal/1962-index.json")
       .then((response) => (response.ok ? response.json() : null))
       .then((data: MissalIndex | null) => {
-        if (!data || data.schemaVersion !== 1 || !data.temporal || !data.sanctoral) {
+        if (!data || data.schemaVersion !== 2 || !data.days || !data.propers) {
           indexPromise = null;
           return null;
         }
@@ -175,3 +209,11 @@ export async function loadMissalIndex(): Promise<MissalIndex | null> {
 export function missalDateKey(day: LiturgicalDayInfo): string {
   return iso(utc(day.date));
 }
+
+// Legacy helper references kept for callers that import the old temporal math.
+export {
+  monthDay,
+  isSunday,
+  previousSunday,
+  sundayTemporalKey,
+};

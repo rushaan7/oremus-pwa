@@ -251,6 +251,15 @@ function parseIncludeSpec(spec, rel, section) {
   return { targetRel, targetSection, substitutions };
 }
 
+function hasMeaningfulLines(lines) {
+  return lines.some((raw) => {
+    const line = raw.trim();
+    if (!line || line === "_" || line === "~" || line.startsWith("!")) return false;
+    if (/^\([^)]*\)$/.test(line)) return false;
+    return true;
+  });
+}
+
 function expandIncludes(lines, lang, rel, section, stack) {
   const out = [];
   for (const raw of lines) {
@@ -296,20 +305,20 @@ function resolveSection(lang, rel, name, stack = new Set()) {
   const section = source?.sections.get(name);
   if (section) {
     const expanded = expandIncludes(section.lines, lang, rel, name, nextStack);
-    if (expanded.length) return expanded;
+    if (hasMeaningfulLines(expanded)) return expanded;
   }
 
   if (lang === "English") {
     // Some Tempora files begin with a whole-file @Base include before their
     // first [Section]; unnamed sections inherit from that base file.
     const preamble = resolvePreambleSection(lang, rel, name, nextStack);
-    if (preamble && preamble.length) return preamble;
+    if (preamble && hasMeaningfulLines(preamble)) return preamble;
     // If the English file omits a section that the Latin counterpart builds
     // from @-includes, reuse those English referenced files.
     const latinSection = readSource("Latin", rel)?.sections.get(name);
     if (latinSection && latinSection.lines.some((line) => line.trim().startsWith("@"))) {
       const expanded = expandIncludes(latinSection.lines, lang, rel, name, nextStack);
-      if (expanded.length) return expanded;
+      if (hasMeaningfulLines(expanded)) return expanded;
     }
     // Some Sancti files refer to Oratio1 while the source uses Oratio.
     const numbered = name.match(/^([A-Za-z]+)\d+$/);
@@ -317,12 +326,12 @@ function resolveSection(lang, rel, name, stack = new Set()) {
       const base = source?.sections.get(numbered[1]);
       if (base) {
         const expanded = expandIncludes(base.lines, lang, rel, numbered[1], nextStack);
-        if (expanded.length) return expanded;
+        if (hasMeaningfulLines(expanded)) return expanded;
       }
     }
     for (const target of inheritanceTargets(rel)) {
       const resolved = resolveSection(lang, target, name, nextStack);
-      if (resolved && resolved.length) return resolved;
+      if (resolved && hasMeaningfulLines(resolved)) return resolved;
     }
   }
   return null;
@@ -411,10 +420,10 @@ const BOOK_REPLACEMENTS = [
   [/^2\s*Mac(?:c)?\.?\s*/i, "2 Maccabees "],
   [/^1\s*Sam(?:uel)?\.?\s*/i, "1 Samuel "],
   [/^2\s*Sam(?:uel)?\.?\s*/i, "2 Samuel "],
-  [/^3\s*Kings\.?\s*/i, "1 Kings "],
-  [/^4\s*Kings\.?\s*/i, "2 Kings "],
-  [/^1\s*Kings\.?\s*/i, "1 Samuel "],
-  [/^2\s*Kings\.?\s*/i, "2 Samuel "],
+  [/^3\s*K(?:ings|gs)?\.?\s*/i, "1 Kings "],
+  [/^4\s*K(?:ings|gs)?\.?\s*/i, "2 Kings "],
+  [/^1\s*K(?:ings|gs)?\.?\s*/i, "1 Samuel "],
+  [/^2\s*K(?:ings|gs)?\.?\s*/i, "2 Samuel "],
   [/^1\s*Cor(?:inthians)?\.?\s*/i, "1 Corinthians "],
   [/^2\s*Cor(?:inthians)?\.?\s*/i, "2 Corinthians "],
   [/^1\s*Thess(?:alonicians|alonians)?\.?\s*/i, "1 Thessalonians "],
@@ -494,7 +503,7 @@ const BOOK_REPLACEMENTS = [
 ];
 
 function looksLikeCitation(value) {
-  return /^(?:[1-4]\s*)?(?:Ps|Psalm|Gen|Exod|Ex|Lev|Num|Deut|Jos|Judg|Ruth|Sam|Kings|Par|Esd|Tob|Judith|Jdt|Esth|Job|Prov|Eccles|Eccl|Eccli|Ecclus|Sir|Cant|Song|Wis|Is|Isa|Jer|Lam|Bar|Ezech|Ezek|Dan|Osee|Hos|Joel|Amos|Abd|Jonas|Jon|Mich|Nah|Hab|Soph|Agg|Zach|Mal|Matt|Mar|Mark|Luc|Luke|Lk|Joann|John|Jn|Acts?|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Tit|Philem|Heb|Jas|Pet|Jude|Apoc|Rev)\.?\s+\d/i.test(
+  return /^(?:[1-4]\s*)?(?:Ps|Psalm|Gen|Exod|Ex|Lev|Num|Deut|Jos|Judg|Ruth|Sam|Kings|Kgs|Par|Esd|Tob|Judith|Jdt|Esth|Job|Prov|Eccles|Eccl|Eccli|Ecclus|Sir|Cant|Song|Wis|Is|Isa|Jer|Lam|Bar|Ezech|Ezek|Dan|Osee|Hos|Joel|Amos|Abd|Jonas|Jon|Mich|Nah|Hab|Soph|Agg|Zach|Mal|Matt|Mar|Mark|Luc|Luke|Lk|Joann|John|Jn|Acts?|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Tit|Philem|Heb|Jas|Pet|Jude|Apoc|Rev)\.?\s+\d/i.test(
     value,
   );
 }

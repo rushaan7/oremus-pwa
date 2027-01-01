@@ -854,14 +854,18 @@ export function MissalView() {
     };
   }, []);
   const reading = resolved;
-  const rows = reading
-    ? ([
-        ["Introit", reading.introit],
-        ["Gradual / Psalm", reading.gradual],
-        ["Epistle / Lesson", reading.epistle],
-        ["Gospel", reading.gospel],
-      ] as const)
-    : [];
+  const properRows = [
+    { field: "introit", label: "Introit", citationKey: "introit" },
+    { field: "collect", label: "Collect" },
+    { field: "epistle", label: "Epistle / Lesson", citationKey: "epistle" },
+    { field: "gradual", label: "Gradual / Psalm", citationKey: "gradual" },
+    { field: "gospel", label: "Gospel", citationKey: "gospel" },
+    { field: "offertory", label: "Offertory", citationKey: "offertory" },
+    { field: "secret", label: "Secret" },
+    { field: "preface", label: "Preface", citationKey: "preface" },
+    { field: "communion", label: "Communion", citationKey: "communion" },
+    { field: "postcommunion", label: "Postcommunion" },
+  ] as const;
   return (
     <div className="space-y-6">
       <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8">
@@ -883,47 +887,69 @@ export function MissalView() {
           Daily Mass Readings
         </h2>
         <p className="text-sm leading-relaxed text-muted">
-          {todayLabel ?? "Today"} — {reading?.titleEn ?? "traditional Missal citation index"}.
-          Citations use the Vulgate psalm numbering of the 1962 Missale Romanum.
-          Matthew, Mark, Luke, John and Psalms link to the bundled Douay-Rheims
-          text; other books are catalog references.
+          {todayLabel ?? "Today"} — {reading?.dayTitleEn ?? reading?.titleEn ?? "traditional 1962 Missal propers"}.
+          Complete 1962 Mass propers from the bundled daily table. Citations
+          use the Vulgate psalm numbering of the 1962 Missale Romanum.
+          Matthew, Mark, Luke, John and Psalms link to the bundled
+          Douay-Rheims text; other books are reference-only.
         </p>
         {reading?.weekdayFallback ? (
           <p className="text-xs leading-relaxed text-muted" role="status">
-            Weekday: the cited Mass is the preceding Sunday&apos;s proper. Ember
-            days and first-class ferias may have distinct readings in a printed Missal.
+            Weekday fallback: no distinct weekday proper is present in the
+            source for this feria, so the Sunday or seasonal proper is shown.
           </p>
         ) : null}
         {reading ? (
-          <dl className="grid gap-2 text-sm sm:grid-cols-2">
-            {rows.map(([label, value]) => (
-              <div key={label} className="border-b border-hairline pb-2">
-                <dt className="eyebrow text-muted">{label}</dt>
-                <dd className="mt-0.5">
-                  <Link
-                    href={readingHref(value, "vulgate")}
-                    className="editorial-link font-medium text-ink hover:text-rubric"
-                  >
-                    {value}
-                  </Link>
-                  <span className="ml-2 text-[10px] uppercase tracking-[0.12em] text-faint">
-                    {isBundledScriptureRef(value) ? "Bundled offline" : "Reference"}
-                  </span>
-                </dd>
-              </div>
-            ))}
+          <dl className="space-y-3">
+            {properRows.map(({ field, label, citationKey }) => {
+              const text = reading[field];
+              const citation = citationKey ? reading.citations[citationKey] : "";
+              const isScriptureOrAntiphon =
+                Boolean(citationKey) && citationKey !== "preface" && Boolean(citation);
+              return (
+                <div key={field} className="border-b border-hairline pb-3 last:border-0 last:pb-0">
+                  <dt className="eyebrow text-muted">{label}</dt>
+                  {citation ? (
+                    isScriptureOrAntiphon ? (
+                      <dd className="mt-1 flex flex-wrap items-baseline gap-2">
+                        <Link
+                          href={readingHref(citation, "vulgate")}
+                          className="editorial-link font-medium text-ink hover:text-rubric"
+                        >
+                          {citation}
+                        </Link>
+                        <span className="text-[10px] uppercase tracking-[0.12em] text-faint">
+                          {isBundledScriptureRef(citation) ? "Bundled offline" : "Reference"}
+                        </span>
+                      </dd>
+                    ) : (
+                      <dd className="mt-1 text-xs font-medium uppercase tracking-[0.08em] text-muted">
+                        {citation}
+                      </dd>
+                    )
+                  ) : null}
+                  <dd className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink">
+                    {text || "Proper text unavailable for this day."}
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
         ) : (
           <p className="text-sm text-muted" role="status">
             {loaded
-              ? "The daily Missal citation index could not be loaded or this date has no temporal entry."
-              : "Loading the 1962 Missal citation index…"}
+              ? missalIndex
+                ? `No 1962 Missal proper is bundled for ${todayLabel ?? "this date"}. The daily table covers ${missalIndex.range?.start ?? "2026-01-01"} through ${missalIndex.range?.end ?? "2032-12-31"}.`
+                : "The 1962 daily lectionary table could not be loaded. Check your connection and try again."
+              : "Loading the 1962 daily lectionary and propers…"}
           </p>
         )}
         {missalIndex ? (
           <p className="text-[11px] leading-relaxed text-faint">
-            Source: {missalIndex.edition}. Citations and titles are extracted with
-            the reproducible <code>scripts/extract-missal-index.mjs</code> script.
+            Source: {missalIndex.edition}. Daily table{" "}
+            {missalIndex.range?.start ?? "2026-01-01"}–{missalIndex.range?.end ?? "2032-12-31"} extracted with the reproducible{" "}
+            <code>scripts/extract-missal-index.mjs</code> script. English Missal
+            translation provenance is documented in <code>docs/LEGAL.md</code>.
           </p>
         ) : null}
       </PaperCard>
