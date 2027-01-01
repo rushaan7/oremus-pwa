@@ -186,12 +186,19 @@ function diffWords(a: string[], b: string[]): DiffOp[] {
   return reversed;
 }
 
-function findContentStart(officeTokens: string[], drcNorms: string[]): number {
-  let bestLength = 0;
-  let bestStart = 0;
+const TITLE_WORDS =
+  /\b(unto the end|to the end|psalm|prayer|understanding|canticle|david|asaph|core|idithun|ethan|maeleth|ezrahite|alleluia|gradual|octave|title|inscription|kings|sabbath|moses|solomon|aggeus|zacharias|when|for the sons|for the presses|for the winepresses|for the hidden|for the morning|for them that|destroy not|corrupt not|in verses|in praises|in hymns|on the first day|of the sons|before he was|when he was|when he fled|for the servant|for the same)\b/i;
+
+function findContentStart(
+  officeTokens: string[],
+  document: { raw: string; tokens: DrcToken[] },
+): number {
+  const drcNorms = document.tokens.map((token) => token.norm);
   const officeLimit = Math.min(officeTokens.length, 12);
-  const drcLimit = Math.min(drcNorms.length, 120);
+  const drcLimit = Math.min(drcNorms.length, 160);
+  let candidate = -1;
   for (let j = 0; j < drcLimit; j++) {
+    let bestRun = 0;
     for (let i = 0; i < officeLimit; i++) {
       let length = 0;
       while (
@@ -201,13 +208,23 @@ function findContentStart(officeTokens: string[], drcNorms: string[]): number {
       ) {
         length++;
       }
-      if (length > bestLength || (length === bestLength && length >= 2 && j < bestStart)) {
-        bestLength = length;
-        bestStart = j;
-      }
+      if (length > bestRun) bestRun = length;
+    }
+    if (bestRun >= 2) {
+      candidate = j;
+      break;
     }
   }
-  return bestLength >= 2 ? bestStart : 0;
+  if (candidate <= 0) return 0;
+  const prefixRaw = document.raw.slice(0, document.tokens[candidate]!.start);
+  if (!TITLE_WORDS.test(prefixRaw)) return 0;
+  const lastPeriod = prefixRaw.lastIndexOf(".");
+  if (lastPeriod >= 0) {
+    const after = lastPeriod + 1;
+    const nextIndex = document.tokens.findIndex((token) => token.start >= after);
+    if (nextIndex >= 0 && nextIndex <= candidate) return nextIndex;
+  }
+  return candidate;
 }
 
 function refNumber(ref: string): number {
@@ -240,7 +257,6 @@ function alignPsalm(
   drcVerses: string[],
 ): { lines: AlignedLine[]; omittedTitle: string; titleTokens: number } {
   const document = buildDrcDocument(drcVerses);
-  const drcNorms = document.tokens.map((token) => token.norm);
 
   const originalLines = entries.map((entry) => {
     const original = entry.enParts.join(" ").replace(/\s+/g, " ").trim();
@@ -261,7 +277,14 @@ function alignPsalm(
     for (let i = 0; i < line.enTokens.length; i++) officeLineOfToken.push(lineIndex);
   });
 
-  const base = findContentStart(officeTokens, drcNorms);
+  const firstRef = originalLines[0]?.refNum ?? 1;
+  let base: number;
+  if (firstRef > 1) {
+    const found = document.tokens.findIndex((token) => token.verse >= firstRef);
+    base = found >= 0 ? found : 0;
+  } else {
+    base = findContentStart(officeTokens, document);
+  }
   const contentTokens = document.tokens.slice(base);
   const contentNorms = contentTokens.map((token) => token.norm);
   const ops = diffWords(officeTokens, contentNorms);
