@@ -85,11 +85,17 @@ function mergeRefs(enLines: RawLine[], laLines: RawLine[]): SourceEntry[] {
 }
 
 function normalizeText(text: string): string {
-  return text.replace(/[’‘]/g, "'").toLowerCase();
+  return text
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[’‘]/g, "'")
+    .toLowerCase();
 }
 
+const WORD_RE = /[A-Za-z0-9\u00C0-\u024F]+(?:['’][A-Za-z0-9\u00C0-\u024F]+)*/g;
+
 function tokens(text: string): string[] {
-  return normalizeText(text).match(/[a-z0-9]+(?:'[a-z0-9]+)*/g) ?? [];
+  return normalizeText(text).match(WORD_RE) ?? [];
 }
 
 function stripOfficeLabels(text: string): string {
@@ -103,20 +109,36 @@ interface DrcToken {
   norm: string;
   start: number;
   end: number;
+  verse: number;
 }
 
-function drcTokens(raw: string): DrcToken[] {
-  const out: DrcToken[] = [];
-  const re = /[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*/g;
+function buildDrcDocument(verses: string[]): {
+  raw: string;
+  tokens: DrcToken[];
+  ranges: { start: number; end: number; verse: number }[];
+} {
+  const ranges: { start: number; end: number; verse: number }[] = [];
+  let offset = 0;
+  for (let index = 0; index < verses.length; index++) {
+    const text = verses[index]!;
+    ranges.push({ start: offset, end: offset + text.length, verse: index + 1 });
+    offset += text.length + 1;
+  }
+  const raw = verses.join(" ");
+  const list: DrcToken[] = [];
   let match: RegExpExecArray | null;
+  const re = new RegExp(WORD_RE.source, "g");
   while ((match = re.exec(raw))) {
-    out.push({
+    const start = match.index;
+    const range = ranges.find((item) => start >= item.start && start <= item.end);
+    list.push({
       norm: normalizeText(match[0]),
-      start: match.index,
-      end: match.index + match[0].length,
+      start,
+      end: start + match[0].length,
+      verse: range?.verse ?? 0,
     });
   }
-  return out;
+  return { raw, tokens: list, ranges };
 }
 
 type DiffOp = { t: "=" | "-" | "+"; tok: string };
@@ -164,13 +186,52 @@ function diffWords(a: string[], b: string[]): DiffOp[] {
   return reversed;
 }
 
+function findContentStart(officeTokens: string[], drcNorms: string[]): number {
+  let bestLength = 0;
+  let bestStart = 0;
+  const officeLimit = Math.min(officeTokens.length, 12);
+  const drcLimit = Math.min(drcNorms.length, 120);
+  for (let j = 0; j < drcLimit; j++) {
+    for (let i = 0; i < officeLimit; i++) {
+      let length = 0;
+      while (
+        i + length < officeTokens.length &&
+        j + length < drcNorms.length &&
+        officeTokens[i + length] === drcNorms[j + length]
+      ) {
+        length++;
+      }
+      if (length > bestLength || (length === bestLength && length >= 2 && j < bestStart)) {
+        bestLength = length;
+        bestStart = j;
+      }
+    }
+  }
+  return bestLength >= 2 ? bestStart : 0;
+}
+
+function refNumber(ref: string): number {
+  return Number(ref.match(/^\d+:(\d+)/)?.[1] ?? 0);
+}
+
 interface AlignedLine {
   ref: string;
   en: string;
   la: string;
   changed: boolean;
+  empty: boolean;
   originalEn: string;
   drcSlice: string;
+}
+
+function rangeText(raw: string, tokens: DrcToken[], indices: number[], nextIndex: number): string {
+  if (!indices.length) return "";
+  const first = indices[0]!;
+  const last = indices[indices.length - 1]!;
+  const endToken = tokens[last + 1] ?? tokens[nextIndex];
+  const start = tokens[first]!.start;
+  const end = endToken ? endToken.start : raw.length;
+  return raw.slice(start, end).trim();
 }
 
 function alignPsalm(
@@ -178,15 +239,15 @@ function alignPsalm(
   entries: SourceEntry[],
   drcVerses: string[],
 ): { lines: AlignedLine[]; omittedTitle: string; titleTokens: number } {
-  const drcRaw = drcVerses.join(" ");
-  const drcTok = drcTokens(drcRaw);
-  const drcNorms = drcTok.map((token) => token.norm);
+  const document = buildDrcDocument(drcVerses);
+  const drcNorms = document.tokens.map((token) => token.norm);
 
   const originalLines = entries.map((entry) => {
     const original = entry.enParts.join(" ").replace(/\s+/g, " ").trim();
     const cleaned = stripOfficeLabels(original);
     return {
       ref: entry.ref,
+      refNum: refNumber(entry.ref),
       original,
       cleaned,
       enTokens: tokens(cleaned),
@@ -195,101 +256,134 @@ function alignPsalm(
   });
 
   const officeTokens = originalLines.flatMap((line) => line.enTokens);
-  const ops = diffWords(officeTokens, drcNorms);
-  const firstEqual = ops.findIndex((op) => op.t === "=");
-  let titleEnd = 0;
-  if (firstEqual === -1) {
-    titleEnd = drcNorms.length;
-  } else {
-    for (let index = 0; index < firstEqual; index++) {
-      if (ops[index]!.t === "+") titleEnd++;
-    }
-  }
+  const officeLineOfToken: number[] = [];
+  originalLines.forEach((line, lineIndex) => {
+    for (let i = 0; i < line.enTokens.length; i++) officeLineOfToken.push(lineIndex);
+  });
 
-  const matchDrc = new Int32Array(officeTokens.length).fill(-1);
+  const base = findContentStart(officeTokens, drcNorms);
+  const contentTokens = document.tokens.slice(base);
+  const contentNorms = contentTokens.map((token) => token.norm);
+  const ops = diffWords(officeTokens, contentNorms);
+
+  const lineTokenIndices: number[][] = originalLines.map(() => []);
+  const matchedByVerse = new Map<number, { line: number; di: number }[]>();
+  const insertionRuns: { start: number; end: number; oi: number }[] = [];
+
   let oi = 0;
   let di = 0;
-  for (const op of ops) {
+  for (let opIndex = 0; opIndex < ops.length; opIndex++) {
+    const op = ops[opIndex]!;
     if (op.t === "=") {
-      matchDrc[oi] = di;
+      const line = officeLineOfToken[oi]!;
+      lineTokenIndices[line]!.push(di);
+      const verse = contentTokens[di]!.verse;
+      const pairs = matchedByVerse.get(verse) ?? [];
+      pairs.push({ line, di });
+      matchedByVerse.set(verse, pairs);
       oi++;
       di++;
     } else if (op.t === "-") {
       oi++;
     } else {
-      di++;
+      const start = di;
+      while (opIndex < ops.length && ops[opIndex]!.t === "+") {
+        di++;
+        opIndex++;
+      }
+      opIndex--;
+      insertionRuns.push({ start, end: di, oi });
     }
   }
 
-  let cursor = 0;
-  const lineStats = originalLines.map((line) => {
-    const startOffice = cursor;
-    cursor += line.enTokens.length;
-    let lastDrc = -1;
-    for (let index = startOffice; index < cursor; index++) {
-      const found = matchDrc[index] ?? -1;
-      if (found > lastDrc) lastDrc = found;
+  const assignInsertion = (insertionDi: number, oiAtRun: number): number => {
+    const verse = contentTokens[insertionDi]!.verse;
+    const sameVerse = matchedByVerse.get(verse);
+    if (sameVerse?.length) {
+      let best = sameVerse[0]!;
+      for (const candidate of sameVerse) {
+        if (Math.abs(candidate.di - insertionDi) < Math.abs(best.di - insertionDi)) {
+          best = candidate;
+        }
+      }
+      return best.line;
     }
-    return { line, lastDrc };
-  });
+    const prevLine =
+      oiAtRun > 0 ? officeLineOfToken[oiAtRun - 1] : undefined;
+    const nextLine =
+      oiAtRun < officeTokens.length ? officeLineOfToken[oiAtRun] : undefined;
+    if (prevLine !== undefined && prevLine === nextLine) return prevLine;
+    const exact = originalLines.findIndex((line) => line.refNum === verse);
+    if (exact !== -1) return exact;
+    const nextByNumber = originalLines.findIndex((line) => line.refNum >= verse);
+    if (nextByNumber !== -1) return nextByNumber;
+    return nextLine ?? prevLine ?? originalLines.length - 1;
+  };
 
-  let startDrc = titleEnd;
-  const lines: AlignedLine[] = [];
-  for (let index = 0; index < lineStats.length; index++) {
-    const { line, lastDrc } = lineStats[index]!;
-    const isLast = index === lineStats.length - 1;
-    let endDrc: number;
-    if (isLast) {
-      endDrc = drcTok.length;
-    } else if (lastDrc >= startDrc) {
-      endDrc = lastDrc + 1;
-    } else {
-      endDrc = startDrc;
+  for (const run of insertionRuns) {
+    for (let index = run.start; index < run.end; index++) {
+      const line = assignInsertion(index, run.oi);
+      lineTokenIndices[line]!.push(index);
     }
-    const sliceTokens = drcNorms.slice(startDrc, endDrc);
-    const drcSlice =
-      endDrc > startDrc
-        ? drcRaw
-            .slice(
-              drcTok[startDrc]!.start,
-              endDrc < drcTok.length ? drcTok[endDrc]!.start : drcRaw.length,
-            )
-            .trim()
-        : "";
+  }
+  for (let index = 0; index < contentTokens.length; index++) {
+    if (!lineTokenIndices.some((list) => list.includes(index))) {
+      const line = assignInsertion(index, officeTokens.length);
+      lineTokenIndices[line]!.push(index);
+    }
+  }
+
+  let cursor = base;
+  const lines: AlignedLine[] = [];
+  const orderedCounts = new Map<number, number>();
+  for (let lineIndex = 0; lineIndex < originalLines.length; lineIndex++) {
+    const line = originalLines[lineIndex]!;
+    const indices = [...new Set(lineTokenIndices[lineIndex]!)].sort((a, b) => a - b);
+    const expectedCount = line.enTokens.length;
+    if (indices.length && indices[0]! < cursor) {
+      throw new Error(
+        `Psalm ${id} ${line.ref}: token assignment moved backwards (${indices[0]} < ${cursor})`,
+      );
+    }
+    if (indices.length) cursor = indices[indices.length - 1]! + 1;
+    const sliceTokens = indices.map((index) => contentNorms[index]!);
+    const nextIndex = indices.length ? indices[indices.length - 1]! + 1 : cursor;
+    const drcSlice = rangeText(document.raw, contentTokens, indices, nextIndex);
     if (!drcSlice) {
       lines.push({
         ref: line.ref,
         en: line.cleaned,
         la: line.la,
         changed: false,
+        empty: true,
         originalEn: line.cleaned,
         drcSlice: "",
       });
       continue;
     }
     const same =
-      line.enTokens.length === sliceTokens.length &&
+      expectedCount === sliceTokens.length &&
       line.enTokens.every((token, i) => token === sliceTokens[i]);
     lines.push({
       ref: line.ref,
       en: same ? line.cleaned : drcSlice,
       la: line.la,
       changed: !same,
+      empty: false,
       originalEn: line.cleaned,
       drcSlice,
     });
-    startDrc = endDrc;
   }
-  if (startDrc !== drcTok.length) {
-    throw new Error(`Psalm ${id} did not consume all DRC tokens`);
-  }
-  const omittedTitle =
-    titleEnd > 0
-      ? drcRaw
-          .slice(0, titleEnd < drcTok.length ? drcTok[titleEnd]!.start : drcRaw.length)
+  const titleRaw =
+    base > 0
+      ? document.raw
+          .slice(
+            0,
+            base < document.tokens.length ? document.tokens[base]!.start : document.raw.length,
+          )
           .trim()
       : "";
-  return { lines, omittedTitle, titleTokens: titleEnd };
+  return { lines, omittedTitle: titleRaw, titleTokens: base };
 }
 
 const pack = JSON.parse(
@@ -307,9 +401,11 @@ const drc = bible.versions.DRC.PSA;
 
 let totalLines = 0;
 let changedLines = 0;
+let emptyLines = 0;
 let titlePsalms = 0;
 const titleNotes: string[] = [];
 const changedNotes: string[] = [];
+const emptyNotes: string[] = [];
 
 for (let id = 1; id <= 150; id++) {
   const psalm: OfficePsalm | undefined = pack.psalms[String(id)];
@@ -331,6 +427,10 @@ for (let id = 1; id <= 150; id++) {
     titleNotes.push(`- Psalm ${id}: omitted superscription “${aligned.omittedTitle}”`);
   }
   for (const line of aligned.lines) {
+    if (line.empty) {
+      emptyLines++;
+      emptyNotes.push(`- Psalm ${line.ref}: DO “${line.originalEn}” has no DRC counterpart`);
+    }
     if (line.changed) {
       changedLines++;
       changedNotes.push(
@@ -358,14 +458,19 @@ const reportLines = [
   "",
   "Generated by `scripts/align-office-psalter.ts` from a Divinum Officium clone and the bundled DRC starter Bible.",
   "",
-  `- Psalms compared: 150`,
+  "- Psalms compared: 150",
   `- Office psalm lines: ${totalLines}`,
   `- Lines replaced with matching DRC text: ${changedLines}`,
+  `- Lines without a DRC counterpart: ${emptyLines}`,
   `- Psalms with DRC superscription omitted: ${titlePsalms}`,
   "",
   "## Omitted DRC superscriptions",
   "",
   ...(titleNotes.length ? titleNotes : ["- None"]),
+  "",
+  "## Lines without a DRC counterpart",
+  "",
+  ...(emptyNotes.length ? emptyNotes : ["- None"]),
   "",
   "## Replaced non-DRC segments",
   "",
@@ -374,7 +479,7 @@ const reportLines = [
 ];
 writeFileSync("docs/OFFICE_PSALTER_AUDIT.md", reportLines.join("\n"));
 console.log(
-  `Aligned 150 psalms (${totalLines} lines); ${changedLines} lines replaced; ${titlePsalms} DRC superscriptions omitted.${dryRun ? " Dry run: JSON not written." : ""}`,
+  `Aligned 150 psalms (${totalLines} lines); ${changedLines} lines replaced; ${emptyLines} empty; ${titlePsalms} DRC superscriptions omitted.${dryRun ? " Dry run: JSON not written." : ""}`,
 );
 
 if (!dryRun) {

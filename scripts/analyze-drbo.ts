@@ -36,7 +36,7 @@ async function fetchPsalm(id: number): Promise<Record<number, string>> {
   const end = html.indexOf("</td>", start);
   const body = html.slice(start, end);
   const verseRe =
-    /<a class=vn href="[^"]*l=(\d+)-#x">[^<]*<\/a>([\s\S]*?)(?=<a class=vn |\s*<\/p>|$)/g;
+    /<a class=vn href="[^"]*l=(\d+)-#x">[^<]*<\/a>([\s\S]*?)(?=<a class=vn |<\/p>|<p class=note|$)/g;
   const verses: Record<number, string> = {};
   let match: RegExpExecArray | null;
   while ((match = verseRe.exec(body))) {
