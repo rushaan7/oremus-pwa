@@ -34,3 +34,11 @@ in this pass.
   Escape collapses the dock when no modal dialog is open and restores focus to
   the expand control. Cache presence is invalidated on forced status reads.
   These are non-audio UI fixes.
+
+## Release status
+
+`main` is still at `47808a3`; PR #51 (`7e61739`) remains open. This work is
+stacked on that branch and has not been merged or tagged. Full pre-release
+completion still requires an approved Office commons mapping, the daily
+lectionary data import, and verified public-domain editions for the listed
+core/Eucharistic prayers.
