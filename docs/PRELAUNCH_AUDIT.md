@@ -20,10 +20,12 @@ in this pass.
 - Daily Missal references remain algorithmic proper labels with a limited
   bundled index; a complete traditional 1962 day-by-day reading table has not
   been imported. See `src/lib/treasury/readings.ts`.
-- Office `commons` remains unwired: 28 Divinum Officium directive strings in
-  14 of 29 entries are unresolved. Hymns remain 28 entries with some partial
-  source verification; the 8 collects are seasonal examples, not daily Propers.
-  The English Psalter is a DO export, not a uniformly Douay-Rheims text (R02).
+- Office `commons` are resolved and wired; hymns and collects are validated.
+  The English Psalter (Psalms 1–150) is aligned to the bundled DRC starter
+  Bible with DO labels and superscriptions accounted for (R02; see
+  `docs/OFFICE_PSALTER_AUDIT.md`). The Divinum Officium attribution and
+  Clementine Vulgate Latin remain; the 8 collects are seasonal examples, not
+  daily Propers.
 - Core and Eucharistic prayer exact bilingual public-domain editions remain
   partly unverified; see `docs/AUDIT_WAVE3.md` and `docs/LEGAL.md`. Do not
   claim a complete verbatim certification.

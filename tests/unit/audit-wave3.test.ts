@@ -60,6 +60,9 @@ it('pairs the fifth sorrow with the beloved disciple and retains the Office sour
   expect(m.laAccented.normalize('NFD').replace(/\p{M}/gu,'')).toBe(m.la);
   const office = data('office/office-pack');
   expect(Object.keys(office.commons)).toHaveLength(29);
-  expect(office.psalms['20'].verses[0].en).toContain('The king rejoices');
-  for (const pack of [office,data('starter/office-starter')]) expect(pack.sourceLicense).toContain('not uniform DRC');
+  expect(office.psalms['20'].verses[0].en).toContain('In thy strength, O Lord');
+  for (const pack of [office,data('starter/office-starter')]) {
+    expect(pack.sourceLicense).toContain('Douay-Rheims');
+    expect(pack.sourceLicense).toContain('Divinum Officium');
+  }
 });

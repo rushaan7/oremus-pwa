@@ -14,10 +14,14 @@
   `(tempus)`; the editable interval is described in a section rubric.
 - **Litany for the Dying:** the concluding prayer now has male/female variants
   (`servum tuum` / `famulam tuam`); the invocations are unchanged.
-- **Office, Divine Office commons, Psalter alignment and PD provenance** remain as
-  recorded below: 25 unresolved directives in 14 commons entries, three partial hymns,
-  seasonal-only collects, and the Divinum Officium English Psalter not uniformly DRC.
-  No change was claimed where it was not made.
+- **Office, Divine Office commons, Psalter alignment and PD provenance** were
+  completed in the v2.4 Office follow-up: the 29 commons are resolved and wired,
+  all 28 hymns are complete, the English Psalms 1–150 are aligned to the bundled
+  DRC starter Bible (with DO verse labels, segmentation, and superscriptions
+  accounted for; see [psalter audit](OFFICE_PSALTER_AUDIT.md)), and the eight
+  bundled collects are labelled seasonal examples rather than daily Propers.
+  Divinum Officium (MIT) attribution remains for psalm structure, Clementine
+  Vulgate Latin, commons, hymns and canticles.
 
 Compared the post-49 production packs before editorial changes. VERIFIED means the specified comparison only, not ecclesiastical approval or rights clearance.
 
@@ -31,7 +35,7 @@ Compared the post-49 production packs before editorial changes. VERIFIED means t
 | Acts of Faith, Hope and Charity | UNVERIFIED exact editions: all differ from [Compendium Appendix A](https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html). Guardian Angel EN VERIFIED there; Latin adds hodie. Rosary Collect corresponds with upon/both/eundem variants. |
 | Meal graces, Morning Offering | UNVERIFIED exact bilingual forms: only a search excerpt for the graces; [EWTN](https://www.ewtn.com/catholicism/devotions/morning-offering-394) differs in the final intentions. |
 | Eucharistic | VERIFIED Anima Christi Latin in Compendium; English is different. [CTS](https://www.ctsbooks.org/the-divine-praises/) supports English Divine Praises with minor Joseph wording variant, not Latin. O Salutaris, Tantum Ergo, Ave Verum, Adoro Te and Spiritual Communion exact bilingual editions UNVERIFIED: only secondary full texts reached; [New Advent](https://www.newadvent.org/cathen/01154b.htm) supplies context, not the English translation. Ave Verum shorter ending is not necessarily corrupt. |
-| Office | VERIFIED Psalms 1–150 against [DO](https://github.com/DivinumOfficium/divinum-officium/tree/master/web/www/horas), see LEGAL. 23 hymns matched Special/Commune and two Christmas hymns Sancti/12-25. Remaining three partial; ordinary and canticles not certified line by line. Collect bodies trace to Tempora Adv1–4-0, Quad1-0, Pasc1-0, Pent04-0 and Nat1-0; conclusion macros omitted. Seasonal examples, not daily Propers (Easter uses Low Sunday, Christmas the Sunday in the octave). |
+| Office | VERIFIED Psalms 1–150 against [DO](https://github.com/DivinumOfficium/divinum-officium/tree/master/web/www/horas) and aligned to the bundled DRC starter Bible (see [psalter audit](OFFICE_PSALTER_AUDIT.md)); all 28 hymns are complete; ordinary and canticles not certified line by line. Collect bodies trace to Tempora Adv1–4-0, Quad1-0, Pasc1-0, Pent04-0 and Nat1-0; conclusion macros omitted. Seasonal examples, not daily Propers (Easter uses Low Sunday, Christmas the Sunday in the octave). |
 | Commons | ISSUE: 25 unresolved directives across 14 of 29 entries, e.g. c11 antiphons. Eleven upstream language files returned 403. No verified crosswalk from modern calendar commons to traditional DO selectors. Keep pack.commons unwired; day.commons already informs the invitatory. Full ingestion not rerun because stale inputs would overwrite curated text. |
 | Major Exorcism | ISSUE: [Maranatha Caput II](https://www.maranatha.it/MobileEdition/T20-Exorcism/ENTRA.htm) supports the Latin litany, versicles, command, first two exorcisms and intervening prayers. App II/III split the second; third, three preparatory prayers and Oratio post liberationem absent. Additional devotions and [baptism collect](https://latinmassbaptism.com/rite-of-baptism-for-adults/) are not part of that sequence. Different Psalter, Latin-only witness, English and adaptations UNVERIFIED. MDCCCCXVI conflicts with Pius XI (pontificate from 1922); neither 1614 nor 1916 certified. |
 

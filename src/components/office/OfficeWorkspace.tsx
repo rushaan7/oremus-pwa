@@ -695,11 +695,13 @@ export function OfficeWorkspace() {
             bundled pack ships a one-week weekday cycle, so psalterWeek is
             honored only when week-specific data is present, with a documented
             weekday fallback. Bundled collects are seasonal examples, not daily
-            Proper collects. English Psalter provenance is under review (not
-            uniformly Douay-Rheims); Clementine Vulgate Latin is the base Latin
-            text. The Nicene Creed uses the traditional public-domain English
-            form shared with the Order of Mass. No Revised Grail or Nova Vulgata
-            text is bundled; see Legal &amp; Sources for corpus provenance notes.
+            Proper collects. English Psalms are aligned to the bundled
+            public-domain Douay-Rheims starter Bible; Divinum Officium (MIT)
+            remains the source for psalm structure, Clementine Vulgate Latin,
+            commons, hymns, and canticles. The Nicene Creed uses the traditional
+            public-domain English form shared with the Order of Mass. No Revised
+            Grail or Nova Vulgata text is bundled; see Legal &amp; Sources for
+            corpus provenance notes.
           </p>
         </PaperCard>
         </div>

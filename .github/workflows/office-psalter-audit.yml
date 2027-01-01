@@ -7,8 +7,8 @@ on:
     paths:
       - ".github/workflows/office-psalter-audit.yml"
       - "scripts/align-office-psalter.ts"
-      - "scripts/analyze-drbo.ts"
       - "scripts/fetch-drbo-corrections.ts"
+      - "scripts/compare-office-psalter.ts"
 
 permissions:
   contents: write
@@ -39,17 +39,20 @@ jobs:
       - name: Fetch confirmed DRBO typo corrections
         run: npx tsx scripts/fetch-drbo-corrections.ts --write
 
-      - name: Run psalter alignment dry run
-        run: npx tsx scripts/align-office-psalter.ts /tmp/divinum-officium --dry-run
+      - name: Align Office Psalter with DRC starter
+        run: npx tsx scripts/align-office-psalter.ts /tmp/divinum-officium
 
-      - name: Commit dry-run report
+      - name: Verify and report Psalter alignment
+        run: npx tsx scripts/compare-office-psalter.ts
+
+      - name: Commit aligned Psalter data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/bible/starter.json docs/OFFICE_PSALTER_AUDIT.md scripts/data/office-psalter-drc-corrections.json docs/OFFICE_PSALTER_DRBO_CORRECTIONS.md
+          git add public/data/bible/starter.json public/data/office/office-pack.json public/data/starter/office-starter.json docs/OFFICE_PSALTER_AUDIT.md scripts/data/office-psalter-drc-corrections.json docs/OFFICE_PSALTER_DRBO_CORRECTIONS.md
           if git diff --cached --quiet; then
-            echo "No report changes"
+            echo "No data changes"
             exit 0
           fi
-          git commit -m "[psalter-audit] Add dry-run psalter alignment report"
+          git commit -m "[psalter-audit] Align Office Psalter with DRC starter"
           git push origin HEAD:feat/missal-office-completeness
