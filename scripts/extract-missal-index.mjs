@@ -133,12 +133,15 @@ function sourceCandidates(lang, rel) {
 
 function parseSections(text) {
   const sections = new Map();
+  const preamble = [];
   let current = null;
   let ignored = false;
+  let sawHeader = false;
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim();
     const header = line.match(/^\[([^\]]+)\](?:\s*(\(.*\)))?$/);
     if (header) {
+      sawHeader = true;
       const name = header[1].trim();
       const qualifier = header[2] ?? "";
       const existing = sections.get(name);
@@ -154,9 +157,13 @@ function parseSections(text) {
       }
       continue;
     }
-    if (current && !ignored) current.lines.push(raw);
+    if (!sawHeader) {
+      preamble.push(raw);
+    } else if (current && !ignored) {
+      current.lines.push(raw);
+    }
   }
-  return sections;
+  return { sections, preamble };
 }
 
 function readSource(lang, rel) {
@@ -165,7 +172,7 @@ function readSource(lang, rel) {
   for (const candidate of sourceCandidates(lang, rel)) {
     if (existsSync(candidate)) {
       const text = readFileSync(candidate, "utf8");
-      const parsed = { rel, path: candidate, sections: parseSections(text) };
+      const parsed = { rel, path: candidate, ...parseSections(text) };
       sourceCache.set(key, parsed);
       return parsed;
     }
@@ -200,6 +207,50 @@ function inheritanceTargets(rel) {
   return targets;
 }
 
+function applySubstitutions(lines, substitutions) {
+  if (!substitutions.length) return lines;
+  return lines.map((raw) => {
+    let line = raw;
+    for (const { pattern, replacement, flags } of substitutions) {
+      try {
+        line = line.replace(new RegExp(pattern, flags), replacement);
+      } catch {
+        /* leave an unparsable substitution verbatim */
+      }
+    }
+    return line;
+  });
+}
+
+function parseIncludeSpec(spec, rel, section) {
+  let clean = spec.replace(/\s+\([^)]*\)\s*$/, "").trim();
+  const substitutions = [];
+  const subIndex = clean.indexOf(":s/");
+  if (subIndex >= 0) {
+    const subPart = clean.slice(subIndex + 1);
+    clean = clean.slice(0, subIndex);
+    for (const m of subPart.matchAll(/s\/(.*?)\/(.*?)\/([a-z]*)/g)) {
+      substitutions.push({ pattern: m[1], replacement: m[2], flags: m[3] ?? "" });
+    }
+  }
+  let targetRel;
+  let targetSection;
+  if (clean.startsWith(":")) {
+    targetRel = rel;
+    targetSection = clean.slice(1).trim() || section;
+  } else {
+    const colon = clean.indexOf(":");
+    if (colon > 0) {
+      targetRel = clean.slice(0, colon).trim();
+      targetSection = clean.slice(colon + 1).trim() || section;
+    } else {
+      targetRel = clean;
+      targetSection = section;
+    }
+  }
+  return { targetRel, targetSection, substitutions };
+}
+
 function expandIncludes(lines, lang, rel, section, stack) {
   const out = [];
   for (const raw of lines) {
@@ -208,31 +259,31 @@ function expandIncludes(lines, lang, rel, section, stack) {
       out.push(raw);
       continue;
     }
-    let spec = line.replace(/^@+/, "").trim();
-    spec = spec.replace(/\s+\([^)]*\)\s*$/, "").trim();
-    let targetRel;
-    let targetSection;
-    if (spec.startsWith(":")) {
-      targetRel = rel;
-      targetSection = spec.slice(1).trim() || section;
-    } else {
-      const colon = spec.indexOf(":");
-      if (colon > 0) {
-        targetRel = spec.slice(0, colon).trim();
-        targetSection = spec.slice(colon + 1).trim() || section;
-      } else {
-        targetRel = spec;
-        targetSection = section;
-      }
-    }
+    const spec = line.replace(/^@+/, "").trim();
+    const { targetRel, targetSection, substitutions } = parseIncludeSpec(spec, rel, section);
     const resolved = resolveSection(lang, targetRel, targetSection, stack);
     if (resolved && resolved.length) {
-      out.push(...resolved);
+      out.push(...applySubstitutions(resolved, substitutions));
     } else {
       noteIssue(`Unresolved include @${spec} in ${rel} [${section}]`);
     }
   }
   return out;
+}
+
+function resolvePreambleSection(lang, rel, name, stack) {
+  const source = readSource(lang, rel);
+  if (!source) return null;
+  const out = [];
+  for (const raw of source.preamble) {
+    const line = raw.trim();
+    if (!line.startsWith("@")) continue;
+    const spec = line.replace(/^@+/, "").trim();
+    const { targetRel, targetSection, substitutions } = parseIncludeSpec(spec, rel, name);
+    const resolved = resolveSection(lang, targetRel, targetSection, stack);
+    if (resolved && resolved.length) out.push(...applySubstitutions(resolved, substitutions));
+  }
+  return out.length ? out : null;
 }
 
 function resolveSection(lang, rel, name, stack = new Set()) {
@@ -249,6 +300,10 @@ function resolveSection(lang, rel, name, stack = new Set()) {
   }
 
   if (lang === "English") {
+    // Some Tempora files begin with a whole-file @Base include before their
+    // first [Section]; unnamed sections inherit from that base file.
+    const preamble = resolvePreambleSection(lang, rel, name, nextStack);
+    if (preamble && preamble.length) return preamble;
     // If the English file omits a section that the Latin counterpart builds
     // from @-includes, reuse those English referenced files.
     const latinSection = readSource("Latin", rel)?.sections.get(name);
@@ -573,9 +628,13 @@ function extractProper(id, rel, kind) {
 
   for (const [field, def] of Object.entries(definitions)) {
     let lines = null;
+    let usedSection = def.sections[0];
     for (const sectionName of def.sections) {
       lines = resolveSection("English", rel, sectionName);
-      if (lines && lines.length) break;
+      if (lines && lines.length) {
+        usedSection = sectionName;
+        break;
+      }
     }
     if (!lines || !lines.length) {
       noteIssue(`Missing section ${def.sections[0]} in ${rel} for ${id}`);
@@ -587,7 +646,12 @@ function extractProper(id, rel, kind) {
       return null;
     }
     text[field] = cleaned;
-    citations[field] = def.citation ? extractCitation(lines) : "";
+    let citation = def.citation ? extractCitation(lines) : "";
+    if (def.citation && !citation) {
+      const latinLines = resolveSection("Latin", rel, usedSection);
+      if (latinLines && latinLines.length) citation = extractCitation(latinLines);
+    }
+    citations[field] = citation;
   }
 
   // Gradual / Alleluia / Tract selection follows the Missal season.
