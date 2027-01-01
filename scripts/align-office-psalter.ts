@@ -190,41 +190,25 @@ const TITLE_WORDS =
   /\b(unto the end|to the end|psalm|prayer|understanding|canticle|david|asaph|core|idithun|ethan|maeleth|ezrahite|alleluia|gradual|octave|title|inscription|kings|sabbath|moses|solomon|aggeus|zacharias|when|for the sons|for the presses|for the winepresses|for the hidden|for the morning|for them that|destroy not|corrupt not|in verses|in praises|in hymns|on the first day|of the sons|before he was|when he was|when he fled|for the servant|for the same)\b/i;
 
 function findContentStart(
-  officeTokens: string[],
   document: { raw: string; tokens: DrcToken[] },
+  fullOps: DiffOp[],
 ): number {
-  const drcNorms = document.tokens.map((token) => token.norm);
-  const officeLimit = Math.min(officeTokens.length, 12);
-  const drcLimit = Math.min(drcNorms.length, 160);
-  let candidate = -1;
-  for (let j = 0; j < drcLimit; j++) {
-    let bestRun = 0;
-    for (let i = 0; i < officeLimit; i++) {
-      let length = 0;
-      while (
-        i + length < officeTokens.length &&
-        j + length < drcNorms.length &&
-        officeTokens[i + length] === drcNorms[j + length]
-      ) {
-        length++;
-      }
-      if (length > bestRun) bestRun = length;
-    }
-    if (bestRun >= 2) {
-      candidate = j;
-      break;
-    }
+  const firstEqual = fullOps.findIndex((op) => op.t === "=");
+  if (firstEqual === -1) return 0;
+  let firstMatchIndex = 0;
+  for (let index = 0; index < firstEqual; index++) {
+    if (fullOps[index]!.t === "+") firstMatchIndex++;
   }
-  if (candidate <= 0) return 0;
-  const prefixRaw = document.raw.slice(0, document.tokens[candidate]!.start);
+  if (firstMatchIndex <= 0) return 0;
+  const prefixRaw = document.raw.slice(0, document.tokens[firstMatchIndex]!.start);
   if (!TITLE_WORDS.test(prefixRaw)) return 0;
   const lastPeriod = prefixRaw.lastIndexOf(".");
   if (lastPeriod >= 0) {
     const after = lastPeriod + 1;
     const nextIndex = document.tokens.findIndex((token) => token.start >= after);
-    if (nextIndex >= 0 && nextIndex <= candidate) return nextIndex;
+    if (nextIndex >= 0 && nextIndex <= firstMatchIndex) return nextIndex;
   }
-  return candidate;
+  return firstMatchIndex;
 }
 
 function refNumber(ref: string): number {
@@ -279,15 +263,31 @@ function alignPsalm(
 
   const firstRef = originalLines[0]?.refNum ?? 1;
   let base: number;
+  let ops: DiffOp[];
   if (firstRef > 1) {
     const found = document.tokens.findIndex((token) => token.verse >= firstRef);
     base = found >= 0 ? found : 0;
+    const contentTokens = document.tokens.slice(base);
+    ops = diffWords(
+      officeTokens,
+      contentTokens.map((token) => token.norm),
+    );
   } else {
-    base = findContentStart(officeTokens, document);
+    const fullNorms = document.tokens.map((token) => token.norm);
+    const fullOps = diffWords(officeTokens, fullNorms);
+    base = findContentStart(document, fullOps);
+    if (base > 0) {
+      const contentTokens = document.tokens.slice(base);
+      ops = diffWords(
+        officeTokens,
+        contentTokens.map((token) => token.norm),
+      );
+    } else {
+      ops = fullOps;
+    }
   }
   const contentTokens = document.tokens.slice(base);
   const contentNorms = contentTokens.map((token) => token.norm);
-  const ops = diffWords(officeTokens, contentNorms);
 
   const lineTokenIndices: number[][] = originalLines.map(() => []);
   const matchedByVerse = new Map<number, { line: number; di: number }[]>();
