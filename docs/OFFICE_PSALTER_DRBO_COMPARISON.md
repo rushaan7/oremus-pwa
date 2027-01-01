@@ -1,10 +1,13 @@
 # DRBO vs bundled DRC starter Psalm comparison
 
-- Differing verses: 173
+- Differing verses: 157
 
-- Psalm 16:15
-  - starter: But as for me, I will appear before thy sight in justice: I shall be satisfied when thy glory shall appear.
-  - DRBO: But as for me, I will appear before thy sight in justice: I shall be satisfied when thy glory shall appear. [14] "Divide them from the few" : That is, cut them off from the earth, and the few trifling things thereof; which they are so proud of, or divide them from the few; that is, from thy elect, who are but few; that they may no longer have it in their power to oppress them. It is not meant by way of a curse or imprecation; but, as many other the like passages in the psalms, by way of a prediction, or prophecy of what should come upon them, in punishment of their wickedness. Ibid.
+- Psalm 11:6
+  - starter: By reason of the misery of the needy, and the groans of the poor, now will I arise, saith the Lord. I win set him in safety; I will deal confidently in his regard.
+  - DRBO: By reason of the misery of the needy, and the groans of the poor, now will I arise, saith the Lord. I will set him in safety; I will deal confidently in his regard.
+- Psalm 11:9
+  - starter: The wicked walk round about: according to thy highness, thou best multiplied the children of men.
+  - DRBO: The wicked walk round about: according to thy highness, thou hast multiplied the children of men.
 - Psalm 9:22
   - starter: Why, O Lord, hast thou retired afar off? why dost thou slight us in our wants, in the time of trouble?
   - DRBO: 
@@ -113,129 +116,96 @@
 - Psalm 9:118
   - starter: 
   - DRBO: To judge for the fatherless and for the humble, that man may no more presume to magnify himself upon earth.
-- Psalm 11:6
-  - starter: By reason of the misery of the needy, and the groans of the poor, now will I arise, saith the Lord. I win set him in safety; I will deal confidently in his regard.
-  - DRBO: By reason of the misery of the needy, and the groans of the poor, now will I arise, saith the Lord. I will set him in safety; I will deal confidently in his regard.
-- Psalm 11:9
-  - starter: The wicked walk round about: according to thy highness, thou best multiplied the children of men.
-  - DRBO: The wicked walk round about: according to thy highness, thou hast multiplied the children of men.
 - Psalm 15:1
   - starter: The inscription of a title to David himself. Preserve me, O Lord, for I have put trust in thee.
   - DRBO: The inscription of a title to David himself. Preserve me, O Lord, for I have put my trust in thee.
 - Psalm 15:10
   - starter: Because thou wilt not leave my soul in hell; nor wilt then give thy holy one to see corruption.
   - DRBO: Because thou wilt not leave my soul in hell; nor wilt thou give thy holy one to see corruption.
-- Psalm 17:23
-  - starter: For all his judgments are in my sight: and his justices I have not put away from me.
-  - DRBO: For till his judgments are in my sight: and his justices I have not put away from me.
 - Psalm 19:9
   - starter: They are bound, and have fallen; but we are risen, and are set upright.
-  - DRBO: They are bound, and have fallen; but we are risen, and are set upright. O Lord, save the king: and hear us in the day that we shall call upon thee. [7] "The salvation of his right hand is in powers" : That is, in strength. His right hand is strong and mighty to save them that trust in him.
+  - DRBO: They are bound, and have fallen; but we are risen, and are set upright. O Lord, save the king: and hear us in the day that we shall call upon thee.
 - Psalm 19:10
   - starter: O Lord, save the king: and hear us in the day that we shall call upon thee.
   - DRBO: 
-- Psalm 20:14
-  - starter: Be thou exalted, O Lord, in thy own strength: we will sing and praise thy power.
-  - DRBO: Be thou exalted, O Lord, in thy own strength: we will sing and praise thy power. [13] "In thy remnants thou shalt prepare their face" : Or thou shalt set thy remnants against their faces. That is, thou shalt make them see what punishments remain for them hereafter from thy justice. Instead of remnants, St. Jerome renders it funes, that is, cords or strings, viz., of the bow of divine justice, from which God directs his arrows against the faces of his enemies.
+- Psalm 17:23
+  - starter: For all his judgments are in my sight: and his justices I have not put away from me.
+  - DRBO: For till his judgments are in my sight: and his justices I have not put away from me.
 - Psalm 29:3
   - starter: O Lord my God, I have cried to thee, and then hast healed me.
   - DRBO: O Lord my God, I have cried to thee, and thou hast healed me.
 - Psalm 28:10
   - starter: The Lord maketh the flood to dwell: and the Lord shall sit king for ever.
-  - DRBO: The Lord maketh the flood to dwell: and the Lord shall sit king for ever. The Lord will give strength to his people: the Lord will bless his people with peace. [6] "Shall reduce them to pieces" : In Hebrew, shall make them to skip like a calf. The psalmist here describes the effects of thunder (which he calls the voice of the Lord) which sometimes breaks down the tallest and strongest trees; and makes their broken branches skip, etc. All this is to be understood mystically of the powerful voice of God's word in his church; which has broken the pride of the great ones of this world, and brought many of them meekly and joyfully to submit their necks to the sweet yoke of Christ.
+  - DRBO: The Lord maketh the flood to dwell: and the Lord shall sit king for ever. The Lord will give strength to his people: the Lord will bless his people with peace.
 - Psalm 28:11
   - starter: The Lord will give strength to his people: the Lord will bless his people with peace.
   - DRBO: 
-- Psalm 40:14
-  - starter: Blessed by the Lord the God of Israel from eternity to eternity. So be it. So be it.
-  - DRBO: Blessed be the Lord the God of Israel from eternity to eternity. So be it. So be it.
 - Psalm 37:19
   - starter: For I will declare my inequity: and I will think for my sin.
   - DRBO: For I will declare my iniquity: and I will think for my sin.
 - Psalm 37:20
   - starter: But my enemies live, and are stronger that I: and they hate me wrongfully are multiplied.
   - DRBO: But my enemies live, and are stronger than I: and they that hate me wrongfully are multiplied.
-- Psalm 34:14
-  - starter: As a neighbour and as our own brother, so did I please: as one mourning and sorrowful so was I humbled.
-  - DRBO: As a neighbour and as an own brother, so did I please: as one mourning and sorrowful so was I humbled.
 - Psalm 36:18
   - starter: The Lord knoweth the days of the undefiled; and their inheritance shall be for ever.
   - DRBO: The Lord knoweth the days of undefiled; and their inheritance shall be for ever.
 - Psalm 36:33
   - starter: But the Lord will not leave in his hands; nor condemn him when he shall be judged.
   - DRBO: But the Lord will not leave him in his hands; nor condemn him when he shall be judged.
-- Psalm 39:18
-  - starter: But I am a beggar and poor: the Lord is careful for me. Thou art my helper and my protector: O my God, be not slack.
-  - DRBO: But I am a beggar and poor: the Lord is careful for me. Thou art my helper and my protector: O my God, be not slack. [16] "Tis well" : The Hebrew here is an interjection of insult and derision, like the Vah. Matt. 27. 49.
-- Psalm 41:11
-  - starter: Whilst my bones are broken, my enemies who trouble me have reproached me; Whilst they say to me day be day: Where is thy God?
-  - DRBO: Whilst my bones are broken, my enemies who trouble me have reproached me; Whilst they say to me day by day: Where is thy God?
+- Psalm 34:14
+  - starter: As a neighbour and as our own brother, so did I please: as one mourning and sorrowful so was I humbled.
+  - DRBO: As a neighbour and as an own brother, so did I please: as one mourning and sorrowful so was I humbled.
+- Psalm 40:14
+  - starter: Blessed by the Lord the God of Israel from eternity to eternity. So be it. So be it.
+  - DRBO: Blessed be the Lord the God of Israel from eternity to eternity. So be it. So be it.
 - Psalm 43:18
   - starter: All these things have come upon us, yet we have not forgotten thee: and we have not done wickedly in they covenant.
   - DRBO: All these things have come upon us, yet we have not forgotten thee: and we have not done wickedly in thy covenant.
 - Psalm 43:24
   - starter: Why turnest thou face away? and forgettest our want and our trouble?
   - DRBO: Why turnest thou thy face away? and forgettest our want and our trouble?
-- Psalm 54:24
-  - starter: But thou, O God, shalt bring them down into the pit of destruction. Bloody and deceitful men shall not live out half their days; but I will trust in thee, O Lord.
-  - DRBO: But thou, O God, shalt bring them down into the pit of destruction. Bloody and deceitful men shall not live out half their days; but I will trust in thee, O Lord. [22] "They are divided" : Dispersed, scattered, and brought to nothing, by the wrath of God; who looks with indignation on their wicked and deceitful ways.
-- Psalm 52:7
-  - starter: Who will give out of Sion the salvation of Israel? when God shall bring back the captivity of his people, Jacob shall rejoice, and Israel shall be glad.
-  - DRBO: Who will give out of Sion the salvation of Israel? when God shall bring back the captivity of his people, Jacob shall rejoice, and Israel shall be glad. [6] "God hath scattered the bones" : That is, God has brought to nothing the strength of all those that seek to please men, to the prejudice of their duty to their Maker.
-- Psalm 57:12
-  - starter: And man shall say: If indeed there be fruit to the just: there is indeed a God that judgeth them on the earth.
-  - DRBO: And man shall say: If indeed there be fruit to the just: there is indeed a God that judgeth them on the earth. [11] "Shall wash his hands" : Shall applaud the justice of God, and take occasion from the consideration of the punishment of the wicked to wash and cleanse his hands from sin.
+- Psalm 41:11
+  - starter: Whilst my bones are broken, my enemies who trouble me have reproached me; Whilst they say to me day be day: Where is thy God?
+  - DRBO: Whilst my bones are broken, my enemies who trouble me have reproached me; Whilst they say to me day by day: Where is thy God?
+- Psalm 70:7
+  - starter: I run become unto many as a wonder, but thou art a strong helper.
+  - DRBO: I am become unto many as a wonder, but thou art a strong helper.
 - Psalm 65:7
   - starter: Who by his power ruleth for ever: his eyes behold the nations; let not them that provoke him he exalted in themselves.
   - DRBO: Who by his power ruleth for ever: his eyes behold the nations; let not them that provoke him be exalted in themselves.
 - Psalm 65:12
   - starter: Thou hast set men over our heads. We have passed through tire and water, and thou hast brought us out into a refreshment.
   - DRBO: Thou hast set men over our heads. We have passed through fire and water, and thou hast brought us out into a refreshment.
-- Psalm 70:7
-  - starter: I run become unto many as a wonder, but thou art a strong helper.
-  - DRBO: I am become unto many as a wonder, but thou art a strong helper.
-- Psalm 68:37
-  - starter: And the seed of his servants shall possess it; and they that love his name shall dwell therein.
-  - DRBO: And the seed of his servants shall possess it; and they that love his name shall dwell therein. [36] "Sion" : The catholic church. The cities of Juda, etc., her places of worship, which shall be established throughout the world. And there, viz., in this church of Christ, shall his servants dwell, etc.
 - Psalm 71:7
   - starter: In his days shall justice spring up, and abundance of peace, till the moon be taken sway.
   - DRBO: In his days shall justice spring up, and abundance of peace, till the moon be taken away.
-- Psalm 71:20
-  - starter: The praises of David, the son of Jesse, are ended.
-  - DRBO: The praises of David, the son of Jesse, are ended . [16] "A firmament on the earth" : This may be understood of the church of Christ, ever firm and visible: and of the flourishing condition of its congregation.
-- Psalm 80:17
-  - starter: And he fed them with the fat of wheat, and filled them with honey out of the rock.
-  - DRBO: And he fed them with the fat of wheat, and filled them with honey out of the rock. [16] "Their time shall be for ever" : Impenitent sinners shall suffer for ever.
 - Psalm 77:53
   - starter: And he brought them out in hope, and they feared not: band the sea overwhelmed their enemies.
   - DRBO: And he brought them out in hope, and they feared not: and the sea overwhelmed their enemies.
 - Psalm 77:70
   - starter: And he chose his servant David, and took him from the hocks of sheep: he brought him from following the ewes great with young,
   - DRBO: And he chose his servant David, and took him from the flocks of sheep: he brought him from following the ewes great with young,
-- Psalm 75:4
-  - starter: There hath he broken the powers of bows, the shield, the sword, and the battie.
-  - DRBO: There hath he broken the powers of bows, the shield, the sword, and the battle.
 - Psalm 79:1
   - starter: Unto the end, for them that shall he changed, a testimony for Asaph, a psalm.
   - DRBO: Unto the end, for them that shall be changed, a testimony for Asaph, a psalm.
 - Psalm 79:9
   - starter: Thou hast brought a vineyard out of Egypt: thou hast cast cut the Gentiles and planted it.
   - DRBO: Thou hast brought a vineyard out of Egypt: thou hast cast out the Gentiles and planted it.
-- Psalm 79:20
-  - starter: O Lord God of hosts, convert us: and shew thy face, and we shall be saved.
-  - DRBO: O Lord God of hosts, convert us: and shew thy face, and we shall be saved. [17] "Things set on fire" : So this vineyard of thine, almost consumed already, must perish, if thou continue thy rebukes.
+- Psalm 75:4
+  - starter: There hath he broken the powers of bows, the shield, the sword, and the battie.
+  - DRBO: There hath he broken the powers of bows, the shield, the sword, and the battle.
+- Psalm 84:4
+  - starter: Thou hast mitigated all thy anger: thou best turned away from the wrath of thy indignation.
+  - DRBO: Thou hast mitigated all thy anger: thou hast turned away from the wrath of thy indignation.
 - Psalm 83:2
   - starter: How lovely are thy tabernacles, O Lord of host!
   - DRBO: How lovely are thy tabernacles, O Lord of hosts!
 - Psalm 83:7
   - starter: In the vale of tears, in the place which be hath set.
   - DRBO: In the vale of tears, in the place which he hath set.
-- Psalm 84:4
-  - starter: Thou hast mitigated all thy anger: thou best turned away from the wrath of thy indignation.
-  - DRBO: Thou hast mitigated all thy anger: thou hast turned away from the wrath of thy indignation.
-- Psalm 104:45
-  - starter: That they might observe his justifications, and seek after his law.
-  - DRBO: That they might observe his justifications , and seek after his law. [45] "His justifications" : That is, his commandments; which here, and in many other places of the scripture, are called justifications, because the keeping of them makes man just. The Protestants render it by the word statutes, in favour of their doctrine, which does not allow good works to justify.
+- Psalm 102:8
+  - starter: The ford is compassionate and merciful: longsuffering and plenteous in mercy.
+  - DRBO: The Lord is compassionate and merciful: longsuffering and plenteous in mercy.
 - Psalm 97:1
   - starter: A psalm for David himself. Sing ye to the Lord anew canticle: because he hath done wonderful things. His right hand hath wrought for him salvation, and his arm is holy.
   - DRBO: A psalm for David himself. Sing ye to the Lord a new canticle: because he hath done wonderful things. His right hand hath wrought for him salvation, and his arm is holy.
@@ -245,12 +215,6 @@
 - Psalm 97:6
   - starter: With long trumpets, and sound of comet. Make a joyful noise before the Lord our king:
   - DRBO: With long trumpets, and sound of cornet. Make a joyful noise before the Lord our king:
-- Psalm 102:8
-  - starter: The ford is compassionate and merciful: longsuffering and plenteous in mercy.
-  - DRBO: The Lord is compassionate and merciful: longsuffering and plenteous in mercy.
-- Psalm 98:9
-  - starter: Exalt ye the Lord our God, and adore at his holy mountain: for the Lord our God is holy.
-  - DRBO: Exalt ye the Lord our God, and adore at his holy mountain: for the Lord our God is holy. [6] "Moses and Aaron among his priests" : By this it is evident, that Moses also was a priest, and indeed the chief priest, inasmuch as he consecrated Aaron, and offered sacrifice for him. Lev. 8. So that his pre-eminence over Aaron makes nothing for lay church headship.
 - Psalm 106:12
   - starter: And their heart was humbled with labours: they were weakened, and their was none to help them.
   - DRBO: And their heart was humbled with labours: they were weakened, and there was none to help them.
@@ -278,18 +242,78 @@
 - Psalm 111:7
   - starter: The just shall be in everlasting remembrance: he shall not hear the evil hearing. His heart is ready to hope in the Lord:
   - DRBO: The just shall be in everlasting remembrance: he shall not fear the evil hearing. His heart is ready to hope in the Lord:
-- Psalm 120:8
-  - starter: May the Lord keep thy going in and thy going out; from henceforth now and for ever.
-  - DRBO: May the Lord keep thy coming in and thy going out; from henceforth now and for ever.
 - Psalm 117:1
   - starter: Give praise to Lord, for he is good: for his mercy endureth for ever.
   - DRBO: Give praise to the Lord, for he is good: for his mercy endureth for ever.
 - Psalm 117:27
   - starter: The Lord is God, and he hath shone upon us. Appoint a solemn day, with shady boughs, even to the horn of the alter.
   - DRBO: The Lord is God, and he hath shone upon us. Appoint a solemn day, with shady boughs, even to the horn of the altar.
+- Psalm 119:7
+  - starter: With them that hate peace I was peaceable: when I spoke to them they fought against me without cause.
+  - DRBO: With them that hated peace I was peaceable: when I spoke to them they fought against me without cause.
+- Psalm 115:1
+  - starter: I have believed, therefore have I spoken; but I have been humbled exceedingly.
+  - DRBO: 
+- Psalm 115:2
+  - starter: I said in my excess: Every man is a liar.
+  - DRBO: 
+- Psalm 115:3
+  - starter: What shall I render to the Lord, for all the things he hath rendered unto me?
+  - DRBO: 
+- Psalm 115:4
+  - starter: I will take the chalice of salvation; and I will call upon the name of the Lord.
+  - DRBO: 
+- Psalm 115:5
+  - starter: I will pay my vows to the Lord before all his people:
+  - DRBO: 
+- Psalm 115:6
+  - starter: Precious in the sight of the Lord is the death of his saints.
+  - DRBO: 
+- Psalm 115:7
+  - starter: O Lord, for I am thy servant: I am thy servant, and the son of thy handmaid. Thou hast broken my bonds:
+  - DRBO: 
+- Psalm 115:8
+  - starter: I will sacrifice to thee the sacrifice of praise, and I will call upon the name of the Lord.
+  - DRBO: 
+- Psalm 115:9
+  - starter: I will pay my vows to the Lord in the sight of all his people:
+  - DRBO: 
+- Psalm 115:10
+  - starter: In the courts of the house of the Lord, in the midst of thee, O Jerusalem.
+  - DRBO: I have believed, therefore have I spoken; but I have been humbled exceedingly.
+- Psalm 115:11
+  - starter: 
+  - DRBO: I said in my excess: Every man is a liar.
+- Psalm 115:12
+  - starter: 
+  - DRBO: What shall I render to the Lord, for all the things he hath rendered unto me?
+- Psalm 115:13
+  - starter: 
+  - DRBO: I will take the chalice of salvation; and I will call upon the name of the Lord.
+- Psalm 115:14
+  - starter: 
+  - DRBO: I will pay my vows to the Lord before all his people:
+- Psalm 115:15
+  - starter: 
+  - DRBO: Precious in the sight of the Lord is the death of his saints.
+- Psalm 115:16
+  - starter: 
+  - DRBO: O Lord, for I am thy servant: I am thy servant, and the son of thy handmaid. Thou hast broken my bonds:
+- Psalm 115:17
+  - starter: 
+  - DRBO: I will sacrifice to thee the sacrifice of praise, and I will call upon the name of the Lord.
+- Psalm 115:18
+  - starter: 
+  - DRBO: I will pay my vows to the Lord in the sight of all his people:
+- Psalm 115:19
+  - starter: 
+  - DRBO: In the courts of the house of the Lord, in the midst of thee, O Jerusalem.
 - Psalm 113:2
   - starter: Judea made his sanctuary, Israel his dominion.
   - DRBO: Judea was made his sanctuary, Israel his dominion.
+- Psalm 120:8
+  - starter: May the Lord keep thy going in and thy going out; from henceforth now and for ever.
+  - DRBO: May the Lord keep thy coming in and thy going out; from henceforth now and for ever.
 - Psalm 118:1
   - starter: ALEPH. Blessed are the undefiled in the way, who walk in the law of the Lord.
   - DRBO: Blessed are the undefiled in the way, who walk in the law of the Lord.
@@ -362,69 +386,6 @@
 - Psalm 118:169
   - starter: TAU. Let my supplication, O Lord, come near in thy sight: give me understanding according to thy word.
   - DRBO: Let my supplication, O Lord, come near in thy sight: give me understanding according to thy word.
-- Psalm 115:1
-  - starter: I have believed, therefore have I spoken; but I have been humbled exceedingly.
-  - DRBO: 
-- Psalm 115:2
-  - starter: I said in my excess: Every man is a liar.
-  - DRBO: 
-- Psalm 115:3
-  - starter: What shall I render to the Lord, for all the things he hath rendered unto me?
-  - DRBO: 
-- Psalm 115:4
-  - starter: I will take the chalice of salvation; and I will call upon the name of the Lord.
-  - DRBO: 
-- Psalm 115:5
-  - starter: I will pay my vows to the Lord before all his people:
-  - DRBO: 
-- Psalm 115:6
-  - starter: Precious in the sight of the Lord is the death of his saints.
-  - DRBO: 
-- Psalm 115:7
-  - starter: O Lord, for I am thy servant: I am thy servant, and the son of thy handmaid. Thou hast broken my bonds:
-  - DRBO: 
-- Psalm 115:8
-  - starter: I will sacrifice to thee the sacrifice of praise, and I will call upon the name of the Lord.
-  - DRBO: 
-- Psalm 115:9
-  - starter: I will pay my vows to the Lord in the sight of all his people:
-  - DRBO: 
-- Psalm 115:10
-  - starter: In the courts of the house of the Lord, in the midst of thee, O Jerusalem.
-  - DRBO: I have believed, therefore have I spoken; but I have been humbled exceedingly.
-- Psalm 115:11
-  - starter: 
-  - DRBO: I said in my excess: Every man is a liar.
-- Psalm 115:12
-  - starter: 
-  - DRBO: What shall I render to the Lord, for all the things he hath rendered unto me?
-- Psalm 115:13
-  - starter: 
-  - DRBO: I will take the chalice of salvation; and I will call upon the name of the Lord.
-- Psalm 115:14
-  - starter: 
-  - DRBO: I will pay my vows to the Lord before all his people:
-- Psalm 115:15
-  - starter: 
-  - DRBO: Precious in the sight of the Lord is the death of his saints.
-- Psalm 115:16
-  - starter: 
-  - DRBO: O Lord, for I am thy servant: I am thy servant, and the son of thy handmaid. Thou hast broken my bonds:
-- Psalm 115:17
-  - starter: 
-  - DRBO: I will sacrifice to thee the sacrifice of praise, and I will call upon the name of the Lord.
-- Psalm 115:18
-  - starter: 
-  - DRBO: I will pay my vows to the Lord in the sight of all his people:
-- Psalm 115:19
-  - starter: 
-  - DRBO: In the courts of the house of the Lord, in the midst of thee, O Jerusalem.
-- Psalm 119:7
-  - starter: With them that hate peace I was peaceable: when I spoke to them they fought against me without cause.
-  - DRBO: With them that hated peace I was peaceable: when I spoke to them they fought against me without cause.
-- Psalm 126:5
-  - starter: Blessed is the man that hath filled the desire with them; he shall not be confounded when he shall speak to his enemies in the gate.
-  - DRBO: Blessed is the man that hath filled the desire with them; he shall not be confounded when he shall speak to his enemies in the gate. [2] "It is vain for you to rise before light" : That is, your early rising, your labour and worldly solicitude, will be vain, that is, will avail you nothing, without the light, grace, and blessing of God.
 - Psalm 122:2
   - starter: Behold as the eyes of the servants are on the hands of their masters, As the eyes of the handmaid are on the hands of her mistress: so are our eyes unto the Lord our God, until he have mercy on us.
   - DRBO: Behold as the eyes of servants are on the hands of their masters, As the eyes of the handmaid are on the hands of her mistress: so are our eyes unto the Lord our God, until he have mercy on us.
@@ -434,33 +395,24 @@
 - Psalm 127:3
   - starter: Thy wife as a fruitful vine, on the sides of thy house.
   - DRBO: Thy wife as a fruitful vine, on the sides of thy house. Thy children as olive plants, round about thy table.
-- Psalm 136:9
-  - starter: Blessed be he that shall take and dash thy little ones against the rock.
-  - DRBO: Blessed be he that shall take and dash thy little ones against the rock. [9] "Dash thy little ones" : In the spiritual sense, we dash the little ones of Babylon against the rock, when we mortify our passions, and stifle the first motions of them, by a speedy recourse to the rock which is Christ.
 - Psalm 135:11
   - starter: Who brought Israel from among them: for his mercy endureth for ever.
   - DRBO: Who brought out Israel from among them: for his mercy endureth for ever.
 - Psalm 141:4
   - starter: When my spirit failed me, then thou newest my paths.
   - DRBO: When my spirit failed me, then thou knewest my paths. In this way wherein I walked, they have hidden a snare for me.
-- Psalm 137:1
-  - starter: I will praise thee, O lord, with my whole heart: for thou hast heard the words of my mouth. I will sing praise to thee in the sight of his angels:
-  - DRBO: I will praise thee, O Lord, with my whole heart: for thou hast heard the words of my mouth. I will sing praise to thee in the sight of the angels:
 - Psalm 138:2
   - starter: Thou hast know my sitting down, and my rising up.
   - DRBO: Thou hast known my sitting down, and my rising up.
-- Psalm 138:24
-  - starter: And see if there be in me the way of iniquity: and lead me in the eternal way.
-  - DRBO: And see if there be in me the way of iniquity: and lead me in the eternal way. [22] "I have hated them" : Not with an hatred of malice, but a zeal for the observance of God's commandments; which he saw were despised by the wicked, who are to be considered enemies to God.
-- Psalm 139:4
-  - starter: They have sharpened their tongues like a serpent: the venom of saps is under their lips.
-  - DRBO: They have sharpened their tongues like a serpent: the venom of asps is under their lips.
 - Psalm 140:1
   - starter: I have cried to the, O Lord, hear me: hearken to my voice, when I cry to thee.
   - DRBO: I have cried to thee, O Lord, hear me: hearken to my voice, when I cry to thee.
-- Psalm 140:10
-  - starter: The wicked shall fall in his net: I am alone until I pass.
-  - DRBO: The wicked shall fall in his net: I am alone until I pass. [6] "Their judges" : Their rulers, or chiefs, quickly vanish and perish, like ships dashed against the rocks, and swallowed up by the waves. Let them then hear my words, for they are powerful and will prevail; or, as it is in the Hebrew, for they are sweet.
+- Psalm 137:1
+  - starter: I will praise thee, O lord, with my whole heart: for thou hast heard the words of my mouth. I will sing praise to thee in the sight of his angels:
+  - DRBO: I will praise thee, O Lord, with my whole heart: for thou hast heard the words of my mouth. I will sing praise to thee in the sight of the angels:
+- Psalm 139:4
+  - starter: They have sharpened their tongues like a serpent: the venom of saps is under their lips.
+  - DRBO: They have sharpened their tongues like a serpent: the venom of asps is under their lips.
 - Psalm 150:5
   - starter: Praise him on high sounding cymbals: praise him on cymbals of joy:
   - DRBO: Praise him on high sounding cymbals: praise him on cymbals of joy: let every spirit praise the Lord. Alleluia.
@@ -520,4 +472,4 @@
   - DRBO: Who declareth his word to Jacob: his justices and his judgments to Israel.
 - Psalm 147:20
   - starter: 
-  - DRBO: He hath not done in like manner to every nation: and his judgments he hath not made manifest to them. Alleluia. [17] "He sendeth his crystal" : That is, his ice. Some understand it of hail, which is, as it were, ice, divided into particles or morsels.
+  - DRBO: He hath not done in like manner to every nation: and his judgments he hath not made manifest to them. Alleluia.
