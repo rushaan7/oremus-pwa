@@ -37,11 +37,14 @@ jobs:
       - name: Run psalter alignment dry run
         run: npx tsx scripts/align-office-psalter.ts /tmp/divinum-officium --dry-run
 
+      - name: Compare starter DRC Psalm texts to DRBO
+        run: npx tsx scripts/analyze-drbo.ts
+
       - name: Commit dry-run report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/OFFICE_PSALTER_AUDIT.md
+          git add docs/OFFICE_PSALTER_AUDIT.md docs/OFFICE_PSALTER_DRBO_COMPARISON.md
           if git diff --cached --quiet; then
             echo "No report changes"
             exit 0
