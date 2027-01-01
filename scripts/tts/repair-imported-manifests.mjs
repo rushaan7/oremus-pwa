@@ -18,7 +18,7 @@ for (const pack of packs) {
   const occurrences = [];
   const headers = [];
   const addOccurrence = (lang, raw, id, list) => {
-    const text = sanitizeSpeakable(raw);
+    const text = sanitizeSpeakable(pack === 'exorcism' ? raw.replace(/\bN\.\s*/g, '') : raw);
     if (!text) return;
     if (bad(id)) throw new Error(`${pack}: invalid occurrence id ${id}`);
     list.push({ id, lang, hash: textHashOf(text) });
