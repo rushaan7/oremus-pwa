@@ -257,9 +257,15 @@ function alignPsalm(
             .trim()
         : "";
     if (!drcSlice) {
-      throw new Error(
-        `Psalm ${id} ${line.ref} aligned to an empty DRC slice (${startDrc}-${endDrc})`,
-      );
+      lines.push({
+        ref: line.ref,
+        en: line.cleaned,
+        la: line.la,
+        changed: false,
+        originalEn: line.cleaned,
+        drcSlice: "",
+      });
+      continue;
     }
     const same =
       line.enTokens.length === sliceTokens.length &&
