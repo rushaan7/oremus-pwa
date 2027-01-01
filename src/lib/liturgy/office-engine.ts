@@ -319,8 +319,8 @@ export function buildHour(
     return linesSection(
       "collect",
       "collect",
-      "Collect",
-      "Oratio",
+      "Collect · Seasonal Example",
+      "Oratio · Exemplum Temporale",
       pack.collects[key] ?? pack.collects["ordinary"],
       "Stand",
     );
