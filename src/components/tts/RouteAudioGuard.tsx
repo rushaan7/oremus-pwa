@@ -1,7 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { useAudioDockStore } from "@/lib/tts/dock";
 
 /**
@@ -9,25 +8,36 @@ import { useAudioDockStore } from "@/lib/tts/dock";
  * section or opens a different prayer. Scrolling, expanding, and opening Aa
  * keep the same key, so playback continues inside the current prayer.
  */
-function RouteAudioGuardInner() {
-  const pathname = usePathname();
-  const slug = useSearchParams().get("slug");
-  const key = pathname === "/prayers/read" ? `${pathname}?${slug ?? ""}` : pathname;
-  const previousKey = useRef(key);
-  useEffect(() => {
-    if (previousKey.current === key) return;
-    previousKey.current = key;
-    const { session, clearSession } = useAudioDockStore.getState();
-    session?.onDismiss?.();
-    clearSession();
-  }, [key]);
-  return null;
-}
-
 export function RouteAudioGuard() {
-  return (
-    <Suspense fallback={null}>
-      <RouteAudioGuardInner />
-    </Suspense>
-  );
+  const keyRef = useRef("");
+  useEffect(() => {
+    const read = () =>
+      `${location.pathname}${location.pathname === "/prayers/read" ? location.search : ""}`;
+    keyRef.current = read();
+    const check = () => {
+      const next = read();
+      if (next === keyRef.current) return;
+      keyRef.current = next;
+      const { session, clearSession } = useAudioDockStore.getState();
+      session?.onDismiss?.();
+      clearSession();
+    };
+    window.addEventListener("popstate", check);
+    const push = history.pushState;
+    const replace = history.replaceState;
+    history.pushState = function (...args: Parameters<History["pushState"]>) {
+      push.apply(this, args);
+      check();
+    } as History["pushState"];
+    history.replaceState = function (...args: Parameters<History["replaceState"]>) {
+      replace.apply(this, args);
+      check();
+    } as History["replaceState"];
+    return () => {
+      window.removeEventListener("popstate", check);
+      history.pushState = push;
+      history.replaceState = replace;
+    };
+  }, []);
+  return null;
 }
