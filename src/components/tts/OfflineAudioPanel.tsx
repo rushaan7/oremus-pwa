@@ -245,6 +245,11 @@ export default function OfflineAudioPanel() {
         ...prev,
         [language]: `${TTS_PACKS[language].label} audio installed and verified (${status.verified}/${status.total} clips, ${formatMiB(status.bytes)}).`,
       }));
+      // Let the 100% bar paint before the finally block clears progress.
+      if (typeof requestAnimationFrame === "function") {
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      }
+      void refreshTotal();
     } catch (downloadError) {
       setErrors((prev) => ({
         ...prev,
@@ -253,6 +258,10 @@ export default function OfflineAudioPanel() {
       // Sync only the failed pack. Refreshing both here could overwrite the
       // other pack's live state with a lagging Cache API status read.
       await refreshLanguage(language, true);
+      // Let the completed bar paint before busy/progress clears on fast cache hits.
+      if (typeof requestAnimationFrame === "function") {
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      }
       void refreshTotal();
     } finally {
       busyRef.current[language] = false;

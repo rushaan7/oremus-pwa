@@ -2,6 +2,7 @@ import manifestJson from "./manifest.json";
 import {
   downloadPack,
   getPackStatus,
+  invalidateTtsCacheIndex,
   packClipEntries,
   removePack,
   resolveCueClipIds,
@@ -129,6 +130,7 @@ export function getCachedPackStatus(
   if (force) {
     packStatusCache.delete(packId);
     packStatusTokens.set(packId, (packStatusTokens.get(packId) ?? 0) + 1);
+    invalidateTtsCacheIndex();
   }
   let pending = packStatusCache.get(packId);
   if (!pending) {

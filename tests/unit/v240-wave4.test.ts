@@ -68,13 +68,19 @@ describe("v2.4 reader audio lifecycle and controls", () => {
     expect(guard).toContain("session?.onDismiss?.()");
     expect(guard).toContain("clearSession()");
     expect(guard).toContain('pathname === "/prayers/read"');
+    expect(guard).toContain('addEventListener("pageshow", check)');
+    const listen = source("src/components/tts/ListenBar.tsx");
+    expect(listen).toContain("dismissRef.current?.()");
+    expect(listen).toContain("if (!persistentRef.current)");
   });
 
   it("collapses the expanded AudioDock on an outside pointer tap", () => {
     const dock = source("src/components/tts/AudioDock.tsx");
     expect(dock).toContain("data-audio-dock");
-    expect(dock).toContain('document.addEventListener("pointerdown", onOutsidePointer, true)');
-    expect(dock).toContain('target.closest("[data-jump-to-current]")');
+    expect(dock).toContain('document.addEventListener("pointerdown", onPointerDown, true)');
+    expect(dock).toContain('target.closest("[data-audio-dock], [data-jump-to-current]")');
+    expect(dock).toContain("Math.hypot");
+    expect(dock).toContain('role="dialog"][aria-modal="true"');
     expect(dock).toContain("idleTimerRef.current?.cancel()");
     const jump = source("src/components/ui/JumpToCurrent.tsx");
     expect(jump).toContain("data-jump-to-current");
@@ -84,6 +90,8 @@ describe("v2.4 reader audio lifecycle and controls", () => {
     const packs = source("src/lib/tts/packs.ts");
     expect(packs).toContain("cache.keys()");
     expect(packs).toContain("invalidateTtsCacheIndex");
+    const controller = source("src/lib/tts/controller.ts");
+    expect(controller).toContain("invalidateTtsCacheIndex()");
     expect(packs).not.toContain("for (const [path, size] of byPath) {\n    if (await cache.match(path))");
     const panel = source("src/components/tts/OfflineAudioPanel.tsx");
     expect(panel).not.toContain("setInterval(() => void refreshTotal(), 1500)");
@@ -94,6 +102,7 @@ describe("v2.4 reader audio lifecycle and controls", () => {
     const views = source("src/components/treasury/TreasuryViews.tsx");
     expect(views).toContain("Person exorcised");
     expect(views).toContain("Adjusts Latin and English pronouns and fills N.");
+    expect(views).toContain('isExorcism ? "Person exorcised: gender and name" : "Person: gender"');
     expect(views).not.toContain("Minister &amp; intention");
   });
 });

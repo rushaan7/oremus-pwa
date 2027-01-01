@@ -23,6 +23,9 @@ export function RouteAudioGuard() {
       clearSession();
     };
     window.addEventListener("popstate", check);
+    // A page restored from the back-forward cache must not resume a session
+    // that belonged to the page being left.
+    window.addEventListener("pageshow", check);
     const push = history.pushState;
     const replace = history.replaceState;
     history.pushState = function (this: History, ...args: Parameters<History["pushState"]>) {
@@ -35,6 +38,7 @@ export function RouteAudioGuard() {
     } as History["replaceState"];
     return () => {
       window.removeEventListener("popstate", check);
+      window.removeEventListener("pageshow", check);
       history.pushState = push;
       history.replaceState = replace;
     };

@@ -48,11 +48,13 @@ export default function ListenBar({
   const clearSession = useAudioDockStore((s) => s.clearSession);
   const persistentRef = useRef(persistent);
   const sessionIdRef = useRef(sessionId);
+  const dismissRef = useRef(session.onDismiss);
 
   useEffect(() => {
     persistentRef.current = persistent;
     sessionIdRef.current = sessionId;
-  }, [persistent, sessionId]);
+    dismissRef.current = session.onDismiss;
+  }, [persistent, sessionId, session.onDismiss]);
 
   useEffect(() => {
     registerSession({
@@ -84,7 +86,10 @@ export default function ListenBar({
 
   useEffect(() => {
     return () => {
-      if (!persistentRef.current) clearSession(sessionIdRef.current);
+      if (!persistentRef.current) {
+        dismissRef.current?.();
+        clearSession(sessionIdRef.current);
+      }
     };
   }, [clearSession]);
 
