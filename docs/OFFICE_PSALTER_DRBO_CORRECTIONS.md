@@ -1,6 +1,6 @@
 # DRC starter Psalm extraction-typo corrections (confirmed against DRBO)
 
-- Confirmed corrections: 59
+- Confirmed corrections: 56
 - Skipped psalms (DRBO verse-number offset): 9, 19, 28, 115, 147, 150
 
 - Psalm 11:6
@@ -15,18 +15,12 @@
 - Psalm 15:10
   - before: Because thou wilt not leave my soul in hell; nor wilt then give thy holy one to see corruption.
   - after: Because thou wilt not leave my soul in hell; nor wilt thou give thy holy one to see corruption.
-- Psalm 17:23
-  - before: For all his judgments are in my sight: and his justices I have not put away from me.
-  - after: For till his judgments are in my sight: and his justices I have not put away from me.
 - Psalm 29:3
   - before: O Lord my God, I have cried to thee, and then hast healed me.
   - after: O Lord my God, I have cried to thee, and thou hast healed me.
 - Psalm 34:14
   - before: As a neighbour and as our own brother, so did I please: as one mourning and sorrowful so was I humbled.
   - after: As a neighbour and as an own brother, so did I please: as one mourning and sorrowful so was I humbled.
-- Psalm 36:18
-  - before: The Lord knoweth the days of the undefiled; and their inheritance shall be for ever.
-  - after: The Lord knoweth the days of undefiled; and their inheritance shall be for ever.
 - Psalm 36:33
   - before: But the Lord will not leave in his hands; nor condemn him when he shall be judged.
   - after: But the Lord will not leave him in his hands; nor condemn him when he shall be judged.
@@ -135,9 +129,6 @@
 - Psalm 118:22
   - before: Remove from reproach and contempt: because I have sought after thy testimonies.
   - after: Remove from me reproach and contempt: because I have sought after thy testimonies.
-- Psalm 118:33
-  - before: HE. Set before me for a law the way of thy justifications, O Lord: and I will always seek after it.
-  - after: Set before me for a law the way of thy justifications, O Lord: and I will always seek after it.
 - Psalm 118:57
   - before: HETH. O Lord, my portion, I have said, I would keep the law.
   - after: HETH. O Lord, my portion, I have said, I would keep thy law.
