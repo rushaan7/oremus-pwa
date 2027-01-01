@@ -66,6 +66,7 @@ async function main() {
   const drc = starter.versions.DRC.PSA;
   const corrections: { psalm: number; verse: number; from: string; to: string }[] = [];
   const skipped: { psalm: number; reason: string }[] = [];
+  const skipVariants = new Set(["17:23", "36:18"]);
 
   for (let start = 1; start <= 150; start += 8) {
     const batch: Promise<void>[] = [];
@@ -87,7 +88,8 @@ async function main() {
           }
           for (let v = 1; v <= starterVerses.length; v++) {
             const original = starterVerses[v - 1] ?? "";
-            const latinLetter = original.match(/^([A-Z]{3,8})\.\s+(.*)$/);
+            if (skipVariants.has(`${p}:${v}`)) continue;
+            const latinLetter = original.match(/^([A-Z]{2,8})\.\s+(.*)$/);
             const prefix =
               latinLetter && HEBREW_LETTERS.has(latinLetter[1]!) &&
               !new RegExp(`^${latinLetter[1]}\\b`).test(drbo[v] ?? "")

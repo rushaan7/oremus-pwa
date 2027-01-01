@@ -36,17 +36,17 @@ jobs:
       - name: Clone Divinum Officium
         run: git clone --depth 1 https://github.com/DivinumOfficium/divinum-officium /tmp/divinum-officium
 
+      - name: Fetch confirmed DRBO typo corrections
+        run: npx tsx scripts/fetch-drbo-corrections.ts --write
+
       - name: Run psalter alignment dry run
         run: npx tsx scripts/align-office-psalter.ts /tmp/divinum-officium --dry-run
-
-      - name: Fetch confirmed DRBO typo corrections
-        run: npx tsx scripts/fetch-drbo-corrections.ts
 
       - name: Commit dry-run report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/OFFICE_PSALTER_AUDIT.md scripts/data/office-psalter-drc-corrections.json docs/OFFICE_PSALTER_DRBO_CORRECTIONS.md
+          git add public/data/bible/starter.json docs/OFFICE_PSALTER_AUDIT.md scripts/data/office-psalter-drc-corrections.json docs/OFFICE_PSALTER_DRBO_CORRECTIONS.md
           if git diff --cached --quiet; then
             echo "No report changes"
             exit 0

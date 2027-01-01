@@ -414,11 +414,29 @@ const pack = JSON.parse(
 const starter = JSON.parse(
   readFileSync("public/data/starter/office-starter.json", "utf8"),
 ) as OfficePack;
-const bible = JSON.parse(
-  readFileSync("public/data/bible/starter.json", "utf8"),
-) as {
+const biblePath = "public/data/bible/starter.json";
+const bible = JSON.parse(readFileSync(biblePath, "utf8")) as {
   versions: { DRC: { PSA: Record<string, string[]> } };
 };
+let correctionsApplied = 0;
+const correctionsPath = "scripts/data/office-psalter-drc-corrections.json";
+if (existsSync(correctionsPath)) {
+  const parsed = JSON.parse(readFileSync(correctionsPath, "utf8")) as {
+    corrections: { psalm: number; verse: number; from: string; to: string }[];
+  };
+  for (const correction of parsed.corrections ?? []) {
+    const verses = bible.versions.DRC.PSA[String(correction.psalm)];
+    const current = verses?.[correction.verse - 1];
+    if (current === correction.to) continue;
+    if (current !== correction.from) {
+      throw new Error(
+        `DRC correction mismatch at Psalm ${correction.psalm}:${correction.verse}`,
+      );
+    }
+    verses![correction.verse - 1] = correction.to;
+    correctionsApplied++;
+  }
+}
 const drc = bible.versions.DRC.PSA;
 
 let totalLines = 0;
@@ -510,4 +528,5 @@ if (!dryRun) {
     "public/data/starter/office-starter.json",
     JSON.stringify(starter),
   );
+  if (correctionsApplied > 0) writeFileSync(biblePath, JSON.stringify(bible));
 }
