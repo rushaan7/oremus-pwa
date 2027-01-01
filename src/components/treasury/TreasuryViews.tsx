@@ -901,8 +901,8 @@ export function MissalView() {
         </p>
         {reading?.weekdayFallback ? (
           <p className="text-xs leading-relaxed text-muted" role="status">
-            Weekday fallback: no distinct weekday proper is present in the
-            source for this feria, so the Sunday or seasonal proper is shown.
+            Fallback proper: no complete proper for this day is present in the
+            source, so the Sunday or seasonal proper is shown.
           </p>
         ) : null}
         {reading ? (

@@ -182,9 +182,10 @@ describe("1962 daily lectionary table and Mass propers", () => {
     expect(view).toContain("Postcommunion");
   });
 
-  it("fetches the index on demand rather than importing it into the home bundle", () => {
+  it("keeps the index fetched on demand rather than importing it into the home bundle", () => {
     const loader = readFileSync("src/lib/treasury/missal-index.ts", "utf8");
     expect(loader).toContain('fetch("/data/missal/1962-index.json")');
+    expect(loader).not.toContain("resolveMissalProper");
     const view = readFileSync("src/components/treasury/TreasuryViews.tsx", "utf8");
     expect(view).toContain("loadMissalIndex");
     expect(view).not.toContain("readingsIndex");
