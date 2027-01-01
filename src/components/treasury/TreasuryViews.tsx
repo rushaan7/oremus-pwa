@@ -51,8 +51,6 @@ const CORE_PRAYER_SLUGS = new Set([
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";
 import { hebrewToVulgate } from "@/lib/bible/psalm-bridge";
 import {
-  loadMissalIndex,
-  resolveMissalEntry,
   type MissalIndex,
   type ResolvedMissalReading,
 } from "@/lib/treasury/missal-index";
@@ -839,12 +837,13 @@ export function MissalView() {
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     let active = true;
-    Promise.all([getLiturgicalDay(new Date()), loadMissalIndex()])
-      .then(([day, index]) => {
+    Promise.all([getLiturgicalDay(new Date()), import("@/lib/treasury/missal-index")])
+      .then(async ([day, missal]) => {
+        const index = await missal.loadMissalIndex();
         if (!active) return;
         if (day) setTodayLabel(`${day.nameEn} · ${day.seasonNameEn}`);
         setMissalIndex(index);
-        if (day && index) setResolved(resolveMissalEntry(day, index));
+        if (day && index) setResolved(missal.resolveMissalEntry(day, index));
         setLoaded(true);
       })
       .catch(() => {
