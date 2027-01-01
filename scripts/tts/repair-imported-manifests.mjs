@@ -31,10 +31,18 @@ for (const pack of packs) {
     (item.sections ?? []).forEach((section, si) => {
       addOccurrence('en', section.titleEn, `${item.slug}-s${si}-heading`, headers);
       addOccurrence('la', section.titleLa, `${item.slug}-s${si}-heading`, headers);
-      (section.lines?.la ?? []).forEach((line, li) => {
-        addOccurrence('la', line, `${item.slug}-s${si}-l${li}`, occurrences);
-        }); (section.lines?.en ?? []).forEach((line, li) => { addOccurrence('en', line, `${item.slug}-s${si}-l${li}`, occurrences);
-      });
+      const variants = section.variants
+        ? [['male', section.variants.male], ['female', section.variants.female]]
+        : [['', section.lines]];
+      for (const [gender, lines] of variants) {
+        const suffix = gender ? `-${gender}` : '';
+        (lines?.la ?? []).forEach((line, li) => {
+          addOccurrence('la', line, `${item.slug}-s${si}-l${li}${suffix}`, occurrences);
+        });
+        (lines?.en ?? []).forEach((line, li) => {
+          addOccurrence('en', line, `${item.slug}-s${si}-l${li}${suffix}`, occurrences);
+        });
+      }
     });
   }
   const occByKey = new Map();
