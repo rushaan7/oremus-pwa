@@ -697,6 +697,15 @@ function extractProper(id, rel, kind) {
     const latinGradual = resolveSection("Latin", rel, gradualSource);
     if (latinGradual && latinGradual.length) gradualCitation = extractCitation(latinGradual);
   }
+  if (!gradualCitation) {
+    for (const alternative of ["Tractus", "GradualeP", "Graduale"]) {
+      const altLines = resolveSection("English", rel, alternative) ?? resolveSection("Latin", rel, alternative);
+      if (altLines && altLines.length) {
+        gradualCitation = extractCitation(altLines);
+        if (gradualCitation) break;
+      }
+    }
+  }
   if (/^Tempora\/(?:Quad|Quadp)/i.test(rel)) {
     const tract = resolveSection("English", rel, "Tractus");
     if (tract && tract.length) {
