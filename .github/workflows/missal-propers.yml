@@ -1,0 +1,43 @@
+name: Extract 1962 Missal daily propers
+
+on:
+  push:
+    paths:
+      - ".github/workflows/missal-propers.yml"
+      - "scripts/extract-missal-index.mjs"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: feat/missal-office-completeness
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Clone Divinum Officium
+        run: git clone --depth 1 https://github.com/DivinumOfficium/divinum-officium.git /tmp/divinum-officium
+
+      - name: Extract daily lectionary table and propers
+        run: node scripts/extract-missal-index.mjs /tmp/divinum-officium
+
+      - name: Commit generated Missal data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/missal/1962-index.json
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            exit 0
+          fi
+          git commit -m "[missal] Populate 1962 daily propers table"
+          git push origin HEAD:feat/missal-office-completeness
