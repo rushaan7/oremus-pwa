@@ -83,7 +83,7 @@ describe("treasury packs wiring", () => {
       }
     }
     // Unique per-language clips across the six imported treasury packs.
-    expect(totalClips).toBe(2161);
+    expect(totalClips).toBe(2184);
   });
 
   it("every treasury MP3 on disk matches its manifest hash and bytes", async () => {
