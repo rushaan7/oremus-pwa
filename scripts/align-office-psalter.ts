@@ -333,9 +333,8 @@ function alignPsalm(
     }
   }
 
-  let cursor = base;
+  let cursor = 0;
   const lines: AlignedLine[] = [];
-  const orderedCounts = new Map<number, number>();
   for (let lineIndex = 0; lineIndex < originalLines.length; lineIndex++) {
     const line = originalLines[lineIndex]!;
     const indices = [...new Set(lineTokenIndices[lineIndex]!)].sort((a, b) => a - b);
