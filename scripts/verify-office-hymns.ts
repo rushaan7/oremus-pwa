@@ -10,7 +10,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { OfficePackSchema, type OfficePack } from "../src/lib/liturgy/office-schema";
+import { OfficePackSchema } from "../src/lib/liturgy/office-schema";
 
 const root = process.argv[2] ?? "/tmp/divinum-officium";
 const horas = join(root, "web/www/horas");

@@ -4,7 +4,7 @@
  *
  * Usage: npx tsx scripts/fetch-drbo-corrections.ts [--write]
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const WRITE = process.argv.includes("--write");
 const HEBREW_LETTERS = new Set([
@@ -67,6 +67,17 @@ async function main() {
   const corrections: { psalm: number; verse: number; from: string; to: string }[] = [];
   const skipped: { psalm: number; reason: string }[] = [];
   const skipVariants = new Set(["17:23", "36:18"]);
+  let existingCorrections: typeof corrections = [];
+  try {
+    existingCorrections =
+      (
+        JSON.parse(
+          readFileSync("scripts/data/office-psalter-drc-corrections.json", "utf8"),
+        ) as { corrections?: typeof corrections }
+      ).corrections ?? [];
+  } catch {
+    existingCorrections = [];
+  }
 
   for (let start = 1; start <= 150; start += 8) {
     const batch: Promise<void>[] = [];
@@ -111,23 +122,34 @@ async function main() {
     }
     await Promise.all(batch);
   }
-  corrections.sort((a, b) => a.psalm - b.psalm || a.verse - b.verse);
+  const merged = new Map(
+    existingCorrections.map((entry) => [
+      `${entry.psalm}:${entry.verse}`,
+      entry,
+    ]),
+  );
+  for (const entry of corrections) {
+    merged.set(`${entry.psalm}:${entry.verse}`, entry);
+  }
+  const finalCorrections = [...merged.values()].sort(
+    (a, b) => a.psalm - b.psalm || a.verse - b.verse,
+  );
   skipped.sort((a, b) => a.psalm - b.psalm);
 
   mkdirSync("scripts/data", { recursive: true });
   writeFileSync(
     "scripts/data/office-psalter-drc-corrections.json",
-    JSON.stringify({ corrections, skipped }, null, 2) + "\n",
+    JSON.stringify({ corrections: finalCorrections, skipped }, null, 2) + "\n",
   );
   writeFileSync(
     "docs/OFFICE_PSALTER_DRBO_CORRECTIONS.md",
     [
       "# DRC starter Psalm extraction-typo corrections (confirmed against DRBO)",
       "",
-      `- Confirmed corrections: ${corrections.length}`,
+      `- Confirmed corrections: ${finalCorrections.length}`,
       `- Skipped psalms (DRBO verse-number offset): ${skipped.map((s) => s.psalm).join(", ") || "none"}`,
       "",
-      ...corrections.map(
+      ...finalCorrections.map(
         (c) =>
           `- Psalm ${c.psalm}:${c.verse}\n  - before: ${c.from}\n  - after: ${c.to}`,
       ),
@@ -136,9 +158,11 @@ async function main() {
   );
 
   if (WRITE) {
-    for (const correction of corrections) {
+    for (const correction of finalCorrections) {
       const verses = drc[String(correction.psalm)];
-      if (!verses || verses[correction.verse - 1] !== correction.from) {
+      const current = verses?.[correction.verse - 1];
+      if (current === correction.to) continue;
+      if (!verses || current !== correction.from) {
         throw new Error(
           `Correction mismatch for Psalm ${correction.psalm}:${correction.verse}`,
         );
@@ -148,7 +172,7 @@ async function main() {
     writeFileSync(starterPath, JSON.stringify(starter));
   }
   console.log(
-    `DRBO corrections: ${corrections.length}; skipped psalms: ${skipped.length}${WRITE ? " (starter updated)" : ""}`,
+    `DRBO corrections: ${finalCorrections.length}; skipped psalms: ${skipped.length}${WRITE ? " (starter updated)" : ""}`,
   );
 }
 
