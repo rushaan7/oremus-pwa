@@ -1,0 +1,50 @@
+name: Resolve office commons data
+
+on:
+  push:
+    branches:
+      - feat/missal-office-completeness
+    paths:
+      - ".github/workflows/office-commons-data.yml"
+      - "scripts/resolve-office-commons.ts"
+
+permissions:
+  contents: write
+
+jobs:
+  resolve:
+    if: "!contains(github.event.head_commit.message, '[office-data]')"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: feat/missal-office-completeness
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Clone Divinum Officium
+        run: git clone --depth 1 https://github.com/DivinumOfficium/divinum-officium /tmp/divinum-officium
+
+      - name: Resolve Office commons
+        run: npx tsx scripts/resolve-office-commons.ts /tmp/divinum-officium
+
+      - name: Commit resolved data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- public/data/office/office-pack.json public/data/starter/office-starter.json; then
+            echo "No data changes"
+            exit 0
+          fi
+          git add public/data/office/office-pack.json public/data/starter/office-starter.json
+          git commit -m "[office-data] Resolve Office commons directives"
+          git push origin HEAD:feat/missal-office-completeness

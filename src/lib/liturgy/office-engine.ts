@@ -6,6 +6,7 @@ import {
 } from "./calendar";
 import type {
   BilingualLines,
+  CommonEntry,
   OfficePack,
   PsalmAssignment,
 } from "./office-schema";
@@ -89,6 +90,45 @@ function seasonKey(day: LiturgicalDayInfo): string {
   }
 }
 
+
+/** Calendar commons labels that map cleanly to one Office common. */
+const COMMON_BY_CALENDAR_COMMONS: Record<string, string> = {
+  BlessedVirginMary: "c11",
+  "VirginMartyrs": "c6",
+  "VirginMartyrs|Virgins": "c6",
+  Bishops: "c4",
+  "Bishops|DoctorsOfTheChurch": "c4a",
+  Pastors: "c5",
+  "Educators|Pastors": "c5",
+  "Pastors|Religious": "c5",
+  "DoctorsOfTheChurch|Pastors": "c5a",
+  "Nuns|Virgins": "c6a",
+};
+
+const SANCTORAL_RANKS = new Set([
+  "SOLEMNITY",
+  "FEAST",
+  "MEMORIAL",
+  "OPTIONAL_MEMORIAL",
+]);
+
+function commonForDay(
+  pack: OfficePack,
+  day: LiturgicalDayInfo,
+): CommonEntry | null {
+  if (!SANCTORAL_RANKS.has(day.rank.toUpperCase())) return null;
+  const labels = [...new Set(day.commons.filter((c) => c && c !== "None"))].sort();
+  if (!labels.length) return null;
+  const id = COMMON_BY_CALENDAR_COMMONS[labels.join("|")];
+  if (!id) return null;
+  return pack.commons.find((entry) => entry.id === id) ?? null;
+}
+
+function antiphonLine(line: string | undefined, fallback: string): string {
+  if (!line) return fallback;
+  const text = line.split(";;")[0]?.trim();
+  return text || fallback;
+}
 
 export function invitatoryAntiphon(
   day: LiturgicalDayInfo,
@@ -199,6 +239,7 @@ export function buildHour(
   const isSunday = day.isSunday;
   const sections: (OfficeSection | null)[] = [];
   const ordinary = pack.ordinary;
+  const common = commonForDay(pack, day);
 
   const assignmentsFor = (
     h: Exclude<CanonicalHour, "invitatory">,
@@ -225,6 +266,13 @@ export function buildHour(
     );
 
   const hymnFor = (h: CanonicalHour): BilingualLines | undefined => {
+    if (
+      h === "vespers" &&
+      common?.hymnVespers &&
+      (common.hymnVespers.en.length || common.hymnVespers.la.length)
+    ) {
+      return common.hymnVespers;
+    }
     if (h === "matins") {
       return (
         pack.hymns[`matins-${season}`] ??
@@ -300,10 +348,30 @@ export function buildHour(
     ];
   };
 
-  const psalmody = (assignments: PsalmAssignment[] | undefined) =>
-    (assignments ?? [])
-      .map((a, i) => psalmSection(pack, a, i))
+  const psalmody = (
+    assignments: PsalmAssignment[] | undefined,
+    hour?: CanonicalHour,
+  ) => {
+    const commonLines =
+      hour === "vespers"
+        ? common?.antiphonsVespers
+        : hour === "lauds"
+          ? common?.antiphonsLauds
+          : undefined;
+    return (assignments ?? [])
+      .map((a, i) =>
+        psalmSection(
+          pack,
+          {
+            ...a,
+            antiphonEn: antiphonLine(commonLines?.en[i], a.antiphonEn),
+            antiphonLa: antiphonLine(commonLines?.la[i], a.antiphonLa),
+          },
+          i,
+        ),
+      )
       .filter((s): s is OfficeSection => s !== null);
+  };
 
   switch (hour) {
     case "invitatory": {
@@ -318,7 +386,7 @@ export function buildHour(
       sections.push(
         opening(),
         linesSection("matins-hymn", "hymn", "Hymn", "Hymnus", hymnFor("matins"), "Stand"),
-        ...psalmody(assignmentsFor("matins")),
+        ...psalmody(assignmentsFor("matins"), "matins"),
         linesSection("matins-reading", "capitulum", "Short Reading", "Lectio Brevis", capitulumFor("lauds"), "Sit"),
       );
       const showTeDeum =
@@ -336,7 +404,7 @@ export function buildHour(
       sections.push(
         opening(),
         linesSection("hymn", "hymn", "Hymn", "Hymnus", hymnFor(hour), "Stand"),
-        ...psalmody(assignmentsFor(hour)),
+        ...psalmody(assignmentsFor(hour), hour),
         linesSection("capitulum", "capitulum", "Short Reading", "Capitulum", capitulumFor(hour), "Sit"),
         linesSection("responsory", "responsory", "Short Responsory", "Responsorium Breve", responsoryFor(hour)),
         linesSection("versicle", "versicle", "Versicle", "Versiculus", versicleFor(hour)),
@@ -362,7 +430,7 @@ export function buildHour(
       sections.push(
         opening(),
         linesSection("hymn", "hymn", "Hymn", "Hymnus", hymnFor(hour), "Stand"),
-        ...psalmody(assignmentsFor(hour)),
+        ...psalmody(assignmentsFor(hour), hour),
         linesSection("capitulum", "capitulum", "Short Reading", "Capitulum", capitulumFor(hour), "Sit"),
         linesSection("responsory", "responsory", "Short Responsory", "Responsorium Breve", responsoryFor(hour)),
         linesSection("versicle", "versicle", "Versicle", "Versiculus", versicleFor(hour)),
@@ -397,7 +465,7 @@ export function buildHour(
         linesSection("converte", "versicle", "Convert Us", "Converte Nos", ordinary["converte-nos"]),
         opening(),
         linesSection("hymn", "hymn", "Hymn", "Hymnus", hymnFor("compline"), "Stand"),
-        ...psalmody(assignmentsFor("compline")),
+        ...psalmody(assignmentsFor("compline"), "compline"),
         linesSection("capitulum", "capitulum", "Short Reading", "Capitulum", capitulumFor("compline"), "Sit"),
         linesSection("responsory", "responsory", "Short Responsory", "Responsorium Breve", responsoryFor("compline")),
         psalmSection(pack, { antiphonEn: "", antiphonLa: "", ref: "233" }, 99),
