@@ -556,7 +556,7 @@ function getTitle(rel) {
     for (const raw of rank) {
       const line = raw.trim();
       if (!line || line.startsWith("@") || line.startsWith(";")) continue;
-      const title = line.split(";;")[0]?.trim();
+      const title = line.split(/;;|;/)[0]?.trim();
       if (title) return title.replace(/\s+/g, " ");
     }
   }
@@ -920,7 +920,7 @@ function temporalInfo(ms) {
     weekdayRel = `Tempora/${prefix}-${dow}`;
     fallbackKey = week <= 3 ? "quadp3" : `quad${Math.max(1, Math.min(5, week - 3))}`;
   } else if (ms >= palm && ms < easter) {
-    const dowIndex = Math.floor((ms - palm) / DAY) + 1;
+    const dowIndex = Math.floor((ms - palm) / DAY);
     weekdayRel = `Tempora/Quad6-${dowIndex}`;
     fallbackKey = "quad6";
   } else if (ms >= easter && ms < trinity) {
@@ -1036,17 +1036,26 @@ function titleForDay(date, weekdayRel, fallbackProper) {
   return fallbackProper.titleEn;
 }
 
+function isPrivilegedTemporal(temporal) {
+  if (!temporal || temporal.sunday) return false;
+  if (temporal.key === "ash-wednesday") return true;
+  if (temporal.key === "quad6" || temporal.key === "pasc0") return true;
+  if (temporal.weekdayRel && /^Tempora\/(?:Quad6|Pasc0)-/.test(temporal.weekdayRel)) return true;
+  if (temporal.weekdayRel && /^Tempora\/Quadp3-[456]$/.test(temporal.weekdayRel)) return true;
+  return false;
+}
+
 let unresolvedDays = 0;
 for (let ms = RANGE_START; ms < RANGE_END; ms += DAY) {
   const date = isoUTC(ms);
   const md = date.slice(5);
+  const temporal = temporalInfo(ms);
   let chosen = null;
   let dayTitle = null;
   let weekdayFallback = false;
 
   const fixedCandidate = fixedCandidates.get(md);
-  if (fixedCandidate) {
-    const temporal = temporalInfo(ms);
+  if (fixedCandidate && !isPrivilegedTemporal(temporal)) {
     let useFixed = false;
     if (FORCED_FIXED.has(md)) useFixed = true;
     else if (temporal.sunday) {
@@ -1065,7 +1074,6 @@ for (let ms = RANGE_START; ms < RANGE_END; ms += DAY) {
   }
 
   if (!chosen) {
-    const temporal = temporalInfo(ms);
     if (!temporal.sunday && temporal.weekdayRel) {
       const weekdayId = ensureTemporalWeekday(temporal.weekdayRel);
       if (weekdayId) {

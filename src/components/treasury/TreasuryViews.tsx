@@ -52,6 +52,8 @@ import { bibleHref, parseCitation } from "@/lib/bible/catalog";
 import { hebrewToVulgate } from "@/lib/bible/psalm-bridge";
 import {
   type MissalIndex,
+  type MissalProperCitations,
+  type MissalProperTexts,
   type ResolvedMissalReading,
 } from "@/lib/treasury/missal-index";
 import { cn } from "@/lib/utils/cn";
@@ -854,7 +856,11 @@ export function MissalView() {
     };
   }, []);
   const reading = resolved;
-  const properRows = [
+  const properRows: {
+    field: keyof MissalProperTexts;
+    label: string;
+    citationKey?: keyof MissalProperCitations;
+  }[] = [
     { field: "introit", label: "Introit", citationKey: "introit" },
     { field: "collect", label: "Collect" },
     { field: "epistle", label: "Epistle / Lesson", citationKey: "epistle" },
@@ -865,7 +871,7 @@ export function MissalView() {
     { field: "preface", label: "Preface", citationKey: "preface" },
     { field: "communion", label: "Communion", citationKey: "communion" },
     { field: "postcommunion", label: "Postcommunion" },
-  ] as const;
+  ];
   return (
     <div className="space-y-6">
       <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8">
