@@ -1,0 +1,384 @@
+{
+  "corrections": [
+    {
+      "psalm": 11,
+      "verse": 6,
+      "from": "By reason of the misery of the needy, and the groans of the poor, now will I arise, saith the Lord. I win set him in safety; I will deal confidently in his regard.",
+      "to": "By reason of the misery of the needy, and the groans of the poor, now will I arise, saith the Lord. I will set him in safety; I will deal confidently in his regard."
+    },
+    {
+      "psalm": 11,
+      "verse": 9,
+      "from": "The wicked walk round about: according to thy highness, thou best multiplied the children of men.",
+      "to": "The wicked walk round about: according to thy highness, thou hast multiplied the children of men."
+    },
+    {
+      "psalm": 15,
+      "verse": 1,
+      "from": "The inscription of a title to David himself. Preserve me, O Lord, for I have put trust in thee.",
+      "to": "The inscription of a title to David himself. Preserve me, O Lord, for I have put my trust in thee."
+    },
+    {
+      "psalm": 15,
+      "verse": 10,
+      "from": "Because thou wilt not leave my soul in hell; nor wilt then give thy holy one to see corruption.",
+      "to": "Because thou wilt not leave my soul in hell; nor wilt thou give thy holy one to see corruption."
+    },
+    {
+      "psalm": 17,
+      "verse": 23,
+      "from": "For all his judgments are in my sight: and his justices I have not put away from me.",
+      "to": "For till his judgments are in my sight: and his justices I have not put away from me."
+    },
+    {
+      "psalm": 29,
+      "verse": 3,
+      "from": "O Lord my God, I have cried to thee, and then hast healed me.",
+      "to": "O Lord my God, I have cried to thee, and thou hast healed me."
+    },
+    {
+      "psalm": 34,
+      "verse": 14,
+      "from": "As a neighbour and as our own brother, so did I please: as one mourning and sorrowful so was I humbled.",
+      "to": "As a neighbour and as an own brother, so did I please: as one mourning and sorrowful so was I humbled."
+    },
+    {
+      "psalm": 36,
+      "verse": 18,
+      "from": "The Lord knoweth the days of the undefiled; and their inheritance shall be for ever.",
+      "to": "The Lord knoweth the days of undefiled; and their inheritance shall be for ever."
+    },
+    {
+      "psalm": 36,
+      "verse": 33,
+      "from": "But the Lord will not leave in his hands; nor condemn him when he shall be judged.",
+      "to": "But the Lord will not leave him in his hands; nor condemn him when he shall be judged."
+    },
+    {
+      "psalm": 37,
+      "verse": 19,
+      "from": "For I will declare my inequity: and I will think for my sin.",
+      "to": "For I will declare my iniquity: and I will think for my sin."
+    },
+    {
+      "psalm": 37,
+      "verse": 20,
+      "from": "But my enemies live, and are stronger that I: and they hate me wrongfully are multiplied.",
+      "to": "But my enemies live, and are stronger than I: and they that hate me wrongfully are multiplied."
+    },
+    {
+      "psalm": 40,
+      "verse": 14,
+      "from": "Blessed by the Lord the God of Israel from eternity to eternity. So be it. So be it.",
+      "to": "Blessed be the Lord the God of Israel from eternity to eternity. So be it. So be it."
+    },
+    {
+      "psalm": 41,
+      "verse": 11,
+      "from": "Whilst my bones are broken, my enemies who trouble me have reproached me; Whilst they say to me day be day: Where is thy God?",
+      "to": "Whilst my bones are broken, my enemies who trouble me have reproached me; Whilst they say to me day by day: Where is thy God?"
+    },
+    {
+      "psalm": 43,
+      "verse": 18,
+      "from": "All these things have come upon us, yet we have not forgotten thee: and we have not done wickedly in they covenant.",
+      "to": "All these things have come upon us, yet we have not forgotten thee: and we have not done wickedly in thy covenant."
+    },
+    {
+      "psalm": 43,
+      "verse": 24,
+      "from": "Why turnest thou face away? and forgettest our want and our trouble?",
+      "to": "Why turnest thou thy face away? and forgettest our want and our trouble?"
+    },
+    {
+      "psalm": 65,
+      "verse": 7,
+      "from": "Who by his power ruleth for ever: his eyes behold the nations; let not them that provoke him he exalted in themselves.",
+      "to": "Who by his power ruleth for ever: his eyes behold the nations; let not them that provoke him be exalted in themselves."
+    },
+    {
+      "psalm": 65,
+      "verse": 12,
+      "from": "Thou hast set men over our heads. We have passed through tire and water, and thou hast brought us out into a refreshment.",
+      "to": "Thou hast set men over our heads. We have passed through fire and water, and thou hast brought us out into a refreshment."
+    },
+    {
+      "psalm": 70,
+      "verse": 7,
+      "from": "I run become unto many as a wonder, but thou art a strong helper.",
+      "to": "I am become unto many as a wonder, but thou art a strong helper."
+    },
+    {
+      "psalm": 71,
+      "verse": 7,
+      "from": "In his days shall justice spring up, and abundance of peace, till the moon be taken sway.",
+      "to": "In his days shall justice spring up, and abundance of peace, till the moon be taken away."
+    },
+    {
+      "psalm": 75,
+      "verse": 4,
+      "from": "There hath he broken the powers of bows, the shield, the sword, and the battie.",
+      "to": "There hath he broken the powers of bows, the shield, the sword, and the battle."
+    },
+    {
+      "psalm": 77,
+      "verse": 53,
+      "from": "And he brought them out in hope, and they feared not: band the sea overwhelmed their enemies.",
+      "to": "And he brought them out in hope, and they feared not: and the sea overwhelmed their enemies."
+    },
+    {
+      "psalm": 77,
+      "verse": 70,
+      "from": "And he chose his servant David, and took him from the hocks of sheep: he brought him from following the ewes great with young,",
+      "to": "And he chose his servant David, and took him from the flocks of sheep: he brought him from following the ewes great with young,"
+    },
+    {
+      "psalm": 79,
+      "verse": 1,
+      "from": "Unto the end, for them that shall he changed, a testimony for Asaph, a psalm.",
+      "to": "Unto the end, for them that shall be changed, a testimony for Asaph, a psalm."
+    },
+    {
+      "psalm": 79,
+      "verse": 9,
+      "from": "Thou hast brought a vineyard out of Egypt: thou hast cast cut the Gentiles and planted it.",
+      "to": "Thou hast brought a vineyard out of Egypt: thou hast cast out the Gentiles and planted it."
+    },
+    {
+      "psalm": 83,
+      "verse": 2,
+      "from": "How lovely are thy tabernacles, O Lord of host!",
+      "to": "How lovely are thy tabernacles, O Lord of hosts!"
+    },
+    {
+      "psalm": 83,
+      "verse": 7,
+      "from": "In the vale of tears, in the place which be hath set.",
+      "to": "In the vale of tears, in the place which he hath set."
+    },
+    {
+      "psalm": 84,
+      "verse": 4,
+      "from": "Thou hast mitigated all thy anger: thou best turned away from the wrath of thy indignation.",
+      "to": "Thou hast mitigated all thy anger: thou hast turned away from the wrath of thy indignation."
+    },
+    {
+      "psalm": 97,
+      "verse": 1,
+      "from": "A psalm for David himself. Sing ye to the Lord anew canticle: because he hath done wonderful things. His right hand hath wrought for him salvation, and his arm is holy.",
+      "to": "A psalm for David himself. Sing ye to the Lord a new canticle: because he hath done wonderful things. His right hand hath wrought for him salvation, and his arm is holy."
+    },
+    {
+      "psalm": 97,
+      "verse": 3,
+      "from": "He hath remembered his mercy his truth toward the house of Israel. All the ends of the earth have seen the salvation of our God.",
+      "to": "He hath remembered his mercy and his truth toward the house of Israel. All the ends of the earth have seen the salvation of our God."
+    },
+    {
+      "psalm": 97,
+      "verse": 6,
+      "from": "With long trumpets, and sound of comet. Make a joyful noise before the Lord our king:",
+      "to": "With long trumpets, and sound of cornet. Make a joyful noise before the Lord our king:"
+    },
+    {
+      "psalm": 102,
+      "verse": 8,
+      "from": "The ford is compassionate and merciful: longsuffering and plenteous in mercy.",
+      "to": "The Lord is compassionate and merciful: longsuffering and plenteous in mercy."
+    },
+    {
+      "psalm": 106,
+      "verse": 12,
+      "from": "And their heart was humbled with labours: they were weakened, and their was none to help them.",
+      "to": "And their heart was humbled with labours: they were weakened, and there was none to help them."
+    },
+    {
+      "psalm": 108,
+      "verse": 2,
+      "from": "O God, be not thou silent in thy praise: for the mouth of the wicked and the mouth of the deceitful man is opened against me.",
+      "to": "O God, be not thou silent in my praise: for the mouth of the wicked and the mouth of the deceitful man is opened against me."
+    },
+    {
+      "psalm": 108,
+      "verse": 3,
+      "from": "They have spoken against with deceitful tongues; and they have compassed me about with words of hatred; and have fought against me without cause.",
+      "to": "They have spoken against me with deceitful tongues; and they have compassed me about with words of hatred; and have fought against me without cause."
+    },
+    {
+      "psalm": 108,
+      "verse": 11,
+      "from": "May the userer search all his substance: and let strangers plunder his labours.",
+      "to": "May the usurer search all his substance: and let strangers plunder his labours."
+    },
+    {
+      "psalm": 108,
+      "verse": 16,
+      "from": "Because he remembered not to show mercy,",
+      "to": "because he remembered not to shew mercy,"
+    },
+    {
+      "psalm": 108,
+      "verse": 21,
+      "from": "But thou, O Lord, do with for thy names sake: because thy mercy is sweet. Do thou deliver me.",
+      "to": "But thou, O Lord, do with me for thy name's sake: because thy mercy is sweet. Do thou deliver me,"
+    },
+    {
+      "psalm": 108,
+      "verse": 29,
+      "from": "Let them that detract me be clothed with shame: and let them be covered with the their confusion as with a double cloak.",
+      "to": "Let them that detract me be clothed with shame: and let them be covered with their confusion as with a double cloak."
+    },
+    {
+      "psalm": 111,
+      "verse": 5,
+      "from": "Acceptable is the man that showeth mercy and lendeth: he shall order his words with judgment:",
+      "to": "Acceptable is the man that sheweth mercy and lendeth: he shall order his words with judgment:"
+    },
+    {
+      "psalm": 111,
+      "verse": 7,
+      "from": "The just shall be in everlasting remembrance: he shall not hear the evil hearing. His heart is ready to hope in the Lord:",
+      "to": "The just shall be in everlasting remembrance: he shall not fear the evil hearing. His heart is ready to hope in the Lord:"
+    },
+    {
+      "psalm": 113,
+      "verse": 2,
+      "from": "Judea made his sanctuary, Israel his dominion.",
+      "to": "Judea was made his sanctuary, Israel his dominion."
+    },
+    {
+      "psalm": 117,
+      "verse": 1,
+      "from": "Give praise to Lord, for he is good: for his mercy endureth for ever.",
+      "to": "Give praise to the Lord, for he is good: for his mercy endureth for ever."
+    },
+    {
+      "psalm": 117,
+      "verse": 27,
+      "from": "The Lord is God, and he hath shone upon us. Appoint a solemn day, with shady boughs, even to the horn of the alter.",
+      "to": "The Lord is God, and he hath shone upon us. Appoint a solemn day, with shady boughs, even to the horn of the altar."
+    },
+    {
+      "psalm": 118,
+      "verse": 22,
+      "from": "Remove from reproach and contempt: because I have sought after thy testimonies.",
+      "to": "Remove from me reproach and contempt: because I have sought after thy testimonies."
+    },
+    {
+      "psalm": 118,
+      "verse": 33,
+      "from": "HE. Set before me for a law the way of thy justifications, O Lord: and I will always seek after it.",
+      "to": "Set before me for a law the way of thy justifications, O Lord: and I will always seek after it."
+    },
+    {
+      "psalm": 118,
+      "verse": 57,
+      "from": "HETH. O Lord, my portion, I have said, I would keep the law.",
+      "to": "HETH. O Lord, my portion, I have said, I would keep thy law."
+    },
+    {
+      "psalm": 118,
+      "verse": 150,
+      "from": "They that persecute me have drawn nigh to iniquity; but they are gone far off from the law.",
+      "to": "They that persecute me have drawn nigh to iniquity; but they are gone far off from thy law."
+    },
+    {
+      "psalm": 118,
+      "verse": 153,
+      "from": "RES. See my humiliation and deliver me: for I have not forgotten the law.",
+      "to": "RES. See my humiliation and deliver me: for I have not forgotten thy law."
+    },
+    {
+      "psalm": 119,
+      "verse": 7,
+      "from": "With them that hate peace I was peaceable: when I spoke to them they fought against me without cause.",
+      "to": "With them that hated peace I was peaceable: when I spoke to them they fought against me without cause."
+    },
+    {
+      "psalm": 120,
+      "verse": 8,
+      "from": "May the Lord keep thy going in and thy going out; from henceforth now and for ever.",
+      "to": "May the Lord keep thy coming in and thy going out; from henceforth now and for ever."
+    },
+    {
+      "psalm": 122,
+      "verse": 2,
+      "from": "Behold as the eyes of the servants are on the hands of their masters, As the eyes of the handmaid are on the hands of her mistress: so are our eyes unto the Lord our God, until he have mercy on us.",
+      "to": "Behold as the eyes of servants are on the hands of their masters, As the eyes of the handmaid are on the hands of her mistress: so are our eyes unto the Lord our God, until he have mercy on us."
+    },
+    {
+      "psalm": 123,
+      "verse": 7,
+      "from": "Our soul hath been delivered as a sparrow out of the snare of the followers. The snare is broken, and we are delivered.",
+      "to": "Our soul hath been delivered as a sparrow out of the snare of the fowlers. The snare is broken, and we are delivered."
+    },
+    {
+      "psalm": 127,
+      "verse": 3,
+      "from": "Thy wife as a fruitful vine, on the sides of thy house.",
+      "to": "Thy wife as a fruitful vine, on the sides of thy house. Thy children as olive plants, round about thy table."
+    },
+    {
+      "psalm": 135,
+      "verse": 11,
+      "from": "Who brought Israel from among them: for his mercy endureth for ever.",
+      "to": "Who brought out Israel from among them: for his mercy endureth for ever."
+    },
+    {
+      "psalm": 137,
+      "verse": 1,
+      "from": "I will praise thee, O lord, with my whole heart: for thou hast heard the words of my mouth. I will sing praise to thee in the sight of his angels:",
+      "to": "I will praise thee, O Lord, with my whole heart: for thou hast heard the words of my mouth. I will sing praise to thee in the sight of the angels:"
+    },
+    {
+      "psalm": 138,
+      "verse": 2,
+      "from": "Thou hast know my sitting down, and my rising up.",
+      "to": "Thou hast known my sitting down, and my rising up."
+    },
+    {
+      "psalm": 139,
+      "verse": 4,
+      "from": "They have sharpened their tongues like a serpent: the venom of saps is under their lips.",
+      "to": "They have sharpened their tongues like a serpent: the venom of asps is under their lips."
+    },
+    {
+      "psalm": 140,
+      "verse": 1,
+      "from": "I have cried to the, O Lord, hear me: hearken to my voice, when I cry to thee.",
+      "to": "I have cried to thee, O Lord, hear me: hearken to my voice, when I cry to thee."
+    },
+    {
+      "psalm": 141,
+      "verse": 4,
+      "from": "When my spirit failed me, then thou newest my paths.",
+      "to": "When my spirit failed me, then thou knewest my paths. In this way wherein I walked, they have hidden a snare for me."
+    }
+  ],
+  "skipped": [
+    {
+      "psalm": 9,
+      "reason": "DRBO verse keys 39 (1..118) vs starter 39"
+    },
+    {
+      "psalm": 19,
+      "reason": "DRBO verse keys 9 (1..9) vs starter 10"
+    },
+    {
+      "psalm": 28,
+      "reason": "DRBO verse keys 10 (1..10) vs starter 11"
+    },
+    {
+      "psalm": 115,
+      "reason": "DRBO verse keys 10 (10..19) vs starter 10"
+    },
+    {
+      "psalm": 147,
+      "reason": "DRBO verse keys 9 (12..20) vs starter 9"
+    },
+    {
+      "psalm": 150,
+      "reason": "DRBO verse keys 5 (1..5) vs starter 6"
+    }
+  ]
+}
