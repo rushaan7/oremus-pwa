@@ -68,7 +68,7 @@ describe("audio language sync across non-Rosary readers", () => {
   });
 
   it("keeps the Rite of Major Exorcism gendered sections and N. substitution aligned across audio toggles", () => {
-    expect(genderedExorcism).toHaveLength(8);
+    expect(genderedExorcism).toHaveLength(13);
     const withNameEn = genderedExorcism.filter((section) =>
       section.lines.en.some((line) => line.includes("N.")),
     );

@@ -45,9 +45,9 @@ jobs:
           importer = pathlib.Path(files[1]).read_text()
           assert "- exorcism" in synth and "exorcism: 0" in synth
           assert "manifest-rites.json" in synth and "manifest-exorcism.json" in synth
-          assert "EXPECTED_COMMITTED_RAW_ENTRIES = 2288" in synth
-          assert "EXPECTED_COMMITTED_UNIQUE_CLIPS = 2246" in synth
-          assert "2246" in importer and "2288" in importer and "across 9 manifests" in importer
+          assert "EXPECTED_COMMITTED_RAW_ENTRIES = 2311" in synth
+          assert "EXPECTED_COMMITTED_UNIQUE_CLIPS = 2269" in synth
+          assert "2269" in importer and "2311" in importer and "across 9 manifests" in importer
           assert "manifest-exorcism.json" in importer and "exorcism" in importer
           assert "1091" not in synth + importer and "1133" not in synth + importer
           if compiled == 0:

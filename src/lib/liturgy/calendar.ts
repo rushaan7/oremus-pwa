@@ -50,8 +50,12 @@ const yearCache = new Map<number, Promise<Map<string, LiturgicalDayInfo>>>();
 async function buildYear(year: number): Promise<Map<string, LiturgicalDayInfo>> {
   let data: Record<string, LiturgicalDayInfo>;
   try { const res = await fetch("/data/liturgical-calendar.json"); data = await res.json(); }
-  catch { const fs = typeof process !== "undefined" && typeof (process as unknown as {getBuiltinModule?:unknown}).getBuiltinModule === "function" ? (process as unknown as {getBuiltinModule:(id:string)=>typeof import("fs")}).getBuiltinModule("node:fs") : null; if (!fs) throw new Error("calendar unavailable"); data = JSON.parse(fs.readFileSync("public/data/liturgical-calendar.json","utf8")); }
-  return new Map(Object.entries(data).filter(([d]) => d.startsWith(String(year))));
+  catch { const fs = typeof process !== "undefined" && typeof (process as unknown as {getBuiltinModule?:unknown}).getBuiltinModule === "function" ? (process as unknown as {getBuiltinModule:(id:string)=>typeof import("fs")}).getBuiltinModule("node:fs") : null; if (!fs) { const { buildRuntimeYear } = await import("./calendar-runtime"); return buildRuntimeYear(year); } data = JSON.parse(fs.readFileSync("public/data/liturgical-calendar.json","utf8")); }
+  const loaded = new Map(Object.entries(data).filter(([d]) => d.startsWith(String(year))));
+  if (loaded.size > 0) return loaded;
+  // Years outside the pre-generated 2026–2028 table are computed lazily.
+  const { buildRuntimeYear } = await import("./calendar-runtime");
+  return buildRuntimeYear(year);
 }
 
 export function toISODate(date: Date): string {

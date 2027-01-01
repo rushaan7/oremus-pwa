@@ -152,7 +152,7 @@ export function TodayView() {
       href: "/settings/audio",
       icon: Headphones,
       title: "Offline Audio",
-      detail: "9 bilingual voice packs · 2,246 verified MP3s",
+      detail: "9 bilingual voice packs · 2,269 verified MP3s",
     },
     {
       href: "/progress",

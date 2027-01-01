@@ -9,7 +9,7 @@
       "clipId": "9df10c9ee0131bda-5968c60e21d3",
       "file": "la-im_nicola/9df10c9ee0131bda-5968c60e21d3.mp3",
       "sha256": "5968c60e21d3bd8123f5f2ace11145a9a389cb5409398d78fa96c1e0d2e64d04",
-      "source": "pack:confession:confession-9df10c9ee0131bda",
+      "source": "committed:src/lib/tts/manifest-confession.json:la",
       "sourceCue": null
     },
     {
@@ -20,7 +20,7 @@
       "clipId": "6cc42da2dd53c67e-0cfb81f02d94",
       "file": "en-bm_george/6cc42da2dd53c67e-0cfb81f02d94.mp3",
       "sha256": "0cfb81f02d94363e1f2ccb29896264a31d3464373b1cd49a7dc64cdcc81ed1c4",
-      "source": "pack:confession:confession-6cc42da2dd53c67e",
+      "source": "committed:src/lib/tts/manifest-confession.json:en",
       "sourceCue": null
     },
     {
@@ -31,7 +31,7 @@
       "clipId": "77ae94dc0257c1af-9404d6991ba4",
       "file": "la-im_nicola/77ae94dc0257c1af-9404d6991ba4.mp3",
       "sha256": "9404d6991ba4db7e7fdd7a85c1a1c17e60ec291a67e52c6a47f4f96678c134af",
-      "source": "pack:confession:confession-77ae94dc0257c1af",
+      "source": "committed:src/lib/tts/manifest-confession.json:la",
       "sourceCue": null
     },
     {
@@ -42,7 +42,7 @@
       "clipId": "c7d7f702987b63af-6810f29ee0cd",
       "file": "la-im_nicola/c7d7f702987b63af-6810f29ee0cd.mp3",
       "sha256": "6810f29ee0cd53b253eb56a7df7a2a04cf59f0bdf1939f2798999884351339bd",
-      "source": "pack:confession:confession-c7d7f702987b63af",
+      "source": "committed:src/lib/tts/manifest-confession.json:la",
       "sourceCue": null
     },
     {
@@ -53,7 +53,7 @@
       "clipId": "d800f842b46518bc-277dd87fcab8",
       "file": "la-im_nicola/d800f842b46518bc-277dd87fcab8.mp3",
       "sha256": "277dd87fcab870a8a0f26e8a4acbfa2ab28308e08bbe177ad99fdfc719953282",
-      "source": "pack:confession:confession-d800f842b46518bc",
+      "source": "committed:src/lib/tts/manifest-confession.json:la",
       "sourceCue": null
     },
     {
@@ -64,7 +64,7 @@
       "clipId": "27c06a0b9bd7b43a-8515875bab67",
       "file": "en-bm_george/27c06a0b9bd7b43a-8515875bab67.mp3",
       "sha256": "8515875bab67ef39e6562486d18a820c6bc5b45e04b2f1bf96f1c5c167bd9f17",
-      "source": "pack:confession:confession-27c06a0b9bd7b43a",
+      "source": "committed:src/lib/tts/manifest-confession.json:en",
       "sourceCue": null
     },
     {
@@ -75,7 +75,7 @@
       "clipId": "1b4c1cf22854ae65-9744b5d119f3",
       "file": "en-bm_george/1b4c1cf22854ae65-9744b5d119f3.mp3",
       "sha256": "9744b5d119f3d70fed43d32db882e7b7b28e77ab1945d01f5f43276b9302d573",
-      "source": "pack:confession:confession-1b4c1cf22854ae65",
+      "source": "committed:src/lib/tts/manifest-confession.json:en",
       "sourceCue": null
     },
     {
@@ -86,18 +86,7 @@
       "clipId": "96e8d7ede01567a1-a381002c1491",
       "file": "en-bm_george/96e8d7ede01567a1-a381002c1491.mp3",
       "sha256": "a381002c1491ba3e42476b55476602ee194b7ab733e2ab753162e42be0707f7a",
-      "source": "pack:confession:confession-96e8d7ede01567a1",
-      "sourceCue": null
-    },
-    {
-      "unitId": "confession-guide-s1-l0",
-      "cue": "cue:confession:confession-guide-s1-l0:la:631c71b00ac9ad43",
-      "lang": "la",
-      "textHash": "f186e1f753c347c2baa9839528fbbf7b84c3255daab872704550a0f7ed48fb1c",
-      "clipId": "f186e1f753c347c2-9e8e44072733",
-      "file": "la-im_nicola/f186e1f753c347c2-9e8e44072733.mp3",
-      "sha256": "9e8e4407273389fa2f5d2ef078c915446161b7253c165256ea2ca72ec9f193b0",
-      "source": "pack:confession:confession-f186e1f753c347c2",
+      "source": "committed:src/lib/tts/manifest-confession.json:en",
       "sourceCue": null
     },
     {
@@ -108,7 +97,7 @@
       "clipId": "80847f0a80bcd44b-d61b6f672aef",
       "file": "la-im_nicola/80847f0a80bcd44b-d61b6f672aef.mp3",
       "sha256": "d61b6f672aef8e3961282e301a364b6e267ea709504d1d71a965af28ed5016dd",
-      "source": "pack:confession:confession-80847f0a80bcd44b",
+      "source": "committed:src/lib/tts/manifest-confession.json:la",
       "sourceCue": null
     },
     {
@@ -119,7 +108,7 @@
       "clipId": "2194e2a1f616810f-890dfb49305d",
       "file": "la-im_nicola/2194e2a1f616810f-890dfb49305d.mp3",
       "sha256": "890dfb49305d1f425263ec2ef151b53fcdc18d51d6830f30701bd5ddcbef4214",
-      "source": "pack:confession:confession-2194e2a1f616810f",
+      "source": "committed:src/lib/tts/manifest-confession.json:la",
       "sourceCue": null
     },
     {
@@ -130,18 +119,7 @@
       "clipId": "14cf81484a6bc7b4-84e3e1a59b17",
       "file": "la-im_nicola/14cf81484a6bc7b4-84e3e1a59b17.mp3",
       "sha256": "84e3e1a59b1763d4938a72077cf8b56063fa9ae10c93e82c9660bf9db4744fe5",
-      "source": "pack:confession:confession-14cf81484a6bc7b4",
-      "sourceCue": null
-    },
-    {
-      "unitId": "confession-guide-s1-l0",
-      "cue": "cue:confession:confession-guide-s1-l0:en:3e5b798a197ab0f7",
-      "lang": "en",
-      "textHash": "5ee257caa749fb305a250c2447cc8e1fe6cfa16f2f948831be8f54db4518a247",
-      "clipId": "5ee257caa749fb30-bd8938053af3",
-      "file": "en-bm_george/5ee257caa749fb30-bd8938053af3.mp3",
-      "sha256": "bd8938053af3299bea0b2fc1be36645c0978d430159dc31b8111cb3385c7ec34",
-      "source": "pack:confession:confession-5ee257caa749fb30",
+      "source": "committed:src/lib/tts/manifest-confession.json:la",
       "sourceCue": null
     },
     {
@@ -152,7 +130,7 @@
       "clipId": "e56e47bff766d458-75f9b015b5ea",
       "file": "en-bm_george/e56e47bff766d458-75f9b015b5ea.mp3",
       "sha256": "75f9b015b5ea6b1ed9759bd144981a090034f688d4b6b9a0783714d5bc60b7b3",
-      "source": "pack:confession:confession-e56e47bff766d458",
+      "source": "committed:src/lib/tts/manifest-confession.json:en",
       "sourceCue": null
     },
     {
@@ -163,7 +141,7 @@
       "clipId": "ad82b46d3f349dab-499942032ff4",
       "file": "en-bm_george/ad82b46d3f349dab-499942032ff4.mp3",
       "sha256": "499942032ff429b1bb569ab27c1c9f40d5671a172214a1b3818a0eefc38b64ca",
-      "source": "pack:confession:confession-ad82b46d3f349dab",
+      "source": "committed:src/lib/tts/manifest-confession.json:en",
       "sourceCue": null
     },
     {
@@ -174,7 +152,7 @@
       "clipId": "fddf0e1bc98eea79-039d0f51ac29",
       "file": "en-bm_george/fddf0e1bc98eea79-039d0f51ac29.mp3",
       "sha256": "039d0f51ac29f801b6dea33d383d66500edd058a0713370e1dcf3da8917e503c",
-      "source": "pack:confession:confession-fddf0e1bc98eea79",
+      "source": "committed:src/lib/tts/manifest-confession.json:en",
       "sourceCue": null
     },
     {
@@ -185,7 +163,7 @@
       "clipId": "1305a51fbef3d2bd-74f76de13343",
       "file": "la-im_nicola/1305a51fbef3d2bd-74f76de13343.mp3",
       "sha256": "74f76de1334339206a35f49019b4d00f8d3df00eff305cfdea1058f890f84654",
-      "source": "pack:confession:confession-1305a51fbef3d2bd",
+      "source": "committed:src/lib/tts/manifest-confession.json:la",
       "sourceCue": null
     },
     {
@@ -196,7 +174,7 @@
       "clipId": "297bc980722d6ec8-b3be73b8648a",
       "file": "en-bm_george/297bc980722d6ec8-b3be73b8648a.mp3",
       "sha256": "b3be73b8648af5bdc98f4a7c3e16aa6ecf969d13da3dab1f5d2c4cc1e996e79e",
-      "source": "pack:confession:confession-297bc980722d6ec8",
+      "source": "committed:src/lib/tts/manifest-confession.json:en",
       "sourceCue": null
     }
   ],
@@ -212,7 +190,7 @@
     }
   },
   "provenance": {
-    "git_commit": "5a2bf6822142335bbce267dc6388403895dbc456",
+    "git_commit": "2cb5fe4e49fbbbcfc93a5ec741b370fb6009af41",
     "python": "3.11.18",
     "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
     "packages": {
@@ -241,6 +219,32 @@
     "segment_gap_s": 0
   },
   "clips": {
+    "11e37bf5914437f2-2e069fd53953": {
+      "id": "11e37bf5914437f2-2e069fd53953",
+      "textHash": "11e37bf5914437f2a38abfe6321e98287a87ebeb9bb35de848c0b0342610299f",
+      "lang": "la",
+      "file": "la-im_nicola/11e37bf5914437f2-2e069fd53953.mp3",
+      "text": "Signum crucis fac et dic: Benedic mihi, Pater, quia peccavi. Aliquod tempus elapsum est ab ultima confessione mea.",
+      "voice": "im_nicola",
+      "speed": 0.9,
+      "bytes": 50544,
+      "duration_s": 8.424,
+      "frames": 351,
+      "sha256": "2e069fd53953f884de04f3a74840bbebe3dfc2961ea05e6c3b5a1ab114fe8bad"
+    },
+    "aa816d448c6ed3d7-25b19e462c34": {
+      "id": "aa816d448c6ed3d7-25b19e462c34",
+      "textHash": "aa816d448c6ed3d79af68109cdf4bd6d3b539123e5973aec219f85480524cf35",
+      "lang": "en",
+      "file": "en-bm_george/aa816d448c6ed3d7-25b19e462c34.mp3",
+      "text": "Make the Sign of the Cross and say: Bless me, Father, for I have sinned. It has been some time since my last confession.",
+      "voice": "bm_george",
+      "speed": 0.92,
+      "bytes": 52272,
+      "duration_s": 8.712,
+      "frames": 363,
+      "sha256": "25b19e462c34d97dc994c172c544b86634deee102c2a9b7da8a731f002f5ebe8"
+    },
     "9df10c9ee0131bda-5968c60e21d3": {
       "id": "9df10c9ee0131bda-5968c60e21d3",
       "textHash": "9df10c9ee0131bda23a60d9f54a68a16437b9f62446f076140d89a138737c23b",
@@ -345,19 +349,6 @@
       "frames": 171,
       "sha256": "a381002c1491ba3e42476b55476602ee194b7ab733e2ab753162e42be0707f7a"
     },
-    "f186e1f753c347c2-9e8e44072733": {
-      "id": "f186e1f753c347c2-9e8e44072733",
-      "textHash": "f186e1f753c347c2baa9839528fbbf7b84c3255daab872704550a0f7ed48fb1c",
-      "lang": "la",
-      "file": "la-im_nicola/f186e1f753c347c2-9e8e44072733.mp3",
-      "text": "Signum crucis fac et dic: Benedic mihi, Pater, quia peccavi. A tempore (tempus) ab ultima confessione.",
-      "voice": "im_nicola",
-      "speed": 0.9,
-      "bytes": 44496,
-      "duration_s": 7.416,
-      "frames": 309,
-      "sha256": "9e8e4407273389fa2f5d2ef078c915446161b7253c165256ea2ca72ec9f193b0"
-    },
     "80847f0a80bcd44b-d61b6f672aef": {
       "id": "80847f0a80bcd44b-d61b6f672aef",
       "textHash": "80847f0a80bcd44be82591c70b56032bd7cd3cccd50a67e3103ee5aa99cd0d13",
@@ -396,19 +387,6 @@
       "duration_s": 8.184,
       "frames": 341,
       "sha256": "84e3e1a59b1763d4938a72077cf8b56063fa9ae10c93e82c9660bf9db4744fe5"
-    },
-    "5ee257caa749fb30-bd8938053af3": {
-      "id": "5ee257caa749fb30-bd8938053af3",
-      "textHash": "5ee257caa749fb305a250c2447cc8e1fe6cfa16f2f948831be8f54db4518a247",
-      "lang": "en",
-      "file": "en-bm_george/5ee257caa749fb30-bd8938053af3.mp3",
-      "text": "Make the Sign of the Cross and say: Bless me, Father, for I have sinned. It has been (time) since my last confession.",
-      "voice": "bm_george",
-      "speed": 0.92,
-      "bytes": 50112,
-      "duration_s": 8.352,
-      "frames": 348,
-      "sha256": "bd8938053af3299bea0b2fc1be36645c0978d430159dc31b8111cb3385c7ec34"
     },
     "e56e47bff766d458-75f9b015b5ea": {
       "id": "e56e47bff766d458-75f9b015b5ea",

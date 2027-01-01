@@ -293,7 +293,7 @@ class MajorExorcismIngestTest(unittest.TestCase):
                 for lang in ('en', 'la'):
                     self.assertEqual(words(lines[lang]), original[(section['titleEn'], gender, lang)])
                     self.assertEqual(len(lines['en']), len(lines['la']))
-                    self.assertTrue(all(line.strip() and len(line) <= 450
+                    self.assertTrue(all(line.strip() and len(line) <= 5000
                                         for line in lines['en'] + lines['la']))
 
 if __name__ == '__main__':

@@ -18,7 +18,7 @@ for (const pack of packs) {
   const occurrences = [];
   const headers = [];
   const addOccurrence = (lang, raw, id, list) => {
-    const text = sanitizeSpeakable(raw);
+    const text = sanitizeSpeakable(pack === 'exorcism' ? raw.replace(/\bN\.\s*/g, '') : raw);
     if (!text) return;
     if (bad(id)) throw new Error(`${pack}: invalid occurrence id ${id}`);
     list.push({ id, lang, hash: textHashOf(text) });
@@ -31,10 +31,18 @@ for (const pack of packs) {
     (item.sections ?? []).forEach((section, si) => {
       addOccurrence('en', section.titleEn, `${item.slug}-s${si}-heading`, headers);
       addOccurrence('la', section.titleLa, `${item.slug}-s${si}-heading`, headers);
-      (section.lines?.la ?? []).forEach((line, li) => {
-        addOccurrence('la', line, `${item.slug}-s${si}-l${li}`, occurrences);
-        }); (section.lines?.en ?? []).forEach((line, li) => { addOccurrence('en', line, `${item.slug}-s${si}-l${li}`, occurrences);
-      });
+      const variants = section.variants
+        ? [['male', section.variants.male], ['female', section.variants.female]]
+        : [['', section.lines]];
+      for (const [gender, lines] of variants) {
+        const suffix = gender ? `-${gender}` : '';
+        (lines?.la ?? []).forEach((line, li) => {
+          addOccurrence('la', line, `${item.slug}-s${si}-l${li}${suffix}`, occurrences);
+        });
+        (lines?.en ?? []).forEach((line, li) => {
+          addOccurrence('en', line, `${item.slug}-s${si}-l${li}${suffix}`, occurrences);
+        });
+      }
     });
   }
   const occByKey = new Map();
@@ -54,7 +62,7 @@ for (const pack of packs) {
   for (const [key, entries] of reusedByKey) {
     const occs = occByKey.get(key) ?? [];
     if (pack === 'exorcism') {
-      const occurrenceIds = new Set(occs.map((occ) => occ.id));
+      const occurrenceIds = new Set(occs.flatMap((occ) => [occ.id, occ.id.replace(/-(?:male|female)$/, '')]));
       const baseIds = new Set(entries.map((entry) => {
         if (bad(entry.unitId)) throw new Error(`${pack}: reused entry missing unitId for ${key}`);
         return entry.unitId.replace(/-(?:male|female)$/, '');

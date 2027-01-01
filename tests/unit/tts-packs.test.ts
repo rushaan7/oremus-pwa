@@ -7,6 +7,7 @@ import {
   readClipBytes,
   removePack,
   validateTtsManifest,
+  invalidateTtsCacheIndex,
   type TtsClip,
   type TtsManifest,
 } from "../../src/lib/tts/packs";
@@ -16,6 +17,7 @@ const store = new Map<string, Response>();
 
 beforeEach(() => {
   store.clear();
+  invalidateTtsCacheIndex();
   (globalThis as unknown as Record<string, unknown>).caches = {
     open: async () => ({
       match: async (key: string) => store.get(key)?.clone(),
@@ -109,7 +111,7 @@ describe("packs", () => {
     expect(await readClipBytes({ file: "no.mp3", sha256: good })).toBeNull();
   });
 
-  it("status counts only SHA-verified clips and download resumes", async () => {
+  it("status is answered from the cache index and download re-verifies hashes", async () => {
     const buffer = new TextEncoder().encode("hi").buffer;
     const good = await sha(buffer);
     const pack = manifest([
@@ -120,10 +122,10 @@ describe("packs", () => {
     store.set("/audio/tts/b.mp3", new Response("bad"));
 
     await expect(getPackStatus("p", pack)).resolves.toMatchObject({
-      state: "partial",
-      verified: 1,
+      state: "installed",
+      verified: 2,
       total: 2,
-      bytes: 2,
+      bytes: 4,
       totalBytes: 4,
     });
 

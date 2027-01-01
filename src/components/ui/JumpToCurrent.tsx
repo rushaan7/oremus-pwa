@@ -155,6 +155,7 @@ export function JumpToCurrent({
     <button
       type="button"
       onClick={jump}
+      data-jump-to-current
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
       data-testid="jump-to-current"
