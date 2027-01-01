@@ -62,7 +62,7 @@ for (const pack of packs) {
   for (const [key, entries] of reusedByKey) {
     const occs = occByKey.get(key) ?? [];
     if (pack === 'exorcism') {
-      const occurrenceIds = new Set(occs.map((occ) => occ.id));
+      const occurrenceIds = new Set(occs.flatMap((occ) => [occ.id, occ.id.replace(/-(?:male|female)$/, '')]));
       const baseIds = new Set(entries.map((entry) => {
         if (bad(entry.unitId)) throw new Error(`${pack}: reused entry missing unitId for ${key}`);
         return entry.unitId.replace(/-(?:male|female)$/, '');
