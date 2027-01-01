@@ -47,37 +47,48 @@ async function fetchPsalm(id: number): Promise<Record<number, string>> {
   return verses;
 }
 
-const diffs: { p: number; v: number; starter: string; drbo: string }[] = [];
-for (let start = 1; start <= 150; start += 8) {
-  const batch: Promise<void>[] = [];
-  for (let p = start; p < Math.min(151, start + 8); p++) {
-    batch.push(
-      (async () => {
-        const drbo = await fetchPsalm(p);
-        const starterVerses = drc[String(p)] ?? [];
-        for (let v = 1; v <= Math.max(starterVerses.length, ...Object.keys(drbo).map(Number)); v++) {
-          const a = starterVerses[v - 1] ?? "";
-          const b = drbo[v] ?? "";
-          if (norm(a) !== norm(b)) {
-            diffs.push({ p, v, starter: a, drbo: b });
+async function main() {
+  const diffs: { p: number; v: number; starter: string; drbo: string }[] = [];
+  for (let start = 1; start <= 150; start += 8) {
+    const batch: Promise<void>[] = [];
+    for (let p = start; p < Math.min(151, start + 8); p++) {
+      batch.push(
+        (async () => {
+          const drbo = await fetchPsalm(p);
+          const starterVerses = drc[String(p)] ?? [];
+          const maxVerse = Math.max(
+            starterVerses.length,
+            ...Object.keys(drbo).map(Number),
+          );
+          for (let v = 1; v <= maxVerse; v++) {
+            const a = starterVerses[v - 1] ?? "";
+            const b = drbo[v] ?? "";
+            if (norm(a) !== norm(b)) {
+              diffs.push({ p, v, starter: a, drbo: b });
+            }
           }
-        }
-      })(),
-    );
+        })(),
+      );
+    }
+    await Promise.all(batch);
   }
-  await Promise.all(batch);
+
+  const lines = [
+    "# DRBO vs bundled DRC starter Psalm comparison",
+    "",
+    `- Differing verses: ${diffs.length}`,
+    "",
+    ...diffs.map(
+      (d) =>
+        `- Psalm ${d.p}:${d.v}\n  - starter: ${d.starter}\n  - DRBO: ${d.drbo}`,
+    ),
+    "",
+  ];
+  writeFileSync("docs/OFFICE_PSALTER_DRBO_COMPARISON.md", lines.join("\n"));
+  console.log(`DRBO differences: ${diffs.length}`);
 }
 
-const lines = [
-  "# DRBO vs bundled DRC starter Psalm comparison",
-  "",
-  `- Differing verses: ${diffs.length}`,
-  "",
-  ...diffs.map(
-    (d) =>
-      `- Psalm ${d.p}:${d.v}\n  - starter: ${d.starter}\n  - DRBO: ${d.drbo}`,
-  ),
-  "",
-];
-writeFileSync("docs/OFFICE_PSALTER_DRBO_COMPARISON.md", lines.join("\n"));
-console.log(`DRBO differences: ${diffs.length}`);
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
