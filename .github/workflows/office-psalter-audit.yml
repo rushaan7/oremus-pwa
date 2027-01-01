@@ -1,0 +1,50 @@
+name: Office psalter audit
+
+on:
+  push:
+    branches:
+      - feat/missal-office-completeness
+    paths:
+      - ".github/workflows/office-psalter-audit.yml"
+      - "scripts/align-office-psalter.ts"
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    if: "!contains(github.event.head_commit.message, '[psalter-audit]')"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: feat/missal-office-completeness
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Clone Divinum Officium
+        run: git clone --depth 1 https://github.com/DivinumOfficium/divinum-officium /tmp/divinum-officium
+
+      - name: Run psalter alignment dry run
+        run: npx tsx scripts/align-office-psalter.ts /tmp/divinum-officium --dry-run
+
+      - name: Commit dry-run report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/OFFICE_PSALTER_AUDIT.md
+          if git diff --cached --quiet; then
+            echo "No report changes"
+            exit 0
+          fi
+          git commit -m "[psalter-audit] Add dry-run psalter alignment report"
+          git push origin HEAD:feat/missal-office-completeness
