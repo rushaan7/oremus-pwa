@@ -693,6 +693,10 @@ function extractProper(id, rel, kind) {
   }
   let gradualText = cleanTextLines(gradualLines, rel);
   let gradualCitation = extractCitation(gradualLines);
+  if (!gradualCitation) {
+    const latinGradual = resolveSection("Latin", rel, gradualSource);
+    if (latinGradual && latinGradual.length) gradualCitation = extractCitation(latinGradual);
+  }
   if (/^Tempora\/(?:Quad|Quadp)/i.test(rel)) {
     const tract = resolveSection("English", rel, "Tractus");
     if (tract && tract.length) {
