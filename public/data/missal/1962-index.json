@@ -13,6 +13,7 @@
     "note": "Citations only. Psalm references use Vulgate numbering. English titles are from the source files; no modern copyrighted translation is bundled."
   },
   "temporal": {
+    "ash-wednesday": {"titleEn": "Ash Wednesday", "introit": "Wisdom 11:24-25, 27", "gradual": "Psalm 56:2, 4", "epistle": "Joel 2:12-19", "gospel": "Matthew 6:16-21", "source": "Tempora/Quadp3-3"},
     "adv1": {"titleEn": "First Sunday of Advent", "introit": "Psalm 24:1-3", "gradual": "Psalm 24:3-4", "epistle": "Romans 13:11-14", "gospel": "Luke 21:25-33", "source": "Tempora/Adv1-0"},
     "adv2": {"titleEn": "Second Sunday of Advent", "introit": "Isaiah 30:30", "gradual": "Psalm 49:2-3, 5", "epistle": "Romans 15:4-13", "gospel": "Matthew 11:2-10", "source": "Tempora/Adv2-0"},
     "adv3": {"titleEn": "Third Sunday of Advent", "introit": "Philippians 4:4-6", "gradual": "Psalm 79:2-3, 2", "epistle": "Philippians 4:4-7", "gospel": "John 1:19-28", "source": "Tempora/Adv3-0"},

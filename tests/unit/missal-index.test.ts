@@ -48,7 +48,7 @@ const resolved = (date: string, over: Partial<LiturgicalDayInfo> = {}) => {
 
 describe("1962 daily Missal citation index", () => {
   it("contains a complete temporal cycle and major fixed feasts", () => {
-    expect(Object.keys(index.temporal)).toHaveLength(53);
+    expect(Object.keys(index.temporal)).toHaveLength(54);
     expect(Object.keys(index.sanctoral)).toHaveLength(17);
     for (const entry of [
       ...Object.values(index.temporal),
@@ -83,7 +83,7 @@ describe("1962 daily Missal citation index", () => {
       key: "sanctoral:12-25",
       gospel: "John 1:1-14",
     });
-    expect(resolved("2026-02-18")).toMatchObject({ key: "temporal:quad1", weekdayFallback: true });
+    expect(resolved("2026-02-18")).toMatchObject({ key: "temporal:ash-wednesday", weekdayFallback: false });
     expect(resolved("2026-04-05")).toMatchObject({ key: "temporal:pasc0", weekdayFallback: false });
     expect(resolved("2026-05-24")).toMatchObject({ key: "temporal:pasc7" });
     expect(resolved("2026-06-07")).toMatchObject({ key: "temporal:pent02" });

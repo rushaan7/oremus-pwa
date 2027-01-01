@@ -17,6 +17,7 @@ const BASE = path.join(ROOT, "web", "www", "missa", "English");
 const OUT = "public/data/missal/1962-index.json";
 
 const TEMPORAL = {
+  "ash-wednesday": "Tempora/Quadp3-3",
   adv1: "Tempora/Adv1-0", adv2: "Tempora/Adv2-0", adv3: "Tempora/Adv3-0", adv4: "Tempora/Adv4-0",
   nat1: "Tempora/Nat1-0", nat2: "Tempora/Nat2-0",
   epi1: "Tempora/Epi1-0", epi2: "Tempora/Epi2-0", epi3: "Tempora/Epi3-0", epi4: "Tempora/Epi4-0",

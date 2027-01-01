@@ -102,8 +102,11 @@ function sundayTemporalKey(ms: number): string | null {
 
 function temporalKeyForDate(ms: number): { key: string; weekdayFallback: boolean } | null {
   const year = new Date(ms).getUTCFullYear();
+  const easter = easterSunday(year).getTime();
+  const ash = add(easter, -46);
   const epiphany = Date.UTC(year, 0, 6);
   const epiphanySunday = firstEpiphanySunday(year);
+  if (ms === ash) return { key: "ash-wednesday", weekdayFallback: false };
   if (!isSunday(ms) && ms > epiphany && ms < epiphanySunday) {
     return { key: "epi1", weekdayFallback: true };
   }
