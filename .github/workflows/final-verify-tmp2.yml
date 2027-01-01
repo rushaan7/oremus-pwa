@@ -1,0 +1,43 @@
+name: final-verify-tmp2
+
+on:
+  push:
+    branches:
+      - tmp/final-verify2
+    paths:
+      - ".github/workflows/final-verify-tmp2.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build
+        run: npm run build
+      - name: Bundle check
+        run: npm run bundle:check
+      - name: Chromium E2E
+        run: npm run test:e2e
+      - name: Inspect sw.js
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path("public/sw.js").read_text()
+          print(f"SW_MP3_COUNT={text.count('.mp3')}")
+          print(f"SW_AUDIO_TTS={'/audio/tts/' in text}")
+          print(f"SW_SLUG={'/^slug$/' in text}")
+          print(f"SW_TREASURY={'treasury-pack.json' in text}")
+          src = Path("src/app/sw.ts").read_text()
+          print(f"SW_SRC_NETWORK_ONLY={'NetworkOnly' in src and '/audio/tts/' in src}")
+          PY
