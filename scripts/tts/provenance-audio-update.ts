@@ -155,6 +155,7 @@ function schemaV2Clip(clip: CanonClip) {
 }
 
 const core = JSON.parse(readFileSync("public/data/starter/core-prayers.json", "utf8"));
+const rosary = JSON.parse(readFileSync("public/data/starter/rosary.json", "utf8"));
 const treasury = JSON.parse(readFileSync("public/data/treasury/treasury-pack.json", "utf8"));
 
 // Rebuild rosary-core packs.
@@ -177,6 +178,20 @@ for (const lang of ["en", "la"] as const) {
       clipIds.push(id);
     }
     cues[cueKeyOf("prayer", prayer.id, lang, lineHashes)] = clipIds;
+  }
+  for (const set of Object.values<any>(rosary.sets ?? {})) {
+    for (const mystery of set.mysteries ?? []) {
+      const raw =
+        lang === "en"
+          ? (mystery.title?.en ?? mystery.name?.en ?? "")
+          : (mystery.title?.la ?? mystery.name?.la ?? "");
+      const clip = clipFor(lang, raw);
+      const id = clipIdOf(lang, clip.voice, clip.textHash, clip.sha256);
+      clips[id] = schemaV2Clip(clip);
+      cues[
+        `cue:announcement:rosary:${mystery.id}:${lang}:${clip.textHash.slice(0, 16)}`
+      ] = [id];
+    }
   }
   corePacks[packId] = buildPack({
     language: previous.language,

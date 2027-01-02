@@ -95,6 +95,16 @@ for (const prayer of Object.values<any>(core.prayers ?? {})) {
   }
 }
 
+const rosary = JSON.parse(readFileSync("public/data/starter/rosary.json", "utf8"));
+for (const set of Object.values<any>(rosary.sets ?? {})) {
+  for (const mystery of set.mysteries ?? []) {
+    const titleEn = mystery.title?.en ?? mystery.name?.en ?? "";
+    const titleLa = mystery.title?.la ?? mystery.name?.la ?? "";
+    requireUnit("en", titleEn);
+    requireUnit("la", titleLa, () => latinIpaWithFallback(sanitizeSpeakable(titleLa) ?? titleLa));
+  }
+}
+
 const treasury = JSON.parse(readFileSync("public/data/treasury/treasury-pack.json", "utf8"));
 for (const item of treasury.items ?? []) {
   if (item.category !== "essential" && item.category !== "eucharistic") continue;
