@@ -70,7 +70,7 @@ function latinIpaWithFallback(text: string): string {
   throw new Error(`too many unknown Latin words in: ${text}`);
 }
 
-type Unit = { lang: "en" | "la"; text: string; hash: string; ipa?: string };
+type Unit = { id: string; lang: "en" | "la"; text: string; hash: string; ipa?: string };
 const units = new Map<string, Unit>();
 
 function requireUnit(lang: "en" | "la", raw: string, ipa?: () => string): void {
@@ -79,7 +79,8 @@ function requireUnit(lang: "en" | "la", raw: string, ipa?: () => string): void {
   const hash = sha(text);
   const key = `${lang}:${hash}`;
   if (existing.has(key) || units.has(key)) return;
-  units.set(key, { lang, text, hash, ...(lang === "la" ? { ipa: ipa!() } : {}) });
+  const id = `${lang}:${hash.slice(0, 16)}`;
+  units.set(key, { id, lang, text, hash, ...(lang === "la" ? { ipa: ipa!() } : {}) });
 }
 
 const core = JSON.parse(readFileSync("public/data/starter/core-prayers.json", "utf8"));
