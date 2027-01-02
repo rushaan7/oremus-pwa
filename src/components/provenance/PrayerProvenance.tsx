@@ -4,8 +4,8 @@ import {
   resolveProvenance,
   sourceLabel,
   type ProvenanceDisplayInput,
-} from "@/lib/provenance/display";
-import type { ProvenanceEntry } from "@/lib/provenance/schema";
+  type ProvenanceEntry,
+} from "@/lib/provenance/schema";
 import { cn } from "@/lib/utils/cn";
 
 const BADGE_CLASSES: Record<string, string> = {

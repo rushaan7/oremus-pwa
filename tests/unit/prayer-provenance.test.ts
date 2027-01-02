@@ -7,7 +7,7 @@ import {
   mapProvenanceStatus,
   officeProvenanceFromMetadata,
   resolveProvenance,
-} from "@/lib/provenance/display";
+} from "@/lib/provenance/schema";
 import { CorePrayersPackSchema } from "@/lib/rosary/schemas";
 import { TreasuryPackSchema } from "@/lib/treasury/schema";
 

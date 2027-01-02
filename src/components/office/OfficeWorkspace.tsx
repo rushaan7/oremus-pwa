@@ -42,7 +42,7 @@ import {
 import { PaperCard } from "@/components/ui/PaperCard";
 import { RubricText } from "@/components/ui/RubricText";
 import { PrayerProvenance } from "@/components/provenance/PrayerProvenance";
-import { officeProvenanceFromMetadata } from "@/lib/provenance/display";
+import { officeProvenanceFromMetadata } from "@/lib/provenance/schema";
 import { cn } from "@/lib/utils/cn";
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";
 
