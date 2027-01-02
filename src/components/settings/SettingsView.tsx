@@ -620,20 +620,22 @@ export function SettingsView() {
       <DataPrivacySection />
 
       {/* Transparency & Licensing Attribution */}
-      <PaperCard padding="md" className="space-y-2">
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
-          Corpus &amp; License Attribution
-        </p>
-        <p className="text-sm font-medium text-ink">
-          {APP_CONFIG.attribution.licenseBadge}
-        </p>
-        <p className="text-xs leading-relaxed text-muted">
-          {APP_CONFIG.attribution.complianceNote}
-        </p>
-        <p className="text-xs leading-relaxed text-muted">
-          {APP_CONFIG.attribution.privacyNote}
-        </p>
-      </PaperCard>
+      <div id="corpus-license-attribution" className="scroll-mt-24">
+        <PaperCard padding="md" className="space-y-2">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+            Corpus &amp; License Attribution
+          </p>
+          <p className="text-sm font-medium text-ink">
+            {APP_CONFIG.attribution.licenseBadge}
+          </p>
+          <p className="text-xs leading-relaxed text-muted">
+            {APP_CONFIG.attribution.complianceNote}
+          </p>
+          <p className="text-xs leading-relaxed text-muted">
+            {APP_CONFIG.attribution.privacyNote}
+          </p>
+        </PaperCard>
+      </div>
     </div>
   );
 }

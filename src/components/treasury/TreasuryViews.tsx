@@ -12,6 +12,7 @@ import { RubricText } from "@/components/ui/RubricText";
 import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
 import { resolveSectionLines, type RiteGender } from "@/lib/treasury/gender";
 import { BilingualBlock } from "./BilingualBlock";
+import { PrayerProvenance } from "@/components/provenance/PrayerProvenance";
 import CueListenBar, {
   type CueAudioController,
 } from "@/components/tts/CueListenBar";
@@ -388,6 +389,14 @@ export function TreasuryDetail({ slug }: { slug: string }) {
   const controllerRef = useRef<CueAudioController | null>(null);
   const pack = useTreasury();
   const item = pack?.items.find((i) => i.slug === slug);
+  const provenance = item ? pack?.provenance?.[item.slug] : undefined;
+  const showProvenance = Boolean(
+    item &&
+      (CORE_PRAYER_SLUGS.has(item.slug) ||
+        item.category === "essential" ||
+        item.category === "eucharistic" ||
+        provenance),
+  );
   const audioPack = item
     ? TREASURY_AUDIO_PACKS[item.slug] ?? TREASURY_AUDIO_PACKS[item.category]
     : undefined;
@@ -496,6 +505,9 @@ export function TreasuryDetail({ slug }: { slug: string }) {
                 {item.sections.length} sections
               </span>
             </div>
+          ) : null}
+          {item && showProvenance ? (
+            <PrayerProvenance entry={provenance} className="pt-3" />
           ) : null}
         </div>
       </header>

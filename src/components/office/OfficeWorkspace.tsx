@@ -41,6 +41,8 @@ import {
 } from "@/lib/db/office";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { RubricText } from "@/components/ui/RubricText";
+import { PrayerProvenance } from "@/components/provenance/PrayerProvenance";
+import { officeProvenanceFromMetadata } from "@/lib/provenance/display";
 import { cn } from "@/lib/utils/cn";
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";
 
@@ -418,6 +420,12 @@ export function OfficeWorkspace() {
               Commemoration:{" "}
               {day.commemorations.map((c) => c.nameEn).join("; ")}
             </p>
+          ) : null}
+          {pack || packError ? (
+            <PrayerProvenance
+              entry={officeProvenanceFromMetadata(pack)}
+              className="pt-2"
+            />
           ) : null}
         </div>
 
