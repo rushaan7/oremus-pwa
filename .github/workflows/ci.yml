@@ -34,6 +34,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Validate packs
+        run: npm run validate
+
       - name: Unit tests
         run: npm test
 
@@ -42,3 +45,31 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Bundle budget check
+        run: npm run bundle:check
+
+      - name: Service worker guard checks
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const sw = fs.readFileSync("public/sw.js", "utf8");
+          const mp3 = (sw.match(/\.mp3/g) || []).length;
+          const checks = {
+            mp3Precaches: mp3,
+            audioRoute: sw.includes("/audio/tts/"),
+            slugIgnore: sw.includes("/^slug$/"),
+            treasuryPrecached: sw.includes("/data/treasury/treasury-pack.json"),
+          };
+          console.log("SW_CHECKS " + JSON.stringify(checks));
+          if (mp3 !== 0) throw new Error("sw.js contains .mp3 precaches");
+          if (!checks.audioRoute) throw new Error("sw.js missing /audio/tts/ route");
+          if (!checks.slugIgnore) throw new Error("sw.js missing /^slug$/ ignore rule");
+          if (!checks.treasuryPrecached) throw new Error("sw.js missing treasury-pack.json precache");
+          NODE
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Chromium E2E
+        run: npm run test:e2e

@@ -41,6 +41,8 @@ import {
 } from "@/lib/db/office";
 import { PaperCard } from "@/components/ui/PaperCard";
 import { RubricText } from "@/components/ui/RubricText";
+import { PrayerProvenance } from "@/components/provenance/PrayerProvenance";
+import { officeProvenanceFromMetadata } from "@/lib/provenance/schema";
 import { cn } from "@/lib/utils/cn";
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";
 
@@ -419,6 +421,12 @@ export function OfficeWorkspace() {
               {day.commemorations.map((c) => c.nameEn).join("; ")}
             </p>
           ) : null}
+          {pack || packError ? (
+            <PrayerProvenance
+              entry={officeProvenanceFromMetadata(pack)}
+              className="pt-2"
+            />
+          ) : null}
         </div>
 
         <div
@@ -627,7 +635,9 @@ export function OfficeWorkspace() {
             </h2>
             <p className="text-sm leading-relaxed text-muted">
               Temporal Proper follows the romcal calendar above (season,
-              rank, Psalter week). Sanctoral commons below are ingested from
+              rank, Psalter week). The eight bundled Office collects are
+              seasonal examples from Divinum Officium Tempora, not the daily
+              Proper collect. Sanctoral commons below are ingested from
               Divinum Officium; today&apos;s applicable common
               {day?.commons.length ? `: ${day.commons.join(", ")}` : " is the feria of the season"}.
             </p>
@@ -692,11 +702,14 @@ export function OfficeWorkspace() {
             Psalmody follows the Divinum Officium weekly Psalter (MIT); the
             bundled pack ships a one-week weekday cycle, so psalterWeek is
             honored only when week-specific data is present, with a documented
-            weekday fallback. English Psalter provenance is under review (not
-            uniformly Douay-Rheims); Clementine Vulgate Latin is the base Latin
-            text. The Nicene Creed uses the traditional public-domain English
-            form shared with the Order of Mass. No Revised Grail or Nova Vulgata
-            text is bundled; see Legal &amp; Sources for corpus provenance notes.
+            weekday fallback. Bundled collects are seasonal examples, not daily
+            Proper collects. English Psalms are aligned to the bundled
+            public-domain Douay-Rheims starter Bible; Divinum Officium (MIT)
+            remains the source for psalm structure, Clementine Vulgate Latin,
+            commons, hymns, and canticles. The Nicene Creed uses the traditional
+            public-domain English form shared with the Order of Mass. No Revised
+            Grail or Nova Vulgata text is bundled; see Legal &amp; Sources for
+            corpus provenance notes.
           </p>
         </PaperCard>
         </div>

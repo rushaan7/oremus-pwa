@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ProvenanceMapSchema } from "@/lib/provenance/schema";
 
 export const BilingualTextSchema = z.object({
   en: z.string().min(1),
@@ -48,6 +49,7 @@ export const CorePrayersPackSchema = z.object({
   packId: z.literal("core-prayers"),
   version: z.number().int().positive(),
   sourceLicense: z.string().min(1),
+  provenance: ProvenanceMapSchema.optional(),
   prayers: z.record(z.string(), StarterPrayerSchema),
   litanies: z.record(z.string(), StarterLitanySchema),
 });

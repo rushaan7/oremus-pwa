@@ -230,6 +230,48 @@ const majorSpecialEn = parseSections(read("English", "Psalterium/Special/Major S
 const majorSpecialLa = parseSections(read("Latin", "Psalterium/Special/Major Special.txt"));
 const minorSpecialEn = parseSections(read("English", "Psalterium/Special/Minor Special.txt"));
 const minorSpecialLa = parseSections(read("Latin", "Psalterium/Special/Minor Special.txt"));
+const nat1En = parseSections(read("English", "Sancti/12-25.txt"));
+const nat1La = parseSections(read("Latin", "Sancti/12-25.txt"));
+const pent01En = parseSections(read("English", "Tempora/Pent01-0.txt"));
+const pent01La = parseSections(read("Latin", "Tempora/Pent01-0.txt"));
+
+// Divinum Officium's English Minor Special omits the Latin [Hymnus Completorium Quad]
+// section, so keep the traditional English rendering aligned stanza-for-stanza with it.
+const COMPLINE_LENT_EN = cleanLines(`O Christ, who art the Light and Day,
+thou drivest darksome night away!
+we know thee as the Light of light
+illuminating mortal sight.
+
+All holy Lord, we pray to thee,
+keep us tonight from danger free;
+grant us, dear Lord, in thee to rest,
+so be our sleep in quiet blessed.
+
+Let not the tempter round us creep,
+With thoughts of evil while we sleep.
+Nor with his wiles the flesh allure,
+And make us in thy sight impure.
+
+And while the eyes soft slumber take,
+still be the heart to thee awake,
+be thy right hand upheld above
+thy servants resting in thy love.
+
+Yea, our Defender, be thou nigh,
+to bid the powers of darkness fly;
+keep us from sin, and guide for good
+thy servants purchased by thy blood.
+
+Remember us, dear Lord, we pray,
+while in this mortal flesh we stay:
+'tis thou who dost the soul defend
+be present with us to the end.
+
+Almighty Father, hear our cry,
+Through Jesus Christ, our Lord most High,
+Who, with the Holy Ghost and thee,
+Doth live and reign eternally.
+Amen.`);
 
 const hymns: OfficePack["hymns"] = {};
 const capitula: OfficePack["capitula"] = {};
@@ -249,8 +291,13 @@ function addBilingual(
 
 for (let day = 0; day <= 6; day++) {
   addBilingual(hymns, `lauds-day${day}`, majorSpecialEn, majorSpecialLa, `Hymnus Day${day} Laudes`);
-  addBilingual(hymns, `vespers-day${day}`, majorSpecialEn, majorSpecialLa, `Hymnus Day${day} Vespera`);
+  if (day !== 6) {
+    addBilingual(hymns, `vespers-day${day}`, majorSpecialEn, majorSpecialLa, `Hymnus Day${day} Vespera`);
+  }
 }
+// The Latin Major Special points Day6 Vespers to Tempora/Pent01-0, and the
+// English file has no separate Day6 Vespers section.
+addBilingual(hymns, "vespers-day6", pent01En, pent01La, "Hymnus Vespera");
 for (const [season, prefix] of [["advent", "Adv"], ["lent", "Quad"], ["easter", "Pasch"]] as const) {
   addBilingual(hymns, `lauds-${season}`, majorSpecialEn, majorSpecialLa, `Hymnus ${prefix} Laudes`);
   addBilingual(hymns, `vespers-${season}`, majorSpecialEn, majorSpecialLa, `Hymnus ${prefix} Vespera`);
@@ -260,11 +307,23 @@ for (const [season, prefix] of [["advent", "Adv"], ["lent", "Quad"], ["easter", 
   addBilingual(versicles, `lauds-${season}`, majorSpecialEn, majorSpecialLa, `${prefix} Versum 2_`);
   addBilingual(versicles, `vespers-${season}`, majorSpecialEn, majorSpecialLa, `${prefix} Versum 3`);
 }
+addBilingual(hymns, "lauds-christmas", nat1En, nat1La, "Hymnus Laudes");
+addBilingual(hymns, "vespers-christmas", nat1En, nat1La, "Hymnus Vespera");
 addBilingual(hymns, "terce", minorSpecialEn, minorSpecialLa, "Hymnus Tertia");
 addBilingual(hymns, "sext", minorSpecialEn, minorSpecialLa, "Hymnus Sexta");
 addBilingual(hymns, "none", minorSpecialEn, minorSpecialLa, "Hymnus Nona");
 addBilingual(hymns, "compline", minorSpecialEn, minorSpecialLa, "Hymnus Completorium");
 addBilingual(hymns, "compline-lent", minorSpecialEn, minorSpecialLa, "Hymnus Completorium Quad");
+const complineLent = hymns["compline-lent"];
+if (complineLent) {
+  if (!complineLent.en.length) complineLent.en = [...COMPLINE_LENT_EN];
+} else {
+  hymns["compline-lent"] = {
+    en: [...COMPLINE_LENT_EN],
+    la: cleanLines(minorSpecialLa.get("Hymnus Completorium Quad") ?? ""),
+  };
+}
+addBilingual(hymns, "matins", pent01En, pent01La, "Hymnus Matutinum");
 
 addBilingual(capitula, "lauds-sunday", majorSpecialEn, majorSpecialLa, "Dominica Laudes");
 addBilingual(capitula, "lauds-feria", majorSpecialEn, majorSpecialLa, "Feria Laudes");
@@ -344,10 +403,11 @@ for (const file of readdirSync(communeDir).sort()) {
 }
 
 // ----------------------------------------------------------------- collects
+// Seasonal example collects (not daily proper collects) for the eight bundled keys.
 const collects: OfficePack["collects"] = {};
 for (const [key, file] of [
   ["advent-1", "Adv1-0"], ["advent-2", "Adv2-0"], ["advent-3", "Adv3-0"], ["advent-4", "Adv4-0"],
-  ["christmas", "Nat1-0"], ["lent", "Quad1-0"], ["easter", "Pasc1-0"],
+  ["christmas", "Nat1-0"], ["lent", "Quad1-0"], ["easter", "Pasc1-0"], ["ordinary", "Pent04-0"],
 ] as const) {
   const enSec = parseSections(read("English", `Tempora/${file}.txt`));
   const laSec = parseSections(read("Latin", `Tempora/${file}.txt`));

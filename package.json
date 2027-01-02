@@ -19,6 +19,7 @@
     "test:e2e:webkit": "playwright test --project=webkit-smoke --reporter=list",
     "prebuild": "tsx scripts/generate-icons.ts",
     "audit:scripture": "tsx scripts/audit-scripture.ts",
+    "validate": "tsx scripts/validate-packs.ts",
     "bundle:check": "node scripts/bundle-check.mjs",
     "tts:build": "tsx scripts/tts/build-units.ts && python3 scripts/tts/synthesize.py --dry-run"
   },

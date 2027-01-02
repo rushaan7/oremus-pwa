@@ -10,7 +10,7 @@ export function DataPrivacySection() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="space-y-4">
+    <div id="data-privacy" className="scroll-mt-24 space-y-4">
       <PaperCard padding="lg" className="space-y-3">
         <h2 className="font-serif text-2xl font-normal text-ink">Backup &amp; Restore</h2>
         <p className="text-sm text-muted">

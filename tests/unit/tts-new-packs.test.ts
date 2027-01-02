@@ -143,9 +143,20 @@ describe("unique cached bytes readout", () => {
     vi.stubGlobal("navigator", { storage: { persist: async () => true } });
     for (const packId of ["rosary-core-en", "rosary-core-la", "rosary-extras-en", "prayers-essential-en"])
       await downloadPack(packId, merged);
-    expect(await uniqueCachedClipBytes(merged)).toEqual({ clips: 192, bytes: 7402608 });
+    const expected = (packIds: readonly string[]) => {
+      const files = new Map<string, number>();
+      for (const packId of packIds)
+        for (const clip of Object.values(merged.packs[packId]!.clips))
+          files.set(clip.file, clip.bytes ?? clip.byteLength ?? 0);
+      return { clips: files.size, bytes: [...files.values()].reduce((sum, bytes) => sum + bytes, 0) };
+    };
+    expect(await uniqueCachedClipBytes(merged)).toEqual(
+      expected(["rosary-core-en", "rosary-core-la", "rosary-extras-en", "prayers-essential-en"]),
+    );
     await removePack("prayers-essential-en", merged);
-    expect(await uniqueCachedClipBytes(merged)).toEqual({ clips: 160, bytes: 5074272 });
+    expect(await uniqueCachedClipBytes(merged)).toEqual(
+      expected(["rosary-core-en", "rosary-core-la", "rosary-extras-en"]),
+    );
   });
 });
 

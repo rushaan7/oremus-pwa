@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { BilingualLinesSchema } from "@/lib/liturgy/office-schema";
+import { ProvenanceMapSchema } from "@/lib/provenance/schema";
 
 export const TreasurySectionSchema = z.object({
   titleEn: z.string(),
@@ -47,6 +48,7 @@ export const TreasuryPackSchema = z.object({
   packId: z.string(),
   version: z.number().int().positive(),
   sourceLicense: z.string(),
+  provenance: ProvenanceMapSchema.optional(),
   items: z.array(TreasuryItemSchema),
   readingsIndex: z.array(ReadingIndexEntrySchema),
 });
@@ -55,3 +57,13 @@ export type TreasurySection = z.infer<typeof TreasurySectionSchema>;
 export type TreasuryItem = z.infer<typeof TreasuryItemSchema>;
 export type TreasuryPack = z.infer<typeof TreasuryPackSchema>;
 export type ReadingIndexEntry = z.infer<typeof ReadingIndexEntrySchema>;
+
+export const CATEGORY_LABELS: Record<TreasuryItem["category"], string> = {
+  essential: "Essential & Daily",
+  litany: "Litanies",
+  eucharistic: "Eucharistic Devotions",
+  confession: "Confession",
+  stations: "Stations of the Cross",
+  rite: "Blessings & Rites",
+  missal: "Missal Companion",
+};

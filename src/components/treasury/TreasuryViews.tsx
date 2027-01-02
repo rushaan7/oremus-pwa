@@ -4,7 +4,12 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Check, Eraser, Pin, PinOff, Volume2 } from "lucide-react";
 import { loadTreasury } from "@/lib/treasury/load";
-import type { TreasuryItem, TreasuryPack, TreasurySection } from "@/lib/treasury/schema";
+import {
+  CATEGORY_LABELS,
+  type TreasuryItem,
+  type TreasuryPack,
+  type TreasurySection,
+} from "@/lib/treasury/schema";
 import { getLiturgicalDay } from "@/lib/liturgy/calendar";
 import { HapticTrigger } from "@/components/ui/HapticTrigger";
 import { PaperCard } from "@/components/ui/PaperCard";
@@ -12,6 +17,7 @@ import { RubricText } from "@/components/ui/RubricText";
 import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
 import { resolveSectionLines, type RiteGender } from "@/lib/treasury/gender";
 import { BilingualBlock } from "./BilingualBlock";
+import { PrayerProvenance } from "@/components/provenance/PrayerProvenance";
 import CueListenBar, {
   type CueAudioController,
 } from "@/components/tts/CueListenBar";
@@ -50,17 +56,28 @@ const CORE_PRAYER_SLUGS = new Set([
 
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";
 import { hebrewToVulgate } from "@/lib/bible/psalm-bridge";
-import { getMissalReadingKey, resolveMissalProper, type MissalProper } from "@/lib/treasury/readings";
+import {
+  type MissalIndex,
+  type MissalProperCitations,
+  type MissalProperTexts,
+  type ResolvedMissalReading,
+} from "@/lib/treasury/missal-index";
 import { cn } from "@/lib/utils/cn";
 
-export function readingHref(ref: string): string {
+export function readingHref(
+  ref: string,
+  psalmNumbering: "hebrew" | "vulgate" = "hebrew",
+): string {
   const psalm = ref.match(/^Psalm\s+(\d+)(?::.*)?$/);
-  // Lectionary psalms use Hebrew numbering; DRC uses Vulgate numbering.
+  // Lectionary psalms use Hebrew numbering unless the index says Vulgate.
   if (psalm) {
+    const number = Number(psalm[1]);
     return bibleHref(
       "DRC",
       "PSA",
-      hebrewToVulgate(Number(psalm[1]))[0] ?? Number(psalm[1]),
+      psalmNumbering === "vulgate"
+        ? number
+        : (hebrewToVulgate(number)[0] ?? number),
     );
   }
   const first = ref.split(";")[0] ?? ref;
@@ -80,15 +97,7 @@ export function isBundledScriptureRef(ref: string): boolean {
   return parsed ? OFFLINE_BIBLE_BOOKS.has(parsed.bookId) : false;
 }
 
-export const CATEGORY_LABELS: Record<TreasuryItem["category"], string> = {
-  essential: "Essential & Daily",
-  litany: "Litanies",
-  eucharistic: "Eucharistic Devotions",
-  confession: "Confession",
-  stations: "Stations of the Cross",
-  rite: "Blessings & Rites",
-  missal: "Missal Companion",
-};
+export { CATEGORY_LABELS };
 
 function useTreasury() {
   const [pack, setPack] = useState<TreasuryPack | null>(null);
@@ -377,6 +386,14 @@ export function TreasuryDetail({ slug }: { slug: string }) {
   const controllerRef = useRef<CueAudioController | null>(null);
   const pack = useTreasury();
   const item = pack?.items.find((i) => i.slug === slug);
+  const provenance = item ? pack?.provenance?.[item.slug] : undefined;
+  const showProvenance = Boolean(
+    item &&
+      (CORE_PRAYER_SLUGS.has(item.slug) ||
+        item.category === "essential" ||
+        item.category === "eucharistic" ||
+        provenance),
+  );
   const audioPack = item
     ? TREASURY_AUDIO_PACKS[item.slug] ?? TREASURY_AUDIO_PACKS[item.category]
     : undefined;
@@ -485,6 +502,9 @@ export function TreasuryDetail({ slug }: { slug: string }) {
                 {item.sections.length} sections
               </span>
             </div>
+          ) : null}
+          {item && showProvenance ? (
+            <PrayerProvenance entry={provenance} className="pt-3" />
           ) : null}
         </div>
       </header>
@@ -822,39 +842,51 @@ export function Examination() {
 }
 
 export function MissalView() {
-  const pack = useTreasury();
   const [todayLabel, setTodayLabel] = useState<string | null>(null);
-  const [isSunday, setIsSunday] = useState(true);
-  const [readingKey, setReadingKey] = useState<string>("advent-4-sunday");
-  const [proper, setProper] = useState<MissalProper | null>(null);
+  const [missalIndex, setMissalIndex] = useState<MissalIndex | null>(null);
+  const [resolved, setResolved] = useState<ResolvedMissalReading | null>(null);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
-    getLiturgicalDay(new Date())
-      .then((day) => {
-        if (!day) return;
-        setTodayLabel(`${day.nameEn} · ${day.seasonNameEn}`);
-        const now = new Date();
-        setIsSunday(now.getDay() === 0);
-        const resolved = resolveMissalProper(day);
-        setProper(resolved);
-        setReadingKey(resolved.key);
-        if (!resolved.bundled) {
-          setReadingKey(getMissalReadingKey(now, day.season, day.weekOfSeason));
-        }
+    let active = true;
+    Promise.all([getLiturgicalDay(new Date()), import("@/lib/treasury/missal-index")])
+      .then(async ([day, missal]) => {
+        const index = await missal.loadMissalIndex();
+        if (!active) return;
+        if (day) setTodayLabel(`${day.nameEn} · ${day.seasonNameEn}`);
+        setMissalIndex(index);
+        if (day && index) setResolved(missal.resolveMissalEntry(day, index));
+        setLoaded(true);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setLoaded(true);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
-  const reading = pack?.readingsIndex.find((r) => r.key === readingKey);
-  const usableReading = reading
-    ? [reading.firstReading, reading.psalm, reading.secondReading, reading.gospel].some(
-        (value) => value && !/^Not bundled/i.test(value),
-      )
-    : false;
+  const reading = resolved;
+  const properRows: {
+    field: keyof MissalProperTexts;
+    label: string;
+    citationKey?: keyof MissalProperCitations;
+  }[] = [
+    { field: "introit", label: "Introit", citationKey: "introit" },
+    { field: "collect", label: "Collect" },
+    { field: "epistle", label: "Epistle / Lesson", citationKey: "epistle" },
+    { field: "gradual", label: "Gradual / Psalm", citationKey: "gradual" },
+    { field: "gospel", label: "Gospel", citationKey: "gospel" },
+    { field: "offertory", label: "Offertory", citationKey: "offertory" },
+    { field: "secret", label: "Secret" },
+    { field: "preface", label: "Preface", citationKey: "preface" },
+    { field: "communion", label: "Communion", citationKey: "communion" },
+    { field: "postcommunion", label: "Postcommunion" },
+  ];
   return (
     <div className="space-y-6">
       <header className="folio-hero relative px-5 pb-7 pt-7 sm:px-8">
         <div className="space-y-1.5">
           <p className="eyebrow text-muted">
-            Missal Companion · Traditional texts
+            Missal Companion · 1962 Roman Missal
           </p>
           <h1 className="display-title font-serif text-[clamp(2.2rem,9.5vw,3rem)] font-medium text-ink">
             Order of Mass &amp; Readings
@@ -870,71 +902,71 @@ export function MissalView() {
           Daily Mass Readings
         </h2>
         <p className="text-sm leading-relaxed text-muted">
-          {todayLabel ?? "Today"} — {proper?.labelEn ?? "lectionary reference index"}.
-          Texts resolve against your chosen public-domain Bible translation in the Bible
-          reader. Passages in Matthew, Mark, Luke, John and Psalms are bundled offline;
-          other books are catalog references.
-          {!isSunday &&
-          (readingKey.endsWith("-sunday") || readingKey === "not-indexed")
-            ? readingKey === "not-indexed"
-              ? " Today's reading references are not indexed yet; use your Missal or lectionary."
-              : ` ${reading?.labelEn ?? "Sunday"} readings shown — the weekday table for today is not yet indexed.`
-            : ""}
+          {todayLabel ?? "Today"} — {reading?.dayTitleEn ?? reading?.titleEn ?? "traditional 1962 Missal propers"}.
+          Complete 1962 Mass propers from the bundled daily table. Citations
+          use the Vulgate psalm numbering of the 1962 Missale Romanum.
+          Matthew, Mark, Luke, John and Psalms link to the bundled
+          Douay-Rheims text; other books are reference-only.
         </p>
-        {proper && !proper.bundled ? (
+        {reading?.weekdayFallback ? (
           <p className="text-xs leading-relaxed text-muted" role="status">
-            {proper.note}
+            Fallback proper: no complete proper for this day is present in the
+            source, so the Sunday or seasonal proper is shown.
           </p>
         ) : null}
-        <label className="flex min-h-[44px] flex-wrap items-center gap-2 text-sm text-ink">
-          <span className="text-muted">Index entry</span>
-          <select
-            value={readingKey}
-            onChange={(e) => setReadingKey(e.target.value)}
-            className="min-h-[44px] rounded-full border border-hairline bg-page px-4 text-sm text-ink"
-          >
-            {(pack?.readingsIndex ?? []).map((r) => (
-              <option key={r.key} value={r.key}>
-                {r.labelEn}
-              </option>
-            ))}
-          </select>
-        </label>
-        {usableReading && reading ? (
-          <dl className="grid gap-2 text-sm sm:grid-cols-2">
-            {[
-              ["First Reading", reading.firstReading],
-              ["Responsorial Psalm", reading.psalm],
-              ...(reading.secondReading
-                ? [["Second Reading", reading.secondReading] as const]
-                : []),
-              ["Gospel", reading.gospel],
-            ]
-              .filter(([, value]) => value && !/^Not bundled/i.test(value))
-              .map(([k, v]) => (
-                <div key={k} className="border-b border-hairline pb-2">
-                  <dt className="eyebrow text-muted">{k}</dt>
-                  <dd className="mt-0.5">
-                    <Link
-                      href={readingHref(v ?? "")}
-                      className="editorial-link font-medium text-ink hover:text-rubric"
-                    >
-                      {v}
-                    </Link>
-                    <span className="ml-2 text-[10px] uppercase tracking-[0.12em] text-faint">
-                      {isBundledScriptureRef(v ?? "") ? "Bundled offline" : "Reference"}
-                    </span>
+        {reading ? (
+          <dl className="space-y-3">
+            {properRows.map(({ field, label, citationKey }) => {
+              const text = reading[field];
+              const citation = citationKey ? reading.citations[citationKey] : "";
+              const isScriptureOrAntiphon =
+                Boolean(citationKey) && citationKey !== "preface" && Boolean(citation);
+              return (
+                <div key={field} className="border-b border-hairline pb-3 last:border-0 last:pb-0">
+                  <dt className="eyebrow text-muted">{label}</dt>
+                  {citation ? (
+                    isScriptureOrAntiphon ? (
+                      <dd className="mt-1 flex flex-wrap items-baseline gap-2">
+                        <Link
+                          href={readingHref(citation, "vulgate")}
+                          className="editorial-link font-medium text-ink hover:text-rubric"
+                        >
+                          {citation}
+                        </Link>
+                        <span className="text-[10px] uppercase tracking-[0.12em] text-faint">
+                          {isBundledScriptureRef(citation) ? "Bundled offline" : "Reference"}
+                        </span>
+                      </dd>
+                    ) : (
+                      <dd className="mt-1 text-xs font-medium uppercase tracking-[0.08em] text-muted">
+                        {citation}
+                      </dd>
+                    )
+                  ) : null}
+                  <dd className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink">
+                    {text || "Proper text unavailable for this day."}
                   </dd>
                 </div>
-              ))}
+              );
+            })}
           </dl>
         ) : (
           <p className="text-sm text-muted" role="status">
-            {pack
-              ? `References for ${proper?.labelEn ?? "this day"} are not bundled in this offline edition. ${proper?.note ?? ""}`
-              : "Loading readings index…"}
+            {loaded
+              ? missalIndex
+                ? `No 1962 Missal proper is bundled for ${todayLabel ?? "this date"}. The daily table covers ${missalIndex.range?.start ?? "2026-01-01"} through ${missalIndex.range?.end ?? "2032-12-31"}.`
+                : "The 1962 daily lectionary table could not be loaded. Check your connection and try again."
+              : "Loading the 1962 daily lectionary and propers…"}
           </p>
         )}
+        {missalIndex ? (
+          <p className="text-[11px] leading-relaxed text-faint">
+            Source: {missalIndex.edition}. Daily table{" "}
+            {missalIndex.range?.start ?? "2026-01-01"}–{missalIndex.range?.end ?? "2032-12-31"} extracted with the reproducible{" "}
+            <code>scripts/extract-missal-index.mjs</code> script. English Missal
+            translation provenance is documented in <code>docs/LEGAL.md</code>.
+          </p>
+        ) : null}
       </PaperCard>
 
       <TreasuryDetail slug="order-of-mass" />
