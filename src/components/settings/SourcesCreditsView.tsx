@@ -396,7 +396,7 @@ export function SourcesCreditsView({
   groups?: readonly CreditGroup[] | null;
   appVersion?: string;
 }) {
-  const safeGroups = Array.isArray(groups) ? groups : [];
+  const safeGroups: readonly CreditGroup[] = groups ?? [];
 
   return (
     <div className="space-y-8" data-testid="sources-credits-view">
@@ -420,7 +420,7 @@ export function SourcesCreditsView({
             Sources &amp; Credits
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-muted">
-             Every bundled corpus and third-party component, with its recorded
+            Every bundled corpus and third-party component, with its recorded
              source, license or permission status, provenance caveats and
              last-updated note. Provenance statuses record scoped source checks
              only — not ecclesiastical approval or rights clearance.
