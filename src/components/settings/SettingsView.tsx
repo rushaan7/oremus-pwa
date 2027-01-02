@@ -634,6 +634,13 @@ export function SettingsView() {
           <p className="text-xs leading-relaxed text-muted">
             {APP_CONFIG.attribution.privacyNote}
           </p>
+          <Link
+            href="/settings/sources"
+            className="editorial-link inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-liturgical"
+          >
+            <span>Sources &amp; Credits</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </PaperCard>
       </div>
     </div>
