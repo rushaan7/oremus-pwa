@@ -28,13 +28,14 @@ in this pass.
   `docs/OFFICE_PSALTER_AUDIT.md`). The Divinum Officium attribution and
   Clementine Vulgate Latin remain; the 8 collects are seasonal examples, not
   daily Propers.
-- Core and Eucharistic prayer exact bilingual public-domain editions remain
-  partly unverified. Divinum Officium's MIT repository license does not itself
-  establish rights in the third-party English Psalter, Missal or hymn translations
-  it credits by permission, and DO says it has no documentation for the Sancta
-  Missa English sources. See the per-prayer table below, `docs/LEGAL.md` §7, and
-  `docs/AUDIT_WAVE3.md`. Do not claim complete verbatim certification or rights
-  clearance.
+- Core and Eucharistic prayer sources and editions are now recorded per item in
+  `core-prayers.json` and `treasury-pack.json`; the v2.4 provenance pass corrected
+  or replaced uncertain wording and regenerated the affected TTS clips/manifests.
+  Divinum Officium's MIT repository license still does not itself establish rights
+  in the third-party English Psalter, Missal or hymn translations it credits by
+  permission, and DO says it has no documentation for the Sancta Missa English
+  sources. See the per-prayer table in `docs/LEGAL.md` §7 and `docs/AUDIT_WAVE3.md`.
+  No external rights clearance has been obtained.
 - `RouteAudioGuard` now also clears on `pageshow` (bfcache restore), and
   non-persistent `ListenBar` sessions call `onDismiss` on unmount. Outside-tap
   collapse waits for a completed pointerup within 10 px so touch scrolling
@@ -71,65 +72,39 @@ Consequence: MIT covers the DO repository; it does not establish public-domain
 rights for its permission-based English translations. The bundled Office Psalms
 1–150 are separately aligned to the DRC starter Bible (R02), but DO canticles,
 commons, hymns, collects and the Order of Mass English retain these caveats.
-`treasury-pack.json`'s pack-level `MIT (DivinumOfficium data)` label is not
-per-item clearance: Core/Eucharistic items come from `core-prayers.json` and the
-supplied `scripts/data/traditional-treasury.json` without per-item source/edition
-metadata. Full paths, quotes and unresolved rights questions are in
+`treasury-pack.json`'s pack-level label alone is not per-item clearance; in the
+v2.4 provenance pass both `core-prayers.json` and `treasury-pack.json` gained
+per-item `provenance` maps (status, rights, work/edition/year/URL/licence),
+validated by `ProvenanceMapSchema`. Full paths and scoped statuses are in
 `docs/LEGAL.md` §7.
 
-| Prayer | Status | Key limit |
-|---|---|---|
-| Sign of the Cross | NOT EDITION-VERIFIED | Traditional formula; no exact edition witness compared. |
-| Apostles' Creed | NOT EDITION-VERIFIED | Traditional form differs in minor wording/punctuation from DO `Prayers.txt`. |
-| Our Father | NOT EDITION-VERIFIED | Traditional form; no exact edition witness compared. |
-| Hail Mary | NOT EDITION-VERIFIED | Traditional form; DO uses "amongst women" and different punctuation. |
-| Glory Be | NOT EDITION-VERIFIED | Traditional doxology; no exact edition witness compared. |
-| O My Jesus (Fatima) | UNVERIFIED | 1917 devotional; no authenticated bilingual edition; rights unresolved. |
-| Hail, Holy Queen | NOT EDITION-VERIFIED | Traditional Salve Regina differs from DO `Ordo.txt` wording/punctuation. |
-| Concluding Rosary Collect | UNVERIFIED | Wave 3: corresponds with "upon/both/eundem" variants; no exact edition fixed. |
-| Sub Tuum Praesidium | NOT EDITION-VERIFIED | Ancient prayer; traditional form; no exact edition witness compared. |
-| Prayer to St Michael | NOT EDITION-VERIFIED | Pack wording differs from DO `Ordo.txt` ("Holy Michael ... day of battle"). |
-| Eternal Father | UNVERIFIED | 1930s Divine Mercy chaplet; no authenticated bilingual edition; rights unresolved. |
-| For the Sake of His Sorrowful Passion | UNVERIFIED | Same Divine Mercy chaplet; no authenticated bilingual edition. |
-| Holy God (Trisagion) | UNVERIFIED | Same Divine Mercy chaplet addendum; no authenticated bilingual edition. |
-| Concluding Prayer | UNVERIFIED | Same Divine Mercy chaplet; Latin `manasti` retained; rights unresolved. |
-| Act of Contrition | NOT EDITION-VERIFIED | Traditional form only after R03; exact edition/witness not re-verified. |
-| Seven Sorrows Versicle | UNVERIFIED | Traditional versicle; no exact witness; reflections are editorial. |
-| Seven Sorrows Collect | UNVERIFIED | Traditional Latin collect; English witness not established. |
-| Angelus | NOT EDITION-VERIFIED | Traditional form; no exact edition witness compared. |
-| Regina Caeli | NOT EDITION-VERIFIED | Traditional form; no exact edition witness compared. |
-| Morning Offering | UNVERIFIED | Wave 3: EWTN differs in final intentions; exact bilingual edition unresolved. |
-| Act of Faith | UNVERIFIED | Wave 3: differs from Compendium Appendix A. |
-| Act of Hope | UNVERIFIED | Wave 3: differs from Compendium Appendix A. |
-| Act of Charity | UNVERIFIED | Wave 3: differs from Compendium Appendix A. |
-| Guardian Angel | PARTIAL | Wave 3: English matches Compendium Appendix A; Latin adds `hodie`. |
-| Grace Before Meals | UNVERIFIED | Wave 3: only search excerpt reached; exact bilingual form unresolved. |
-| Grace After Meals | UNVERIFIED | Wave 3: only search excerpt reached; exact bilingual form unresolved. |
-| Veni Creator Spiritus | UNVERIFIED | Traditional hymn; DO credits English hymn adaptation by permission; exact edition unresolved. |
-| Veni Sancte Spiritus | UNVERIFIED | Wave 2 restored `Consolator optime`; DO hymn permission credit; exact edition unresolved. |
-| Nicene Creed | PARTIAL | R01 replaced ICEL 2011 with older traditional form; exact source edition/rights not documented. |
-| Litany of Loreto | PARTIAL | Invocation list incl. 2020 additions matches Vatican ordering; underlying devotion traditional; English wording/rights not verified. |
-| O Salutaris Hostia | UNVERIFIED | Wave 3: only secondary full texts reached; no exact bilingual edition. |
-| Tantum Ergo | UNVERIFIED | Wave 3: only secondary full texts reached; no exact bilingual edition. |
-| Divine Praises | PARTIAL | Wave 3: CTS supports English with minor Joseph variant; Latin not verified. |
-| Anima Christi | PARTIAL | Wave 3: Latin VERIFIED in Compendium Appendix A; English differs. |
-| Adoro Te Devote | UNVERIFIED | Wave 3: secondary text only; English loose/poetic ("never to waste"). |
-| Ave Verum Corpus | UNVERIFIED | Wave 3: secondary text only; shorter ending not necessarily corrupt. |
-| Act of Spiritual Communion | UNVERIFIED | Wave 3: secondary text only; attribution to St Alphonsus not edition clearance. |
+Core and Eucharistic in-scope sources are now recorded per item:
+
+- Verified English texts cite public-domain witnesses: Key of Heaven (1901),
+  The Daily Prayer-Book (1882), Blessed be God (1925), The Catholic's Pocket
+  Prayer-Book (1899), My Prayer-Book (Lasance, 1908), A Manual of Prayers (1889)
+  and 19th-century hymn translations (Wackerbarth 1842, Neale 1867); Latin uses
+  ancient/traditional formulas or DO MIT data with DO's credit-page provenance.
+- The English Nicene Creed is reproduced from DO `missa/English/Ordo/Ordo.txt`
+  under the MIT repository licence and DO's documented Missal-English permission;
+  it matches the Order of Mass Creed.
+- Unattributed modern renderings of Fatima and the Divine Mercy chaplet, plus the
+  Latin of the Morning Offering and Spiritual Communion, were replaced with fresh
+  project-owned English/Latin translations (MIT); affected TTS clips and manifests
+  were regenerated and superseded clips removed. Unchanged entries remain
+  byte-stable.
 
 Statuses are scoped comparisons only, not ecclesiastical approval or rights
-clearance. Remaining rights questions: permission scope for DO English
-Psalter/Missal/hymn translations; adequacy of DO's good-faith public-domain
-statement; exact editions/rights for Divine Mercy, Fatima, Morning Offering, Acts,
-meal graces, Rosary Collect, Seven Sorrows, Loreto English/2020 additions, and the
-Eucharistic hymns/Spiritual Communion. Pack-level labels and the `order-of-mass`
-description remain to be reconciled with these caveats in a future data pass.
+clearance. Remaining rights questions outside this scope are the permission scope
+for DO English Psalter/Missal/hymn translations (Office and Order of Mass English)
+and the adequacy of DO's good-faith public-domain statement, as recorded in
+`docs/LEGAL.md` §7.
 
 ## Release status
 
 `main` is still at `47808a3`; PR #51 (`7e61739`) remains open. This work is
 stacked on that branch and has not been merged or tagged. Full pre-release
-completion still requires an approved Office commons mapping, the daily
-lectionary data import, and verified public-domain editions for the listed
-core/Eucharistic prayers; none of the Core/Eucharistic prayers is certified
-verbatim or rights-cleared by this audit.
+completion still requires an approved Office commons mapping and the daily
+lectionary data import; the Core/Eucharistic provenance pass above resolves the
+scoped textual and edition questions, but no external legal clearance has been
+obtained.

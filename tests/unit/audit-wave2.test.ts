@@ -37,13 +37,13 @@ const speakable = (parts: Lines[]) =>
   parts.flatMap((part) => [...part.en, ...part.la]);
 
 describe("Wave 2 — Fatima Prayer", () => {
-  it("uses conduc in caelum in every Latin occurrence", () => {
+  it("uses the provenance-pass Latin text in every occurrence", () => {
     const fatima = core.prayers["fatima-prayer"]!.lines[0]!;
-    expect(fatima.la).toContain("conduc in caelum");
-    expect(fatima.laAccented).toContain("cóndúc in cælum");
+    expect(fatima.la).toContain("ad caelum duc");
+    expect(fatima.laAccented).toContain("ad cælum duc");
     expect(fatima.la).not.toContain("perduc");
     const treasuryFatima = JSON.stringify(item("fatima-prayer"));
-    expect(treasuryFatima).toContain("cóndúc in cælum");
+    expect(treasuryFatima).toContain("ad cælum duc");
     expect(treasuryFatima).not.toContain("pérdúc");
   });
 });
@@ -56,10 +56,10 @@ describe("Wave 2 — Nicene Creed and Veni Sancte Spiritus", () => {
     expect(creed.join(" ")).not.toContain("born of the Father before all ages");
   });
 
-  it("restores Consolator optime in both languages", () => {
+  it("restores Consolator optime and uses the 1842 English translation", () => {
     const veni = section("veni-sancte-spiritus", "Veni Sancte Spiritus").lines;
     expect(veni.la.join(" ")).toContain("Consolator optime");
-    expect(veni.en.join(" ")).toContain("O best Consoler");
+    expect(veni.en.join(" ")).toContain("Sweet Consoler");
   });
 });
 
@@ -264,9 +264,9 @@ describe("Wave 2 — Table Blessings, blessings, and confession", () => {
     expect(manifest).not.toContain("Domine Iesu, Fili Dei");
   });
 
-  it("keeps the standard O Sanguis et Aqua closing text and accurate Divine Mercy label", () => {
+  it("keeps the updated O Sanguis et Aqua closing text and accurate Divine Mercy label", () => {
     expect(core.prayers["divine-mercy-closing"]!.lines[0]!.la).toContain(
-      "O Sanguis et Aqua, qui ex Corde Iesu tamquam fons misericordiae pro nobis manasti, in te confido.",
+      "O Sanguis et Aqua, qui ex Corde Iesu tamquam fons misericordiae pro nobis fluxisti, in te confido.",
     );
     const divineMercy = readJson("public/data/starter/divine-mercy.json") as {
       sourceLicense: string;

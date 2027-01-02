@@ -41,7 +41,12 @@ Compared the post-49 production packs before editorial changes. VERIFIED means t
 
 ## Spoken-text follow-ups
 
-All below refer to public/data/treasury/treasury-pack.json. No audio change authorized.
+All below refer to public/data/treasury/treasury-pack.json. The v2.4 provenance
+pass subsequently resolved these items: see `docs/LEGAL.md` §7 and the pack
+`provenance` maps. In particular, Adoro Te English was replaced with J. M.
+Neale's 1867 translation, Ave Verum with Wackerbarth's 1842 translation and Veni
+Sancte Spiritus with Wackerbarth's 1842 translation; affected TTS clips and
+manifests were regenerated and superseded clips removed.
 
 - Review `src/lib/tts/manifest-eucharistic.json` `cue:eucharistic:adoro-te-devote-s0-l4:en:b425a7fff92722f8`: “never to waste” has no direct Latin equivalent. No authoritative English witness found; not a confirmed typo.
 - `src/lib/tts/manifest-confession.json` `cue:confession:confession-guide-s1-l0:la:631c71b00ac9ad43` and `cue:confession:confession-guide-s1-l0:en:3e5b798a197ab0f7` contain (tempus)/(time). Editorial prompts, not an official formula. Future female Dying variants worthwhile for servum tuum, with reviewed grammar and new cues.
