@@ -6,7 +6,7 @@ import { useReducedMotion } from "motion/react";
 import MiniSearch from "minisearch";
 import { Search, X } from "lucide-react";
 import { loadTreasury } from "@/lib/treasury/load";
-import { CATEGORY_LABELS } from "@/components/treasury/TreasuryViews";
+import { CATEGORY_LABELS } from "@/lib/treasury/schema";
 import { getLiturgicalMonth } from "@/lib/liturgy/calendar";
 import { cn } from "@/lib/utils/cn";
 import { bibleHref, parseCitation } from "@/lib/bible/catalog";

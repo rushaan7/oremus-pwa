@@ -85,10 +85,16 @@ describe("Office Psalter DRC alignment", () => {
     const corrections = JSON.parse(
       readFileSync("scripts/data/office-psalter-drc-corrections.json", "utf8"),
     ) as { corrections: { psalm: number; verse: number; to: string }[] };
-    expect(corrections.corrections.length).toBeGreaterThan(40);
+    expect(corrections.corrections).toHaveLength(56);
     expect(corrections.corrections.find((c) => c.psalm === 11 && c.verse === 6)?.to).toContain(
       "I will set him in safety",
     );
+    for (const correction of corrections.corrections) {
+      const psalmText = (drc[String(correction.psalm)] ?? []).join(" ");
+      expect(psalmText, `Psalm ${correction.psalm}:${correction.verse}`).toContain(
+        correction.to,
+      );
+    }
     const report = readFileSync("docs/OFFICE_PSALTER_AUDIT.md", "utf8");
     expect(report).toContain("Unresolved non-DRC segments: 0");
     expect(report).toContain("Psalms compared: 150");

@@ -97,7 +97,7 @@ Core and Eucharistic in-scope sources are now recorded per item:
 - The English Nicene Creed is reproduced from DO `missa/English/Ordo/Ordo.txt`
   under the MIT repository licence and DO's documented Missal-English permission;
   it matches the Order of Mass Creed.
-- Unattributed modern renderings of Fatima and the Divine Mercy chaplet, plus the
+- Unattributed modern renderings of Fatima and the Divine Mercy chaplet, and the
   Latin of the Morning Offering, were replaced with fresh project-owned
   English/Latin translations (MIT); the Act of Spiritual Communion English was
   corrected to the 1882 witness and its Latin is recorded as a project-owned
