@@ -145,11 +145,11 @@ describe("Sources & Credits screen", () => {
 
   it("shows the app version and in-app legal links and stays offline", () => {
     expect(markup).toContain(`Oremus v${pkg.version}`);
-    expect(markup).toContain("/settings#corpus-license-attribution");
-    expect(markup).toContain("/settings#data-privacy");
+    expect(markup).toContain("/settings/legal");
+    expect(markup).toContain("/settings/legal#privacy-storage");
     expect(markup).toContain('aria-label="In-app legal notes"');
-    expect(markup).toContain("Corpus &amp; license attribution");
-    expect(markup).toContain("Data &amp; privacy notes");
+    expect(markup).toContain("Legal &amp; provenance notes");
+    expect(markup).toContain("Privacy &amp; storage notes");
 
     const source = readFileSync(
       "src/components/settings/SourcesCreditsView.tsx",

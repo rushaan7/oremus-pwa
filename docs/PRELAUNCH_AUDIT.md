@@ -15,6 +15,15 @@ they are not higher-bitrate or stereo files. Every added clip's manifest
 `bytes`/`duration_s`/`frames` matched its file exactly. No MP3 was changed
 in this pass.
 
+### v2.4 provenance pass TTS delta
+
+The later provenance pass added 77 new MP3 files and pruned 77 superseded files,
+leaving the physical count unchanged at 2,269. Raw manifest entries, unique
+references and physical MP3s remain 2,311 / 2,269 / 2,269 with 0 missing and 0
+orphaned files. Physical audio moved from 83,943,648 bytes / 80.05 MiB to
+84,080,592 bytes / 80.19 MiB (+136,944 bytes / +0.13 MiB). `/settings/audio`
+displays 80.19 MiB; `/more` and Today display 2,269 verified MP3s.
+
 ## Remaining lead-up work (not completed here)
 
 - Daily Missal references now use the complete traditional 1962 day-by-day
@@ -89,9 +98,11 @@ Core and Eucharistic in-scope sources are now recorded per item:
   under the MIT repository licence and DO's documented Missal-English permission;
   it matches the Order of Mass Creed.
 - Unattributed modern renderings of Fatima and the Divine Mercy chaplet, plus the
-  Latin of the Morning Offering and Spiritual Communion, were replaced with fresh
-  project-owned English/Latin translations (MIT); affected TTS clips and manifests
-  were regenerated and superseded clips removed. Unchanged entries remain
+  Latin of the Morning Offering, were replaced with fresh project-owned
+  English/Latin translations (MIT); the Act of Spiritual Communion English was
+  corrected to the 1882 witness and its Latin is recorded as a project-owned
+  translation. Affected TTS clips and manifests were regenerated and superseded
+  clips removed. Unchanged entries remain
   byte-stable.
 
 Statuses are scoped comparisons only, not ecclesiastical approval or rights

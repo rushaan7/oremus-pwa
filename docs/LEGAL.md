@@ -274,9 +274,11 @@ and sacred-name typography; every wording change is listed in the table.
   traditional texts and witnesses are public domain; DO-derived Latin is MIT with
   DO's credit pages; the English Nicene Creed is reproduced under DO's MIT and
   documented Missal permission; uncertain modern translations (Fatima, the Divine
-  Mercy set, Morning Offering Latin, Spiritual Communion Latin) were replaced with
-  project-owned translations; Adoro Te, Ave Verum and Veni Sancte Spiritus English
-  were replaced with 19th-century public-domain translations.
+  Mercy set and Morning Offering Latin) were replaced with project-owned
+  translations; the Act of Spiritual Communion English was corrected to the 1882
+  witness and its Latin is recorded as a project-owned translation; Adoro Te, Ave
+  Verum and Veni Sancte Spiritus English were replaced with 19th-century
+  public-domain translations.
 - Outside this scope, whether DO's permission-based English Psalter, Missal and
   hymn credits permit redistribution under the repository's MIT licence alone
   remains relevant to Office and Order of Mass English; DO's "to the best of our

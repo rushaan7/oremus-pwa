@@ -507,16 +507,16 @@ export function SourcesCreditsView({
         </p>
         <nav aria-label="In-app legal notes" className="flex flex-wrap gap-x-4 gap-y-1">
           <Link
-            href="/settings#corpus-license-attribution"
+            href="/settings/legal"
             className="editorial-link inline-flex min-h-[44px] items-center text-sm font-medium text-liturgical"
           >
-            Corpus &amp; license attribution
+            Legal &amp; provenance notes
           </Link>
           <Link
-            href="/settings#data-privacy"
+            href="/settings/legal#privacy-storage"
             className="editorial-link inline-flex min-h-[44px] items-center text-sm font-medium text-liturgical"
           >
-            Data &amp; privacy notes
+            Privacy &amp; storage notes
           </Link>
         </nav>
       </footer>

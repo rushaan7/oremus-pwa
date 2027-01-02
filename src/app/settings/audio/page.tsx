@@ -45,7 +45,7 @@ export default function OfflineAudioPage() {
           <span className="rounded-full border border-hairline bg-page/70 px-3 py-1.5">9 packs</span>
           <span className="rounded-full border border-hairline bg-page/70 px-3 py-1.5">18 voices</span>
           <span className="rounded-full border border-hairline bg-page/70 px-3 py-1.5">2,269 MP3s</span>
-          <span className="rounded-full border border-hairline bg-page/70 px-3 py-1.5">80.05 MiB</span>
+          <span className="rounded-full border border-hairline bg-page/70 px-3 py-1.5">80.19 MiB</span>
           <span className="rounded-full border border-liturgical bg-liturgical-soft px-3 py-1.5 font-medium text-ink">Works offline</span>
         </div>
       </header>
