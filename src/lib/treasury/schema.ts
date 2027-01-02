@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { BilingualLinesSchema } from "@/lib/liturgy/office-schema";
+import { ProvenanceMapSchema } from "@/lib/provenance/schema";
 
 export const TreasurySectionSchema = z.object({
   titleEn: z.string(),
@@ -47,6 +48,7 @@ export const TreasuryPackSchema = z.object({
   packId: z.string(),
   version: z.number().int().positive(),
   sourceLicense: z.string(),
+  provenance: ProvenanceMapSchema.optional(),
   items: z.array(TreasuryItemSchema),
   readingsIndex: z.array(ReadingIndexEntrySchema),
 });

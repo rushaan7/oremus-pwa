@@ -157,7 +157,7 @@ export const APP_CONFIG = {
     licenseBadge:
       "Traditional Roman Rite · Douay-Rheims & Clementine Vulgate · mixed provenance",
     complianceNote:
-      "Public-domain and open-source sources with documented provenance notes: the treasury English Nicene Creed follows the traditional public-domain form used in the Order of Mass; remaining review items include Office English Psalter provenance and Divine Mercy (1930s) provenance. No Revised Grail, NABRE, RSV-2CE, NRSV, NIV, ESV, or Nova Vulgata texts are currently bundled; see docs/LEGAL.md.",
+      "Public-domain and open-source sources with documented, per-item provenance notes: Core and Eucharistic prayer sources and editions are recorded in the packs and docs/LEGAL.md §7; the English Nicene Creed follows the Order of Mass under Divinum Officium's documented MIT/permission provenance. Remaining review items include Office English Psalter provenance. No Revised Grail, NABRE, RSV-2CE, NRSV, NIV, ESV, or Nova Vulgata texts are currently bundled; see docs/LEGAL.md.",
     privacyNote:
       "100% local-first. Zero accounts, zero tracking cookies, zero required API keys.",
   },

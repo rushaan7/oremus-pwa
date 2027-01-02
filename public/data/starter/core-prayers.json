@@ -1,7 +1,27 @@
 {
  "packId": "core-prayers",
  "version": 1,
- "sourceLicense": "Varies by item · Traditional Roman devotional forms; English/Latin provenance under audit (see docs/LEGAL.md)",
+ "sourceLicense": "Varies by item · Traditional Roman devotional texts; per-item public-domain editions and project translations recorded in provenance (see docs/LEGAL.md §7)",
+ "provenance": {
+  "sign-of-cross": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"Key of Heaven","edition":"John Murphy, Baltimore, 1901","year":1901,"url":"https://en.wikisource.org/wiki/Key_Of_Heaven/Morning_Prayers","license":"Public domain","note":"Punctuation and capitalization normalized."},{"language":"la","work":"Divinum Officium, Ordo Missae","edition":"web/www/missa/Latin/Ordo/Ordo.txt","url":"https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/missa/Latin/Ordo/Ordo.txt","license":"MIT; Latin texts credited as public domain in DO credits.html"}]},
+  "apostles-creed": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"The Daily Prayer-Book","edition":"1882, Burns and Oates","year":1882,"url":"https://en.wikisource.org/wiki/The_Daily_Prayer-Book/Prayers","license":"Public domain","note":"Punctuation and capitalization normalized."},{"language":"la","work":"Divinum Officium, Ordo Missae Prayers","edition":"web/www/missa/Latin/Ordo/Prayers.txt","url":"https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/missa/Latin/Ordo/Prayers.txt","license":"MIT; Latin texts credited as public domain in DO credits.html"}]},
+  "our-father": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"Key of Heaven","edition":"John Murphy, Baltimore, 1901","year":1901,"url":"https://en.wikisource.org/wiki/Key_Of_Heaven/Morning_Prayers","license":"Public domain","note":"Line breaks and punctuation normalized."},{"language":"la","work":"Divinum Officium, Ordo Missae Prayers","edition":"web/www/missa/Latin/Ordo/Prayers.txt","url":"https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/missa/Latin/Ordo/Prayers.txt","license":"MIT; Latin texts credited as public domain in DO credits.html"}]},
+  "hail-mary": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"The Rosary: Its History and How to Say It (Forrest)","edition":"1926, Chapter VII","year":1926,"url":"https://en.wikisource.org/wiki/The_Rosary_(Forrest)/Chapter_VII","license":"Public domain","note":"Punctuation and capitalization normalized."},{"language":"la","work":"Divinum Officium, Ordo Missae Prayers","edition":"web/www/missa/Latin/Ordo/Prayers.txt","url":"https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/missa/Latin/Ordo/Prayers.txt","license":"MIT; Latin texts credited as public domain in DO credits.html"}]},
+  "glory-be": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"The Daily Prayer-Book","edition":"1882, Burns and Oates","year":1882,"url":"https://en.wikisource.org/wiki/The_Daily_Prayer-Book/Prayers","license":"Public domain","note":"Punctuation and capitalization normalized."},{"language":"la","work":"Divinum Officium, Ordo Missae Prayers","edition":"web/www/missa/Latin/Ordo/Prayers.txt","url":"https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/missa/Latin/Ordo/Prayers.txt","license":"MIT; Latin texts credited as public domain in DO credits.html"}]},
+  "fatima-prayer": {"status":"replaced","rights":"Project copyright (MIT); fresh English/Latin translation of the traditional 1917 formula","sources":[{"language":"en+la","work":"Oremus editorial translation","edition":"v2.4 provenance pass (2026)","year":2026,"license":"MIT (project)","note":"Replaces an unattributed modern translation; based on the 1917 Portuguese decade prayer."}]},
+  "hail-holy-queen": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"Blessed be God (Callan)","edition":"P. J. Kenedy, 1925","year":1925,"url":"https://en.wikisource.org/wiki/Blessed_be_God_(Callan)/Devotions_To_The_Blessed_Virgin","license":"Public domain","note":"Punctuation and capitalization normalized."},{"language":"la","work":"Divinum Officium, Ordo Missae","edition":"web/www/missa/Latin/Ordo/Ordo.txt","url":"https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/missa/Latin/Ordo/Ordo.txt","license":"MIT; Latin texts credited as public domain in DO credits.html","note":"Spelling collated with traditional Roman Breviary form."}]},
+  "rosary-collect": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"Blessed be God (Callan)","edition":"P. J. Kenedy, 1925","year":1925,"url":"https://en.wikisource.org/wiki/Blessed_be_God_(Callan)/Devotions_To_The_Blessed_Virgin","license":"Public domain","note":"Wording corrected to the 1925 witness."},{"language":"la","work":"Divinum Officium, Missale Romanum in festo Ss. Rosarii","edition":"web/www/missa/Latin/Sancti/10-07.txt","url":"https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/missa/Latin/Sancti/10-07.txt","license":"MIT; Latin texts credited as public domain in DO credits.html","note":"sacratissimo corrected from sanctissimo."}]},
+  "sub-tuum-praesidium": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"The Daily Prayer-Book","edition":"1882, Burns and Oates","year":1882,"url":"https://en.wikisource.org/wiki/The_Daily_Prayer-Book/Prayers","license":"Public domain","note":"Punctuation and capitalization normalized."},{"language":"la","work":"Traditional Latin Sub Tuum Praesidium","edition":"Ancient Christian formula (3rd century)","license":"Public domain (ancient text)"}]},
+  "st-michael": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"The Catholic's Pocket Prayer-Book","edition":"Thomas J. Flynn, Boston, 1899","year":1899,"url":"https://en.wikisource.org/wiki/The_Catholic%27s_pocket_prayer-book/Prayers_after_Low-Mass","license":"Public domain","note":"Wording corrected to the 1899 witness."},{"language":"la","work":"Divinum Officium, Ordo Missae","edition":"web/www/missa/Latin/Ordo/Ordo.txt","url":"https://raw.githubusercontent.com/DivinumOfficium/divinum-officium/master/web/www/missa/Latin/Ordo/Ordo.txt","license":"MIT; Latin texts credited as public domain in DO credits.html"}]},
+  "eternal-father": {"status":"replaced","rights":"Project copyright (MIT); fresh English/Latin translation of the traditional 1930s chaplet","sources":[{"language":"en+la","work":"Oremus editorial translation","edition":"v2.4 provenance pass (2026)","year":2026,"license":"MIT (project)","note":"Replaces an unattributed modern English/Latin rendering of the 1930s Divine Mercy chaplet."}]},
+  "sorrowful-passion": {"status":"replaced","rights":"Project copyright (MIT) for the English acclamation; traditional Latin formula public domain","sources":[{"language":"en","work":"Oremus editorial translation","edition":"v2.4 provenance pass (2026)","year":2026,"license":"MIT (project)","note":"English recast from the traditional Latin Pro dolorosa eius Passione."},{"language":"la","work":"Traditional Divine Mercy chaplet acclamation","edition":"1930s Polish/Latin devotional formula","license":"Public domain (short traditional formula)"}]},
+  "holy-god-trisagion": {"status":"replaced","rights":"Project copyright (MIT) for the English rendering; ancient Greek/Latin Trisagion public domain","sources":[{"language":"en","work":"Oremus editorial translation","edition":"v2.4 provenance pass (2026)","year":2026,"license":"MIT (project)","note":"Strong One renders Sanctus Fortis."},{"language":"la","work":"Trisagion / Sanctus Deus","edition":"Ancient liturgical formula","license":"Public domain (ancient text)"}]},
+  "divine-mercy-closing": {"status":"replaced","rights":"Project copyright (MIT); fresh English/Latin translation of the traditional 1930s aspiration","sources":[{"language":"en+la","work":"Oremus editorial translation","edition":"v2.4 provenance pass (2026)","year":2026,"license":"MIT (project)","note":"Replaces an unattributed modern rendering; Latin fluxisti and English wording updated."}]},
+  "act-of-contrition": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"Key of Heaven","edition":"John Murphy, Baltimore, 1901","year":1901,"url":"https://en.wikisource.org/wiki/Key_Of_Heaven/Morning_Prayers","license":"Public domain","note":"Punctuation/capitalization normalized; concluding Amen retained."},{"language":"la","work":"Traditional Latin Actus Contritionis","edition":"Common Roman devotional formula","license":"Public domain (traditional formula)"}]},
+  "seven-sorrows-versicle": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"The Daily Prayer-Book","edition":"1882, Burns and Oates","year":1882,"url":"https://en.wikisource.org/wiki/The_Daily_Prayer-Book/Prayers","license":"Public domain","note":"Matches the Seven Dolours chaplet versicle."},{"language":"la","work":"Traditional Seven Dolours versicle","edition":"Common Roman devotional formula","license":"Public domain (traditional formula)"}]},
+  "seven-sorrows-collect": {"status":"verified","rights":"Public domain","sources":[{"language":"en","work":"Blessed be God (Callan)","edition":"P. J. Kenedy, 1925","year":1925,"url":"https://en.wikisource.org/wiki/Blessed_be_God_(Callan)/Devotions_For_The_Months_Of_The_Year","license":"Public domain","note":"Wording corrected to the 1925 witness."},{"language":"la","work":"Traditional Seven Dolours collect","edition":"Roman Missal / devotional formulary","license":"Public domain (traditional Latin collect)"}]},
+  "litany-of-loreto": {"status":"verified","rights":"Public domain for the traditional invocations; 2020 additions are short official titles","sources":[{"language":"en+la","work":"Litany of the Blessed Virgin Mary (Loreto)","edition":"The Catholic's Pocket Prayer-Book, 1899; The Rosary (Forrest), 1926","year":1926,"url":"https://en.wikisource.org/wiki/The_Catholic%27s_pocket_prayer-book/Evening_Prayers","license":"Public domain","note":"Pre-2020 invocations collated with the 1899/1926 witnesses; capitalization normalized."},{"language":"en+la","work":"2020 additions to the Litany of Loreto","edition":"Pope Francis, Letter to Cardinal Tagle, 20 April 2020 (Vatican Press Office)","year":2020,"license":"Short official titles (no copyrightable expression)","note":"Mater misericordiae, Mater spei and Solacium migrantium added in their official positions; English titles rendered as Mother of mercy, Mother of hope, Comfort of migrants."}]}
+ },
  "prayers": {
  "sign-of-cross": {
  "id": "sign-of-cross",
@@ -120,9 +140,9 @@
  },
  "lines": [
  {
- "en": "O my Jesus, forgive us our sins, save us from the fires of hell, lead all souls to heaven, especially those most in need of Thy mercy.",
- "la": "O mi Iesu, dimitte nobis debita nostra, libera nos ab igne inferni, conduc in caelum omnes animas, praesertim eas quae misericordiae tuae maxime indigent.",
- "laAccented": "O mi Iesu, dimítte nobis débita nostra, líbera nos ab igne inférni, cóndúc in cælum omnes ánimas, præsertim eas quæ misericórdiæ tuæ máxime índigent."
+ "en": "O my Jesus, forgive us our sins, save us from the fires of hell, and lead all souls to heaven, especially those who most need Thy mercy.",
+ "la": "O mi Iesu, dimitte nobis peccata nostra, libera nos ab ignibus inferni, et omnes animas ad caelum duc, praesertim eas quae maxime misericordia tua indigent.",
+ "laAccented": "O mi Iesu, dimítte nobis peccáta nostra, líbera nos ab ignibus inférni, et omnes ánimas ad cælum duc, præsértim eas quæ máxima misericórdia tua índigent."
  }
  ]
  },
@@ -163,8 +183,8 @@
  },
  "lines": [
  {
- "en": "O God, whose only-begotten Son, by His life, death, and resurrection, has purchased for us the rewards of eternal life, grant, we beseech Thee, that meditating upon these mysteries of the most holy Rosary of the blessed Virgin Mary, we may both imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen.",
- "la": "Deus, cuius Unigenitus per vitam, mortem et resurrectionem suam nobis salutis aeternae praemia comparavit; concede, quaesumus, ut haec mysteria sanctissimo beatae Mariae Virginis Rosario recolentes, et imitemur quod continent, et quod promittunt assequamur. Per eundem Christum Dominum nostrum. Amen."
+ "en": "O God, whose only-begotten Son, by His life, death and resurrection, has purchased for us the rewards of eternal life, grant, we beseech Thee, that, meditating on these mysteries in the most holy Rosary of the Blessed Virgin Mary, we may imitate what they contain, and obtain what they promise, through the same Christ our Lord. Amen.",
+ "la": "Deus, cuius Unigenitus per vitam, mortem et resurrectionem suam nobis salutis aeternae praemia comparavit; concede, quaesumus, ut haec mysteria sacratissimo beatae Mariae Virginis Rosario recolentes, et imitemur quod continent, et quod promittunt assequamur. Per eundem Christum Dominum nostrum. Amen."
  }
  ]
  },
@@ -192,7 +212,7 @@
  },
  "lines": [
  {
- "en": "St. Michael the Archangel, defend us in battle; be our protection against the wickedness and snares of the devil. May God rebuke him, we humbly pray; and do thou, O Prince of the heavenly host, by the power of God, cast into hell Satan and all the evil spirits who prowl about the world seeking the ruin of souls. Amen.",
+ "en": "St. Michael the Archangel, defend us in battle; be our protection against the malice and snares of the devil. We humbly beseech God to command him: and do thou, O Prince of the heavenly host, by thy divine power thrust into hell Satan and the other evil spirits who roam through the world seeking the ruin of souls. Amen.",
  "la": "Sancte Michael Archangele, defende nos in proelio; contra nequitiam et insidias diaboli esto praesidium. Imperet illi Deus, supplices deprecamur; tuque, Princeps militiae caelestis, Satanam aliosque spiritus malignos, qui ad perditionem animarum pervagantur in mundo, divina virtute in infernum detrude. Amen."
  }
  ]
@@ -206,8 +226,8 @@
  },
  "lines": [
  {
- "en": "Eternal Father, I offer Thee the Body and Blood, Soul and Divinity of Thy dearly beloved Son, our Lord Jesus Christ, in atonement for our sins and those of the whole world.",
- "la": "Pater aeterne, offero tibi Corpus et Sanguinem, animam et divinitatem dilectissimi Filii tui, Domini nostri Iesu Christi, in propitiationem pro peccatis nostris et totius mundi."
+ "en": "Eternal Father, I offer Thee the Body and Blood, Soul and Divinity of Thine only-begotten Son, our Lord Jesus Christ, in atonement for our sins and for those of the whole world.",
+ "la": "Pater aeterne, offero tibi Corpus et Sanguinem, animam et divinitatem Unigeniti tui, Domini nostri Iesu Christi, in propitiationem pro peccatis nostris et totius mundi."
  }
  ]
  },
@@ -220,7 +240,7 @@
  },
  "lines": [
  {
- "en": "For the sake of His sorrowful Passion, have mercy on us and on the whole world.",
+ "en": "By His sorrowful Passion, have mercy on us and on the whole world.",
  "la": "Pro dolorosa eius Passione, miserere nobis et totius mundi.",
  "laAccented": "Pro dolorósa eius Passióne, miserére nobis et totíus mundi."
  }
@@ -235,7 +255,7 @@
  },
  "lines": [
  {
- "en": "Holy God, Holy Mighty One, Holy Immortal One, have mercy on us and on the whole world.",
+ "en": "Holy God, Holy Strong One, Holy Immortal One, have mercy on us and on the whole world.",
  "la": "Sanctus Deus, Sanctus Fortis, Sanctus Immortalis, miserere nobis et totius mundi.",
  "laAccented": "Sanctus Deus, Sanctus Fortis, Sanctus Immortális, miserére nobis et totíus mundi."
  }
@@ -250,9 +270,9 @@
  },
  "lines": [
  {
- "en": "O Blood and Water, which gushed forth from the Heart of Jesus as a fountain of mercy for us, I trust in Thee.",
- "la": "O Sanguis et Aqua, qui ex Corde Iesu tamquam fons misericordiae pro nobis manasti, in te confido.",
- "laAccented": "O Sanguis et Aqua, qui ex Corde Iesu tamquam fons misericórdiæ pro nobis manásti, in te confído."
+ "en": "O Blood and Water, which flowed from the Heart of Jesus as a fount of mercy for us, I trust in Thee.",
+ "la": "O Sanguis et Aqua, qui ex Corde Iesu tamquam fons misericordiae pro nobis fluxisti, in te confido.",
+ "laAccented": "O Sanguis et Aqua, qui ex Corde Iesu tamquam fons misericórdiæ pro nobis fluxísti, in te confído."
  }
  ]
  },
@@ -299,7 +319,7 @@
  },
  "lines": [
  {
- "en": "May the blessed Virgin Mary, Thy Mother, whose most holy soul was pierced by a sword of sorrow in the hour of Thy Passion, intercede for us, we beseech Thee, Lord Jesus Christ, now and at the hour of our death, with Thy mercy; through Thee, Jesus Christ, Saviour of the world, who livest and reignest with the Father and the Holy Ghost, world without end. Amen.",
+ "en": "Grant, we beseech Thee, O Lord Jesus Christ, that the most Blessed Virgin Mary, Thy Mother, may intercede for us before the throne of Thy mercy, now, and at the hour of our death; through whose most holy soul in the hour of Thine own Passion the sword of sorrow passed. Through Thee, Jesus Christ, Saviour of the world, Who livest and reignest with the Father and the Holy Ghost forever and ever. Amen.",
  "la": "Interveniat pro nobis, quaesumus, Domine Iesu Christe, nunc et in hora mortis nostrae apud tuam clementiam beata Virgo Maria, Mater tua, cuius sacratissimam animam in hora tuae passionis doloris gladius pertransivit. Per te, Iesu Christe, Salvator mundi, qui cum Patre et Spiritu Sancto vivis et regnas in saecula saeculorum. Amen."
  }
  ]
